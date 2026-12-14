@@ -151,7 +151,7 @@ function openDetail(id, holo) {
         <dt>Puntos</dt><dd>${fmt(rarity.points)} la primera copia</dd>
         ${me ? `<dt>Tus copias</dt><dd>${copies}</dd>` : ""}
       </dl>
-      ${card.credit ? `<p class="credit">Imagen: ${esc(card.credit.autor)}, <a href="${esc(card.credit.fuente)}" target="_blank" rel="noopener">${esc(card.credit.licencia)}, Wikimedia Commons</a>. Recortada y en blanco y negro.</p>` : ""}
+      ${card.credit ? `<p class="credit">Imagen: ${esc(card.credit.autor)}, <a href="${esc(card.credit.fuente)}" target="_blank" rel="noopener">${esc(card.credit.licencia)}, Wikimedia Commons</a>. Recortada.</p>` : ""}
     </div>
     <div class="story"><h3>${card.type === "matematicos" ? "Su historia" : "En detalle"}</h3><div class="text"><p class="mute">Cargando la explicación…</p></div>
       <button class="btn" data-close>Cerrar</button></div></div>`;
