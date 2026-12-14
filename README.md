@@ -48,6 +48,8 @@ El nombre identifica a la carta en las colecciones. Si cambias el de una carta p
 
 La explicación larga de cada carta sale de la Wikipedia en español: `python tools/descargar_explicaciones.py` baja las que falten. Para escribir una tú, añádela a `data/explicaciones_propias.txt`, que tiene prioridad. Para bajar los retratos de matemáticos nuevos: `pip install pillow` y `python tools/descargar_retratos.py`.
 
+Las cartas sin retrato llevan una ilustración propia, dibujada con Python en `tools/dibujos/`, una función por carta. Para crear las que falten: `pip install numpy scipy matplotlib networkx pillow mpmath` y `python tools/dibujos/generar.py`. Para rehacer una: `python tools/dibujos/generar.py id-de-la-carta`.
+
 ## Probar en tu ordenador
 
 Para ver la web conectada a tu proyecto de Supabase: `python -m http.server 8000 -d docs` y abre <http://localhost:8000>.
@@ -62,4 +64,4 @@ python tests/entorno.py
 
 ## Créditos
 
-Retratos de Wikimedia Commons, con autor y licencia en `data/creditos.json` y en la ficha de cada carta. Explicaciones adaptadas de la Wikipedia en español (CC BY-SA 4.0), con enlace al artículo en cada carta. Fórmulas con KaTeX (MIT). Tipografías Jost y Libre Caslon Text (SIL OFL).
+Retratos de Wikimedia Commons, con autor y licencia en `data/creditos.json` y en la ficha de cada carta. El resto de ilustraciones son propias. Explicaciones adaptadas de la Wikipedia en español (CC BY-SA 4.0), con enlace al artículo en cada carta. Fórmulas con KaTeX (MIT). Tipografías Jost y Libre Caslon Text (SIL OFL).

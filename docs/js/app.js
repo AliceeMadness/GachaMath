@@ -1,4 +1,3 @@
-import { drawArt } from "./art.js";
 import { api } from "./api.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -60,7 +59,7 @@ function cardHtml(card, { holo = false, count = 0, missing = false, tag = "butto
   const rarity = cat.rarities.find((r) => r.id === card.rarity).name;
   const art = card.credit
     ? `<span class="art tall photo"><img src="img/retratos/${card.id}.webp" alt="" loading="lazy"></span>`
-    : `<span class="art ${card.tex ? "" : "tall"}"><canvas data-art="${card.id}"></canvas></span>`;
+    : `<span class="art ${card.tex ? "" : "tall"}"><img src="img/dibujos/${card.id}.webp" alt="" loading="lazy"></span>`;
   const attrs = tag === "button" ? `type="button" data-card="${card.id}" ${holo ? "data-holo" : ""}` : "";
   const size = card.name.length > 44 ? "longer" : card.name.length > 30 ? "long" : "";
   return `<${tag} class="card r-${card.rarity} ${holo ? "holo" : ""} ${missing ? "missing" : ""}" ${attrs}>
@@ -76,7 +75,7 @@ function cardHtml(card, { holo = false, count = 0, missing = false, tag = "butto
 
 const ownedCard = (o) => cardHtml(byId.get(o.id), { holo: o.h > 0, count: o.n + o.h });
 
-// El dibujo y la fórmula se generan cuando la carta se acerca a la pantalla,
+// La fórmula se compone cuando la carta se acerca a la pantalla,
 // unos pocos por fotograma para que la página no dé tirones.
 const waiting = new Set();
 const lazy = new IntersectionObserver((entries) => {
@@ -96,17 +95,13 @@ function paintSome() {
 }
 
 function paint(el) {
-  if (el.dataset.art) {
-    const card = byId.get(el.dataset.art);
-    return drawArt(el, card.id, card.field, card.tex ? 204 : 300);
-  }
   const inner = document.createElement("span");
   el.replaceChildren(inner);
   katex.render(byId.get(el.dataset.tex).tex, inner, { throwOnError: false });
   const fit = Math.min(1.15, (el.clientWidth * 0.9) / inner.offsetWidth, (el.clientHeight * 0.86) / inner.offsetHeight);
   inner.style.transform = `scale(${fit})`;
 }
-const activate = (root) => $$("[data-art],[data-tex]", root).forEach((el) => lazy.observe(el));
+const activate = (root) => $$("[data-tex]", root).forEach((el) => lazy.observe(el));
 
 function show(html, title) {
   main.innerHTML = html;
@@ -332,7 +327,7 @@ function reveal(out) {
     <button class="btn main" id="again" hidden>Abrir otro sobre</button><button class="btn" id="again-many" hidden></button><button class="btn" data-close hidden>Cerrar</button></div>`;
   if (!box.open) box.showModal();
   box.scrollTop = 0;
-  $$("[data-art],[data-tex]", box).forEach(paint);
+  $$("[data-tex]", box).forEach(paint);
 
   let again = 0;
   const flips = $$(".flip", box);
