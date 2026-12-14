@@ -2,6 +2,8 @@
 
 Gacha de matemáticas: abre sobres y colecciona matemáticos, teoremas, definiciones, conjeturas y los siete problemas del milenio.
 
+**Juega en <https://aliceemadness.github.io/GachaMath/>**
+
 La web es una página estática que se publica con GitHub Pages. Las cuentas, las colecciones y las reglas están en Supabase.
 
 ## Cómo está montado
