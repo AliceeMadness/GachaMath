@@ -1,0 +1,193 @@
+# Formato: nombre :: campo :: autor o fecha :: fórmula LaTeX :: descripción
+= Mythic
+Teorema de Pitágoras :: geo :: Antigüedad :: a^2+b^2=c^2 :: En un triángulo rectángulo, el cuadrado de la hipotenusa es la suma de los cuadrados de los catetos.
+Último teorema de Fermat :: num :: Wiles, 1995 :: x^n+y^n\neq z^n,\ n>2 :: No hay enteros positivos que cumplan la ecuación para n mayor que 2. Tardó más de 350 años en demostrarse.
+Teoremas de incompletitud de Gödel :: log :: Gödel, 1931 :: T\nvdash G_T,\quad T\nvdash\neg G_T :: Todo sistema axiomático consistente, efectivo y capaz de expresar la aritmética deja enunciados sin decidir y no prueba su propia consistencia.
+Teorema fundamental del cálculo :: ana :: Newton y Leibniz, s. XVII :: \int_a^b f'(x)\,dx=f(b)-f(a) :: Derivar e integrar son operaciones inversas.
+Identidad de Euler :: ana :: Euler, 1748 :: e^{i\pi}+1=0 :: Reúne cinco de las constantes más importantes de las matemáticas en una sola igualdad.
+Teorema fundamental del álgebra :: alg :: Gauss y Argand, 1799-1806 :: p(z)=c\prod_{k=1}^{n}(z-z_k) :: Todo polinomio complejo de grado n ≥ 1 tiene exactamente n raíces complejas contadas con multiplicidad.
+Teorema de los números primos :: num :: Hadamard y De la Vallée Poussin, 1896 :: \pi(x)\sim\frac{x}{\ln x} :: La cantidad de primos hasta x se comporta como x entre su logaritmo natural.
+Clasificación de los grupos finitos simples :: alg :: Culminada en 2004 :: |M|\approx 8\cdot10^{53} :: Todo grupo finito simple está en una de varias familias infinitas o es uno de los 26 esporádicos. La prueba ocupa miles de páginas.
+Teorema de Gauss-Bonnet :: geo :: Bonnet, 1848 :: \int_M K\,dA=2\pi\chi(M) :: La curvatura total de una superficie cerrada solo depende de su topología.
+Teorema del índice de Atiyah-Singer :: top :: 1963 :: \operatorname{ind}(D)=\int_M \operatorname{ch}(D)\operatorname{Td}(M) :: El índice analítico de un operador elíptico coincide con un número puramente topológico.
+Teorema de modularidad :: num :: 2001 :: L(E,s)=L(f,s) :: Toda curva elíptica sobre los racionales es modular. El caso semiestable bastó para demostrar el último teorema de Fermat.
+= Epic
+Teorema de los cuatro colores :: com :: Appel y Haken, 1976 :: \chi(G)\le 4 :: Cuatro colores bastan para cualquier mapa plano. Fue el primer gran teorema demostrado con ayuda de ordenador.
+Teorema fundamental de la aritmética :: num :: Euclides y Gauss :: n=p_1^{a_1}\cdots p_k^{a_k} :: Todo entero mayor que 1 se descompone en primos de forma única salvo el orden.
+Infinitud de los números primos :: num :: Euclides, hacia 300 a. C. :: p\mid p_1p_2\cdots p_n+1 :: Ninguna lista finita de primos está completa: el producto más uno siempre tiene un factor primo nuevo.
+Teorema central del límite :: pro :: De Moivre, Laplace y Liapunov :: \sqrt n\,\frac{\bar X_n-\mu}{\sigma}\to\mathcal N(0,1) :: La media de muchas variables independientes e iguales con varianza finita se acerca a una distribución normal.
+Teorema de Cantor :: log :: Cantor, 1891 :: |A|<|\mathcal P(A)| :: Ningún conjunto es tan grande como el de sus partes, así que hay infinitos tamaños de infinito.
+Teorema de Stokes generalizado :: geo :: Cartan, 1945 :: \int_{\partial M}\omega=\int_M d\omega :: Integrar una forma en el borde equivale a integrar su derivada exterior en el interior.
+Teorema egregio :: geo :: Gauss, 1827 :: K=\frac{\det \mathrm{II}}{\det \mathrm{I}} :: La curvatura de Gauss es intrínseca: se puede medir sin salir de la superficie.
+Teorema de los residuos :: ana :: Cauchy, 1825 :: \oint_\gamma f=2\pi i\sum_k \operatorname{Res}(f,a_k) :: Una integral de contorno se calcula sumando los residuos que quedan dentro.
+Teorema fundamental de la teoría de Galois :: alg :: Galois, hacia 1830 :: H\longleftrightarrow L^H :: Los cuerpos intermedios de una extensión de Galois finita se corresponden con los subgrupos de su grupo.
+Teorema de Abel-Ruffini :: alg :: Abel, 1824 :: \deg p\ge 5 :: No hay una fórmula general con radicales para las ecuaciones de grado cinco o superior.
+Teorema de Noether :: apl :: Noether, 1918 :: \partial_\mu j^\mu=0 :: A cada simetría continua de la acción de un sistema físico le corresponde una cantidad conservada.
+Teorema de Green-Tao :: num :: Green y Tao, 2004 :: p,\ p+d,\ \dots,\ p+kd :: Los números primos contienen progresiones aritméticas tan largas como se quiera.
+Teorema de geometrización :: top :: Thurston y Perelmán :: \partial_t g=-2\operatorname{Ric}(g) :: Toda variedad cerrada de dimensión 3 se corta en piezas que admiten una de ocho geometrías.
+Teorema de Riemann-Roch :: geo :: Riemann y Roch, 1865 :: \ell(D)-\ell(K-D)=\deg D-g+1 :: Cuenta las funciones meromorfas con polos prescritos en una superficie de Riemann.
+Teorema de Faltings :: num :: Faltings, 1983 :: g\ge2\Rightarrow |C(\mathbb Q)|<\infty :: Una curva de género mayor que 1 solo tiene un número finito de puntos racionales.
+Indecidibilidad del problema de la parada :: log :: Turing, 1936 :: H(p,x)\notin\mathsf{R} :: Ningún algoritmo puede decidir para todo programa si terminará o seguirá para siempre.
+Independencia de la hipótesis del continuo :: log :: Gödel, 1940, y Cohen, 1963 :: 2^{\aleph_0}\overset{?}{=}\aleph_1 :: Los axiomas ZFC, si son consistentes, no pueden probar ni refutar que no haya infinitos entre los naturales y los reales.
+Paradoja de Banach-Tarski :: log :: Banach y Tarski, 1924 :: B^3\sim B^3\sqcup B^3 :: Con el axioma de elección, una bola se corta en un número finito de piezas que forman dos bolas iguales a la original.
+Conjeturas de Weil :: num :: Deligne, 1974 :: |\alpha_{i,j}|=q^{i/2} :: Análogo de la hipótesis de Riemann para variedades sobre cuerpos finitos. Hoy son teoremas.
+Ley de reciprocidad cuadrática :: num :: Gauss, 1801 :: \left(\tfrac pq\right)\!\left(\tfrac qp\right)=(-1)^{\frac{p-1}2\frac{q-1}2} :: Relaciona que p sea cuadrado módulo q con que q lo sea módulo p. Gauss la llamó su teorema áureo.
+= Ultrarare
+Teorema del valor medio :: ana :: Lagrange y Cauchy :: f'(c)=\frac{f(b)-f(a)}{b-a} :: En algún punto, la velocidad instantánea iguala a la velocidad media.
+Teorema de Taylor :: ana :: Taylor, 1715 :: f(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k+R_n :: Aproxima una función derivable con un polinomio y acota el error cometido.
+Teorema de Bayes :: pro :: Bayes, 1763 :: P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B)} :: Indica cómo actualizar una probabilidad cuando llega información nueva.
+Ley de los grandes números :: pro :: J. Bernoulli, 1713 :: \bar X_n\to\mu :: La media de muchas repeticiones independientes converge al valor esperado.
+Teorema del punto fijo de Brouwer :: top :: Brouwer, 1911 :: \exists x\in B^n:\ f(x)=x :: Toda función continua de una bola cerrada en sí misma deja algún punto quieto.
+Teorema del punto fijo de Banach :: ana :: Banach, 1922 :: d(Tx,Ty)\le k\,d(x,y),\ k<1 :: Una contracción en un espacio métrico completo tiene un único punto fijo y se llega a él iterando.
+Teorema de la bola peluda :: top :: Poincaré, 1885 :: \chi(S^2)=2\neq0 :: No puedes peinar una esfera sin que quede un remolino: siempre hay un punto del planeta sin viento horizontal.
+Teorema de Hahn-Banach :: ana :: Hahn, 1927, y Banach, 1929 :: \|F\|=\|f\| :: Un funcional lineal acotado se extiende del subespacio a todo el espacio sin aumentar su norma.
+Teorema espectral :: alg :: Hilbert y Von Neumann :: A=Q\Lambda Q^{*} :: Las matrices normales se diagonalizan en una base ortonormal, y hay una versión para operadores en dimensión infinita.
+Teorema de Liouville :: ana :: Cauchy, 1844 :: |f|\le M\Rightarrow f\equiv c :: Una función holomorfa en todo el plano y acotada es constante.
+Teorema de la aplicación de Riemann :: ana :: Riemann, 1851 :: U\cong\mathbb D :: Todo abierto simplemente conexo y no vacío del plano, salvo el plano entero, se transforma conformemente en un disco.
+Fórmula integral de Cauchy :: ana :: Cauchy, 1831 :: f(a)=\frac1{2\pi i}\oint_\gamma\frac{f(z)}{z-a}dz :: Los valores de una función holomorfa en el borde determinan todo el interior.
+Teorema chino del resto :: num :: Sun Tzu, s. III-V :: x\equiv a_i\pmod{n_i} :: Un sistema de congruencias con módulos coprimos dos a dos tiene solución única módulo su producto.
+Pequeño teorema de Fermat :: num :: Fermat, 1640 :: a^p\equiv a\pmod p :: Elevar a un primo p no cambia nada módulo p. Es la base de varios tests de primalidad.
+Teorema de los cuatro cuadrados de Lagrange :: num :: Lagrange, 1770 :: n=a^2+b^2+c^2+d^2 :: Todo número natural es suma de cuatro cuadrados.
+Teorema de Dirichlet sobre progresiones :: num :: Dirichlet, 1837 :: a,\ a+d,\ a+2d,\ \dots :: Si a y d son coprimos, la progresión contiene infinitos primos.
+Problema de Basilea :: ana :: Euler, 1734 :: \sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6 :: La suma de los inversos de los cuadrados esconde a π. Euler se hizo famoso al resolverlo.
+Fórmula de Euler para poliedros :: top :: Euler, 1758 :: V-E+F=2 :: Vértices menos aristas más caras da 2 en todo poliedro convexo.
+Teorema de la curva de Jordan :: top :: Jordan, 1887 :: \mathbb R^2\setminus C=I\sqcup E :: Una curva cerrada simple separa el plano en dentro y fuera. Es obvio y difícil de demostrar.
+Teorema de los ceros de Hilbert :: alg :: Hilbert, 1893 :: I(V(J))=\sqrt J :: Nullstellensatz: el diccionario entre ideales de polinomios y conjuntos algebraicos sobre un cuerpo algebraicamente cerrado.
+Teorema de la base de Hilbert :: alg :: Hilbert, 1890 :: J=(f_1,\dots,f_m) :: Todo ideal de polinomios en varias variables sobre un cuerpo está generado por un número finito de ellos.
+Teoremas de Sylow :: alg :: Sylow, 1872 :: n_p\equiv1\pmod p :: Garantizan subgrupos de orden potencia de primo y limitan cuántos puede haber.
+Teorema de Feit-Thompson :: alg :: Feit y Thompson, 1963 :: 2\nmid|G|\Rightarrow G\text{ resoluble} :: Todo grupo finito de orden impar es resoluble. La demostración ocupó 255 páginas.
+Teorema de Cantor-Bernstein-Schröder :: log :: Hacia 1897 :: |A|\le|B|\le|A|\Rightarrow|A|=|B| :: Dos inyecciones, una en cada sentido, bastan para que exista una biyección.
+Teorema de completitud de Gödel :: log :: Gödel, 1929 :: \Gamma\models\varphi\Rightarrow\Gamma\vdash\varphi :: En lógica de primer orden, todo lo que es verdad en todos los modelos se puede demostrar.
+Teorema de indefinibilidad de Tarski :: log :: Tarski, 1933 :: L\leftrightarrow\neg\mathrm{Ver}(\ulcorner L\urcorner) :: La verdad aritmética no se puede definir dentro de la propia aritmética.
+Teorema de Ramsey :: com :: Ramsey, 1930 :: R(3,3)=6 :: En una estructura lo bastante grande siempre aparece orden: el desorden total es imposible.
+Teorema de Szemerédi :: com :: Szemerédi, 1975 :: \bar d(A)>0 :: Todo conjunto de enteros positivos con densidad superior positiva contiene progresiones aritméticas arbitrariamente largas.
+Teorema de imposibilidad de Arrow :: apl :: Arrow, 1951 :: n\ge3 :: Con tres o más opciones, ningún sistema de voto por orden de preferencia cumple a la vez unas condiciones mínimas de justicia.
+Teorema de Nash :: apl :: Nash, 1950 :: u_i(\sigma^*)\ge u_i(\sigma_i,\sigma^*_{-i}) :: Todo juego finito tiene al menos un equilibrio en estrategias mixtas.
+Teorema minimax :: apl :: Von Neumann, 1928 :: \max_x\min_y x^\top\! Ay=\min_y\max_x x^\top\! Ay :: En un juego finito de suma cero, la mejor defensa y el mejor ataque se encuentran en el mismo valor.
+Teorema de muestreo de Nyquist-Shannon :: apl :: Shannon, 1949 :: f_s>2B :: Una señal de banda limitada se reconstruye por completo si se muestrea a más del doble de su frecuencia máxima.
+Teorema de codificación de canal de Shannon :: apl :: Shannon, 1948 :: C=\max_{p(x)}I(X;Y) :: Por debajo de la capacidad del canal se puede transmitir con un error tan pequeño como se quiera.
+Trascendencia de π :: num :: Lindemann, 1882 :: \pi\notin\overline{\mathbb Q} :: π no es raíz de ningún polinomio racional no nulo, luego la cuadratura del círculo es imposible.
+Irracionalidad de la raíz de 2 :: num :: Escuela pitagórica :: \sqrt2\neq\frac pq :: La diagonal del cuadrado no es conmensurable con su lado. Primera gran crisis de las matemáticas.
+Teorema de la función inversa :: ana :: Siglo XIX :: \det Df(a)\neq0 :: Si f es de clase C¹ y su diferencial es invertible en un punto, la función se puede invertir cerca de él.
+Teorema de Gelfond-Schneider :: num :: 1934 :: 2^{\sqrt2}\notin\overline{\mathbb Q} :: Una base algebraica distinta de 0 y 1 elevada a un irracional algebraico da un número trascendente.
+Teorema del panal :: geo :: Hales, 1999 :: \ell\ge\sqrt[4]{12} :: El hexágono regular es la forma de dividir el plano en áreas iguales con menos perímetro. Las abejas tenían razón.
+Conjetura de Kepler :: geo :: Hales, 1998 :: \delta=\frac{\pi}{3\sqrt2}\approx0{,}74 :: La mejor forma de apilar esferas es la del frutero. La verificación formal completa terminó en 2014.
+Empaquetamiento de esferas en dimensión 8 :: geo :: Viazovska, 2016 :: \Delta_8=\frac{\pi^4}{384} :: La red E₈ es el empaquetamiento de esferas más denso en ocho dimensiones.
+Teorema de Zhang sobre huecos entre primos :: num :: Zhang, 2013 :: \liminf(p_{n+1}-p_n)<7\cdot10^7 :: Infinitas parejas de primos consecutivos están a una distancia acotada.
+= Rare
+Teorema de Tales :: geo :: Tales, s. VI a. C. :: \frac{AB}{AD}=\frac{AC}{AE} :: Una paralela a un lado de un triángulo corta los otros dos en segmentos proporcionales.
+Teorema del valor intermedio :: ana :: Bolzano, 1817 :: f(a)<y<f(b)\Rightarrow\exists c:\ f(c)=y :: Una función continua no se salta valores.
+Teorema de Bolzano :: ana :: Bolzano, 1817 :: f(a)f(b)<0\Rightarrow\exists c:\ f(c)=0 :: Si una función continua cambia de signo, se anula en algún punto intermedio.
+Teorema de Weierstrass :: ana :: Weierstrass, 1861 :: \exists c:\ f(c)=\max_{[a,b]}f :: Una función continua en un intervalo cerrado alcanza su máximo y su mínimo.
+Teorema de Rolle :: ana :: Rolle, 1691 :: f(a)=f(b)\Rightarrow f'(c)=0 :: Si una función derivable empieza y acaba igual, en algún punto intermedio su tangente es horizontal.
+Regla de L'Hôpital :: ana :: Johann Bernoulli, 1694 :: \lim\frac{f}{g}=\lim\frac{f'}{g'} :: Resuelve indeterminaciones derivando arriba y abajo. La descubrió Johann Bernoulli, no L'Hôpital.
+Teorema de Bolzano-Weierstrass :: ana :: Siglo XIX :: |x_n|\le M\Rightarrow x_{n_k}\to x :: Toda sucesión acotada de reales tiene una subsucesión convergente.
+Teorema de Heine-Borel :: top :: Borel, 1895 :: \text{compacto}\Leftrightarrow\text{cerrado y acotado} :: Caracteriza los compactos del espacio euclídeo.
+Teorema de Green :: ana :: Green, 1828 :: \oint_C P\,dx+Q\,dy=\iint_D(Q_x-P_y)\,dA :: Cambia una integral sobre una curva cerrada por otra sobre la región que encierra.
+Teorema de la divergencia :: ana :: Gauss y Ostrogradski :: \iiint_V\nabla\!\cdot F\,dV=\oiint_S F\cdot dS :: Lo que sale por la superficie es lo que se crea dentro.
+Teorema de Fubini :: ana :: Fubini, 1907 :: \iint f=\int\!\Big(\int f\,dy\Big)dx :: Si la función es integrable, una integral doble se calcula por pasos y el orden da igual.
+Teorema de la convergencia dominada :: ana :: Lebesgue, 1904 :: |f_n|\le g\Rightarrow\int f_n\to\int f :: Permite meter el límite en la integral si una función integrable domina la sucesión.
+Teorema de Wilson :: num :: Demostrado por Lagrange, 1771 :: (p-1)!\equiv-1\pmod p :: Un entero p mayor que 1 es primo justo cuando cumple esta congruencia.
+Teorema de Euler sobre congruencias :: num :: Euler, 1763 :: a^{\varphi(n)}\equiv1\pmod n :: Generaliza el pequeño teorema de Fermat a cualquier módulo coprimo con a. RSA funciona gracias a él.
+Identidad de Bézout :: num :: Bézout, 1779 :: ax+by=\operatorname{mcd}(a,b) :: El máximo común divisor es combinación entera de los dos números.
+Teorema de Lagrange sobre grupos :: alg :: Lagrange, 1771 :: |G|=[G:H]\,|H| :: El orden de un subgrupo divide al orden del grupo finito.
+Primer teorema de isomorfía :: alg :: Noether, 1927 :: G/\ker\varphi\cong\operatorname{im}\varphi :: La imagen de un homomorfismo es el dominio módulo su núcleo.
+Teorema de Cayley :: alg :: Cayley, 1854 :: G\hookrightarrow\operatorname{Sym}(G) :: Todo grupo es, en el fondo, un grupo de permutaciones.
+Teorema de Cayley-Hamilton :: alg :: Siglo XIX :: p_A(A)=0 :: Toda matriz cuadrada anula a su propio polinomio característico.
+Teorema rango-nulidad :: alg :: Sylvester, 1884 :: \dim V=\dim\ker T+\dim\operatorname{im}T :: Lo que una aplicación lineal aplasta más lo que conserva da la dimensión total.
+Teorema de Rouché-Frobenius :: alg :: Rouché, 1875 :: \operatorname{rg}(A)=\operatorname{rg}(A\mid b) :: Un sistema lineal tiene solución justo cuando ambas matrices tienen el mismo rango.
+Teorema del binomio :: alg :: Newton y otros :: (x+y)^n=\sum_{k=0}^n\binom nk x^{n-k}y^k :: Desarrolla la potencia de una suma con los números del triángulo de Pascal.
+Fórmula de De Moivre :: ana :: De Moivre, 1707 :: (\cos x+i\sin x)^n=\cos nx+i\sin nx :: Elevar a n multiplica el ángulo por n.
+Fórmula de Euler :: ana :: Euler, 1748 :: e^{ix}=\cos x+i\sin x :: La exponencial imaginaria recorre la circunferencia unidad.
+Fórmula de Stirling :: ana :: Stirling, 1730 :: n!\sim\sqrt{2\pi n}\left(\frac ne\right)^n :: Aproxima factoriales enormes con gran precisión relativa.
+Desigualdad de Cauchy-Schwarz :: ana :: Cauchy, 1821, y Schwarz, 1888 :: |\langle u,v\rangle|\le\|u\|\,\|v\| :: El producto escalar nunca supera al producto de las longitudes.
+Desigualdad triangular :: geo :: Euclides :: \|x+y\|\le\|x\|+\|y\| :: El camino directo nunca es más largo que dar un rodeo.
+Desigualdad isoperimétrica :: geo :: Steiner y Weierstrass :: 4\pi A\le L^2 :: Entre las curvas de igual longitud, la circunferencia encierra la mayor área.
+Desigualdad de Jensen :: ana :: Jensen, 1906 :: \varphi(\mathbb E X)\le\mathbb E\,\varphi(X) :: Una función convexa de la media no supera a la media de la función.
+Desigualdad de Chebyshev :: pro :: Bienaymé y Chebyshev, 1867 :: P(|X-\mu|\ge k\sigma)\le\frac1{k^2} :: Limita la probabilidad de estar lejos de la media conociendo solo la varianza.
+Teorema de los siete puentes de Königsberg :: com :: Euler, 1736 :: \deg(v)\equiv0\pmod 2 :: No existía un paseo que cruzara cada puente una sola vez. Al probarlo nació la teoría de grafos.
+Teorema de Kuratowski :: com :: Kuratowski, 1930 :: K_5,\ K_{3,3} :: Un grafo finito es plano salvo que contenga una subdivisión de uno de estos dos.
+Teorema de Hall :: com :: Hall, 1935 :: |N(S)|\ge|S| :: Teorema del matrimonio: da la condición exacta para emparejar a todos.
+Teorema de Turán :: com :: Turán, 1941 :: e(G)\le\left(1-\tfrac1r\right)\frac{n^2}2 :: Indica cuántas aristas caben en un grafo sin que aparezcan r + 1 vértices unidos todos entre sí.
+Teorema del flujo máximo y corte mínimo :: com :: Ford y Fulkerson, 1956 :: \max|f|=\min c(S,T) :: El flujo máximo de una red lo fija su cuello de botella.
+Teorema de los números pentagonales :: num :: Euler, 1750 :: \prod_{n\ge1}(1-x^n)=\sum_{k\in\mathbb Z}(-1)^kx^{\frac{k(3k-1)}2} :: Un producto infinito que se cancela casi por completo.
+Teorema de Borsuk-Ulam :: top :: Borsuk, 1933 :: \exists x:\ f(x)=f(-x) :: Siempre hay dos puntos opuestos de la Tierra con la misma temperatura y la misma presión.
+Teorema del sándwich de jamón :: top :: Banach, 1938 :: \operatorname{vol}(A_i^+)=\operatorname{vol}(A_i^-) :: Un solo corte recto divide por la mitad el jamón y las dos rebanadas de pan a la vez.
+Teorema de Seifert-Van Kampen :: top :: 1931-1933 :: \pi_1(X)\cong\pi_1(U)*_{\pi_1(U\cap V)}\pi_1(V) :: Calcula el grupo fundamental de un espacio a partir de sus trozos.
+Teorema de clasificación de superficies :: top :: Siglos XIX y XX :: \chi=2-2g :: Toda superficie cerrada, conexa y orientable es una esfera con g asas.
+Teorema de Zermelo del buen orden :: log :: Zermelo, 1904 :: \forall X\ \exists{<}\ \text{buen orden} :: Todo conjunto se puede bien ordenar. Equivale al axioma de elección.
+Lema de Zorn :: log :: Zorn, 1935 :: \exists m\ \nexists x:\ x>m :: Si toda cadena de un conjunto parcialmente ordenado tiene cota superior, hay un elemento maximal.
+Teorema de Löwenheim-Skolem :: log :: 1915-1920 :: \mathcal M_{\aleph_0}\preceq\mathcal M :: Una teoría numerable con un modelo infinito tiene modelos de todos los tamaños infinitos.
+Teorema de compacidad :: log :: Gödel, 1930 :: \Gamma\models\bot\Rightarrow\Gamma_0\models\bot :: Una teoría tiene modelo si cada parte finita lo tiene.
+Teorema de Perron-Frobenius :: alg :: 1907-1912 :: Av=\rho(A)\,v,\ v>0 :: Una matriz positiva tiene un autovalor dominante con autovector positivo. PageRank se apoya en esto.
+Teorema de Picard-Lindelöf :: ana :: 1890-1894 :: y'=f(t,y),\ y(t_0)=y_0 :: Con f continua y lipschitziana en y, el problema de valor inicial tiene solución única local.
+Teorema de aproximación de Weierstrass :: ana :: Weierstrass, 1885 :: \|f-p\|_\infty<\varepsilon :: Toda función continua en un intervalo cerrado se aproxima con polinomios tanto como se quiera.
+Teorema de Baire :: top :: Baire, 1899 :: \overline{\bigcap_n U_n}=X :: En un espacio métrico completo, la intersección numerable de abiertos densos sigue siendo densa.
+Teorema de Ptolomeo :: geo :: Ptolomeo, s. II :: AC\cdot BD=AB\cdot CD+BC\cdot DA :: Relaciona lados y diagonales de un cuadrilátero inscrito en una circunferencia.
+Teorema de Morley :: geo :: Morley, 1899 :: \frac\alpha3,\ \frac\beta3,\ \frac\gamma3 :: Las trisectrices contiguas de cualquier triángulo se cortan formando un triángulo equilátero.
+Teorema de Desargues :: geo :: Desargues, hacia 1639 :: Aa\cap Bb\cap Cc=O :: Dos triángulos en perspectiva desde un punto también lo están desde una recta.
+Teorema de Pascal :: geo :: Pascal, 1639 :: P,\ Q,\ R\ \text{alineados} :: Los lados opuestos de un hexágono inscrito en una cónica se cortan en tres puntos alineados.
+Porismo de Poncelet :: geo :: Poncelet, 1813 :: P_1\to P_2\to\cdots\to P_n\to P_1 :: Si un polígono se inscribe en una cónica y circunscribe a otra, hay uno igual empezando en cualquier punto.
+Período tres implica caos :: din :: Li y Yorke, 1975 :: f^3(x)=x :: Si una función continua del intervalo tiene un ciclo de longitud 3, tiene ciclos de todas las longitudes.
+Teorema de Poincaré-Bendixson :: din :: Bendixson, 1901 :: \omega(x)\subset\mathbb R^2 :: En el plano, una órbita acotada de un flujo no puede ser caótica: tiende a equilibrios, ciclos o conexiones entre equilibrios.
+Teorema de recurrencia de Poincaré :: din :: Poincaré, 1890 :: \mu(A)>0\Rightarrow T^nx\in A :: Un sistema que conserva un volumen finito vuelve casi siempre tan cerca como quieras de su estado inicial.
+Teorema ergódico de Birkhoff :: din :: Birkhoff, 1931 :: \frac1n\sum_{k<n}f(T^kx)\to\int f\,d\mu :: En un sistema ergódico, el promedio en el tiempo coincide con el promedio en el espacio.
+Teorema KAM :: din :: Kolmogórov, Arnold y Moser :: H=H_0+\varepsilon H_1 :: Muchas órbitas regulares sobreviven a una perturbación pequeña, incluidas algunas de modelos planetarios.
+Lema de Yoneda :: alg :: Yoneda, 1954 :: \operatorname{Nat}(h_A,F)\cong F(A) :: Un objeto queda determinado por sus relaciones con todos los demás.
+Teorema de Krull :: alg :: Krull, 1929 :: \exists\,\mathfrak m\subset R\ \text{maximal} :: Todo anillo conmutativo no nulo con unidad tiene un ideal maximal.
+Teorema de los dos cuadrados de Fermat :: num :: Probado por Euler, 1749 :: p=a^2+b^2\Leftrightarrow p\equiv1\ (4) :: Un primo impar es suma de dos cuadrados justo cuando deja resto 1 al dividirlo entre 4.
+Teorema de Euclides-Euler :: num :: Euclides y Euler :: n=2^{p-1}(2^p-1) :: Los perfectos pares son exactamente los que provienen de un primo de Mersenne.
+Postulado de Bertrand :: num :: Chebyshev, 1852 :: n<p<2n :: Siempre hay un primo entre n y 2n si n es mayor que 1.
+Teorema de inmersión de Nash :: geo :: Nash, 1956 :: (M,g)\hookrightarrow\mathbb R^N :: Toda variedad riemanniana se puede meter en un espacio euclídeo conservando las longitudes.
+Teorema de Radon-Nikodym :: ana :: 1913-1930 :: \nu(A)=\int_A\frac{d\nu}{d\mu}\,d\mu :: Da sentido a la derivada de una medida respecto a otra.
+= Common
+Teorema del ángulo inscrito :: geo :: Euclides :: \theta=\tfrac12\,\widehat{AB} :: Un ángulo inscrito mide la mitad del arco que abarca.
+Suma de los ángulos de un triángulo :: geo :: Euclides :: \alpha+\beta+\gamma=180^\circ :: En el plano euclídeo, los tres ángulos siempre suman dos rectos.
+Teorema del seno :: geo :: Nasir al-Din al-Tusi, s. XIII :: \frac a{\sin A}=\frac b{\sin B}=\frac c{\sin C} :: En un triángulo, cada lado es proporcional al seno de su ángulo opuesto.
+Teorema del coseno :: geo :: Al-Kashi, s. XV :: c^2=a^2+b^2-2ab\cos C :: Extiende Pitágoras a triángulos cualesquiera.
+Teorema de la altura :: geo :: Euclides :: h^2=mn :: La altura sobre la hipotenusa es media geométrica de los segmentos que determina.
+Teorema del cateto :: geo :: Euclides :: a^2=c\cdot m :: Cada cateto es media geométrica de la hipotenusa y su proyección sobre ella.
+Fórmula de Herón :: geo :: Herón, s. I :: A=\sqrt{s(s-a)(s-b)(s-c)} :: El área de un triángulo a partir solo de sus tres lados.
+Teorema de Pick :: geo :: Pick, 1899 :: A=I+\frac B2-1 :: El área de un polígono simple con vértices en una cuadrícula se halla contando puntos.
+Teorema de Ceva :: geo :: Ceva, 1678 :: \frac{AF}{FB}\cdot\frac{BD}{DC}\cdot\frac{CE}{EA}=1 :: Dice cuándo tres rectas trazadas desde los vértices de un triángulo pasan por un mismo punto.
+Teorema de Menelao :: geo :: Menelao, s. I :: \frac{AF}{FB}\cdot\frac{BD}{DC}\cdot\frac{CE}{EA}=-1 :: Dice cuándo tres puntos sobre los lados de un triángulo están alineados, con segmentos orientados.
+Teorema de Viviani :: geo :: Viviani, s. XVII :: d_1+d_2+d_3=h :: Las distancias de un punto interior a los lados de un triángulo equilátero suman su altura.
+Teorema de Varignon :: geo :: Varignon, 1731 :: A_{PQRS}=\frac12A_{ABCD} :: Los puntos medios de los lados de un cuadrilátero forman un paralelogramo.
+Teorema de Napoleón :: geo :: Siglo XIX :: O_1O_2=O_2O_3=O_3O_1 :: Los centros de los triángulos equiláteros construidos sobre los lados de un triángulo forman otro equilátero.
+Recta de Euler :: geo :: Euler, 1765 :: HG=2\,GO :: En un triángulo no equilátero, ortocentro, baricentro y circuncentro están en línea recta.
+Circunferencia de los nueve puntos :: geo :: Siglo XIX :: R_9=\frac R2 :: Nueve puntos notables de un triángulo caen sobre una misma circunferencia.
+Teorema de la bisectriz :: geo :: Euclides :: \frac{BD}{DC}=\frac{AB}{AC} :: La bisectriz divide el lado opuesto en partes proporcionales a los otros lados.
+Teorema de las cuerdas :: geo :: Euclides :: PA\cdot PB=PC\cdot PD :: Dos cuerdas que se cortan en un círculo forman segmentos con el mismo producto.
+Teorema del resto :: alg :: Siglo XVII :: p(x)=(x-a)q(x)+p(a) :: El resto de dividir un polinomio entre x − a es su valor en a.
+Regla de Ruffini :: alg :: Ruffini, 1809 :: (x-a)\mid p(x)\Leftrightarrow p(a)=0 :: Un método rápido para dividir un polinomio entre x − a.
+Fórmula cuadrática :: alg :: Al-Juarismi y otros :: x=\frac{-b\pm\sqrt{b^2-4ac}}{2a} :: Resuelve cualquier ecuación de segundo grado.
+Fórmulas de Cardano-Vieta :: alg :: Vieta, s. XVI :: x_1+x_2=-\frac ba,\quad x_1x_2=\frac ca :: Relacionan las raíces de un polinomio con sus coeficientes.
+Regla de Cramer :: alg :: Cramer, 1750 :: x_i=\frac{\det A_i}{\det A} :: Resuelve sistemas lineales con cocientes de determinantes.
+Teorema de las raíces racionales :: alg :: Siglo XVII :: \frac pq:\ p\mid a_0,\ q\mid a_n :: Reduce a una lista corta las posibles raíces racionales de un polinomio entero.
+Identidades notables :: alg :: Antigüedad :: (a+b)(a-b)=a^2-b^2 :: Suma por diferencia, diferencia de cuadrados.
+Algoritmo de Euclides :: num :: Euclides, hacia 300 a. C. :: \operatorname{mcd}(a,b)=\operatorname{mcd}(b,a\bmod b) :: Uno de los algoritmos más antiguos que se siguen usando.
+Lema de Euclides :: num :: Euclides :: p\mid ab\Rightarrow p\mid a\ \text{o}\ p\mid b :: Un primo que divide a un producto divide a alguno de sus factores.
+Criba de Eratóstenes :: num :: Eratóstenes, s. III a. C. :: 2,3,5,7,11,13,\dots :: Encuentra primos tachando múltiplos.
+Suma de Gauss :: num :: Antigüedad :: 1+2+\dots+n=\frac{n(n+1)}2 :: Cuentan que Gauss sumó así los números del 1 al 100 siendo un niño.
+Suma de una serie geométrica :: ana :: Antigüedad :: \sum_{n=0}^\infty r^n=\frac1{1-r},\ |r|<1 :: Una suma de infinitos términos que da un resultado finito.
+Divergencia de la serie armónica :: ana :: Oresme, s. XIV :: 1+\tfrac12+\tfrac13+\tfrac14+\cdots=\infty :: Los términos tienden a cero, pero la suma crece sin límite.
+Regla de la cadena :: ana :: Leibniz, 1676 :: (f\circ g)'=(f'\circ g)\,g' :: Cómo derivar una función metida dentro de otra.
+Regla del producto :: ana :: Leibniz, 1684 :: (fg)'=f'g+fg' :: La derivada de un producto no es el producto de las derivadas.
+Integración por partes :: ana :: Taylor, 1715 :: \int u\,dv=uv-\int v\,du :: Es la regla del producto leída al revés.
+Teorema del emparedado :: ana :: Arquímedes y Gauss :: g\le f\le h :: Si dos funciones que encierran a otra tienen el mismo límite, la de en medio también.
+Principio del palomar :: com :: Dirichlet, 1834 :: n+1>n :: Si hay más palomas que nidos, algún nido tiene al menos dos.
+Principio de inclusión-exclusión :: com :: De Moivre, 1718 :: |A\cup B|=|A|+|B|-|A\cap B| :: Cuenta una unión sin repetir los elementos comunes.
+Identidad de Pascal :: com :: Pascal, 1654 :: \binom nk=\binom{n-1}{k-1}+\binom{n-1}k :: Cada número del triángulo es la suma de los dos que tiene encima.
+Lema del apretón de manos :: com :: Euler, 1736 :: \sum_v\deg(v)=2|E| :: En toda fiesta, la cantidad de personas que han dado un número impar de apretones es par.
+Fórmula de Cayley para árboles :: com :: Cayley, 1889 :: T_n=n^{n-2} :: Cuenta los árboles que se pueden formar con n vértices etiquetados.
+Leyes de De Morgan :: log :: De Morgan, 1847 :: \neg(p\land q)\equiv\neg p\lor\neg q :: Negar un «y» da un «o» de negaciones, y al revés.
+Modus ponens :: log :: Antigüedad :: p,\ p\to q\ \vdash\ q :: Si p implica q y se cumple p, entonces se cumple q.
+Principio de inducción :: log :: Pascal y Peano :: P(0)\land(P(n)\to P(n+1)) :: Si cae la primera ficha y cada una tira a la siguiente, caen todas.
+Teorema de la probabilidad total :: pro :: Siglo XVIII :: P(A)=\sum_iP(A\mid B_i)P(B_i) :: Calcula una probabilidad separando por casos.
+Paradoja del cumpleaños :: pro :: Von Mises, 1939 :: n=23\Rightarrow P>\tfrac12 :: Con 23 personas es más probable que no que dos cumplan años el mismo día.
+Problema de Monty Hall :: pro :: Selvin, 1975 :: P(\text{cambiar})=\tfrac23 :: Cambiar de puerta duplica tus opciones de ganar el coche.
+Desigualdad aritmético-geométrica :: ana :: Cauchy, 1821 :: \frac{a+b}2\ge\sqrt{ab} :: La media aritmética de números no negativos nunca es menor que la geométrica.
+Desigualdad de Bernoulli :: ana :: Jakob Bernoulli, 1689 :: (1+x)^n\ge1+nx :: Vale para todo x ≥ −1 y todo n natural.
+Suma de los primeros impares :: num :: Antigüedad :: 1+3+5+\dots+(2n-1)=n^2 :: Apilando números impares se forman cuadrados.
+Teorema de Nicómaco :: num :: Nicómaco, s. I :: 1^3+\dots+n^3=(1+\dots+n)^2 :: La suma de cubos es el cuadrado de la suma.
+Fórmula de Binet :: num :: De Moivre y Binet :: F_n=\frac{\varphi^n-\psi^n}{\sqrt5} :: Da los números de Fibonacci, que son enteros, usando irracionales.

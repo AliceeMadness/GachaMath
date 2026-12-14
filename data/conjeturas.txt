@@ -1,0 +1,23 @@
+# Formato: nombre :: campo :: autor y fecha :: fórmula LaTeX :: descripción
+= Mythic
+Programa de Langlands :: num :: Langlands, 1967 :: \rho\longleftrightarrow\pi :: Una red de conjeturas que conecta la teoría de números con el análisis armónico. A veces la llaman la gran teoría unificada de las matemáticas.
+= Epic
+Conjetura de Goldbach :: num :: Goldbach, 1742 :: 2n=p+q :: Todo número par mayor que 2 sería suma de dos primos. Está comprobada hasta cifras enormes, pero sin demostrar.
+Conjetura de los primos gemelos :: num :: De Polignac, 1849 :: p,\ p+2 :: Habría infinitas parejas de primos separados por dos unidades, como 11 y 13.
+Conjetura de Collatz :: din :: Collatz, 1937 :: n\mapsto\begin{cases}n/2\\3n+1\end{cases} :: Divide entre 2 si es par; multiplica por 3 y suma 1 si es impar. Parece que siempre acabas en 1.
+Conjetura abc :: num :: Oesterlé y Masser, 1985 :: c<K_\varepsilon\operatorname{rad}(abc)^{1+\varepsilon} :: Limita cuánto puede crecer a + b = c respecto a sus factores primos. Se han propuesto varias pruebas, pero ninguna está aceptada.
+= Ultrarare
+Conjetura de Schanuel :: num :: Schanuel, años 60 :: \operatorname{gr.tr}\ge n :: Resuelve de golpe muchas dudas sobre números trascendentes, como la de e + π. En diciembre de 2026 se publicó una prueba en Lean.
+Conjetura de Hadwiger :: com :: Hadwiger, 1943 :: \chi(G)\ge k\Rightarrow K_k\preceq G :: Una gran generalización del teorema de los cuatro colores.
+Problema del subespacio invariante :: ana :: Siglo XX :: T(W)\subseteq W :: ¿Todo operador acotado en un espacio de Hilbert separable tiene un subespacio cerrado invariante no trivial?
+= Rare
+Conjetura de Legendre :: num :: Legendre, hacia 1800 :: n^2<p<(n+1)^2 :: Debería haber siempre un primo entre dos cuadrados consecutivos.
+Existencia de perfectos impares :: num :: Antigüedad :: \sigma(n)=2n,\ 2\nmid n :: Nadie ha encontrado un número perfecto impar ni ha probado que no exista.
+Conjetura de Erdős-Straus :: num :: Erdős y Straus, 1948 :: \frac4n=\frac1x+\frac1y+\frac1z :: Para todo n ≥ 2, la fracción 4/n sería suma de tres fracciones unitarias.
+Conjetura de Beal :: num :: Beal, 1993 :: A^x+B^y=C^z :: Con exponentes mayores que 2, las bases deberían compartir un factor primo. Hay un premio de un millón de dólares.
+Problema del cuadrado inscrito :: top :: Toeplitz, 1911 :: \square\subset\gamma :: ¿Toda curva cerrada simple del plano contiene los cuatro vértices de un cuadrado?
+Irracionalidad de la constante de Euler :: num :: Siglo XVIII :: \gamma\overset{?}{\in}\mathbb Q :: Se conocen muchísimas cifras de γ, pero no si es racional.
+Problema de Hadwiger-Nelson :: com :: Nelson, 1950 :: 5\le\chi(\mathbb R^2)\le7 :: ¿Cuántos colores hacen falta en el plano para que dos puntos a distancia 1 nunca coincidan? En 2018 se descartó el 4.
+= Common
+Cuboide de Euler perfecto :: num :: Siglo XVIII :: a^2+b^2+c^2=d^2 :: Se busca un ladrillo con aristas, diagonales de las caras y diagonal interior enteras.
+Problema de los números de Lychrel :: num :: Siglo XX :: 196+691=887 :: Al sumar 196 con su inverso una y otra vez, ¿saldrá algún día un capicúa?

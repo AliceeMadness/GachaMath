@@ -1,0 +1,236 @@
+# Formato: nombre :: campo :: dato :: fórmula LaTeX :: descripción
+= Mythic
+Número π :: geo :: 3,14159… :: \pi=\frac{L}{d} :: La razón entre la longitud de una circunferencia y su diámetro. Aparece donde nadie lo espera.
+Número e :: ana :: 2,71828… :: e=\lim_{n\to\infty}\left(1+\tfrac1n\right)^n :: La base del crecimiento continuo: su exponencial es su propia derivada.
+Infinito :: log :: Cantor, 1874 :: \aleph_0<2^{\aleph_0} :: No hay un solo infinito: los números reales son más que los naturales.
+Cero :: num :: India, s. VII :: a+0=a :: Brahmagupta fijó sus reglas como número. Sin él no habría notación posicional moderna.
+Derivada :: ana :: Newton y Leibniz :: f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}h :: La velocidad de cambio en un instante, o la pendiente de la recta tangente.
+= Epic
+Integral :: ana :: Newton y Leibniz :: \int_a^bf(x)\,dx :: Suma infinitas porciones infinitamente finas para medir áreas, volúmenes o acumulaciones.
+Unidad imaginaria :: alg :: Bombelli, 1572 :: i^2=-1 :: Un número que parecía imposible y que hoy es imprescindible en física e ingeniería.
+Número áureo :: geo :: 1,61803… :: \varphi=\frac{1+\sqrt5}2 :: La proporción en la que el todo es a la parte mayor como la mayor a la menor.
+Función zeta de Riemann :: num :: Riemann, 1859 :: \zeta(s)=\sum_{n=1}^\infty\frac1{n^s}=\prod_p\frac1{1-p^{-s}} :: Une a los enteros con los primos en una sola función.
+Grupo :: alg :: Galois y Cayley :: g\cdot g^{-1}=e :: El lenguaje de la simetría: una operación asociativa con neutro e inversos.
+Conjunto de Mandelbrot :: din :: Mandelbrot, 1980 :: z_{n+1}=z_n^2+c :: Los valores de c cuya órbita desde 0 no escapa. Su borde revela detalles nuevos a cualquier escala.
+Esquema :: geo :: Grothendieck, 1960 :: \operatorname{Spec}R :: El objeto básico de la geometría algebraica moderna: junta geometría y teoría de números.
+Máquina de Turing :: log :: Turing, 1936 :: \delta:Q\times\Gamma\to Q\times\Gamma\times\{L,R\} :: Una cinta, un cabezal y unas reglas. El modelo teórico de todo ordenador.
+Grupo monstruo :: alg :: Griess, 1982 :: 196884=196883+1 :: El mayor grupo simple esporádico. Está misteriosamente unido a las funciones modulares.
+Transformada de Fourier :: ana :: Fourier, 1822 :: \hat f(\xi)=\int f(x)e^{-2\pi ix\xi}dx :: Descompone una señal en sus frecuencias. Está detrás del sonido, las imágenes y las telecomunicaciones.
+Variedad :: top :: Riemann, 1854 :: U\cong\mathbb R^n :: Un espacio que de cerca parece plano, como la Tierra vista desde el suelo.
+= Ultrarare
+Límite :: ana :: Cauchy y Weierstrass :: 0<|x-a|<\delta\Rightarrow|f(x)-L|<\varepsilon :: La idea que dio rigor al cálculo: acercarse tanto como se quiera.
+Axioma de elección :: log :: Zermelo, 1904 :: \prod_{i\in I}X_i\neq\varnothing :: Permite escoger un elemento de cada conjunto de una familia de no vacíos, aunque sea infinita.
+Axiomas ZFC :: log :: Zermelo y Fraenkel, 1908-1922 :: \forall x\,(x\in A\leftrightarrow x\in B)\to A=B :: Los axiomas sobre los que se apoya la mayor parte de las matemáticas.
+Espacio de Hilbert :: ana :: Hilbert, hacia 1906 :: \|x\|=\sqrt{\langle x,x\rangle} :: Geometría con ángulos y longitudes, también en dimensión infinita. Es el escenario de la mecánica cuántica.
+Espacio vectorial :: alg :: Peano, 1888 :: \lambda(u+v)=\lambda u+\lambda v :: Un conjunto cuyos elementos se suman y se escalan.
+Categoría :: alg :: Eilenberg y Mac Lane, 1945 :: A\xrightarrow{f}B\xrightarrow{g}C :: Objetos y flechas: importa cómo se relacionan las cosas y no de qué están hechas.
+Curva elíptica :: num :: Siglo XIX :: y^2=x^3+ax+b :: Una curva cuyos puntos se pueden sumar. Protege buena parte de las comunicaciones de internet.
+Forma modular :: num :: Siglo XIX :: f\!\left(\tfrac{az+b}{cz+d}\right)=(cz+d)^kf(z) :: Una función del semiplano superior con una simetría casi increíble.
+Número primo :: num :: Antigüedad :: 2,3,5,7,11,13,17,\dots :: Tiene exactamente dos divisores: el 1 y él mismo. Son los átomos de la aritmética.
+Número complejo :: alg :: Siglos XVI a XIX :: z=a+bi :: El plano entero convertido en un cuerpo donde todo polinomio no constante tiene raíces.
+Cuaterniones :: alg :: Hamilton, 1843 :: i^2=j^2=k^2=ijk=-1 :: Hamilton grabó la fórmula en un puente de Dublín. Hoy giran objetos en los videojuegos.
+Octoniones :: alg :: Graves, 1843 :: (xy)z\neq x(yz) :: Números de ocho dimensiones que pierden hasta la propiedad asociativa.
+Cinta de Möbius :: top :: Möbius y Listing, 1858 :: \partial M\cong S^1 :: Una superficie con una sola cara y un solo borde.
+Botella de Klein :: top :: Klein, 1882 :: \chi(K)=0 :: Una superficie cerrada sin interior ni exterior. No cabe en tres dimensiones sin cortarse.
+Homología :: top :: Poincaré y Noether :: H_n=\ker\partial_n/\operatorname{im}\partial_{n+1} :: Detecta agujeros de cada dimensión con álgebra.
+Grupo fundamental :: top :: Poincaré, 1895 :: \pi_1(X,x_0) :: Los lazos de un espacio, considerados iguales si uno se deforma en el otro.
+Grupo de Lie :: alg :: Lie, hacia 1870 :: \exp:\mathfrak g\to G :: Grupos de simetrías continuas, como los giros del espacio.
+Tensor de curvatura de Riemann :: geo :: Riemann, 1854 :: R^\rho{}_{\sigma\mu\nu} :: Mide cuánto se tuerce un espacio. Es el corazón de la relatividad general.
+Integral de Lebesgue :: ana :: Lebesgue, 1902 :: \int f\,d\mu=\sup_{s\le f}\int s\,d\mu :: Rebana la función en horizontal y no en vertical, y así integra muchas más funciones.
+Distribución normal :: pro :: De Moivre, 1733 :: \frac1{\sigma\sqrt{2\pi}}e^{-\frac{(x-\mu)^2}{2\sigma^2}} :: La campana de Gauss, que aparece al sumar muchos efectos pequeños.
+Atractor de Lorenz :: din :: Lorenz, 1963 :: \dot x=\sigma(y-x) :: Dos alas de mariposa cuya trayectoria caótica nunca se repite. El símbolo del caos.
+Fractal :: din :: Mandelbrot, 1975 :: D=\frac{\ln N}{\ln(1/r)} :: Una figura con detalle a todas las escalas y, a menudo, dimensión no entera.
+Función gamma :: ana :: Euler, 1729 :: \Gamma(z)=\int_0^\infty t^{z-1}e^{-t}dt :: Extiende el factorial más allá de los números enteros.
+Ecuación de Schrödinger :: apl :: Schrödinger, 1926 :: i\hbar\,\partial_t\Psi=\hat H\Psi :: Gobierna la evolución del estado de un sistema cuántico.
+Ecuaciones de Maxwell :: apl :: Maxwell, 1865 :: dF=0,\quad d{\star}F=J :: Toda la electricidad, el magnetismo y la luz clásicos en dos ecuaciones.
+Ecuaciones de campo de Einstein :: apl :: Einstein, 1915 :: G_{\mu\nu}+\Lambda g_{\mu\nu}=\tfrac{8\pi G}{c^4}T_{\mu\nu} :: La materia le dice al espacio-tiempo cómo curvarse.
+Números p-ádicos :: num :: Hensel, 1897 :: |x|_p=p^{-v_p(x)} :: Otra forma de completar los racionales, en la que dos números están cerca si su diferencia es muy divisible por p.
+Número de Graham :: com :: Graham, 1977 :: g_{64}=3\uparrow^{g_{63}}3 :: Tan grande que no cabría en el universo observable ni escribiendo una cifra por volumen de Planck.
+Número trascendente :: num :: Liouville, 1844 :: \pi,\ e\notin\overline{\mathbb Q} :: No es raíz de ningún polinomio racional no nulo. Casi todos los reales lo son, pero cuesta demostrarlo para uno concreto.
+= Rare
+Continuidad :: ana :: Bolzano y Cauchy :: \lim_{x\to a}f(x)=f(a) :: Sin saltos ni agujeros: pequeños cambios dan pequeños cambios.
+Serie de Taylor :: ana :: Taylor, 1715 :: \sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(x-a)^n :: Un polinomio infinito construido con las derivadas de una función en un punto.
+Serie de Fourier :: ana :: Fourier, 1807 :: \sum_{n=-\infty}^\infty c_ne^{inx} :: Descompone una función periódica en senos y cosenos.
+Función holomorfa :: ana :: Cauchy y Riemann :: u_x=v_y,\quad u_y=-v_x :: Derivable en sentido complejo. Basta eso para que sea infinitamente derivable.
+Delta de Dirac :: ana :: Dirac, 1927 :: \int f(x)\delta(x)\,dx=f(0) :: Concentra toda su masa en un punto. No es una función, sino una distribución.
+Transformada de Laplace :: ana :: Laplace, 1785 :: F(s)=\int_0^\infty f(t)e^{-st}dt :: Convierte ecuaciones diferenciales lineales en ecuaciones algebraicas.
+Gradiente :: ana :: Hamilton, s. XIX :: \nabla f=\left(\tfrac{\partial f}{\partial x_1},\dots,\tfrac{\partial f}{\partial x_n}\right) :: Apunta hacia donde una función crece más rápido.
+Laplaciano :: ana :: Laplace, 1782 :: \Delta f=\sum_i\frac{\partial^2f}{\partial x_i^2} :: Compara el valor en un punto con la media de su entorno.
+Ecuación diferencial :: ana :: Newton y Leibniz :: y'=f(x,y) :: Una ecuación cuya incógnita es una función y que involucra sus derivadas.
+Ecuación del calor :: apl :: Fourier, 1822 :: \partial_tu=\alpha\Delta u :: Describe cómo se reparte la temperatura y cómo se difunden muchas otras cosas.
+Ecuación de ondas :: apl :: D'Alembert, 1747 :: \partial_{tt}u=c^2\Delta u :: La matemática de las cuerdas, el sonido y la luz.
+Espacio de Banach :: ana :: Banach, 1920 :: \|x_n-x_m\|\to0\Rightarrow x_n\to x :: Un espacio con norma en el que las sucesiones de Cauchy convergen.
+Espacio métrico :: top :: Fréchet, 1906 :: d(x,z)\le d(x,y)+d(y,z) :: Un conjunto con una noción razonable de distancia.
+Topología :: top :: Hausdorff, 1914 :: \varnothing,X\in\tau :: Lo mínimo para hablar de cercanía y continuidad sin medir distancias.
+Compacidad :: top :: Alexándrov y Urysohn, 1923 :: X=\bigcup_{i=1}^nU_i :: Todo recubrimiento abierto tiene un subrecubrimiento finito. Es lo más parecido a ser finito.
+Homeomorfismo :: top :: Poincaré, 1895 :: f,\ f^{-1}\text{ continuas} :: Por esto una taza y un dónut son lo mismo para un topólogo.
+Característica de Euler :: top :: Euler, 1758 :: \chi=V-E+F :: Un número que no cambia por mucho que deformes la figura.
+Nudo :: top :: Tait, hacia 1880 :: S^1\hookrightarrow\mathbb R^3 :: Una circunferencia enredada en el espacio. La cuestión es saber si se puede deshacer.
+Toro :: top :: Antigüedad :: T^2=S^1\times S^1 :: La superficie de un dónut: una circunferencia girando alrededor de otra.
+Espacio proyectivo :: geo :: Poncelet, 1822 :: \mathbb P^n=(k^{n+1}\setminus0)/k^* :: Añade puntos en el infinito, y allí se cortan las paralelas.
+Geodésica :: geo :: Siglo XIX :: \nabla_{\dot\gamma}\dot\gamma=0 :: La línea recta de un espacio curvo. Los aviones las siguen aproximadamente.
+Geometría hiperbólica :: geo :: Lobachevski y Bolyai :: K=-1 :: Por un punto exterior a una recta pasan infinitas paralelas. Escher la dibujó.
+Anillo :: alg :: Dedekind y Noether :: a(b+c)=ab+ac,\ (b+c)a=ba+ca :: Una estructura con suma, resta y multiplicación, como los enteros.
+Cuerpo :: alg :: Dedekind, 1871 :: a\neq0\Rightarrow\exists a^{-1} :: Un conjunto donde se puede sumar, restar, multiplicar y dividir, salvo entre cero.
+Ideal :: alg :: Dedekind, 1871 :: rI\subseteq I :: Un subgrupo aditivo que absorbe la multiplicación. Con ellos se recupera la factorización única en muchos anillos.
+Homomorfismo :: alg :: Siglo XIX :: \varphi(ab)=\varphi(a)\varphi(b) :: Una función que respeta las operaciones.
+Grupo simétrico :: alg :: Cauchy, 1815 :: |S_n|=n! :: Todas las formas de permutar n objetos.
+Autovalores y autovectores :: alg :: Cauchy y Hilbert :: Av=\lambda v :: Las direcciones que una transformación solo estira, sin girarlas.
+Determinante :: alg :: Seki y Leibniz, 1683 :: \det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc :: Cuánto multiplica el volumen una transformación, con signo.
+Cuerpo finito :: alg :: Galois, 1830 :: |\mathbb F_q|=p^n :: Cuerpos con un número finito de elementos. Se usan en códigos QR y criptografía.
+Producto tensorial :: alg :: Whitney, 1938 :: V\otimes W :: Convierte lo bilineal en lineal.
+Funtor :: alg :: Eilenberg y Mac Lane :: F(g\circ f)=F(g)\circ F(f) :: Una traducción entre categorías que conserva su estructura.
+Función φ de Euler :: num :: Euler, 1763 :: \varphi(n)=n\prod_{p\mid n}\left(1-\tfrac1p\right) :: Cuenta los números hasta n que no comparten factores con él.
+Función de Möbius :: num :: Möbius, 1832 :: \mu(n)\in\{-1,0,1\} :: Vale cero si un cuadrado mayor que 1 divide al número; si no, depende de si tiene un número par o impar de primos.
+Congruencia :: num :: Gauss, 1801 :: a\equiv b\pmod n :: La aritmética del reloj.
+Fracción continua :: num :: Euler, 1737 :: \sqrt2=1+\cfrac1{2+\cfrac1{2+\cdots}} :: La forma más natural de aproximar un número con fracciones.
+Ecuación de Pell :: num :: Brahmagupta, s. VII :: x^2-ny^2=1 :: Si n es positivo y no es cuadrado perfecto, tiene infinitas soluciones enteras. Pell no tuvo nada que ver.
+Número algebraico :: num :: Siglo XIX :: p(\alpha)=0,\ p\in\mathbb Q[x]\setminus\{0\} :: Es raíz de un polinomio no nulo con coeficientes racionales.
+Constante de Euler-Mascheroni :: ana :: 0,57721… :: \gamma=\lim_{n\to\infty}\left(\sum_{k=1}^n\tfrac1k-\ln n\right) :: La distancia que queda entre la serie armónica y el logaritmo.
+Criptografía RSA :: num :: Rivest, Shamir y Adleman, 1977 :: c\equiv m^e\pmod n :: Multiplicar dos primos es fácil; recuperarlos a partir del producto, no.
+Número cardinal :: log :: Cantor, 1878 :: |A|=|B| :: Mide el tamaño de un conjunto, aunque sea infinito. Dos conjuntos miden igual si hay una biyección entre ellos.
+Número ordinal :: log :: Cantor, 1883 :: 0,1,2,\dots,\omega,\omega+1,\dots :: Sigue contando después del infinito.
+Axiomas de Peano :: log :: Peano, 1889 :: S(n)\neq0 :: Los números naturales, construidos a partir del cero y del siguiente.
+Paradoja de Russell :: log :: Russell, 1901 :: R=\{x:x\notin x\} :: ¿Se contiene a sí mismo el conjunto de los que no se contienen? Hundió la teoría ingenua de conjuntos.
+Cálculo lambda :: log :: Church, 1936 :: (\lambda x.M)N\to M[x:=N] :: Todo lo computable, expresado solo con funciones.
+Función de Ackermann :: log :: Ackermann, 1928 :: A(4,2)=2^{65536}-3 :: Computable, pero crece demasiado para ser recursiva primitiva.
+Número de Ramsey :: com :: Ramsey, 1930 :: 43\le R(5,5)\le46 :: El tamaño a partir del cual el orden es inevitable. El valor de R(5,5) sigue sin conocerse.
+Grafo :: com :: Euler, 1736 :: G=(V,E) :: Puntos y conexiones. Sirve para redes sociales, mapas y moléculas.
+Función generatriz :: com :: De Moivre, 1730 :: \sum_{n\ge0}a_nx^n :: Un tendedero en el que colgar una sucesión para estudiarla.
+Números de Catalan :: com :: Euler y Catalan :: C_n=\frac1{n+1}\binom{2n}n :: Cuentan paréntesis, árboles binarios, triangulaciones y decenas de cosas más.
+Cadena de Márkov :: pro :: Márkov, 1906 :: P(X_{n+1}\mid X_n,\dots,X_0)=P(X_{n+1}\mid X_n) :: Un proceso donde el futuro depende solo del presente.
+Movimiento browniano :: pro :: Einstein y Wiener :: W_t-W_s\sim\mathcal N(0,t-s) :: El zigzag aleatorio de una partícula en el agua, y un ingrediente clásico de los modelos de bolsa.
+Martingala :: pro :: Lévy y Doob :: \mathbb E[X_{n+1}\mid\mathcal F_n]=X_n :: La formalización de un juego justo: lo que esperas tener mañana es lo que tienes hoy.
+Distribución de Poisson :: pro :: Poisson, 1837 :: P(X=k)=\frac{\lambda^ke^{-\lambda}}{k!} :: Cuenta sucesos raros en un intervalo, como sacar una carta Legendary.
+Espacio de probabilidad :: pro :: Kolmogórov, 1933 :: (\Omega,\mathcal F,P),\ P(\Omega)=1 :: La base axiomática de la probabilidad.
+Entropía de Shannon :: apl :: Shannon, 1948 :: H=-\sum_ip_i\log_2p_i :: Mide la información, es decir, la sorpresa media.
+Aplicación logística :: din :: May, 1976 :: x_{n+1}=rx_n(1-x_n) :: Una fórmula de una línea que pasa del orden al caos.
+Conjunto de Cantor :: din :: Cantor, 1883 :: D=\frac{\ln2}{\ln3} :: Quita el tercio central una y otra vez. Queda polvo infinito de longitud cero.
+Triángulo de Sierpinski :: din :: Sierpinski, 1915 :: D=\frac{\ln3}{\ln2} :: Un triángulo hecho de tres copias de sí mismo.
+Curva de Koch :: din :: Koch, 1904 :: D=\frac{\ln4}{\ln3} :: Con tres se arma el copo de nieve: perímetro infinito alrededor de un área finita.
+Conjunto de Julia :: din :: Julia, 1918 :: J(f)=\partial K(f) :: La frontera entre las órbitas que escapan y las que no. Hay uno para cada valor de c.
+Exponente de Liapunov :: din :: Liapunov, 1892 :: |\delta(t)|\approx e^{\lambda t}|\delta_0| :: Mide lo rápido que se separan dos trayectorias casi iguales.
+Método de Newton :: apl :: Newton y Raphson :: x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)} :: Busca raíces siguiendo tangentes. Cerca de una raíz simple suele duplicar las cifras correctas en cada paso.
+Transformada rápida de Fourier :: apl :: Cooley y Tukey, 1965 :: O(n\log n) :: Uno de los algoritmos más influyentes del siglo XX. Gauss ya tenía la idea en 1805.
+Equilibrio de Nash :: apl :: Nash, 1950 :: u_i(s^*)\ge u_i(s_i,s^*_{-i}) :: Nadie gana cambiando de estrategia por su cuenta.
+Multiplicadores de Lagrange :: apl :: Lagrange, 1788 :: \nabla f=\lambda\nabla g :: Encuentra máximos y mínimos sujetos a una restricción.
+Teselación de Penrose :: geo :: Penrose, 1974 :: \frac{N_1}{N_2}\to\varphi :: Cubre el plano entero con dos piezas sin repetirse nunca de forma periódica.
+= Common
+Número natural :: num :: Antigüedad :: \mathbb N=\{0,1,2,3,\dots\} :: Los números para contar. Si incluyen o no el cero es motivo de discusión.
+Número entero :: num :: China, antigüedad :: \mathbb Z=\{\dots,-1,0,1,\dots\} :: Los naturales y sus opuestos.
+Número racional :: num :: Antigüedad :: \mathbb Q=\left\{\tfrac pq:q\neq0\right\} :: Los que se escriben como fracción de enteros.
+Número real :: num :: Dedekind y Cantor, 1872 :: \mathbb R :: Todos los puntos de la recta, sin huecos.
+Número irracional :: num :: Antigüedad :: \mathbb R\setminus\mathbb Q :: Sus decimales no terminan ni se repiten periódicamente.
+Número par e impar :: num :: Antigüedad :: 2k,\quad 2k+1 :: La primera clasificación de números que aprendemos.
+Número compuesto :: num :: Antigüedad :: n=ab,\ 1<a,b<n :: Se puede romper en factores más pequeños.
+Número perfecto :: num :: Antigüedad :: 6=1+2+3 :: Igual a la suma de sus divisores propios. Los primeros son 6, 28, 496 y 8128.
+Números amigos :: num :: Antigüedad :: 220\leftrightarrow284 :: Los divisores propios de cada uno suman el otro.
+Números triangulares :: num :: Escuela pitagórica :: T_n=\frac{n(n+1)}2 :: Puntos que se ordenan en un triángulo: 1, 3, 6, 10…
+Sucesión de Fibonacci :: num :: Fibonacci, 1202 :: F_{n+1}=F_n+F_{n-1} :: 1, 1, 2, 3, 5, 8, 13… Llegó a Europa con un problema de conejos.
+Primos de Mersenne :: num :: Mersenne, 1644 :: M_p=2^p-1 :: De esta forma son los mayores primos conocidos.
+Número de Fermat :: num :: Fermat, 1640 :: F_n=2^{2^n}+1 :: Fermat creyó que todos eran primos. Acertó con los cinco primeros y falló con el sexto.
+Máximo común divisor :: num :: Antigüedad :: \operatorname{mcd}(12,18)=6 :: El mayor número que divide a los dos.
+Mínimo común múltiplo :: num :: Antigüedad :: \operatorname{mcm}(4,6)=12 :: El primer múltiplo positivo en el que coinciden.
+Números de Bernoulli :: num :: J. Bernoulli y Seki :: \frac t{e^t-1}=\sum_n B_n\frac{t^n}{n!} :: Aparecen al sumar potencias y en los valores de la función zeta.
+Número de Hardy-Ramanujan :: num :: 1729 :: 1729=1^3+12^3=9^3+10^3 :: El número del taxi. El menor que es suma de dos cubos positivos de dos formas.
+Fracción :: num :: Egipto :: \frac ab=a\cdot b^{-1} :: Una división que se deja sin hacer.
+Porcentaje :: num :: Roma :: x\%=\frac x{100} :: Una fracción con denominador cien y mucha vida social.
+Valor absoluto :: num :: Weierstrass, 1841 :: |x|=\sqrt{x^2} :: La distancia al cero.
+Factorial :: com :: Notación de Kramp, 1808 :: n!=1\cdot2\cdot3\cdots n :: Las formas de ordenar n objetos. Una baraja bien barajada es casi seguro irrepetible.
+Permutación :: com :: India, s. XII :: P(n,k)=\frac{n!}{(n-k)!} :: Elegir cuando importa el orden.
+Combinación :: com :: India y Persia :: \binom nk=\frac{n!}{k!(n-k)!} :: Elegir cuando el orden da igual.
+Triángulo de Pascal :: com :: Jia Xian, s. XI :: 1\quad4\quad6\quad4\quad1 :: Se conocía en Persia y China siglos antes de Pascal.
+Árbol :: com :: Cayley, 1857 :: |E|=|V|-1 :: Un grafo conexo y sin ciclos.
+Cuadrado mágico :: com :: China, antigüedad :: 4+9+2=15 :: Filas, columnas y diagonales suman lo mismo.
+Cuadrado latino :: com :: Euler, 1782 :: n\times n :: Cada símbolo aparece una vez por fila y columna. Un sudoku resuelto es uno de ellos.
+Camino hamiltoniano :: com :: Hamilton, 1857 :: v_1\to v_2\to\cdots\to v_n :: Pasa por cada vértice una sola vez.
+Camino euleriano :: com :: Euler, 1736 :: e_1\to e_2\to\cdots\to e_m :: Recorre cada arista una sola vez, sin levantar el lápiz.
+Punto :: geo :: Euclides :: P=(x,y) :: «Lo que no tiene partes», según la primera definición de los Elementos.
+Recta :: geo :: Euclides :: y=mx+n :: Una longitud sin anchura que sigue hasta el infinito.
+Ángulo :: geo :: Babilonia :: \theta=\frac sr :: La abertura entre dos semirrectas. Los 360 grados son herencia babilónica.
+Radián :: geo :: Cotes, 1714 :: 180^\circ=\pi\ \text{rad} :: El ángulo cuyo arco mide lo mismo que el radio.
+Circunferencia :: geo :: Antigüedad :: x^2+y^2=r^2 :: Todos los puntos del plano a la misma distancia de un centro.
+Área del círculo :: geo :: Arquímedes, s. III a. C. :: A=\pi r^2 :: Como un triángulo con la circunferencia de base y el radio de altura.
+Elipse :: geo :: Menecmo y Apolonio :: \frac{x^2}{a^2}+\frac{y^2}{b^2}=1 :: La suma de las distancias a dos focos es constante. Así se mueven los planetas.
+Parábola :: geo :: Menecmo y Apolonio :: y=ax^2 :: La trayectoria ideal de un balón y la forma de las antenas.
+Hipérbola :: geo :: Menecmo y Apolonio :: \frac{x^2}{a^2}-\frac{y^2}{b^2}=1 :: La diferencia de distancias a dos focos es constante en valor absoluto.
+Triángulo equilátero :: geo :: Euclides :: A=\frac{\sqrt3}4a^2 :: La primera construcción de los Elementos.
+Hexágono regular :: geo :: Antigüedad :: A=\frac{3\sqrt3}2a^2 :: Uno de los tres polígonos regulares que cubren el plano.
+Sólidos platónicos :: geo :: Teeteto, s. IV a. C. :: \tfrac1p+\tfrac1q>\tfrac12 :: Solo hay cinco poliedros regulares convexos.
+Cubo :: geo :: Antigüedad :: V=a^3 :: Seis caras cuadradas, doce aristas y ocho vértices.
+Esfera :: geo :: Arquímedes :: V=\frac43\pi r^3 :: Ocupa dos tercios del cilindro que la contiene. Arquímedes lo quiso en su tumba.
+Cono :: geo :: Eudoxo :: V=\frac13\pi r^2h :: Un tercio del cilindro con la misma base y altura.
+Cilindro :: geo :: Antigüedad :: V=\pi r^2h :: Un círculo que se desplaza.
+Pirámide :: geo :: Eudoxo :: V=\frac13A_bh :: Un tercio del prisma con la misma base y altura.
+Teselación :: geo :: Antigüedad :: \frac1p+\frac1q=\frac12 :: Cubrir el plano sin huecos ni solapes.
+Simetría :: geo :: Antigüedad :: T(X)=X :: Un cambio que deja todo igual.
+Homotecia :: geo :: Antigüedad :: P'=O+k(P-O) :: Ampliar o reducir desde un centro.
+Vector :: geo :: Hamilton y Grassmann :: \vec v=(v_1,v_2,v_3) :: Módulo, dirección y sentido.
+Producto escalar :: geo :: Gibbs, s. XIX :: u\cdot v=\|u\|\|v\|\cos\theta :: Vale cero cuando dos vectores son perpendiculares.
+Producto vectorial :: geo :: Gibbs, s. XIX :: \|u\times v\|=\|u\|\|v\|\sin\theta :: Da un vector perpendicular a los dos primeros.
+Coordenadas cartesianas :: geo :: Descartes y Fermat, 1637 :: (x,y)\in\mathbb R^2 :: El puente entre el álgebra y la geometría.
+Coordenadas polares :: geo :: Newton y J. Bernoulli :: x=r\cos\theta,\ y=r\sin\theta :: Localiza un punto con una distancia y un ángulo.
+Seno :: geo :: Aryabhata, s. V :: \sin\theta=\frac{\text{opuesto}}{\text{hipotenusa}} :: Su nombre viene de un error al traducir del árabe.
+Coseno :: geo :: India, s. V :: \cos\theta=\sin\left(\tfrac\pi2-\theta\right) :: El seno del ángulo complementario.
+Tangente :: geo :: Siglo IX :: \tan\theta=\frac{\sin\theta}{\cos\theta} :: La pendiente de una recta según su inclinación.
+Espiral de Arquímedes :: geo :: Arquímedes, s. III a. C. :: r=a+b\theta :: Avanza lo mismo en cada vuelta, como el surco de un vinilo.
+Espiral logarítmica :: geo :: Descartes, 1638 :: r=ae^{b\theta} :: Mantiene su forma al crecer. Jakob Bernoulli la quiso en su tumba y le grabaron otra.
+Cicloide :: geo :: Galileo, 1599 :: x=r(t-\sin t),\ y=r(1-\cos t) :: La curva que traza un punto de una rueda. También es el tobogán más rápido.
+Cardioide :: geo :: Castillon, 1741 :: r=a(1+\cos\theta) :: Una curva con forma de corazón, parecida a la que dibuja la luz en una taza de café.
+Catenaria :: geo :: Huygens, Leibniz y Bernoulli, 1691 :: y=a\cosh\frac xa :: La forma de una cadena colgada. Gaudí la usó invertida.
+Baricentro :: geo :: Arquímedes :: G=\frac{A+B+C}3 :: El punto de equilibrio de un triángulo.
+Función :: ana :: Euler y Dirichlet :: f:A\to B :: A cada entrada le corresponde exactamente una salida.
+Función inyectiva :: ana :: Bourbaki :: f(a)=f(b)\Rightarrow a=b :: Nunca repite resultado.
+Función sobreyectiva :: ana :: Bourbaki :: \forall y\ \exists x:\ f(x)=y :: Alcanza todo el conjunto de llegada.
+Función exponencial :: ana :: Euler, 1748 :: \frac d{dx}e^x=e^x :: La única que es su propia derivada y vale 1 en el cero.
+Logaritmo :: ana :: Napier, 1614 :: \log(ab)=\log a+\log b :: Convierte productos en sumas. Ahorró años de cálculos a los astrónomos.
+Sucesión :: ana :: Antigüedad :: (a_n)_{n\in\mathbb N} :: Una lista infinita y ordenada de números.
+Progresión aritmética :: ana :: Antigüedad :: a_n=a_1+(n-1)d :: Siempre se suma lo mismo.
+Progresión geométrica :: ana :: Antigüedad :: a_n=a_1r^{n-1} :: Siempre se multiplica por lo mismo, como los granos de trigo en el ajedrez.
+Asíntota :: ana :: Apolonio :: \lim_{x\to\infty}\left(f(x)-mx-n\right)=0 :: Una recta a la que la curva se acerca tanto como se quiera.
+Función convexa :: ana :: Jensen, 1905 :: f''\ge0 :: Ninguna cuerda queda por debajo de la gráfica.
+Punto de inflexión :: ana :: Siglo XVII :: f''(x_0)=0 :: Donde cambia el signo de la curvatura. Que la segunda derivada se anule no basta para garantizarlo.
+Funciones hiperbólicas :: ana :: Riccati, 1757 :: \cosh^2x-\sinh^2x=1 :: Son a la hipérbola lo que seno y coseno a la circunferencia.
+Polinomio :: alg :: Antigüedad :: a_nx^n+\dots+a_1x+a_0 :: Sumas de potencias con coeficientes.
+Ecuación :: alg :: Recorde, 1557 :: A=B :: Robert Recorde inventó el signo igual para no repetir «es igual a».
+Matriz :: alg :: Sylvester, 1850 :: \begin{pmatrix}a&b\\c&d\end{pmatrix} :: Una tabla de números que describe una transformación lineal.
+Matriz identidad :: alg :: Cayley, 1858 :: IA=AI=A :: El número 1 del mundo de las matrices.
+Matriz inversa :: alg :: Cayley, 1858 :: AA^{-1}=I :: Deshace lo que hace la matriz original.
+Traza :: alg :: Siglo XIX :: \operatorname{tr}A=\sum_ia_{ii} :: La suma de la diagonal, que también es la suma de los autovalores complejos.
+Propiedad conmutativa :: alg :: Servois, 1814 :: ab=ba :: El orden no altera el producto, hasta que llegan las matrices.
+Propiedad asociativa :: alg :: Hamilton, 1843 :: (ab)c=a(bc) :: Da igual dónde pongas los paréntesis.
+Propiedad distributiva :: alg :: Servois, 1814 :: a(b+c)=ab+ac :: La que conecta la suma con la multiplicación.
+Discriminante :: alg :: Sylvester, 1851 :: \Delta=b^2-4ac :: Su signo dice cuántas soluciones reales tiene una ecuación de segundo grado.
+Conjunto :: log :: Cantor, 1874 :: A=\{a,b,c\} :: Una colección de objetos. Casi todas las matemáticas se construyen con ellos.
+Conjunto vacío :: log :: Símbolo de Weil, 1939 :: \varnothing=\{\} :: No contiene nada y está dentro de todos.
+Unión e intersección :: log :: Boole y Peano :: A\cup B,\quad A\cap B :: Lo que está en alguno y lo que está en ambos.
+Conjunto potencia :: log :: Cantor, 1891 :: |\mathcal P(A)|=2^{|A|} :: Todos los subconjuntos posibles.
+Producto cartesiano :: log :: Llamado así por Descartes :: A\times B=\{(a,b)\} :: Todas las parejas posibles.
+Diagrama de Venn :: log :: Venn, 1880 :: A\cap B\cap C :: Círculos que se solapan para pensar mejor.
+Tabla de verdad :: log :: Wittgenstein y Post, 1921 :: p\land\neg p\equiv\bot :: Comprueba todos los casos de una proposición, uno a uno.
+Cuantificadores :: log :: Frege, 1879 :: \forall x\ \exists y :: «Para todo» y «existe». Cambiarlos de orden cambia lo que dices.
+Reducción al absurdo :: log :: Antigua Grecia :: (\neg p\to\bot)\to p :: Supón lo contrario y llega a una contradicción.
+Relación de equivalencia :: log :: Siglo XIX :: a\sim b\sim c\Rightarrow a\sim c :: Reflexiva, simétrica y transitiva: agrupa lo que consideramos igual.
+Álgebra de Boole :: log :: Boole, 1847 :: x+\bar x=1,\quad x\bar x=0 :: La aritmética de lo verdadero y lo falso, dentro de cada chip.
+Probabilidad :: pro :: Pascal y Fermat, 1654 :: P=\frac{\text{favorables}}{\text{posibles}} :: Empezó con una pregunta sobre apuestas. Esta es la regla de Laplace, para casos igual de probables.
+Esperanza matemática :: pro :: Huygens, 1657 :: \mathbb E[X]=\sum_ix_ip_i :: Lo que obtienes de media a la larga.
+Varianza :: pro :: Fisher, 1918 :: \operatorname{Var}(X)=\mathbb E[X^2]-\mathbb E[X]^2 :: Cuánto se dispersan los datos alrededor de la media.
+Desviación típica :: pro :: Pearson, 1893 :: \sigma=\sqrt{\operatorname{Var}(X)} :: La dispersión, en las mismas unidades que los datos.
+Distribución binomial :: pro :: Jakob Bernoulli, 1713 :: \binom nkp^k(1-p)^{n-k} :: La probabilidad de sacar k caras al tirar n monedas.
+Distribución uniforme :: pro :: Siglo XVIII :: f(x)=\frac1{b-a} :: Todos los resultados son igual de probables.
+Independencia de sucesos :: pro :: De Moivre, 1718 :: P(A\cap B)=P(A)P(B) :: La moneda no tiene memoria.
+Correlación :: pro :: Galton y Pearson :: \rho=\frac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y} :: Mide relación lineal, no causa.
+Media, mediana y moda :: pro :: Antigüedad :: \bar x=\frac1n\sum_{i=1}^nx_i :: Tres formas de resumir muchos datos en uno.
+Mínimos cuadrados :: apl :: Legendre, 1805, y Gauss :: \min_\beta\|y-X\beta\|^2 :: La recta que mejor se ajusta a una nube de puntos.
+Interpolación de Lagrange :: apl :: Waring, 1779 :: \sum_jy_j\prod_{m\neq j}\frac{x-x_m}{x_j-x_m} :: El polinomio que pasa justo por los puntos que le des.
+Eliminación de Gauss :: apl :: China, antigüedad :: [A\mid b]\to[I\mid x] :: Resuelve sistemas lineales fila a fila. Ya salía en un texto chino muy anterior a Gauss.
+Método de bisección :: apl :: Bolzano :: c=\frac{a+b}2 :: Parte el intervalo por la mitad hasta atrapar la raíz.
+Método de Euler :: apl :: Euler, 1768 :: y_{n+1}=y_n+hf(t_n,y_n) :: Resuelve ecuaciones diferenciales a pasitos.
+Sistema binario :: apl :: Leibniz, 1703 :: 1011_2=11_{10} :: Todo el mundo digital escrito con ceros y unos.
+Algoritmo :: apl :: De al-Juarismi :: x\to f\to y :: Una receta sin ambigüedades. La palabra viene del nombre de un matemático persa.
+Notación O grande :: apl :: Bachmann, 1894 :: f(n)=O(g(n)) :: Cómo crece algo cuando los números se hacen enormes.
+Interés compuesto :: apl :: Babilonia :: C=C_0(1+r)^t :: Intereses que generan intereses.
+Autómata celular :: din :: Ulam y Von Neumann :: s_i^{t+1}=f(s_{i-1}^t,s_i^t,s_{i+1}^t) :: Celdas con reglas simples que producen patrones complejísimos.
+Juego de la vida :: din :: Conway, 1970 :: \text{B3/S23} :: Unas pocas reglas en una cuadrícula infinita que pueden simular cualquier ordenador.
+Punto fijo :: din :: Siglo XIX :: f(x)=x :: Lo que una transformación deja en su sitio.
+Péndulo doble :: din :: Daniel Bernoulli, 1738 :: \ddot\theta_1=f(\theta_1,\theta_2,\dot\theta_1,\dot\theta_2) :: Dos varillas articuladas bastan para producir caos.

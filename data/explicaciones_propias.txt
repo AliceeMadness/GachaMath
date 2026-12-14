@@ -1,0 +1,168 @@
+# Explicaciones escritas a mano: cartas sin un artículo adecuado en la Wikipedia en español
+# o cuyo estado está cambiando. "= id" abre una carta; cada línea es un párrafo; \( \) para fórmulas.
+
+= hipotesis-de-riemann
+La función zeta se define, para números mayores que 1, como la suma \(\zeta(s)=1+\frac{1}{2^s}+\frac{1}{3^s}+\cdots\), y se puede extender a casi todo el plano complejo. Vale cero en \(-2,-4,-6,\dots\), que son los ceros triviales, y en infinitos puntos más. Bernhard Riemann propuso en 1859 que todos esos otros ceros están en una misma recta: la de los números con parte real 1/2.
+Importa porque esos ceros controlan los números primos. El teorema de los números primos dice cuántos primos hay, más o menos, hasta un número \(x\). La hipótesis de Riemann dice que el error de esa estimación es lo más pequeño que cabría esperar, del orden de \(\sqrt{x}\,\ln x\). Cientos de teoremas empiezan por «si la hipótesis de Riemann es cierta».
+El 20 de noviembre de 2026, Levent Alpöge publicó una demostración hallada con ayuda de Claude, el modelo de IA de Anthropic, y escrita en Lean, un lenguaje en el que un ordenador comprueba cada paso. Un día después, los equipos de Lean y de su biblioteca Mathlib certificaron que es correcta.
+El Instituto Clay aún no la ha declarado resuelta: exige que la solución se publique, que pasen al menos dos años y que la comunidad matemática la acepte.
+
+= existencia-de-yang-mills-y-salto-de-masa
+Las teorías de Yang-Mills, propuestas en 1954, son la base del modelo estándar de la física de partículas. Con ellas se describe la fuerza nuclear fuerte, la que mantiene unidos los quarks dentro de un protón. Los físicos las usan a diario y sus predicciones encajan con los experimentos, pero les faltaba una base matemática rigurosa.
+El problema pide dos cosas. La primera es construir con todo rigor una teoría cuántica de Yang-Mills en el espacio-tiempo de cuatro dimensiones. La segunda es probar que tiene un «salto de masa»: que entre el vacío y la partícula más ligera hay una distancia \(\Delta>0\). Es extraño, porque las ondas de la teoría clásica viajan a la velocidad de la luz, como si no tuvieran masa.
+En octubre de 2026, OpenAI anunció una demostración de la primera parte generada con IA, que después revisó un equipo independiente encabezado por el físico David Gross. El salto de masa sigue sin demostrarse.
+
+= ecuaciones-de-navier-stokes
+Describen cómo se mueve un fluido: el aire alrededor de un ala, la sangre en una arteria o la leche al removerla en el café. Son la segunda ley de Newton aplicada a cada gota. A la izquierda está la aceleración, y a la derecha, la viscosidad \(\nu\Delta u\) y la presión \(-\nabla p\). Las formularon Claude-Louis Navier y George Stokes en el siglo XIX.
+Los ingenieros las resuelven con ordenadores todos los días. Lo que no se sabe es si, en tres dimensiones, un fluido que empieza moviéndose con suavidad sigue así para siempre, o si puede alcanzar en un tiempo finito un punto donde la velocidad se haga infinita. Por eso es un problema del milenio.
+En 2026 se anunciaron varios resultados que apuntan a que sí puede ocurrir. OpenAI publicó en septiembre un ejemplo con una fuerza externa, y en noviembre Levent Alpöge y Tristan Buckmaster presentaron otro sin ella. A mediados de diciembre de 2026 ninguno de los dos está confirmado de forma independiente.
+
+= conjetura-abc
+Toma dos números sin factores en común y súmalos: \(a+b=c\). Multiplica después los primos distintos que aparecen en los tres, sin repetirlos: eso es el radical, \(\operatorname{rad}(abc)\). Por ejemplo, en \(5+27=32\) los primos son 5, 3 y 2, y el radical es 30.
+Casi siempre el radical es mayor que \(c\). En este ejemplo no lo es, porque 27 y 32 son potencias de primos pequeños. La conjetura dice que esas excepciones son muy raras: si se eleva el radical a un exponente algo mayor que 1, solo queda un número finito de ellas. Dicho de otro modo, la suma y la multiplicación no se mezclan con facilidad.
+De ella se deducirían muchos otros resultados, entre ellos el último teorema de Fermat para exponentes grandes. Shinichi Mochizuki presentó una prueba en 2012 que la mayoría de los especialistas considera incompleta. El 12 de diciembre de 2026, OpenAI publicó otra, hecha con IA y escrita en Lean, que aún está por revisar.
+
+= conjetura-de-schanuel
+Un número es trascendente si no es solución de ninguna ecuación polinómica con coeficientes enteros. Se sabe que \(e\) y \(\pi\) lo son, pero con sus combinaciones apenas se había avanzado: durante más de un siglo nadie había podido probar siquiera que \(e+\pi\) sea irracional.
+Stephen Schanuel propuso en los años sesenta una regla general. Si \(z_1,\dots,z_n\) son linealmente independientes sobre los racionales, entre los \(2n\) números \(z_1,\dots,z_n,e^{z_1},\dots,e^{z_n}\) hay al menos \(n\) sin ninguna relación algebraica entre ellos. De ahí se sigue, por ejemplo, que \(e\) y \(\pi\) son independientes, y que \(e+\pi\) es trascendente.
+El 12 de diciembre de 2026, OpenAI publicó una demostración generada con IA y escrita en Lean. El matemático Andrew Sutherland comprobó ese mismo día que el ordenador la da por válida. Es tan reciente que la comunidad aún la está estudiando.
+
+= conjetura-de-hadwiger
+El teorema de los cuatro colores dice que cualquier mapa plano se puede pintar con cuatro colores. Hugo Hadwiger propuso en 1943 una explicación más profunda: si un grafo necesita muchos colores, es porque lleva escondido dentro un grafo completo, en el que todos los puntos están unidos con todos.
+En concreto, si hacen falta \(k\) colores para que dos vértices unidos nunca compartan color, se debería poder llegar al grafo completo \(K_k\) borrando y contrayendo aristas. El caso \(k=5\) equivale al teorema de los cuatro colores. Neil Robertson, Paul Seymour y Robin Thomas demostraron el caso \(k=6\) en 1993.
+Durante décadas se ha considerado uno de los problemas más profundos de la teoría de grafos. En octubre de 2026, OpenAI anunció que la conjetura es falsa en general, pero esa refutación no consta como confirmada.
+
+= problema-del-subespacio-invariante
+Un operador es una transformación lineal, como una matriz, pero en un espacio que puede tener infinitas dimensiones. Un subespacio es invariante si el operador no saca de él a ninguno de sus vectores. Encontrar subespacios así permite partir un problema grande en otros más pequeños.
+Con matrices complejas de tamaño 2 o más siempre existe uno: la recta que genera un autovector. En dimensión infinita la cosa se complica. Per Enflo encontró un espacio de Banach con un operador que no tiene ninguno, aparte del cero y del espacio entero. La pregunta es si ocurre lo mismo en el espacio más habitual de todos, el de Hilbert.
+En los últimos años han aparecido pruebas en sentidos opuestos. Enflo publicó en 2023 un borrador que respondía que siempre existe. En diciembre de 2026, Anthropic presentó un contraejemplo escrito en Lean con ayuda de Claude. Ninguna de las dos respuestas está aceptada todavía.
+
+= problema-de-hadwiger-nelson
+Imagina que pintas todo el plano, punto a punto, con la condición de que dos puntos separados exactamente por una unidad nunca tengan el mismo color. ¿Cuántos colores necesitas como mínimo?
+Siete bastan: se ve con un mosaico de hexágonos algo más pequeños que la unidad. Tres no llegan, y lo demuestra una figura de solo siete puntos, el huso de Moser. Entre 4 y 7 no se supo nada más durante casi setenta años.
+En 2018, Aubrey de Grey, conocido por sus investigaciones sobre el envejecimiento y aficionado a las matemáticas, encontró una figura de 1581 puntos que necesita cinco colores. El 4 quedó descartado. En octubre de 2026, OpenAI anunció que tampoco bastan cinco, algo que aún no consta como confirmado.
+
+= teorema-de-feit-thompson
+Dice que todo grupo finito con un número impar de elementos es resoluble, es decir, que se puede desmontar paso a paso en piezas conmutativas. Como consecuencia, todos los grupos simples finitos que no son conmutativos tienen un número par de elementos.
+William Burnside lo sospechaba ya a principios del siglo XX. Walter Feit y John Thompson lo demostraron en 1963 con un artículo de 255 páginas que ocupó un número entero de la revista Pacific Journal of Mathematics. Nunca se había visto una prueba tan larga en teoría de grupos.
+Abrió el camino a la clasificación de los grupos finitos simples, terminada cuarenta años después. En 2012, un equipo dirigido por Georges Gonthier comprobó la demostración entera con el asistente Coq.
+
+= teorema-de-nash
+En un juego con varios jugadores, un equilibrio es una situación en la que a nadie le conviene cambiar de estrategia si los demás no cambian la suya. John Nash demostró en 1950 que todo juego con un número finito de jugadores y de opciones tiene al menos uno.
+Hay un detalle importante: a veces el equilibrio exige elegir al azar. En piedra, papel o tijera, cualquier estrategia fija se puede explotar, así que el único equilibrio es jugar cada opción un tercio de las veces.
+La demostración usa un teorema de punto fijo: las mejores respuestas de cada jugador forman una transformación que tiene que dejar algún punto quieto, y ese punto es el equilibrio. Ocupaba poco más de una página y le valió a Nash el Nobel de Economía en 1994.
+
+= empaquetamiento-de-esferas-en-dimension-8
+¿Cómo se colocan bolas iguales para que ocupen la mayor parte posible del espacio? En tres dimensiones la respuesta es la pila de naranjas de una frutería, aunque costó casi cuatro siglos demostrarlo. En más dimensiones el problema parecía inabordable.
+En marzo de 2016, Maryna Viazovska resolvió el caso de dimensión 8 con un artículo de apenas veinte páginas. La mejor colocación es la red \(E_8\), una estructura de enorme simetría en la que cada esfera toca a otras 240, y que llena \(\pi^4/384\), cerca del 25 %, del espacio.
+Su idea fue construir con formas modulares una función «mágica» que fija el límite exacto. Una semana después, ella y otros cuatro matemáticos resolvieron con el mismo método la dimensión 24. En 2022 recibió la medalla Fields.
+
+= teorema-de-zhang-sobre-huecos-entre-primos
+Los primos se van espaciando a medida que crecen. Aun así, la conjetura de los primos gemelos dice que nunca dejan de aparecer parejas separadas solo por dos unidades. En 2013, Yitang Zhang dio el primer gran paso: demostró que hay infinitas parejas de primos separadas por menos de 70 millones.
+Setenta millones parece mucho, pero antes no se sabía de ningún número que sirviera. Pasar de «ninguno» a «uno concreto» era lo difícil.
+Zhang tenía casi sesenta años, era profesor en la Universidad de New Hampshire y apenas había publicado. Tras su anuncio, el proyecto colaborativo Polymath y James Maynard fueron rebajando la cifra hasta 246, en 2014. Para los primos gemelos habría que llegar a 2.
+
+= teorema-del-flujo-maximo-y-corte-minimo
+Piensa en una red de tuberías que lleva agua de una fuente a un desagüe, cada una con su capacidad. ¿Cuánta agua puede pasar como máximo? Ahora piensa en un saboteador que quiere separar la fuente del desagüe cortando tuberías que sumen la menor capacidad posible. El teorema dice que las dos respuestas coinciden.
+Que el flujo no puede superar al corte es evidente, porque toda el agua tiene que cruzar por ahí. Lo sorprendente es que siempre se alcance la igualdad: el cuello de botella marca exactamente el límite.
+Lo demostraron Lester Ford y Delbert Fulkerson en 1956, y de forma independiente Peter Elias, Amiel Feinstein y Claude Shannon. Hoy se usa para planificar transportes, asignar tareas y separar objetos del fondo en una imagen.
+
+= teorema-de-clasificacion-de-superficies
+Si una superficie es de goma y se puede estirar sin romperla ni pegarla, ¿cuántas formas distintas hay? El teorema responde para todas las superficies cerradas, es decir, finitas, sin borde y de una sola pieza. Cada una es o bien una esfera con \(g\) asas, o bien una esfera a la que se le han pegado \(k\) planos proyectivos.
+Con un asa se obtiene un toro, como un dónut. Con dos planos proyectivos sale la botella de Klein, que no tiene dentro ni fuera.
+Para saber de cuál se trata bastan dos datos: si es orientable y cuánto vale su característica de Euler, que es \(2-2g\) en el primer caso y \(2-k\) en el segundo. En dimensión 3, la pregunta equivalente es mucho más difícil, y contestarla supuso resolver la conjetura de Poincaré.
+
+= porismo-de-poncelet
+Dibuja una elipse dentro de otra. Sal de un punto de la exterior y traza una recta tangente a la interior hasta volver a tocar la de fuera. Desde ahí traza otra tangente, y sigue. Puede que tras unos cuantos pasos vuelvas justo al punto de partida y el polígono se cierre.
+El teorema dice que eso no depende de dónde empieces. Si el polígono se cierra en \(n\) pasos desde un punto, se cierra en \(n\) pasos desde todos. Y si desde uno no se cierra, no lo hace desde ninguno.
+Jean-Victor Poncelet lo descubrió mientras era prisionero de guerra en Rusia, entre 1812 y 1814, tras la campaña de Napoleón. Detrás de este juego geométrico hay una curva elíptica: cada paso equivale a sumar siempre el mismo punto.
+
+= periodo-tres-implica-caos
+Toma una función continua de un intervalo en sí mismo y aplícala una y otra vez. Un punto tiene período tres si vuelve a su sitio a la tercera aplicación, y no antes. El teorema dice que, si existe un solo punto así, también los hay de todos los demás períodos: de 2, de 5, de 1000.
+Además hay una cantidad no numerable de puntos que nunca se asientan en ningún ciclo y cuyas trayectorias se acercan y se separan sin fin. Tien-Yien Li y James Yorke lo publicaron en 1975 con el título «Period Three Implies Chaos», y así la palabra «caos» entró en las matemáticas.
+La parte de los períodos ya la había demostrado Oleksandr Sharkovski en 1964, con un orden completo de los números naturales que empieza por 3, 5, 7... y acaba en ..., 8, 4, 2, 1. Su trabajo apenas se conocía en Occidente.
+
+= teorema-ergodico-de-birkhoff
+Hay dos formas de calcular la media de algo que cambia. Puedes seguir a una sola partícula de un gas durante muchísimo tiempo, o hacer una foto de todas en un instante. El teorema explica cuándo dan lo mismo.
+Si una transformación \(T\) conserva la medida del espacio, la media temporal \(\frac1n\sum_{k=0}^{n-1}f(T^kx)\) converge para casi todo punto de partida. Y si el sistema es ergódico, es decir, si no se puede dividir en partes que nunca se mezclan, ese límite es la media de \(f\) en todo el espacio.
+George Birkhoff lo demostró en 1931. Dio una base rigurosa a una idea que los físicos usaban desde Boltzmann. La ley de los grandes números se puede ver como un caso particular.
+
+= teorema-de-krull
+Dice que todo anillo con unidad, salvo el que solo contiene el cero, tiene al menos un ideal maximal: un ideal que no cabe dentro de ningún otro más grande, excepto el anillo entero. En los números enteros, por ejemplo, los ideales maximales son los múltiplos de un primo.
+Es útil porque, en un anillo conmutativo, al dividir por un ideal maximal se obtiene un cuerpo, donde todo es más sencillo. También permite asociar a cada anillo un espacio geométrico cuyos puntos son sus ideales, que es el punto de partida de la geometría algebraica moderna.
+Wolfgang Krull lo demostró en 1929. La prueba usa el lema de Zorn, y de hecho el teorema equivale al axioma de elección: asegura que el ideal existe, pero no dice cómo encontrarlo.
+
+= numero-de-ramsey
+En una fiesta de seis personas siempre hay tres que se conocen entre sí o tres que no se conocen. Con cinco puede no ocurrir. Por eso el número de Ramsey \(R(3,3)\) vale 6.
+En general, \(R(m,n)\) es el menor número de invitados que garantiza un grupo de \(m\) conocidos o uno de \(n\) desconocidos. Frank Ramsey demostró que ese número siempre existe, y la moraleja es que el desorden total es imposible: en un sistema bastante grande siempre aparece algo ordenado.
+Calcularlos es otra cosa. Se sabe que \(R(4,4)=18\), pero de \(R(5,5)\) solo se conoce un intervalo que empieza en 43. Paul Erdős decía que, si unos extraterrestres nos exigieran \(R(5,5)\), convendría poner a trabajar a todos los ordenadores del mundo; si pidieran \(R(6,6)\), convendría atacar primero.
+
+= existencia-de-perfectos-impares
+Un número es perfecto si es igual a la suma de sus divisores menores que él. El primero es 6, que es \(1+2+3\), y luego vienen 28, 496 y 8128. Todos los conocidos son pares. ¿Existe alguno impar? Es una de las preguntas abiertas más antiguas de las matemáticas.
+Los pares se entienden bien: Euclides y Euler demostraron que cada uno corresponde a un primo de Mersenne. De los impares se sabe cómo tendrían que ser. Euler probó que solo uno de sus primos puede aparecer con exponente impar. Hoy se sabe además que, si existe alguno, tiene más de 1500 cifras y al menos diez factores primos distintos.
+Con tantas condiciones, casi todo el mundo cree que no hay ninguno, pero nadie lo ha demostrado.
+
+= irracionalidad-de-la-constante-de-euler
+La suma \(1+\frac12+\frac13+\cdots+\frac1n\) crece casi igual que el logaritmo de \(n\). La diferencia entre las dos se va acercando a un número fijo, \(\gamma\approx0{,}5772\), que es la constante de Euler-Mascheroni. Aparece en teoría de números, en probabilidad y en física.
+Se han calculado más de un billón de sus cifras y no se repite ningún patrón, pero eso no prueba nada. No se sabe si \(\gamma\) es irracional, y mucho menos si es trascendente, como \(\pi\) y \(e\).
+Sí se sabe que, si fuera una fracción, su denominador tendría una cantidad descomunal de cifras. Se cuenta que G. H. Hardy ofrecía ceder su cátedra de Oxford a quien demostrara que es irracional.
+
+= identidad-de-pascal
+Es la regla con la que se construye el triángulo de Pascal: cada número es la suma de los dos que tiene encima. Escrita con números combinatorios, \(\binom{n}{k}=\binom{n-1}{k-1}+\binom{n-1}{k}\).
+Se entiende contando de dos maneras. Para elegir \(k\) personas de un grupo de \(n\), fíjate en una cualquiera. Si la eliges, te faltan \(k-1\) de las \(n-1\) restantes. Si no, tienes que sacar las \(k\) de esas \(n-1\). Al sumar los dos casos están todos.
+Permite calcular números combinatorios solo con sumas, sin factoriales. Lleva el nombre de Blaise Pascal por su tratado de 1654, aunque el triángulo ya se conocía siglos antes en la India, Persia y China.
+
+= suma-de-los-primeros-impares
+Suma números impares desde el 1 y mira lo que sale: \(1=1\), \(1+3=4\), \(1+3+5=9\), \(1+3+5+7=16\). Son siempre cuadrados perfectos. La suma de los \(n\) primeros impares es \(n^2\).
+Se ve sin hacer una sola cuenta. Empieza con un punto. Para convertirlo en un cuadrado de \(2\times2\) añades tres puntos en forma de L. Para pasar a \(3\times3\) añades cinco, y después siete. Cada L tiene dos puntos más que la anterior, así que los impares van construyendo cuadrados.
+Los pitagóricos ya hacían figuras así con piedrecitas hace unos 2500 años. Es uno de los mejores ejemplos de una demostración que cabe en un dibujo, y también uno de los primeros ejercicios de inducción.
+
+= teorema-de-nicomaco
+La suma de los primeros cubos es el cuadrado de la suma de los primeros números: \(1^3+2^3+\cdots+n^3=(1+2+\cdots+n)^2\). Por ejemplo, \(1+8+27=36\), que es \(6^2\), y 6 es justo \(1+2+3\).
+Como \(1+2+\cdots+n\) es el número triangular \(\frac{n(n+1)}2\), el resultado siempre es el cuadrado de un número triangular.
+Nicómaco de Gerasa, hacia el año 100, observó algo relacionado: los cubos se obtienen agrupando los impares. Así, \(1\), \(3+5=8\), \(7+9+11=27\). Al juntar todos los grupos queda una suma de impares seguidos, y esa suma es siempre un cuadrado.
+
+= formula-de-binet
+En la sucesión de Fibonacci, 1, 1, 2, 3, 5, 8, 13..., cada número es la suma de los dos anteriores. Para llegar al centésimo parece que haya que calcular antes los otros 99. La fórmula de Binet lo evita: \(F_n=\frac{\varphi^n-\psi^n}{\sqrt5}\), donde \(\varphi=\frac{1+\sqrt5}2\) es el número áureo y \(\psi=\frac{1-\sqrt5}2\).
+Lo curioso es que todos los ingredientes son irracionales y el resultado siempre es un número entero. Además, \(\psi^n\) se hace diminuto enseguida, así que basta con calcular \(\varphi^n/\sqrt5\) y redondear.
+Explica también por qué el cociente entre un término y el anterior se acerca al número áureo. Jacques Binet la publicó en 1843, pero Abraham de Moivre y Daniel Bernoulli la conocían un siglo antes.
+
+= union-e-interseccion
+Son las dos operaciones básicas para combinar conjuntos. La unión \(A\cup B\) reúne todo lo que está en \(A\), en \(B\) o en los dos. La intersección \(A\cap B\) se queda solo con lo que está en ambos a la vez.
+Si \(A\) son los pares y \(B\) los múltiplos de 3, la intersección son los múltiplos de 6. Corresponden a las palabras «o» e «y» de la lógica, y por eso cumplen reglas parecidas: cada una se puede distribuir sobre la otra, y las leyes de De Morgan las intercambian al pasar al complementario.
+Para contar elementos hay que tener cuidado con los repetidos: \(|A\cup B|=|A|+|B|-|A\cap B|\). Los símbolos \(\cup\) y \(\cap\) los introdujo Giuseppe Peano en 1888.
+
+= teorema-de-la-altura
+En un triángulo rectángulo, traza la altura desde el ángulo recto. La hipotenusa queda partida en dos trozos, \(m\) y \(n\), y la altura cumple \(h^2=m\cdot n\). Es decir, la altura es la media geométrica de los dos trozos.
+Se debe a que esa altura divide el triángulo en otros dos más pequeños con la misma forma que el original. Al comparar sus lados sale \(\frac{h}{m}=\frac{n}{h}\).
+Sirve para dibujar raíces cuadradas con regla y compás. Pon seguidos un segmento de longitud 1 y otro de longitud \(n\), traza la semicircunferencia que los tiene por diámetro y levanta la perpendicular en el punto donde se unen: mide exactamente \(\sqrt n\). Aparece en los Elementos de Euclides.
+
+= teorema-del-cateto
+En un triángulo rectángulo, el cuadrado de un cateto es igual a la hipotenusa por la proyección de ese cateto sobre ella: \(a^2=c\cdot m\). La proyección es el trozo de hipotenusa que queda debajo del cateto al trazar la altura desde el ángulo recto.
+La razón es que el triángulo pequeño que forma ese trozo tiene la misma forma que el grande, así que sus lados son proporcionales.
+De aquí sale una de las demostraciones más cortas del teorema de Pitágoras. Los dos catetos cumplen \(a^2=c\cdot m\) y \(b^2=c\cdot n\). Si los sumas, \(a^2+b^2=c(m+n)\), y como los dos trozos juntos son la hipotenusa entera, queda \(c^2\). Euclides razona así, con áreas, en el primer libro de los Elementos.
+
+= integracion-por-partes
+Permite integrar un producto de funciones cambiándolo por otro más fácil: \(\int u\,dv=uv-\int v\,du\). Es la regla de la derivada de un producto leída al revés.
+El truco está en elegir bien qué parte se deriva y cuál se integra. En \(\int x\,e^x\,dx\) conviene derivar la \(x\), porque desaparece: queda \(x\,e^x-\int e^x\,dx=x\,e^x-e^x+C\). También sirve para funciones que no parecen un producto, como \(\int\ln x\,dx=x\ln x-x+C\).
+Muchos estudiantes la recuerdan con la frase «un día vi una vaca vestida de uniforme». Va mucho más allá de los exámenes: gracias a ella se pueden definir derivadas de funciones que no son derivables, y con esa idea se resuelven ecuaciones de la física.
+
+= harish-chandra
+Harish-Chandra nació en 1923 en Kanpur, en el norte de la India, y empezó como físico. Hizo el doctorado en Cambridge con Paul Dirac, uno de los padres de la mecánica cuántica, pero se dio cuenta de que le interesaba más el rigor de las matemáticas que la intuición de la física.
+Dedicó el resto de su vida a un solo tema: las representaciones de los grupos de Lie semisimples, que estudian de cuántas maneras puede actuar un grupo continuo de simetrías sobre un espacio de dimensión infinita. Construyó casi en solitario la teoría que generaliza el análisis de Fourier a esos grupos.
+Trabajó en la Universidad de Columbia y, desde 1963, en el Instituto de Estudios Avanzados de Princeton. Sus resultados son uno de los cimientos del programa de Langlands. Murió en 1983, a los 60 años.
+
+= thorvald-thiele
+Thorvald Thiele (1838-1910) fue astrónomo, matemático y actuario. Dirigió el observatorio de Copenhague y fue uno de los fundadores de la compañía de seguros Hafnia, para la que calculaba riesgos.
+En estadística se adelantó a su tiempo. Introdujo los cumulantes, unos números que resumen la forma de una distribución de probabilidad y que hoy usan estadísticos y físicos. En 1880 describió un modelo matemático de lo que ahora se llama movimiento browniano, veinticinco años antes que Einstein, y un método para separar la señal del ruido que anticipa los filtros modernos.
+También lleva su nombre una fórmula de interpolación que aproxima funciones con fracciones continuas. Como escribió gran parte de su obra en danés, muchos de sus hallazgos se redescubrieron después sin saber que ya eran suyos.
+
+= thomas-bromwich
+Thomas John I'Anson Bromwich (1875-1929) fue un matemático inglés formado en Cambridge, donde pasó casi toda su carrera. Era tan buen calculador como analista, y Hardy lo tenía en gran estima.
+Su libro sobre series infinitas, de 1908, enseñó a varias generaciones a tratar con rigor sumas de infinitos términos: cuándo convergen, cuándo se pueden reordenar y qué sentido dar a las que no convergen.
+Hoy se le recuerda sobre todo por la integral de Bromwich, la fórmula que deshace la transformada de Laplace. Con ella justificó los métodos que Oliver Heaviside usaba para resolver circuitos eléctricos, que funcionaban sin que nadie supiera muy bien por qué.
+
+= teorema-de-geometrizacion
+Las superficies cerradas se pueden clasificar según la geometría que admiten: la de la esfera, la del plano o la hiperbólica. En tres dimensiones no basta con una geometría para cada espacio. William Thurston propuso hacia 1980 que todo espacio tridimensional cerrado se puede cortar de forma natural en piezas, y que cada pieza tiene una de solo ocho geometrías posibles.
+Thurston demostró muchos casos, y por ese trabajo recibió la medalla Fields en 1982. Faltaba una idea para el caso general.
+La idea fue el flujo de Ricci, introducido por Richard Hamilton: una ecuación que va alisando la curvatura de un espacio, parecida a la que describe cómo se reparte el calor. El obstáculo eran los puntos donde la curvatura se dispara. Grigori Perelmán encontró en 2002 y 2003 cómo cortar esas zonas y seguir adelante, y así demostró el teorema completo. La conjetura de Poincaré es una consecuencia.

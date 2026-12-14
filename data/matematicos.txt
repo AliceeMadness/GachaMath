@@ -1,0 +1,307 @@
+# Formato: nombre :: campo :: fechas y lugar :: título en la Wikipedia inglesa (para el retrato) :: descripción
+= Mythic
+Euclides :: geo :: Alejandría, s. III a. C. :: Euclid :: Escribió los Elementos, el libro de matemáticas más influyente de la historia.
+Arquímedes :: geo :: Siracusa, 287-212 a. C. :: Archimedes :: Acotó π, midió la esfera y rozó el cálculo integral casi dos mil años antes de tiempo.
+Isaac Newton :: ana :: Inglaterra, 1643-1727 :: Isaac Newton :: Creó el cálculo y lo usó para explicar la caída de una manzana y la órbita de la Luna.
+Leonhard Euler :: ana :: Suiza, 1707-1783 :: Leonhard Euler :: El más prolífico. Siguió publicando sin parar después de quedarse ciego.
+Carl Friedrich Gauss :: num :: Alemania, 1777-1855 :: Carl Friedrich Gauss :: El príncipe de las matemáticas. Publicó poco, pero maduro.
+Bernhard Riemann :: ana :: Alemania, 1826-1866 :: Bernhard Riemann :: Cambió la geometría, el análisis y la teoría de números antes de morir a los 39 años.
+David Hilbert :: log :: Alemania, 1862-1943 :: David Hilbert :: Sus 23 problemas marcaron el rumbo de las matemáticas del siglo XX.
+Emmy Noether :: alg :: Alemania, 1882-1935 :: Emmy Noether :: Fundó el álgebra abstracta moderna y unió las simetrías con las leyes de la física.
+Srinivasa Ramanujan :: num :: India, 1887-1920 :: Srinivasa Ramanujan :: Casi sin formación, llenó cuadernos con miles de fórmulas que aún se estudian.
+Évariste Galois :: alg :: Francia, 1811-1832 :: Évariste Galois :: Murió en un duelo a los 20 años y dejó escrita la teoría que lleva su nombre.
+Henri Poincaré :: top :: Francia, 1854-1912 :: Henri Poincaré :: El último universalista. Abrió la topología algebraica y vislumbró el caos.
+Kurt Gödel :: log :: Austria-Hungría, 1906-1978 :: Kurt Gödel :: Demostró que las matemáticas no pueden demostrarlo todo.
+Alexander Grothendieck :: geo :: Alemania, 1928-2014 :: Alexander Grothendieck :: Reconstruyó la geometría algebraica desde cero y después se retiró del mundo.
+= Epic
+Gottfried Wilhelm Leibniz :: ana :: Alemania, 1646-1716 :: Gottfried Wilhelm Leibniz :: Inventó el cálculo a la vez que Newton, con la notación que usamos hoy.
+Pitágoras :: geo :: Samos, s. VI a. C. :: Pythagoras :: Para su escuela, todo era número. Las habas, al parecer, estaban prohibidas.
+Pierre de Fermat :: num :: Francia, 1607-1665 :: Pierre de Fermat :: Abogado de profesión. Dejó en un margen el enigma más famoso de las matemáticas.
+Joseph-Louis Lagrange :: ana :: Italia, 1736-1813 :: Joseph-Louis Lagrange :: Reescribió la mecánica entera sin un solo dibujo.
+Augustin-Louis Cauchy :: ana :: Francia, 1789-1857 :: Augustin-Louis Cauchy :: Puso rigor en el cálculo y creó el análisis complejo.
+Georg Cantor :: log :: Rusia, 1845-1918 :: Georg Cantor :: Contó los infinitos y descubrió que unos son mayores que otros.
+John von Neumann :: apl :: Hungría, 1903-1957 :: John von Neumann :: Teoría de juegos, mecánica cuántica, ordenadores… todo en una sola vida.
+Alan Turing :: log :: Reino Unido, 1912-1954 :: Alan Turing :: Definió qué es calcular, ayudó a descifrar Enigma y fundó la informática teórica.
+Andréi Kolmogórov :: pro :: Rusia, 1903-1987 :: Andrey Kolmogorov :: Dio a la probabilidad sus axiomas y revolucionó la turbulencia y la complejidad.
+Niels Henrik Abel :: alg :: Noruega, 1802-1829 :: Niels Henrik Abel :: Probó que la ecuación de quinto grado no tiene fórmula general. Murió con 26 años.
+Pierre-Simon Laplace :: pro :: Francia, 1749-1827 :: Pierre-Simon Laplace :: Aplicó el cálculo al cielo y al azar.
+Paul Erdős :: com :: Hungría, 1913-1996 :: Paul Erdős :: Vivió con una maleta, firmó unos 1500 artículos y nos dejó el número de Erdős.
+Grigori Perelmán :: top :: Rusia, 1966 :: Grigori Perelman :: Probó la conjetura de Poincaré y dijo que no a la medalla Fields y al millón.
+Andrew Wiles :: num :: Reino Unido, 1953 :: Andrew Wiles :: Trabajó siete años en secreto para demostrar el último teorema de Fermat.
+Terence Tao :: ana :: Australia, 1975 :: Terence Tao :: Oro olímpico a los 13 años y medalla Fields a los 31. Parece saber de todo.
+Maryam Mirzajani :: geo :: Irán, 1977-2017 :: Maryam Mirzakhani :: La primera mujer que ganó la medalla Fields, por su trabajo sobre superficies de Riemann.
+Hipatia :: geo :: Alejandría, s. IV-V :: Hypatia :: Matemática, astrónoma y profesora. Murió asesinada por una turba.
+Al-Juarismi :: alg :: Persia, s. IX :: Al-Khwarizmi :: De su libro viene la palabra álgebra; de su nombre, algoritmo.
+René Descartes :: geo :: Francia, 1596-1650 :: René Descartes :: Unió el álgebra y la geometría con un sistema de coordenadas.
+Blaise Pascal :: pro :: Francia, 1623-1662 :: Blaise Pascal :: Fundó la probabilidad con Fermat y construyó una calculadora mecánica.
+Sofia Kovalévskaya :: ana :: Rusia, 1850-1891 :: Sofya Kovalevskaya :: De las primeras mujeres con un doctorado moderno en matemáticas. También escribió novelas.
+= Ultrarare
+Tales de Mileto :: geo :: Mileto, s. VI a. C. :: Thales of Miletus :: La tradición le atribuye las primeras demostraciones geométricas.
+Apolonio de Perga :: geo :: Perga, s. III a. C. :: Apollonius of Perga :: Dio nombre a la elipse, la parábola y la hipérbola.
+Diofanto :: num :: Alejandría, s. III :: Diophantus :: Buscó soluciones racionales a las ecuaciones. En el margen de su libro escribió Fermat.
+Eratóstenes :: num :: Cirene, s. III a. C. :: Eratosthenes :: Midió la Tierra con sombras y cribó los primos.
+Brahmagupta :: num :: India, 598-668 :: Brahmagupta :: Escribió las reglas para calcular con el cero y los números negativos.
+Aryabhata :: geo :: India, 476-550 :: Aryabhata :: Calculó tablas de senos y aproximó π con cuatro decimales.
+Madhava de Sangamagrama :: ana :: India, hacia 1340-1425 :: Madhava of Sangamagrama :: Halló series infinitas para π siglos antes que Europa.
+Liu Hui :: geo :: China, s. III :: Liu Hui :: Comentó los Nueve capítulos y aproximó π con polígonos de miles de lados.
+Omar Jayam :: alg :: Persia, 1048-1131 :: Omar Khayyam :: Poeta que resolvía ecuaciones cúbicas cortando cónicas.
+Leonardo de Pisa, Fibonacci :: num :: Italia, hacia 1170-1250 :: Fibonacci :: Difundió en Europa las cifras que usamos hoy.
+Gerolamo Cardano :: alg :: Italia, 1501-1576 :: Gerolamo Cardano :: Publicó la fórmula de la cúbica que Tartaglia le contó en secreto.
+François Viète :: alg :: Francia, 1540-1603 :: François Viète :: Empezó a usar letras para cantidades conocidas y desconocidas.
+John Napier :: ana :: Escocia, 1550-1617 :: John Napier :: Inventó los logaritmos y popularizó la coma decimal.
+Jakob Bernoulli :: pro :: Suiza, 1655-1705 :: Jacob Bernoulli :: Demostró la primera ley de los grandes números.
+Johann Bernoulli :: ana :: Suiza, 1667-1748 :: Johann Bernoulli :: Retó a Europa con la braquistócrona. Newton la resolvió en una noche.
+Jean le Rond d'Alembert :: ana :: Francia, 1717-1783 :: Jean le Rond d'Alembert :: Resolvió la cuerda vibrante y coeditó la Enciclopedia.
+Joseph Fourier :: ana :: Francia, 1768-1830 :: Joseph Fourier :: Estudiando el calor descubrió que las funciones se pueden sumar como ondas.
+Adrien-Marie Legendre :: num :: Francia, 1752-1833 :: Adrien-Marie Legendre :: Su retrato más difundido resultó ser el de otro Legendre. Solo queda una caricatura.
+Sophie Germain :: num :: Francia, 1776-1831 :: Sophie Germain :: Se carteó con Gauss firmando como Monsieur LeBlanc y avanzó en el teorema de Fermat.
+Carl Gustav Jacobi :: ana :: Prusia, 1804-1851 :: Carl Gustav Jacob Jacobi :: Maestro de las funciones elípticas. Su consejo: invertir, siempre invertir.
+Peter Gustav Lejeune Dirichlet :: num :: Alemania, 1805-1859 :: Peter Gustav Lejeune Dirichlet :: Abrió la teoría analítica de números.
+William Rowan Hamilton :: alg :: Irlanda, 1805-1865 :: William Rowan Hamilton :: Inventó los cuaterniones mientras paseaba y renovó la mecánica.
+Nikolái Lobachevski :: geo :: Rusia, 1792-1856 :: Nikolai Lobachevsky :: Publicó la primera geometría donde falla el postulado de las paralelas.
+János Bolyai :: geo :: Hungría, 1802-1860 :: János Bolyai :: «De la nada he creado un mundo nuevo y distinto», escribió sobre su geometría.
+Karl Weierstrass :: ana :: Alemania, 1815-1897 :: Karl Weierstrass :: Padre del análisis riguroso. Antes fue profesor de instituto durante años.
+Arthur Cayley :: alg :: Inglaterra, 1821-1895 :: Arthur Cayley :: Creó el álgebra de matrices, en parte mientras ejercía de abogado.
+George Boole :: log :: Inglaterra, 1815-1864 :: George Boole :: Convirtió la lógica en álgebra. Los chips le deben su lenguaje.
+Ada Lovelace :: apl :: Inglaterra, 1815-1852 :: Ada Lovelace :: Publicó el que suele considerarse el primer programa de ordenador, para una máquina que no llegó a existir.
+Richard Dedekind :: alg :: Alemania, 1831-1916 :: Richard Dedekind :: Construyó los reales con cortaduras e inventó los ideales.
+Felix Klein :: geo :: Alemania, 1849-1925 :: Felix Klein :: Propuso estudiar cada geometría a través de su grupo de simetrías.
+Sophus Lie :: alg :: Noruega, 1842-1899 :: Sophus Lie :: Estudió las simetrías continuas. Una vez lo detuvieron por espía: sus notas parecían código.
+Gottlob Frege :: log :: Alemania, 1848-1925 :: Gottlob Frege :: Inventó la lógica moderna. Una carta de Russell le desmontó el sistema con el libro en imprenta.
+Giuseppe Peano :: log :: Italia, 1858-1932 :: Giuseppe Peano :: Axiomatizó los números naturales y dibujó una curva que llena un cuadrado.
+Jacques Hadamard :: ana :: Francia, 1865-1963 :: Jacques Hadamard :: Demostró el teorema de los números primos y vivió 97 años.
+Élie Cartan :: geo :: Francia, 1869-1951 :: Élie Cartan :: Las formas diferenciales y los grupos de Lie hablan su idioma.
+Henri Lebesgue :: ana :: Francia, 1875-1941 :: Henri Lebesgue :: Reinventó la integral en su tesis doctoral.
+G. H. Hardy :: num :: Inglaterra, 1877-1947 :: G. H. Hardy :: Presumía de la inutilidad de su trabajo. Su mayor descubrimiento, decía, fue Ramanujan.
+Bertrand Russell :: log :: Gales, 1872-1970 :: Bertrand Russell :: Tardó más de 300 páginas en preparar la prueba de que 1 + 1 = 2. Ganó el Nobel de Literatura.
+Hermann Weyl :: geo :: Alemania, 1885-1955 :: Hermann Weyl :: Llevó los grupos a la física cuántica y la simetría a todo lo demás.
+Stefan Banach :: ana :: Polonia, 1892-1945 :: Stefan Banach :: Hacía matemáticas en el Café Escocés de Leópolis. Los problemas se pagaban con ocas.
+Alfred Tarski :: log :: Polonia, 1901-1983 :: Alfred Tarski :: Definió la verdad con precisión matemática.
+André Weil :: num :: Francia, 1906-1998 :: André Weil :: Cofundó Bourbaki y conjeturó el puente entre geometría y números.
+Jean-Pierre Serre :: alg :: Francia, 1926 :: Jean-Pierre Serre :: Medalla Fields a los 27 años, la persona más joven en conseguirla, y primer premio Abel.
+Claude Shannon :: apl :: Estados Unidos, 1916-2001 :: Claude Shannon :: Fundó la teoría de la información. Hacía malabares en monociclo por los pasillos.
+John Nash :: apl :: Estados Unidos, 1928-2015 :: John Forbes Nash Jr. :: Nobel de Economía y premio Abel. Su tesis tenía unas 28 páginas.
+Paul Cohen :: log :: Estados Unidos, 1934-2007 :: Paul Cohen :: Inventó el forcing y probó que la hipótesis del continuo no se puede demostrar con ZFC.
+Michael Atiyah :: top :: Reino Unido, 1929-2019 :: Michael Atiyah :: Unió topología, geometría y física con el teorema del índice.
+Robert Langlands :: num :: Canadá, 1936 :: Robert Langlands :: Propuso en una carta un programa que aún guía a cientos de investigadores.
+John Horton Conway :: com :: Inglaterra, 1937-2020 :: John Horton Conway :: Creó el juego de la vida, los números surreales y mil juegos más.
+William Thurston :: top :: Estados Unidos, 1946-2012 :: William Thurston :: Veía las variedades de tres dimensiones y enseñó a otros a verlas.
+Benoît Mandelbrot :: din :: Polonia, 1924-2010 :: Benoit Mandelbrot :: Puso nombre a los fractales y encontró rugosidad en todas partes.
+Edward Witten :: apl :: Estados Unidos, 1951 :: Edward Witten :: El primer físico que recibió una medalla Fields.
+Maryna Viazovska :: num :: Ucrania, 1984 :: Maryna Viazovska :: Resolvió el empaquetamiento de esferas en dimensiones 8 y 24.
+= Rare
+Zenón de Elea :: log :: Elea, s. V a. C. :: Zeno of Elea :: Aquiles nunca alcanza a la tortuga. O eso decía él.
+Eudoxo de Cnido :: geo :: Cnido, s. IV a. C. :: Eudoxus of Cnidus :: Su método de exhaución anticipa los límites.
+Herón de Alejandría :: geo :: Alejandría, s. I :: Hero of Alexandria :: Calculó áreas con raíces y construyó una máquina de vapor de juguete.
+Ptolomeo :: geo :: Alejandría, s. II :: Ptolemy :: Sus tablas de cuerdas guiaron a los astrónomos durante más de mil años.
+Menelao de Alejandría :: geo :: Alejandría, s. I-II :: Menelaus of Alexandria :: Estudió los triángulos sobre la esfera.
+Papo de Alejandría :: geo :: Alejandría, s. IV :: Pappus of Alexandria :: Recopiló la geometría griega justo antes de que se perdiera.
+Zu Chongzhi :: num :: China, 429-500 :: Zu Chongzhi :: Su fracción 355/113 fue la mejor aproximación de π durante unos 900 años.
+Qin Jiushao :: num :: China, hacia 1202-1261 :: Qin Jiushao :: Generalizó el teorema chino del resto.
+Bhaskara II :: alg :: India, 1114-1185 :: Bhāskara II :: Resolvió ecuaciones de Pell y rozó la idea de derivada.
+Al-Kashi :: num :: Persia, hacia 1380-1429 :: Jamshid al-Kashi :: Calculó 16 decimales de π a mano.
+Ibn al-Haytham :: geo :: Basora, hacia 965-1040 :: Ibn al-Haytham :: Usó geometría para explicar la luz y sumó potencias cuartas.
+Nasir al-Din al-Tusi :: geo :: Persia, 1201-1274 :: Nasir al-Din al-Tusi :: Separó la trigonometría de la astronomía.
+Nicole Oresme :: ana :: Francia, hacia 1320-1382 :: Nicole Oresme :: Probó que la serie armónica diverge en plena Edad Media.
+Niccolò Tartaglia :: alg :: Italia, hacia 1499-1557 :: Niccolò Fontana Tartaglia :: Resolvió la cúbica y guardó la receta en verso.
+Rafael Bombelli :: alg :: Italia, 1526-1572 :: Rafael Bombelli :: Se atrevió a calcular con raíces de números negativos.
+Simon Stevin :: num :: Flandes, 1548-1620 :: Simon Stevin :: Convenció a Europa de usar decimales.
+Johannes Kepler :: geo :: Alemania, 1571-1630 :: Johannes Kepler :: Puso los planetas en elipses y se preguntó cómo apilar balas de cañón.
+Galileo Galilei :: apl :: Italia, 1564-1642 :: Galileo Galilei :: Decía que el universo está escrito en lenguaje matemático.
+Marin Mersenne :: num :: Francia, 1588-1648 :: Marin Mersenne :: Fraile que conectaba por carta a los sabios de Europa.
+Girard Desargues :: geo :: Francia, 1591-1661 :: Girard Desargues :: Fundó la geometría proyectiva y casi nadie le hizo caso durante dos siglos.
+Bonaventura Cavalieri :: geo :: Italia, 1598-1647 :: Bonaventura Cavalieri :: Cortó figuras en láminas indivisibles para comparar volúmenes.
+John Wallis :: ana :: Inglaterra, 1616-1703 :: John Wallis :: Introdujo el símbolo ∞ y un producto infinito para π.
+Christiaan Huygens :: pro :: Países Bajos, 1629-1695 :: Christiaan Huygens :: Escribió el primer tratado impreso de probabilidad.
+Isaac Barrow :: ana :: Inglaterra, 1630-1677 :: Isaac Barrow :: Vio que tangentes y áreas eran problemas inversos. Newton ocupó su cátedra.
+James Gregory :: ana :: Escocia, 1638-1675 :: James Gregory (mathematician) :: Tenía series de Taylor antes que Taylor.
+Seki Takakazu :: alg :: Japón, hacia 1642-1708 :: Seki Takakazu :: Descubrió los determinantes casi a la vez que Leibniz.
+Guillaume de L'Hôpital :: ana :: Francia, 1661-1704 :: Guillaume de l'Hôpital :: Publicó el primer manual de cálculo diferencial.
+Abraham de Moivre :: pro :: Francia, 1667-1754 :: Abraham de Moivre :: Encontró la campana mucho antes que Gauss.
+Brook Taylor :: ana :: Inglaterra, 1685-1731 :: Brook Taylor :: Sus series están en todas las calculadoras, más o menos.
+Colin Maclaurin :: ana :: Escocia, 1698-1746 :: Colin Maclaurin :: Catedrático a los 19 años.
+Daniel Bernoulli :: apl :: Países Bajos, 1700-1782 :: Daniel Bernoulli :: Explicó la presión de los fluidos y cómo valoramos el riesgo.
+Thomas Bayes :: pro :: Inglaterra, hacia 1701-1761 :: Thomas Bayes :: Reverendo. Su teorema se publicó después de su muerte.
+Maria Gaetana Agnesi :: ana :: Italia, 1718-1799 :: Maria Gaetana Agnesi :: Escribió uno de los primeros manuales de cálculo diferencial e integral.
+Émilie du Châtelet :: apl :: Francia, 1706-1749 :: Émilie du Châtelet :: Tradujo y comentó a Newton. Su versión sigue siendo la de referencia en francés.
+Gaspard Monge :: geo :: Francia, 1746-1818 :: Gaspard Monge :: Inventó la geometría descriptiva, que fue secreto militar.
+Paolo Ruffini :: alg :: Italia, 1765-1822 :: Paolo Ruffini (mathematician) :: Anunció que la quíntica no tenía fórmula. Casi nadie le creyó.
+Siméon Denis Poisson :: pro :: Francia, 1781-1840 :: Siméon Denis Poisson :: Contó los sucesos raros con una distribución que lleva su nombre.
+Bernard Bolzano :: ana :: Bohemia, 1781-1848 :: Bernard Bolzano :: Sacerdote que definió la continuidad antes que Cauchy.
+Jean-Victor Poncelet :: geo :: Francia, 1788-1867 :: Jean-Victor Poncelet :: Desarrolló la geometría proyectiva en una cárcel rusa.
+Charles Babbage :: apl :: Inglaterra, 1791-1871 :: Charles Babbage :: Diseñó un ordenador de engranajes en el siglo XIX.
+George Green :: ana :: Inglaterra, 1793-1841 :: George Green (mathematician) :: Molinero y autodidacta. Publicó su gran obra por suscripción.
+Gabriel Lamé :: geo :: Francia, 1795-1870 :: Gabriel Lamé :: Demostró el caso n = 7 del teorema de Fermat.
+Jakob Steiner :: geo :: Suiza, 1796-1863 :: Jakob Steiner :: Aprendió a escribir a los 14 años y fue uno de los grandes geómetras.
+August Ferdinand Möbius :: top :: Alemania, 1790-1868 :: August Ferdinand Möbius :: Su cinta es solo una parte de lo que hizo.
+Hermann Grassmann :: alg :: Prusia, 1809-1877 :: Hermann Grassmann :: Inventó el álgebra lineal demasiado pronto y se pasó al sánscrito.
+Joseph Liouville :: num :: Francia, 1809-1882 :: Joseph Liouville :: Construyó los primeros números trascendentes y rescató los papeles de Galois.
+Ernst Kummer :: num :: Prusia, 1810-1893 :: Ernst Kummer :: Creó los números ideales y avanzó mucho en el teorema de Fermat.
+James Joseph Sylvester :: alg :: Inglaterra, 1814-1897 :: James Joseph Sylvester :: Puso nombre a las matrices y a otras cien cosas.
+George Gabriel Stokes :: apl :: Irlanda, 1819-1903 :: Sir George Stokes, 1st Baronet :: Puso su teorema en un examen. Lo hacía Maxwell.
+Pafnuti Chebyshov :: num :: Rusia, 1821-1894 :: Pafnuty Chebyshev :: Primos, probabilidad y máquinas que caminan.
+Charles Hermite :: num :: Francia, 1822-1901 :: Charles Hermite :: Demostró que e es trascendente.
+Gotthold Eisenstein :: num :: Prusia, 1823-1852 :: Gotthold Eisenstein :: Gauss lo admiraba. Murió a los 29 años.
+Leopold Kronecker :: num :: Prusia, 1823-1891 :: Leopold Kronecker :: «Dios hizo los enteros; lo demás es obra del hombre».
+Florence Nightingale :: pro :: Reino Unido, 1820-1910 :: Florence Nightingale :: Cambió los hospitales con gráficos estadísticos.
+James Clerk Maxwell :: apl :: Escocia, 1831-1879 :: James Clerk Maxwell :: Juntó electricidad, magnetismo y luz en unas pocas ecuaciones.
+Camille Jordan :: top :: Francia, 1838-1922 :: Camille Jordan :: Escribió el primer gran tratado sobre los grupos.
+Georg Frobenius :: alg :: Prusia, 1849-1917 :: Ferdinand Georg Frobenius :: Creó la teoría de caracteres de los grupos.
+Ferdinand von Lindemann :: num :: Alemania, 1852-1939 :: Ferdinand von Lindemann :: Cerró el problema de la cuadratura del círculo.
+Gregorio Ricci-Curbastro :: geo :: Italia, 1853-1925 :: Gregorio Ricci-Curbastro :: Su cálculo tensorial fue el lenguaje que necesitaba Einstein.
+Andréi Márkov :: pro :: Rusia, 1856-1922 :: Andrey Markov :: Estrenó sus cadenas contando vocales en un poema de Pushkin.
+Aleksandr Liapunov :: din :: Rusia, 1857-1918 :: Aleksandr Lyapunov :: Dijo cuándo un sistema es estable.
+Vito Volterra :: din :: Italia, 1860-1940 :: Vito Volterra :: Modeló depredadores y presas. Se negó a jurar lealtad al fascismo.
+Hermann Minkowski :: geo :: Rusia, 1864-1909 :: Hermann Minkowski :: Juntó el espacio y el tiempo. Fue profesor de Einstein.
+Felix Hausdorff :: top :: Alemania, 1868-1942 :: Felix Hausdorff :: Fundó la topología general y midió dimensiones fraccionarias.
+Émile Borel :: ana :: Francia, 1871-1956 :: Émile Borel :: Teoría de la medida, política y monos con máquina de escribir.
+Ernst Zermelo :: log :: Alemania, 1871-1953 :: Ernst Zermelo :: Puso axiomas a los conjuntos y analizó el ajedrez.
+Tullio Levi-Civita :: geo :: Italia, 1873-1941 :: Tullio Levi-Civita :: Enseñó a mover vectores por espacios curvos.
+Constantin Carathéodory :: ana :: Alemania, 1873-1950 :: Constantin Carathéodory :: Griego de Berlín, maestro de la medida y del cálculo de variaciones.
+Edmund Landau :: num :: Alemania, 1877-1938 :: Edmund Landau :: Popularizó la O grande y escribía sin una palabra de más.
+Maurice Fréchet :: top :: Francia, 1878-1973 :: Maurice René Fréchet :: Introdujo los espacios métricos en su tesis.
+Albert Einstein :: apl :: Alemania, 1879-1955 :: Albert Einstein :: Necesitó la geometría de Riemann para explicar la gravedad.
+Luitzen Brouwer :: top :: Países Bajos, 1881-1966 :: L. E. J. Brouwer :: Demostró grandes teoremas y luego renegó del tipo de prueba que usaba.
+Wacław Sierpiński :: log :: Polonia, 1882-1969 :: Wacław Sierpiński :: Publicó más de 700 artículos y un triángulo con agujeros.
+George David Birkhoff :: din :: Estados Unidos, 1884-1944 :: George David Birkhoff :: Demostró el teorema ergódico y quiso poner fórmula a la belleza.
+John Edensor Littlewood :: num :: Inglaterra, 1885-1977 :: John Edensor Littlewood :: La otra mitad de Hardy. Algunos creían que no existía.
+George Pólya :: com :: Hungría, 1887-1985 :: George Pólya :: Escribió el manual más querido sobre cómo resolver problemas.
+Ronald Fisher :: pro :: Inglaterra, 1890-1962 :: Ronald Fisher :: Construyó media estadística moderna, con una taza de té incluida.
+Norbert Wiener :: pro :: Estados Unidos, 1894-1964 :: Norbert Wiener :: Niño prodigio, despistado legendario y padre de la cibernética.
+Emil Artin :: alg :: Austria, 1898-1962 :: Emil Artin :: Sus clases sobre la teoría de Galois hicieron escuela.
+Oscar Zariski :: geo :: Rusia, 1899-1986 :: Oscar Zariski :: Puso cimientos algebraicos a la geometría italiana.
+Mary Cartwright :: din :: Inglaterra, 1900-1998 :: Mary Cartwright :: Encontró caos en los radares antes de que tuviera nombre.
+Alonzo Church :: log :: Estados Unidos, 1903-1995 :: Alonzo Church :: Inventó el cálculo lambda y dirigió la tesis de Turing.
+Frank Ramsey :: com :: Inglaterra, 1903-1930 :: Frank Ramsey (mathematician) :: Lógica, economía, filosofía y combinatoria, todo antes de los 27.
+Stanisław Ulam :: pro :: Polonia, 1909-1984 :: Stanisław Ulam :: Ideó el método de Montecarlo jugando al solitario.
+Shiing-Shen Chern :: geo :: China, 1911-2004 :: Shiing-Shen Chern :: Sus clases características están por toda la geometría y la física.
+Israel Gelfand :: ana :: Ucrania, 1913-2009 :: Israel Gelfand :: No terminó el instituto y publicó más de 800 trabajos.
+Kiyoshi Itô :: pro :: Japón, 1915-2008 :: Kiyosi Itô :: Inventó el cálculo para lo aleatorio. La bolsa lo usa cada día.
+Atle Selberg :: num :: Noruega, 1917-2007 :: Atle Selberg :: Dio una prueba elemental del teorema de los números primos.
+Julia Robinson :: log :: Estados Unidos, 1919-1985 :: Julia Robinson :: Fue clave en resolver el décimo problema de Hilbert.
+Katherine Johnson :: apl :: Estados Unidos, 1918-2020 :: Katherine Johnson :: Calculó trayectorias de la NASA. John Glenn pidió que ella revisara los números.
+Harish-Chandra :: alg :: India, 1923-1983 :: Harish-Chandra :: Dejó la física por las representaciones de grupos.
+René Thom :: top :: Francia, 1923-2002 :: René Thom :: Medalla Fields y creador de la teoría de catástrofes. Inspiró a Dalí.
+Yutaka Taniyama :: num :: Japón, 1927-1958 :: Yutaka Taniyama :: Su intuición sobre curvas elípticas acabó derribando el teorema de Fermat.
+Gorō Shimura :: num :: Japón, 1930-2019 :: Goro Shimura :: Convirtió la idea de Taniyama en una conjetura precisa.
+Stephen Smale :: din :: Estados Unidos, 1930 :: Stephen Smale :: Dio la vuelta a la esfera y descubrió la herradura en las playas de Río.
+John Milnor :: top :: Estados Unidos, 1931 :: John Milnor :: Encontró esferas de siete dimensiones que no eran la de siempre.
+Roger Penrose :: geo :: Inglaterra, 1931 :: Roger Penrose :: Teselas que no se repiten, triángulos imposibles y un Nobel por los agujeros negros.
+John Tate :: num :: Estados Unidos, 1925-2019 :: John Tate (mathematician) :: Muchos objetos de la teoría de números llevan su apellido.
+Yákov Sinái :: din :: Rusia, 1935 :: Yakov Sinai :: Midió el caos de una bola de billar.
+Vladímir Arnold :: din :: Ucrania, 1937-2010 :: Vladimir Arnold :: Resolvió el problema 13 de Hilbert con 19 años.
+Donald Knuth :: apl :: Estados Unidos, 1938 :: Donald Knuth :: Creó TeX, el programa con el que se escriben estas fórmulas, porque su libro se veía feo.
+Karen Uhlenbeck :: geo :: Estados Unidos, 1942 :: Karen Uhlenbeck :: Primera mujer con el premio Abel, por su trabajo en análisis geométrico.
+Mijaíl Grómov :: geo :: Rusia, 1943 :: Mikhael Gromov (mathematician) :: Ve la geometría desde lejos, donde solo queda lo esencial.
+Pierre Deligne :: geo :: Bélgica, 1944 :: Pierre Deligne :: Demostró la última y más difícil de las conjeturas de Weil.
+Shing-Tung Yau :: geo :: China, 1949 :: Shing-Tung Yau :: Demostró la conjetura de Calabi. Las cuerdas viven en sus espacios.
+Simon Donaldson :: top :: Inglaterra, 1957 :: Simon Donaldson :: Halló rarezas que solo pasan en cuatro dimensiones.
+Gerd Faltings :: num :: Alemania, 1954 :: Gerd Faltings :: Demostró la conjetura de Mordell con 28 años.
+= Common
+Aristóteles :: log :: Estagira, 384-322 a. C. :: Aristotle :: Sus silogismos dominaron la lógica durante dos mil años.
+Platón :: geo :: Atenas, hacia 427-347 a. C. :: Plato :: Dicen que en su puerta ponía: «No entre quien no sepa geometría».
+Demócrito :: geo :: Abdera, s. V a. C. :: Democritus :: Intuyó el volumen del cono antes de que nadie lo probara.
+Hiparco de Nicea :: geo :: Nicea, s. II a. C. :: Hipparchus :: Se le considera el padre de la trigonometría.
+Ahmes :: num :: Egipto, s. XVII a. C. :: Ahmes :: Escriba del papiro Rhind y uno de los primeros nombres de la historia de las matemáticas.
+Teano :: num :: Crotona, s. VI a. C. :: Theano (philosopher) :: Figura de la escuela pitagórica de la que se sabe poco con certeza.
+Al-Karaji :: alg :: Persia, hacia 953-1029 :: Al-Karaji :: Liberó al álgebra de la geometría.
+Thábit ibn Qurra :: num :: Harrán, 836-901 :: Thābit ibn Qurra :: Encontró una regla para fabricar números amigos.
+Al-Biruni :: geo :: Corasmia, 973-hacia 1050 :: Al-Biruni :: Midió el radio de la Tierra desde una montaña.
+Yang Hui :: com :: China, hacia 1238-1298 :: Yang Hui :: En China, el triángulo de Pascal lleva su nombre.
+Luca Pacioli :: alg :: Italia, hacia 1447-1517 :: Luca Pacioli :: Fraile, contable y autor de un libro ilustrado por Leonardo da Vinci.
+Johannes Müller, Regiomontano :: geo :: Alemania, 1436-1476 :: Regiomontanus :: Escribió el primer gran tratado europeo de trigonometría.
+Robert Recorde :: alg :: Gales, hacia 1512-1558 :: Robert Recorde :: Inventó el signo igual con dos rayitas paralelas.
+Ludovico Ferrari :: alg :: Italia, 1522-1565 :: Lodovico Ferrari :: Resolvió la ecuación de cuarto grado con unos 18 años.
+Pedro Nunes :: geo :: Portugal, 1502-1578 :: Pedro Nunes :: Estudió la loxodromía, el rumbo que seguían los navegantes.
+Thomas Harriot :: alg :: Inglaterra, hacia 1560-1621 :: Thomas Harriot :: A él se deben los signos mayor que y menor que.
+William Oughtred :: apl :: Inglaterra, 1574-1660 :: William Oughtred :: Inventó la regla de cálculo y usó la × para multiplicar.
+Henry Briggs :: ana :: Inglaterra, 1561-1630 :: Henry Briggs (mathematician) :: Convenció a Napier de pasar a logaritmos en base 10.
+Evangelista Torricelli :: geo :: Italia, 1608-1647 :: Evangelista Torricelli :: Su trompeta tiene volumen finito y superficie infinita.
+Gilles de Roberval :: geo :: Francia, 1602-1675 :: Gilles de Roberval :: Halló el área de la cicloide y se guardaba los resultados para conservar el puesto.
+Pierre Varignon :: geo :: Francia, 1654-1722 :: Pierre Varignon :: Fue de los primeros en Francia en adoptar el cálculo.
+Michel Rolle :: alg :: Francia, 1652-1719 :: Michel Rolle :: Atacó el cálculo infinitesimal, que hoy enseña su teorema.
+Giovanni Ceva :: geo :: Italia, 1647-1734 :: Giovanni Ceva :: Ingeniero hidráulico con un teorema sobre triángulos.
+Roger Cotes :: ana :: Inglaterra, 1682-1716 :: Roger Cotes :: «Si hubiera vivido, habríamos sabido algo», dijo Newton.
+James Stirling :: ana :: Escocia, 1692-1770 :: James Stirling (mathematician) :: Domó el factorial y después dirigió minas.
+Gabriel Cramer :: alg :: Suiza, 1704-1752 :: Gabriel Cramer :: Su regla resuelve sistemas; su paradoja, curvas.
+Étienne Bézout :: alg :: Francia, 1730-1783 :: Étienne Bézout :: Contó en cuántos puntos se cortan dos curvas.
+Christian Goldbach :: num :: Prusia, 1690-1764 :: Christian Goldbach :: Escribió una conjetura en una carta a Euler y ahí sigue.
+Alexis Clairaut :: ana :: Francia, 1713-1765 :: Alexis Clairaut :: Leyó su primer trabajo ante la Academia de París con 12 años.
+Johann Heinrich Lambert :: num :: Mulhouse, 1728-1777 :: Johann Heinrich Lambert :: Demostró que π es irracional.
+Alexandre-Théophile Vandermonde :: alg :: Francia, 1735-1796 :: Alexandre-Théophile Vandermonde :: Violinista que llegó tarde y bien a las matemáticas.
+Caspar Wessel :: alg :: Noruega, 1745-1818 :: Caspar Wessel :: Cartógrafo que dibujó los complejos en el plano antes que nadie.
+Jean-Robert Argand :: alg :: Suiza, 1768-1822 :: Jean-Robert Argand :: Librero aficionado a las matemáticas. El plano complejo lleva su nombre.
+Lorenzo Mascheroni :: geo :: Italia, 1750-1800 :: Lorenzo Mascheroni :: Probó que el compás se basta sin la regla.
+Mary Somerville :: apl :: Escocia, 1780-1872 :: Mary Somerville :: Tradujo a Laplace para los demás y lo hizo entendible.
+Friedrich Bessel :: ana :: Alemania, 1784-1846 :: Friedrich Bessel :: Midió la distancia a una estrella y creó las funciones de los tambores.
+Claude-Louis Navier :: apl :: Francia, 1785-1836 :: Claude-Louis Navier :: Ingeniero de puentes con sus iniciales en un problema del milenio.
+Jacques Binet :: num :: Francia, 1786-1856 :: Jacques Philippe Marie Binet :: Su fórmula da cualquier número de Fibonacci.
+Michel Chasles :: geo :: Francia, 1793-1880 :: Michel Chasles :: Gran geómetra. Compró miles de cartas falsas, una de ellas de Cleopatra.
+Charles-François Sturm :: ana :: Suiza, 1803-1855 :: Jacques Charles François Sturm :: Contó raíces reales con elegancia.
+Augustus De Morgan :: log :: India, 1806-1871 :: Augustus De Morgan :: Sus dos leyes están en cada if que escribes.
+Pierre François Verhulst :: din :: Bélgica, 1804-1849 :: Pierre François Verhulst :: Descubrió la curva logística del crecimiento de poblaciones.
+Johann Benedict Listing :: top :: Alemania, 1808-1882 :: Johann Benedict Listing :: Inventó la palabra topología y vio la cinta antes que Möbius.
+Eugène Catalan :: com :: Bélgica, 1814-1894 :: Eugène Charles Catalan :: Sus números cuentan casi cualquier cosa con paréntesis.
+Ludwig Schläfli :: geo :: Suiza, 1814-1895 :: Ludwig Schläfli :: Clasificó los poliedros regulares de todas las dimensiones.
+Francis Galton :: pro :: Inglaterra, 1822-1911 :: Francis Galton :: Ideó la correlación y la máquina de las bolitas. También impulsó la eugenesia.
+Enrico Betti :: top :: Italia, 1823-1892 :: Enrico Betti :: Contó agujeros con números.
+Lewis Carroll :: log :: Inglaterra, 1832-1898 :: Lewis Carroll :: Profesor de matemáticas en Oxford y autor de Alicia.
+John Venn :: log :: Inglaterra, 1834-1923 :: John Venn :: Famoso por unos círculos. También construyó una máquina de lanzar bolas de críquet.
+Ludwig Sylow :: alg :: Noruega, 1832-1918 :: Peter Ludwig Mejdell Sylow :: Profesor de instituto durante 40 años con tres teoremas imprescindibles.
+Ludwig Boltzmann :: pro :: Austria, 1844-1906 :: Ludwig Boltzmann :: La entropía está escrita en su tumba.
+Thorvald Thiele :: pro :: Dinamarca, 1838-1910 :: Thorvald N. Thiele :: Estudió el movimiento browniano antes que Einstein.
+Gösta Mittag-Leffler :: ana :: Suecia, 1846-1927 :: Gösta Mittag-Leffler :: Fundó Acta Mathematica y apoyó a Kovalévskaya.
+Christine Ladd-Franklin :: log :: Estados Unidos, 1847-1930 :: Christine Ladd-Franklin :: Le negaron el doctorado durante 44 años. Fue a recogerlo.
+Oliver Heaviside :: apl :: Inglaterra, 1850-1925 :: Oliver Heaviside :: Autodidacta. Dejó las ecuaciones de Maxwell como las conocemos.
+Émile Picard :: ana :: Francia, 1856-1941 :: Émile Picard :: Sus teoremas dicen que las funciones enteras apenas se saltan valores.
+Karl Pearson :: pro :: Inglaterra, 1857-1936 :: Karl Pearson :: Fundó el primer departamento de estadística. También defendió la eugenesia.
+Charlotte Angas Scott :: geo :: Inglaterra, 1858-1931 :: Charlotte Scott :: Quedó octava en el examen de Cambridge, pero la lista oficial no incluía mujeres. El público gritó su nombre.
+Grace Chisholm Young :: ana :: Inglaterra, 1868-1944 :: Grace Chisholm Young :: Se doctoró en Gotinga y publicó mucho con la firma de su marido.
+Axel Thue :: num :: Noruega, 1863-1922 :: Axel Thue :: Probó que ciertas ecuaciones solo tienen un número finito de soluciones.
+Helge von Koch :: din :: Suecia, 1870-1924 :: Helge von Koch :: Hizo un copo de nieve infinito.
+Philippa Fawcett :: apl :: Inglaterra, 1868-1948 :: Philippa Fawcett :: Superó a todos los hombres en el examen de Cambridge de 1890.
+Thomas Bromwich :: ana :: Inglaterra, 1875-1929 :: Thomas John I'Anson Bromwich :: Puso rigor en las series infinitas y en el cálculo de Heaviside.
+Issai Schur :: alg :: Rusia, 1875-1941 :: Issai Schur :: Su lema abre cualquier curso de representaciones.
+Paul Lévy :: pro :: Francia, 1886-1971 :: Paul Lévy (mathematician) :: Estudió los saltos del azar.
+Hugo Steinhaus :: ana :: Polonia, 1887-1972 :: Hugo Steinhaus :: Decía que su mayor descubrimiento fue Banach, al que oyó hablar en un parque.
+Abraham Fraenkel :: log :: Alemania, 1891-1965 :: Abraham Fraenkel :: Pone la F de ZFC.
+Gaston Julia :: din :: Argelia, 1893-1978 :: Gaston Julia :: Perdió la nariz en la guerra y estudió los fractales sin verlos.
+Solomon Lefschetz :: top :: Rusia, 1884-1972 :: Solomon Lefschetz :: Perdió las manos en un accidente de ingeniería y se pasó a las matemáticas.
+Heinz Hopf :: top :: Alemania, 1894-1971 :: Heinz Hopf :: Llenó una esfera de círculos enlazados.
+Raymond Smullyan :: log :: Estados Unidos, 1919-2017 :: Raymond Smullyan :: Lógico, mago, pianista y autor de acertijos sobre caballeros y escuderos.
+Kazimierz Kuratowski :: com :: Polonia, 1896-1980 :: Kazimierz Kuratowski :: Dijo qué grafos se pueden dibujar sin cruces.
+Haskell Curry :: log :: Estados Unidos, 1900-1982 :: Haskell Curry :: Tres lenguajes de programación llevan su nombre.
+Paul Dirac :: apl :: Inglaterra, 1902-1984 :: Paul Dirac :: Buscaba ecuaciones bellas y encontró la antimateria.
+Grace Hopper :: apl :: Estados Unidos, 1906-1992 :: Grace Hopper :: Doctora en matemáticas, almirante y pionera de los compiladores.
+Harold Coxeter :: geo :: Inglaterra, 1907-2003 :: Harold Scott MacDonald Coxeter :: Maestro de los poliedros. Asesoró a Escher.
+Lothar Collatz :: apl :: Alemania, 1910-1990 :: Lothar Collatz :: Su juego con 3n + 1 ha quitado horas de sueño a medio mundo.
+Pál Turán :: com :: Hungría, 1910-1976 :: Pál Turán :: Inventó la teoría extremal de grafos en un campo de trabajo.
+Edward Lorenz :: din :: Estados Unidos, 1917-2008 :: Edward Norton Lorenz :: Redondeó un número y descubrió el efecto mariposa.
+Martin Gardner :: com :: Estados Unidos, 1914-2010 :: Martin Gardner :: Contagió el gusto por las matemáticas desde una columna de revista.
+David Blackwell :: pro :: Estados Unidos, 1919-2010 :: David Blackwell :: Primer afroamericano en la Academia Nacional de Ciencias.
+Richard Hamming :: apl :: Estados Unidos, 1915-1998 :: Richard Hamming :: Harto de errores en sus tarjetas, inventó códigos que se corrigen solos.
+Edsger Dijkstra :: apl :: Países Bajos, 1930-2002 :: Edsger W. Dijkstra :: Ideó su algoritmo del camino más corto en una terraza, en veinte minutos.
+Ronald Graham :: com :: Estados Unidos, 1935-2020 :: Ronald Graham :: Presidente de los malabaristas y dueño de un número descomunal.
+Julio Rey Pastor :: geo :: España, 1888-1962 :: Julio Rey Pastor :: Modernizó las matemáticas en España y Argentina.
+Luis Santaló :: geo :: España, 1911-2001 :: Luis Santaló :: Pionero de la geometría integral. Se exilió en Argentina.
+Miguel de Guzmán :: ana :: España, 1936-2004 :: Miguel de Guzmán :: Investigador y divulgador, muy querido en las olimpiadas españolas.
+Alicia Boole Stott :: geo :: Irlanda, 1860-1940 :: Alicia Boole Stott :: Sin estudios formales, veía la cuarta dimensión con modelos de cartón.
+Joan Clarke :: com :: Inglaterra, 1917-1996 :: Joan Clarke :: Rompió códigos en Bletchley Park al lado de Turing.
+Dorothy Vaughan :: apl :: Estados Unidos, 1910-2008 :: Dorothy Vaughan :: Enseñó Fortran a su equipo de la NASA antes de que llegara el ordenador.
+Manjul Bhargava :: num :: Canadá, 1974 :: Manjul Bhargava :: Encontró nuevas leyes de Gauss mirando un cubo de Rubik.
+Cédric Villani :: ana :: Francia, 1973 :: Cédric Villani :: Medalla Fields con lazo, broche de araña y escaño en el Parlamento.
+Yitang Zhang :: num :: China, 1955 :: Yitang Zhang :: Pasó años en el anonimato y sorprendió a todos con los huecos entre primos.
+Ben Green :: num :: Inglaterra, 1977 :: Ben Green (mathematician) :: Con Tao encontró progresiones larguísimas de primos.
+Peter Scholze :: geo :: Alemania, 1987 :: Peter Scholze :: Inventó los espacios perfectoides siendo estudiante.
+June Huh :: com :: Estados Unidos, 1983 :: June Huh :: Dejó el instituto para ser poeta y acabó con una medalla Fields.
+James Maynard :: num :: Inglaterra, 1987 :: James Maynard (mathematician) :: Se especializa en lo cerca y lo lejos que pueden estar los primos.
+Hugo Duminil-Copin :: pro :: Francia, 1985 :: Hugo Duminil-Copin :: Estudia el instante exacto en que cambia la materia.
+Artur Ávila :: din :: Brasil, 1979 :: Artur Avila :: Primera medalla Fields de Latinoamérica.
+Alessio Figalli :: ana :: Italia, 1984 :: Alessio Figalli :: Busca la forma óptima de mover cosas de un sitio a otro.
+Caucher Birkar :: geo :: Irán, 1978 :: Caucher Birkar :: Llegó al Reino Unido como refugiado y ganó la medalla Fields. Se la robaron el mismo día.
+Akshay Venkatesh :: num :: India, 1981 :: Akshay Venkatesh :: Entró en la universidad con 13 años.
+Martin Hairer :: pro :: Austria, 1975 :: Martin Hairer :: Da sentido a ecuaciones llenas de ruido. También hace programas para editar sonido.
+Ingrid Daubechies :: apl :: Bélgica, 1954 :: Ingrid Daubechies :: Sus ondículas comprimen imágenes, incluidas las huellas del FBI.
+Yuri Matiyasévich :: log :: Rusia, 1947 :: Yuri Matiyasevich :: Puso la última pieza del décimo problema de Hilbert a los 22 años.
+Endre Szemerédi :: com :: Hungría, 1940 :: Endre Szemerédi :: Encontró orden dentro de cualquier conjunto denso.
+László Lovász :: com :: Hungría, 1948 :: László Lovász :: Une los grafos con los algoritmos.
