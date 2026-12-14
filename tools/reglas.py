@@ -5,7 +5,7 @@ PACK_SECONDS = 5 * 60
 PACK_MAX = 20
 PACK_START = 10
 PACK_SIZE = 5
-HOLO_ODDS = 0.005  # una de cada 200 cartas
+HOLO_ODDS = 0.05  # una de cada 20 cartas
 HOLO_MULT = 10
 PAGE_SIZE = 50
 

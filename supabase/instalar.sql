@@ -1952,7 +1952,7 @@ begin
   select count(*) into v_n from juego.cartas where rareza = v_rareza and activa;
   v_n := floor(juego.azar() * v_n);
   select id into carta from juego.cartas where rareza = v_rareza and activa order by id offset v_n limit 1;
-  holo := juego.azar() < 0.005;
+  holo := juego.azar() < 0.05;
 end $$;
 
 create or replace function juego.coleccion(p_jugador uuid) returns jsonb language sql stable set search_path = '' as $$

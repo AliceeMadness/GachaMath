@@ -115,11 +115,13 @@ function show(html, title) {
 }
 
 document.addEventListener("pointermove", (e) => {
-  const card = e.target.closest?.(".holo");
+  const card = e.target.closest?.(".holo, .pack");
   if (!card) return;
-  const box = card.getBoundingClientRect();
-  card.style.setProperty("--mx", `${((e.clientX - box.left) / box.width) * 100}%`);
-  card.style.setProperty("--my", `${((e.clientY - box.top) / box.height) * 100}%`);
+  const box = card.getBoundingClientRect(), x = (e.clientX - box.left) / box.width, y = (e.clientY - box.top) / box.height;
+  card.style.setProperty("--mx", `${x * 100}%`);
+  card.style.setProperty("--my", `${y * 100}%`);
+  card.style.setProperty("--x", x.toFixed(3));
+  card.style.setProperty("--y", y.toFixed(3));
 });
 
 // Párrafos de la explicación larga; las fórmulas vienen entre \( y \).
@@ -183,12 +185,42 @@ function drawHeader() {
 // ------------------------------------------------------------------ inicio
 
 const RING = 2 * Math.PI * 84;
-const packSvg = (cls) => `<svg class="${cls}" viewBox="0 0 200 290" aria-hidden="true">
-  <path fill="#f4efe0" d="M0 8 ${Array.from({ length: 20 }, (_, i) => `L${i * 10 + 5} 0 L${i * 10 + 10} 8`).join(" ")} V282 ${Array.from({ length: 20 }, (_, i) => `L${195 - i * 10} 290 L${190 - i * 10} 282`).join(" ")}Z"/>
-  <path stroke="#cfc6ae" stroke-width="2" d="M0 20H200M0 26H200M0 264H200M0 270H200"/>
-  <use href="#euclides" x="26" y="72" width="148" height="160"/>
-  <text x="100" y="62" text-anchor="middle" font-family="Libre Caslon Text, serif" font-weight="700" font-size="28" fill="#101b2d">GachaMath</text>
-  <text x="100" y="253" text-anchor="middle" font-family="Jost, sans-serif" font-weight="600" font-size="13" fill="#101b2d">5 cartas</text></svg>`;
+// Sobre de papel metalizado. Se dibuja dos veces, tapa y cuerpo, para poder rasgarlo.
+const PACK_SHAPE = `M0 8 ${Array.from({ length: 20 }, (_, i) => `L${i * 10 + 5} 0 L${i * 10 + 10} 8`).join(" ")} Q196 145 200 282 ${Array.from({ length: 20 }, (_, i) => `L${195 - i * 10} 290 L${190 - i * 10} 282`).join(" ")} Q4 145 0 8Z`;
+const stops = (list) => list.map(([at, color, alpha = 1]) => `<stop offset="${at}" stop-color="${color}" stop-opacity="${alpha}"/>`).join("");
+const gradient = (id, dir, list) => `<linearGradient id="pk-${id}" ${dir}>${stops(list)}</linearGradient>`;
+const DOWN = 'x1="0" y1="0" x2="0" y2="1"', TILT = 'x1="0" y1="0" x2="1" y2="1"';
+const PACK_DEFS = `<defs>
+  ${gradient("foil", "", [[0, "#0a1a3a"], [0.07, "#3d79c4"], [0.16, "#1c4585"], [0.36, "#2d66b0"], [0.52, "#5b9ae0"], [0.64, "#255aa3"], [0.84, "#163a73"], [0.94, "#3a73bb"], [1, "#081632"]])}
+  ${gradient("gold", "", [[0, "#8a5a10"], [0.1, "#ffe9a8"], [0.26, "#d3972a"], [0.46, "#fff2c4"], [0.62, "#e2a636"], [0.82, "#a66d15"], [0.93, "#ffe09a"], [1, "#7c4f0c"]])}
+  ${gradient("text", DOWN, [[0, "#fff6d6"], [0.5, "#ffd772"], [1, "#d9982a"]])}
+  ${gradient("puff", DOWN, [[0.1, "#000614", 0.7], [0.2, "#000614", 0], [0.8, "#000614", 0], [0.9, "#000614", 0.7]])}
+  ${gradient("panel", DOWN, [[0, "#1d3a6b"], [0.45, "#101f3e"], [1, "#0a142b"]])}
+  ${gradient("red", TILT, [[0, "#ff8a6c"], [0.5, "#de4a32"], [1, "#962a1a"]])}
+  ${gradient("blue", TILT, [[0, "#8fd0ff"], [0.5, "#3d8fd1"], [1, "#1d5a94"]])}
+  ${gradient("yellow", TILT, [[0, "#fff0b0"], [0.5, "#f5b92e"], [1, "#b97a12"]])}
+  ${gradient("sheen", "", [[0, "#fff", 0], [0.45, "#fff", 0.5], [0.55, "#fff", 0.5], [1, "#fff", 0]])}
+  <pattern id="pk-ribs" width="5" height="40" patternUnits="userSpaceOnUse"><path fill="#fff" fill-opacity=".4" d="M0 0H1.6V40H0Z"/><path fill="#3d2400" fill-opacity=".45" d="M2.8 0H5V40H2.8Z"/></pattern>
+  <radialGradient id="pk-glow"><stop offset="0" stop-color="#5c9be6" stop-opacity=".75"/><stop offset="1" stop-color="#5c9be6" stop-opacity="0"/></radialGradient>
+  <filter id="pk-drop" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#00040e" flood-opacity=".75"/></filter>
+  <clipPath id="pk-shape"><path d="${PACK_SHAPE}"/></clipPath></defs>`;
+const packSvg = (cls) => `<svg class="${cls}" viewBox="0 0 200 290" aria-hidden="true">${cls === "body" ? PACK_DEFS : ""}
+  <g clip-path="url(#pk-shape)">
+    <path fill="url(#pk-foil)" d="M0 0H200V290H0Z"/>
+    <path fill="#fff" fill-opacity=".13" d="M0 34 46 34 12 92ZM200 34 168 34 190 74ZM84 34 112 34 101 45ZM0 256 34 256 9 206ZM200 256 150 256 191 196Z"/>
+    <path fill="#000614" fill-opacity=".22" d="M46 34 84 34 60 46ZM112 34 168 34 138 45ZM34 256 96 256 62 246ZM96 256 150 256 126 247Z"/>
+    <path fill="url(#pk-puff)" d="M0 0H200V290H0Z"/>
+    <rect x="18" y="47" width="164" height="196" rx="11" fill="url(#pk-panel)" stroke="url(#pk-gold)" stroke-width="3.5" filter="url(#pk-drop)"/>
+    <rect x="22.5" y="51.5" width="155" height="187" rx="7.5" fill="none" stroke="#fff" stroke-opacity=".14"/>
+    <ellipse cx="100" cy="158" rx="76" ry="72" fill="url(#pk-glow)"/>
+    <text x="100" y="80" text-anchor="middle" font-family="Libre Caslon Text, serif" font-weight="700" font-size="23" fill="url(#pk-text)" filter="url(#pk-drop)">GachaMath</text>
+    <g filter="url(#pk-drop)"><use href="#euclides" x="41" y="86" width="118" height="127"/></g>
+    <text x="100" y="232" text-anchor="middle" font-family="Jost, sans-serif" font-weight="600" font-size="12" fill="#ffe3a0">5 cartas</text>
+    <path fill="url(#pk-gold)" d="M0 0H200V32H0ZM0 258H200V290H0Z"/>
+    <path fill="url(#pk-ribs)" d="M0 0H200V32H0ZM0 258H200V290H0Z"/>
+    <path fill="#fff" fill-opacity=".55" d="M0 30.5H200V32H0ZM0 258H200V259.5H0Z"/>
+    <path class="sheen" fill="url(#pk-sheen)" d="M-30 0H30L-40 290H-100Z"/>
+  </g></svg>`;
 
 function home() {
   if (!me) return welcome();
@@ -197,14 +229,14 @@ function home() {
   const recent = me.owned.slice(0, 20);
   const bars = [...cat.rarities].reverse().map((r) => {
     const n = [...owned.keys()].filter((id) => byId.get(id).rarity === r.id).length;
-    return `<i style="--c:var(--${r.id});width:${(100 * n) / total}%" title="${r.name}: ${n}"></i>`;
+    return n ? `<i style="--c:var(--${r.id});width:${(100 * n) / total}%" title="${r.name}: ${n}"></i>` : "";
   }).join("");
   show(`
     <section class="hero" aria-label="Sobres">
       <div class="side"><div class="big num"><span id="packs"></span><small>/ ${me.pack.max}</small></div>
         <p class="mute">Recibes un sobre cada 5 minutos, aunque no estés conectado. Puedes acumular hasta ${me.pack.max}.</p></div>
-      <div class="mid"><button class="pack" id="pack" aria-label="Abrir sobre">${packSvg("body")}${packSvg("lid")}</button>
-        <button class="btn main" id="open">Abrir sobre</button></div>
+      <div class="mid"><button class="pack" id="pack" aria-label="Abrir sobre"><span class="spares">${packSvg("spare")}${packSvg("spare")}</span><span class="foil">${packSvg("body")}${packSvg("lid")}</span></button>
+        <div class="actions"><button class="btn main" id="open">Abrir sobre</button><button class="btn" id="open-many" hidden></button></div></div>
       <div class="clock"><div class="ring"><svg viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="84"/><circle class="arc" cx="95" cy="95" r="84" stroke-dasharray="${RING}"/></svg>
         <span class="mute" id="clock-label"></span><b class="num" id="clock"></b></div></div>
     </section>
@@ -221,7 +253,8 @@ function home() {
     <section><h2>Últimas conseguidas</h2><div class="row">${recent.map(ownedCard).join("")}</div></section>
     <section><h2>Tus cartas más raras</h2><div class="row">${rarest.map(ownedCard).join("")}</div></section>` : ""}
     <footer>Retratos de Wikimedia Commons. Cada carta indica su autor y licencia.</footer>`);
-  $("#open").onclick = $("#pack").onclick = tearPack;
+  $("#open").onclick = $("#pack").onclick = () => tearPack();
+  $("#open-many").onclick = () => tearPack(batch());
   tick();
 }
 
@@ -235,7 +268,10 @@ function tick() {
   if (nav && nav.textContent !== String(me.pack.packs)) nav.textContent = me.pack.packs;
   if (!$("#clock")) return;
   $("#packs").textContent = me.pack.packs;
-  $("#open").disabled = $("#pack").disabled = opening || me.pack.packs < 1;
+  $("#pack").dataset.left = Math.min(3, me.pack.packs); // se ven detrás los que quedan
+  $("#open").disabled = $("#open-many").disabled = $("#pack").disabled = opening || me.pack.packs < 1;
+  $("#open-many").hidden = batch() < 2;
+  $("#open-many").textContent = `Abrir ${batch()} sobres`;
   const left = me.nextAt ? Math.ceil((me.nextAt - Date.now()) / 1000) : 0;
   $("#clock-label").textContent = me.nextAt ? "Próximo sobre" : "Al máximo";
   $("#clock").textContent = me.nextAt ? `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}` : `${me.pack.packs}`;
@@ -247,15 +283,28 @@ setInterval(tick, 500);
 
 let opening = false;
 
-async function tearPack() {
+// Cuántos sobres abre el botón múltiple: los que haya, hasta 10.
+const batch = () => Math.min(me.pack.packs, 10);
+// Cada sobre es una petición y el servidor las atiende de una en una. Si alguna falla, se enseñan los que sí se han abierto.
+async function openPacks(n) {
+  const all = await Promise.allSettled(Array.from({ length: n }, () => api("open", {})));
+  const outs = all.filter((r) => r.status === "fulfilled").map((r) => r.value);
+  if (!outs.length) throw all[0].reason;
+  const rank = (c) => cat.rarities.findIndex((r) => r.id === byId.get(c.id).rarity);
+  return {
+    count: outs.length,
+    pack: outs.reduce((a, b) => (b.pack.packs < a.pack.packs ? b : a)).pack,
+    cards: n === 1 ? outs[0].cards : outs.flatMap((o) => o.cards).sort((a, b) => rank(a) - rank(b) || a.holo - b.holo),
+  };
+}
+async function tearPack(n = 1) {
   if (opening || me.pack.packs < 1) return;
   opening = true;
   const pack = $("#pack");
   tick();
-  pack.disabled = false;
   pack.classList.add("tear");
   try {
-    const [out] = await Promise.all([api("open", {}), new Promise((ok) => setTimeout(ok, 520))]);
+    const [out] = await Promise.all([openPacks(n), new Promise((ok) => setTimeout(ok, 520))]);
     reveal(out);
   } catch (e) {
     toast(e.message);
@@ -266,31 +315,38 @@ async function tearPack() {
   $("#pack")?.classList.remove("tear");
   tick();
 }
-
 function reveal(out) {
   setPack(out.pack);
   for (const c of out.cards) {
     const { n = 0, h = 0 } = owned.get(c.id) || {};
     owned.set(c.id, { id: c.id, n: n + !c.holo, h: h + c.holo });
   }
-  const box = $("#reveal");
-  box.innerHTML = `<div class="spread">${out.cards.map((c, i) => {
+  const box = $("#reveal"), many = out.count > 1;
+  box.innerHTML = `<div class="spread${many ? " many" : ""}">${out.cards.map((c, i) => {
     const card = byId.get(c.id);
     return `<button class="flip r-${card.rarity}" style="--i:${i}" data-i="${i}" aria-label="Carta ${i + 1}, boca abajo">
       <span class="turn"><span class="back">${euclid}</span><span class="front">${cardHtml(card, { holo: c.holo, tag: "span" })}</span></span>
       <span class="tag">${c.new ? "Nueva" : ""}</span></button>`;
   }).join("")}</div>
-  <div class="actions"><button class="btn main" id="flip-all">Revelar todas</button>
-    <button class="btn main" id="again" hidden>Abrir otro sobre</button><button class="btn" data-close hidden>Cerrar</button></div>`;
+  <div class="actions"><p id="sum" hidden></p><button class="btn main" id="flip-all">Revelar todas</button>
+    <button class="btn main" id="again" hidden>Abrir otro sobre</button><button class="btn" id="again-many" hidden></button><button class="btn" data-close hidden>Cerrar</button></div>`;
   if (!box.open) box.showModal();
+  box.scrollTop = 0;
   $$("[data-art],[data-tex]", box).forEach(paint);
 
+  let again = 0;
   const flips = $$(".flip", box);
   const done = () => {
     if (!flips.every((f) => f.classList.contains("on"))) return;
     $("#flip-all").hidden = true;
     $("[data-close]", box).hidden = false;
     $("#again").hidden = me.pack.packs < 1;
+    again = batch();
+    $("#again-many").hidden = again < 2;
+    $("#again-many").textContent = `Abrir ${again} sobres`;
+    const fresh = out.cards.filter((c) => c.new).length, holos = out.cards.filter((c) => c.holo).length;
+    $("#sum").hidden = !many;
+    $("#sum").textContent = `${out.count} sobres: ${plural(fresh, "carta nueva", "cartas nuevas")}${holos ? ` y ${holos} holo` : ""}`;
     (me.pack.packs < 1 ? $("[data-close]", box) : $("#again")).focus();
   };
   const turn = (f) => {
@@ -306,9 +362,16 @@ function reveal(out) {
   $("#flip-all").onclick = () => {
     $("#flip-all").disabled = true;
     const rest = flips.filter((f) => !f.classList.contains("on"));
-    rest.forEach((f, i) => setTimeout(() => { turn(f); done(); }, i * 260));
+    rest.forEach((f, i) => setTimeout(() => {
+      if (!f.isConnected) return;
+      turn(f);
+      if (many) f.scrollIntoView({ block: "center", behavior: "smooth" });
+      done();
+      if (many && i === rest.length - 1) box.scrollTo({ top: box.scrollHeight, behavior: "smooth" });
+    }, i * (many ? 90 : 260)));
   };
-  $("#again").onclick = (e) => busy(e.target, async () => reveal(await api("open", {})));
+  $("#again").onclick = (e) => busy(e.target, async () => reveal(await openPacks(1)));
+  $("#again-many").onclick = (e) => busy(e.target, async () => reveal(await openPacks(again)));
 }
 
 $("#reveal").addEventListener("close", async () => {
@@ -436,7 +499,7 @@ function cardsPage() {
     return `<tr class="r-${r.id}"><th scope="row"><span class="sw"></span>${r.name}</th><td>${n}</td><td>${pct(r.odds, 1)}</td><td>${fmt(r.points)}</td></tr>`;
   }).join("");
   show(`<section><h1>Todas las cartas</h1>
-    <p class="lead">Cada sobre trae ${cat.rules.size} cartas. Cuatro siguen estas probabilidades y la quinta es siempre Rare o mejor. Cualquiera puede salir en versión holo, pero solo ocurre 1 de cada ${fmt(Math.round(1 / cat.rules.holo))} veces.</p>
+    <p class="lead">Cada sobre trae ${cat.rules.size} cartas. Cuatro siguen estas probabilidades y la quinta es siempre Rare o mejor. Cualquiera puede salir en versión holo, y ocurre 1 de cada ${fmt(Math.round(1 / cat.rules.holo))} veces.</p>
     <table class="odds num"><thead><tr><th scope="col">Rareza</th><th scope="col">Cartas</th><th scope="col">Probabilidad</th><th scope="col">Puntos</th></tr></thead><tbody>${rows}</tbody></table>
     ${filterBar()}</section>`, "Cartas");
   wireGrid(null);

@@ -115,7 +115,7 @@ class Reglas(unittest.TestCase):
         seen = {r: c for r, c, _ in rows}
         for r in RARITIES:
             self.assertAlmostEqual(seen.get(r["id"], 0) / n, r["odds"], delta=0.009)
-        self.assertAlmostEqual(sum(h for *_, h in rows) / n, reglas.HOLO_ODDS, delta=0.002)
+        self.assertAlmostEqual(sum(h for *_, h in rows) / n, reglas.HOLO_ODDS, delta=0.006)
         self.assertGreater(ENV.sql("select count(distinct s.carta) from generate_series(1, 20000) g "
                                    "cross join lateral (select * from juego.sortea(g * 0)) s")[0][0], 1000)
 
