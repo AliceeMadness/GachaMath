@@ -36,6 +36,7 @@ def at_once(n, job):
     for t in threads:
         t.join()
     return out
+PRIZE = {q[0]: q[-1] for q in reglas.DAILY + reglas.MILESTONES}
 
 
 class Reglas(unittest.TestCase):
@@ -129,8 +130,8 @@ class Reglas(unittest.TestCase):
         self.assertEqual(self.status(self.ana, "gm_claim", p_id="d-open"), 409)
         for _ in range(5):
             self.ok(self.ana, "gm_open")
-        self.assertEqual(self.ok(self.ana, "gm_claim", p_id="d-open"), {"reward": 3})
-        self.assertEqual(self.packs()["packs"], 8)
+        self.assertEqual(self.ok(self.ana, "gm_claim", p_id="d-open"), {"reward": PRIZE["d-open"]})
+        self.assertEqual(self.packs()["packs"], 5 + PRIZE["d-open"])
         self.assertEqual(self.status(self.ana, "gm_claim", p_id="d-open"), 409)
         ENV.sql("update juego.progreso set dia = dia - 1")
         ENV.sql("update juego.recogidas set dia = dia - 1")
@@ -143,7 +144,7 @@ class Reglas(unittest.TestCase):
         self.back(10**6)
         ENV.sql("update juego.jugadores set opened = 100 where id = %s", self.ana)
         self.ok(self.ana, "gm_claim", p_id="m-100p")
-        self.assertEqual((self.packs()["packs"], self.packs()["next"]), (30, None))
+        self.assertEqual((self.packs()["packs"], self.packs()["next"]), (20 + PRIZE["m-100p"], None))
 
     def test_clasificacion(self):
         self.grant(self.blas, LEGEND[0])
@@ -229,7 +230,7 @@ class Reglas(unittest.TestCase):
         self.assertEqual((out.count(200), out.count(409)), (10, 30))
         out = at_once(20, lambda i: self.status(self.ana, "gm_claim", p_id="d-open"))
         self.assertEqual((out.count(200), out.count(409)), (1, 19))
-        self.assertEqual(self.packs()["packs"], 3)
+        self.assertEqual(self.packs()["packs"], PRIZE["d-open"])
 
     def test_intercambios_simultaneos_no_duplican_cartas(self):
         self.veterans()

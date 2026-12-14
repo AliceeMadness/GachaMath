@@ -1836,26 +1836,26 @@ update juego.trade_items x set carta = r.ahora from (values
 
 delete from juego.misiones;
 insert into juego.misiones(id, orden, texto, clave, meta, premio, diaria) values
-  ('d-open', 0, 'Abre 5 sobres', 'open', 5, 3, true),
-  ('d-new', 1, 'Consigue 3 cartas que no tengas', 'new', 3, 2, true),
-  ('d-ultra', 2, 'Saca una carta Ultrarare o mejor', 'ultra', 1, 2, true),
+  ('d-open', 0, 'Abre 5 sobres', 'open', 5, 1, true),
+  ('d-new', 1, 'Consigue 3 cartas que no tengas', 'new', 3, 1, true),
+  ('d-ultra', 2, 'Saca una carta Ultrarare o mejor', 'ultra', 1, 1, true),
   ('d-open-15', 3, 'Abre 15 sobres', 'open', 15, 2, true),
   ('d-trade', 4, 'Completa un intercambio', 'trade', 1, 1, true),
-  ('m-50', 5, 'Saca 50 cartas distintas en tus sobres', 'unique', 50, 5, false),
-  ('m-150', 6, 'Saca 150 cartas distintas en tus sobres', 'unique', 150, 10, false),
-  ('m-300', 7, 'Saca 300 cartas distintas en tus sobres', 'unique', 300, 15, false),
-  ('m-500', 8, 'Saca 500 cartas distintas en tus sobres', 'unique', 500, 20, false),
-  ('m-750', 9, 'Saca 750 cartas distintas en tus sobres', 'unique', 750, 25, false),
-  ('m-1000', 10, 'Saca 1000 cartas distintas en tus sobres', 'unique', 1000, 30, false),
-  ('m-1500', 11, 'Saca 1500 cartas distintas en tus sobres', 'unique', 1500, 40, false),
-  ('m-all', 12, 'Saca todas las cartas de la colección', 'unique', 1743, 50, false),
-  ('m-mythic', 13, 'Saca tu primera Mythic', 'mythic', 1, 5, false),
-  ('m-legend', 14, 'Saca tu primer problema del milenio', 'legendary', 1, 10, false),
-  ('m-legends', 15, 'Saca los siete problemas del milenio', 'legendary', 7, 50, false),
-  ('m-holo', 16, 'Saca tu primera carta holo', 'holos', 1, 10, false),
-  ('m-holo-10', 17, 'Saca 10 cartas holo', 'holos', 10, 30, false),
-  ('m-100p', 18, 'Abre 100 sobres', 'opened', 100, 10, false),
-  ('m-1000p', 19, 'Abre 1000 sobres', 'opened', 1000, 40, false);
+  ('m-50', 5, 'Saca 50 cartas distintas en tus sobres', 'unique', 50, 2, false),
+  ('m-150', 6, 'Saca 150 cartas distintas en tus sobres', 'unique', 150, 3, false),
+  ('m-300', 7, 'Saca 300 cartas distintas en tus sobres', 'unique', 300, 4, false),
+  ('m-500', 8, 'Saca 500 cartas distintas en tus sobres', 'unique', 500, 5, false),
+  ('m-750', 9, 'Saca 750 cartas distintas en tus sobres', 'unique', 750, 6, false),
+  ('m-1000', 10, 'Saca 1000 cartas distintas en tus sobres', 'unique', 1000, 8, false),
+  ('m-1500', 11, 'Saca 1500 cartas distintas en tus sobres', 'unique', 1500, 10, false),
+  ('m-all', 12, 'Saca todas las cartas de la colección', 'unique', 1743, 20, false),
+  ('m-mythic', 13, 'Saca tu primera Mythic', 'mythic', 1, 2, false),
+  ('m-legend', 14, 'Saca tu primer problema del milenio', 'legendary', 1, 5, false),
+  ('m-legends', 15, 'Saca los siete problemas del milenio', 'legendary', 7, 20, false),
+  ('m-holo', 16, 'Saca tu primera carta holo', 'holos', 1, 1, false),
+  ('m-holo-10', 17, 'Saca 10 cartas holo', 'holos', 10, 3, false),
+  ('m-100p', 18, 'Abre 100 sobres', 'opened', 100, 3, false),
+  ('m-1000p', 19, 'Abre 1000 sobres', 'opened', 1000, 10, false);
 
 -- ---------------------------------------------------------------- piezas internas
 

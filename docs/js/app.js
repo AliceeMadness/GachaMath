@@ -359,16 +359,30 @@ function reveal(out) {
     turn(f);
     done();
   }));
-  $("#flip-all").onclick = () => {
-    $("#flip-all").disabled = true;
+  $("#flip-all").onclick = (e) => {
     const rest = flips.filter((f) => !f.classList.contains("on"));
-    rest.forEach((f, i) => setTimeout(() => {
-      if (!f.isConnected) return;
-      turn(f);
-      if (many) f.scrollIntoView({ block: "center", behavior: "smooth" });
-      done();
-      if (many && i === rest.length - 1) box.scrollTo({ top: box.scrollHeight, behavior: "smooth" });
-    }, i * (many ? 90 : 260)));
+    if (!many) {
+      e.target.disabled = true;
+      return rest.forEach((f, i) => setTimeout(() => { turn(f); done(); }, i * 260));
+    }
+    // Con varios sobres se giran de 6 en 6, y otra pulsación gira de golpe las que queden.
+    e.target.textContent = "Revelar el resto";
+    let timer;
+    const row = (f) => Math.floor(f.dataset.i / 6);
+    const next = (all) => {
+      const group = rest.splice(0, all ? rest.length : rest.filter((f) => row(f) === row(rest[0])).length);
+      if (!group.length || !group[0].isConnected) return;
+      group.forEach(turn);
+      if (rest.length) {
+        group[group.length >> 1].scrollIntoView({ block: "center", behavior: "smooth" });
+        timer = setTimeout(next, 1100);
+      } else {
+        done();
+        box.scrollTo({ top: box.scrollHeight, behavior: "smooth" });
+      }
+    };
+    e.target.onclick = () => { clearTimeout(timer); next(true); };
+    next();
   };
   $("#again").onclick = (e) => busy(e.target, async () => reveal(await openPacks(1)));
   $("#again-many").onclick = (e) => busy(e.target, async () => reveal(await openPacks(again)));
