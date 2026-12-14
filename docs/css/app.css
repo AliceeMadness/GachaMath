@@ -82,6 +82,7 @@ label.check { display: flex; align-items: center; gap: .5rem; }
 .hero .big span { color: transparent; background: linear-gradient(#fffaf0 30%, #d9cfb4 62%, #a99c7c); background-clip: text; -webkit-background-clip: text; }
 .hero .big small { font: 400 1.4rem var(--sans); color: var(--mute); margin-left: .4rem; }
 .hero .side p { margin-top: .9rem; max-width: 30ch; }
+.hero .pity { color: #ffd772; font-weight: 500; }
 .hero .mid { display: grid; justify-items: center; gap: 2rem; }
 .hero .mid .actions { justify-content: center; }
 .hero .clock { justify-self: end; text-align: center; }

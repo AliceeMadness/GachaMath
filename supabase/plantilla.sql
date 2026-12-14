@@ -24,6 +24,8 @@ create table if not exists juego.jugadores(
   nombre text not null, creado bigint not null, packs int not null check (packs >= 0), tick bigint not null,
   opened int not null default 0, score bigint not null default 0, uniq int not null default 0,
   holos int not null default 0, total int not null default 0);
+-- Sobres seguidos sin Mythic ni Legendary, para el sistema de pena.
+alter table juego.jugadores add column if not exists sequia int not null default 0;
 create unique index if not exists jugadores_nombre on juego.jugadores(lower(nombre));
 create index if not exists jugadores_score on juego.jugadores(score desc, creado, id);
 
@@ -170,16 +172,20 @@ create or replace function juego.recalcula(p_jugador uuid) returns void language
   where j.id = p_jugador
 $$;
 
-create or replace function juego.sortea(p_minimo int, out carta text, out holo boolean)
+-- Con p_rareza, la carta es de esa rareza; si no, se sortea entre las de orden p_minimo o más.
+drop function if exists juego.sortea(int);
+create or replace function juego.sortea(p_minimo int, p_rareza text default null, out carta text, out holo boolean)
 language plpgsql volatile set search_path = '' as $$
-declare v_r record; v_x double precision; v_rareza text; v_n int;
+declare v_r record; v_x double precision; v_rareza text := p_rareza; v_n int;
 begin
-  v_x := juego.azar() * (select sum(prob) from juego.rarezas where orden >= p_minimo);
-  for v_r in select * from juego.rarezas where orden >= p_minimo order by orden loop
-    v_rareza := v_r.id;
-    exit when v_x < v_r.prob;
-    v_x := v_x - v_r.prob;
-  end loop;
+  if v_rareza is null then
+    v_x := juego.azar() * (select sum(prob) from juego.rarezas where orden >= p_minimo);
+    for v_r in select * from juego.rarezas where orden >= p_minimo order by orden loop
+      v_rareza := v_r.id;
+      exit when v_x < v_r.prob;
+      v_x := v_x - v_r.prob;
+    end loop;
+  end if;
   select count(*) into v_n from juego.cartas where rareza = v_rareza and activa;
   v_n := floor(juego.azar() * v_n);
   select id into carta from juego.cartas where rareza = v_rareza and activa order by id offset v_n limit 1;
@@ -233,6 +239,7 @@ begin
   select a.packs, a.tick into v_packs, v_tick from juego.acumula(v.packs, v.tick, v_ahora) a;
   return juego.publico(v) || jsonb_build_object(
     'pack', juego.estado_sobres(v_packs, v_tick, v_ahora),
+    'pity', greatest(1, {{PITY_PACKS}} + 1 - v.sequia),
     'incoming', (select count(*) from juego.trades where dst = v.id and status = 'pending'),
     'claimable', (select count(*) from juego.lista_misiones(v, v_ahora) m where m.hecha and not m.recogida),
     'owned', juego.coleccion(v.id));
@@ -264,23 +271,32 @@ end $$;
 create or replace function public.gm_open() returns jsonb language plpgsql security definer set search_path = '' as $$
 declare
   v juego.jugadores := juego.yo(true); v_ahora bigint := juego.ahora(); v_packs int; v_tick bigint;
-  v_s record; v_orden int; v_nueva boolean; v_out jsonb := '[]'; v_nuevas int := 0; v_ultras int := 0; v_holos int := 0;
+  v_s record; v_orden int; v_rareza text; v_nueva boolean; v_out jsonb := '[]'; v_nuevas int := 0; v_ultras int := 0; v_holos int := 0;
+  -- Sistema de pena: tras {{PITY_PACKS}} sobres sin Mythic ni Legendary, la última carta es una de ellas.
+  v_pena boolean := v.sequia >= {{PITY_PACKS}}; v_alta boolean := false;
 begin
   select a.packs, a.tick into v_packs, v_tick from juego.acumula(v.packs, v.tick, v_ahora) a;
   if v_packs < 1 then perform juego.fallo(409, 'No te quedan sobres. Espera al siguiente.'); end if;
   for i in 1..{{PACK_SIZE}} loop
     -- La última carta es siempre Rare o mejor.
-    select * into v_s from juego.sortea(case when i = {{PACK_SIZE}} then 1 else 0 end);
-    select r.orden into v_orden from juego.cartas c join juego.rarezas r on r.id = c.rareza where c.id = v_s.carta;
+    if i = {{PACK_SIZE}} and v_pena then
+      select * into v_s from juego.sortea(0, case when juego.azar() < {{PITY_LEGENDARY}} then 'legendary' else 'mythic' end);
+    else
+      select * into v_s from juego.sortea(case when i = {{PACK_SIZE}} then 1 else 0 end);
+    end if;
+    select r.orden, r.id into v_orden, v_rareza from juego.cartas c join juego.rarezas r on r.id = c.rareza where c.id = v_s.carta;
+    v_alta := v_alta or v_rareza in ('mythic', 'legendary');
     v_nueva := not exists(select 1 from juego.owned where jugador = v.id and carta = v_s.carta);
     perform juego.da_carta(v.id, v_s.carta, v_s.holo, v_ahora);
     insert into juego.pulled values (v.id, v_s.carta) on conflict do nothing;
-    v_out := v_out || jsonb_build_object('id', v_s.carta, 'holo', v_s.holo, 'new', v_nueva, 'o', v_orden);
+    v_out := v_out || jsonb_build_object('id', v_s.carta, 'holo', v_s.holo, 'new', v_nueva, 'o', v_orden)
+      || case when i = {{PACK_SIZE}} and v_pena then '{"pity": true}'::jsonb else '{}' end;
     v_nuevas := v_nuevas + v_nueva::int;
     v_ultras := v_ultras + (v_orden >= 2)::int;
     v_holos := v_holos + v_s.holo::int;
   end loop;
-  update juego.jugadores set packs = v_packs - 1, tick = v_tick, opened = opened + 1 where id = v.id;
+  update juego.jugadores set packs = v_packs - 1, tick = v_tick, opened = opened + 1,
+    sequia = case when v_alta then 0 else sequia + 1 end where id = v.id;
   perform juego.recalcula(v.id);
   perform juego.suma(v.id, v_ahora, 'open');
   perform juego.suma(v.id, v_ahora, 'new', v_nuevas);
@@ -288,7 +304,8 @@ begin
   perform juego.suma(v.id, v_ahora, 'holo', v_holos);
   return jsonb_build_object(
     'cards', (select jsonb_agg(e - 'o' order by (e->>'o')::int, (e->>'holo')::boolean) from jsonb_array_elements(v_out) e),
-    'pack', juego.estado_sobres(v_packs - 1, v_tick, v_ahora));
+    'pack', juego.estado_sobres(v_packs - 1, v_tick, v_ahora),
+    'pity', case when v_alta then {{PITY_PACKS}} + 1 else greatest(1, {{PITY_PACKS}} - v.sequia) end);
 end $$;
 
 create or replace function public.gm_quests() returns jsonb language plpgsql security definer set search_path = '' as $$

@@ -59,7 +59,8 @@ def main():
                   "holoMult": reglas.HOLO_MULT, "tradeMax": reglas.TRADE_MAX_CARDS, "tradeHours": reglas.TRADE_MIN_HOURS,
                   "nameMax": reglas.NAME_MAX,
                   "tradeOpened": reglas.TRADE_MIN_OPENED, "tradeRatio": reglas.TRADE_MAX_RATIO,
-                  "tradeDaily": reglas.TRADE_MAX_DAILY},
+                  "tradeDaily": reglas.TRADE_MAX_DAILY, "pity": reglas.PITY_PACKS,
+                  "pityLegendary": reglas.PITY_LEGENDARY},
     }))
     for card in CARDS:
         write(ROOT / f"docs/data/explicaciones/{card['id']}.json", dump(DETAILS[card["id"]]))

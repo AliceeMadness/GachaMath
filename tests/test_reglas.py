@@ -275,6 +275,40 @@ class Reglas(unittest.TestCase):
             if status == 200:
                 self.ok(self.blas, "gm_answer", p_id=out["id"], p_accept=True)
 
+    def test_antiguedad_para_intercambiar(self):
+        self.grant(self.ana, COMMON[0]), self.grant(self.blas, COMMON[1])
+        deal = dict(p_to="blas", p_give=item(COMMON[0]), p_want=item(COMMON[1]))
+        age = reglas.TRADE_MIN_HOURS * 3600
+        ENV.sql("update juego.jugadores set opened = 500, creado = juego.ahora() - %s", age - 60)
+        self.assertEqual(self.status(self.ana, "gm_trade", **deal), 403)
+        ENV.sql("update juego.jugadores set creado = juego.ahora() - %s", age + 60)
+        self.assertEqual(self.status(self.ana, "gm_trade", **deal), 200)
+
+    def test_sistema_de_pena(self):
+        top = {"mythic", "legendary"}
+        self.assertEqual(self.ok(self.ana, "gm_me")["pity"], reglas.PITY_PACKS + 1)
+        ENV.sql("update juego.jugadores set sequia = %s", reglas.PITY_PACKS - 1)
+        self.assertEqual(self.ok(self.ana, "gm_me")["pity"], 2)
+        for _ in range(5):
+            ENV.sql("update juego.jugadores set sequia = %s, packs = 10", reglas.PITY_PACKS)
+            self.assertEqual(self.ok(self.ana, "gm_me")["pity"], 1)
+            out = self.ok(self.ana, "gm_open")
+            pity = [c for c in out["cards"] if c.get("pity")]
+            self.assertEqual(len(pity), 1)
+            self.assertIn(BY_ID[pity[0]["id"]]["rarity"], top)
+            self.assertEqual(out["pity"], reglas.PITY_PACKS + 1)
+            self.assertEqual(ENV.sql("select sequia from juego.jugadores where id = %s", self.ana)[0][0], 0)
+        # Sin pena, la sequía sube o vuelve a cero según salga o no una Mythic o Legendary.
+        for _ in range(8):
+            ENV.sql("update juego.jugadores set sequia = 3, packs = 10")
+            out = self.ok(self.ana, "gm_open")
+            lucky = any(BY_ID[c["id"]]["rarity"] in top for c in out["cards"])
+            self.assertFalse(any(c.get("pity") for c in out["cards"]))
+            self.assertEqual(ENV.sql("select sequia from juego.jugadores where id = %s", self.ana)[0][0], 0 if lucky else 4)
+            self.assertEqual(out["pity"], reglas.PITY_PACKS + 1 if lucky else reglas.PITY_PACKS - 3)
+        self.assertEqual({BY_ID[r[0]]["rarity"] for r in ENV.sql(
+            "select (juego.sortea(0, 'legendary')).carta from generate_series(1, 20)")}, {"legendary"})
+
     def test_una_legendary_recibida_no_da_premio(self):
         self.grant(self.ana, LEGEND[0])
         self.assertEqual(self.status(self.ana, "gm_claim", p_id="m-legend"), 409)

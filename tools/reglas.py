@@ -7,6 +7,10 @@ PACK_START = 10
 PACK_SIZE = 5
 HOLO_ODDS = 0.05  # una de cada 20 cartas
 HOLO_MULT = 10
+# Sistema de pena: tras tantos sobres seguidos sin Mythic ni Legendary, el siguiente
+# trae una seguro en la última carta, Legendary con esta probabilidad y si no Mythic.
+PITY_PACKS = 20
+PITY_LEGENDARY = 0.05
 PAGE_SIZE = 50
 NAME_MAX = 25  # letras del nombre de usuario
 
@@ -16,7 +20,7 @@ TRADE_MAX_PENDING = 20
 TRADE_MAX_PROPOSALS = 60  # al día
 TRADE_MIN_HOURS = 12
 TRADE_MIN_OPENED = 30
-TRADE_MAX_RATIO = 3
+TRADE_MAX_RATIO = 20
 TRADE_MAX_DAILY = 5
 
 # Supabase identifica las cuentas por correo. Este dominio está reservado para uso interno:

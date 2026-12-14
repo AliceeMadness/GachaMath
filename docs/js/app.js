@@ -249,7 +249,8 @@ function home() {
   show(`
     <section class="hero" aria-label="Sobres">
       <div class="side"><div class="big num"><span id="packs"></span><small>/ ${me.pack.max}</small></div>
-        <p class="mute">Recibes un sobre cada 5 minutos, aunque no estés conectado. Puedes acumular hasta ${me.pack.max}.</p></div>
+        <p class="mute">Recibes un sobre cada 5 minutos, aunque no estés conectado. Puedes acumular hasta ${me.pack.max}.</p>
+        ${me.pity ? `<p class="pity">${me.pity === 1 ? "Tu próximo sobre trae seguro una Mythic o Legendary." : `Mythic o Legendary asegurada en ${me.pity} sobres como mucho.`}</p>` : ""}</div>
       <div class="mid"><button class="pack" id="pack" aria-label="Abrir sobre"><span class="spares">${packSvg("spare")}${packSvg("spare")}</span><span class="foil">${packSvg("body")}${packSvg("lid")}</span></button>
         <div class="actions"><button class="btn main" id="open">Abrir sobre</button><button class="btn" id="open-many" hidden></button></div></div>
       <div class="clock"><div class="ring"><svg viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="84"/><circle class="arc" cx="95" cy="95" r="84" stroke-dasharray="${RING}"/></svg>
@@ -308,7 +309,7 @@ async function openPacks(n) {
   const rank = (c) => cat.rarities.findIndex((r) => r.id === byId.get(c.id).rarity);
   return {
     count: outs.length,
-    pack: outs.reduce((a, b) => (b.pack.packs < a.pack.packs ? b : a)).pack,
+    ...(({ pack, pity }) => ({ pack, pity }))(outs.reduce((a, b) => (b.pack.packs < a.pack.packs ? b : a))),
     cards: n === 1 ? outs[0].cards : outs.flatMap((o) => o.cards).sort((a, b) => rank(a) - rank(b) || a.holo - b.holo),
   };
 }
@@ -330,8 +331,12 @@ async function tearPack(n = 1) {
   $("#pack")?.classList.remove("tear");
   tick();
 }
+// Etiqueta bajo la carta: si es nueva y si la ha traído el sistema de pena.
+const label = (c) => [c.new && "Nueva", c.pity && "Asegurada"].filter(Boolean).join(" · ");
+
 function reveal(out) {
   setPack(out.pack);
+  if (out.pity) me.pity = out.pity;
   for (const c of out.cards) {
     const { n = 0, h = 0 } = owned.get(c.id) || {};
     owned.set(c.id, { id: c.id, n: n + !c.holo, h: h + c.holo });
@@ -341,13 +346,13 @@ function reveal(out) {
   const stack = many ? "" : `<div class="stack" role="group" aria-label="Montón de cartas">${out.cards.map((c, i) => {
     const card = byId.get(c.id);
     return `<button class="pile" style="--i:${i}" data-i="${i}" aria-label="${esc(card.name)}. Pulsa o desliza para ver la siguiente">
-      ${cardHtml(card, { holo: c.holo, tag: "span" })}${c.new ? '<span class="tag">Nueva</span>' : ""}</button>`;
+      ${cardHtml(card, { holo: c.holo, tag: "span" })}${label(c) ? `<span class="tag">${label(c)}</span>` : ""}</button>`;
   }).join("")}</div><p class="mute num" id="left"></p>`;
   box.innerHTML = `${closeBar}${stack}<div class="spread${many ? " many" : ""}" ${many ? "" : "hidden"}>${out.cards.map((c, i) => {
     const card = byId.get(c.id);
     return `<button class="flip r-${card.rarity}" style="--i:${i}" data-i="${i}" aria-label="Carta ${i + 1}, boca abajo">
       <span class="turn"><span class="back">${euclid}</span><span class="front">${cardHtml(card, { holo: c.holo, tag: "span" })}</span></span>
-      <span class="tag">${c.new ? "Nueva" : ""}</span></button>`;
+      <span class="tag">${label(c)}</span></button>`;
   }).join("")}</div>
   <div class="actions"><p id="sum" hidden></p><button class="btn ${many ? "main" : ""}" id="flip-all">${many ? "Revelar todas" : "Ver todas"}</button>
     <button class="btn main" id="again" hidden>Abrir otro sobre</button><button class="btn" id="again-many" hidden></button><button class="btn" data-close hidden>Cerrar</button></div>`;
@@ -584,7 +589,8 @@ function cardsPage() {
     return `<tr class="r-${r.id}"><th scope="row"><span class="sw"></span>${r.name}</th><td>${n}</td><td>${pct(r.odds, 1)}</td><td>${fmt(r.points)}</td></tr>`;
   }).join("");
   show(`<section><h1>Todas las cartas</h1>
-    <p class="lead">Cada sobre trae ${cat.rules.size} cartas. Cuatro siguen estas probabilidades y la quinta es siempre Rare o mejor. Cualquiera puede salir en versión holo, y ocurre 1 de cada ${fmt(Math.round(1 / cat.rules.holo))} veces.</p>
+    <p class="lead">Cada sobre trae ${cat.rules.size} cartas. Cuatro siguen estas probabilidades y la quinta es siempre Rare o mejor. Cualquiera puede salir en versión holo, y ocurre 1 de cada ${fmt(Math.round(1 / cat.rules.holo))} veces.
+      Si pasan ${cat.rules.pity} sobres seguidos sin Mythic ni Legendary, el siguiente trae una seguro: Legendary el ${pct(cat.rules.pityLegendary, 1)} de las veces y Mythic el resto.</p>
     <table class="odds num"><thead><tr><th scope="col">Rareza</th><th scope="col">Cartas</th><th scope="col">Probabilidad</th><th scope="col">Puntos</th></tr></thead><tbody>${rows}</tbody></table>
     ${filterBar()}</section>`, "Cartas");
   wireGrid(null);
