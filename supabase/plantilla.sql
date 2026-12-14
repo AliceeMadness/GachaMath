@@ -289,8 +289,9 @@ begin
     v_nueva := not exists(select 1 from juego.owned where jugador = v.id and carta = v_s.carta);
     perform juego.da_carta(v.id, v_s.carta, v_s.holo, v_ahora);
     insert into juego.pulled values (v.id, v_s.carta) on conflict do nothing;
-    v_out := v_out || jsonb_build_object('id', v_s.carta, 'holo', v_s.holo, 'new', v_nueva, 'o', v_orden)
-      || case when i = {{PACK_SIZE}} and v_pena then '{"pity": true}'::jsonb else '{}' end;
+    -- Entre paréntesis: sin ellos, el {} se añadiría a la lista como otra carta.
+    v_out := v_out || (jsonb_build_object('id', v_s.carta, 'holo', v_s.holo, 'new', v_nueva, 'o', v_orden)
+      || case when i = {{PACK_SIZE}} and v_pena then '{"pity": true}'::jsonb else '{}' end);
     v_nuevas := v_nuevas + v_nueva::int;
     v_ultras := v_ultras + (v_orden >= 2)::int;
     v_holos := v_holos + v_s.holo::int;

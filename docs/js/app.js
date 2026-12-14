@@ -304,7 +304,8 @@ const batch = () => Math.min(me.pack.packs, 10);
 // Cada sobre es una petición y el servidor las atiende de una en una. Si alguna falla, se enseñan los que sí se han abierto.
 async function openPacks(n) {
   const all = await Promise.allSettled(Array.from({ length: n }, () => api("open", {})));
-  const outs = all.filter((r) => r.status === "fulfilled").map((r) => r.value);
+  // Una carta que el catálogo no conoce (por ejemplo, si va una versión por detrás) no se enseña.
+  const outs = all.filter((r) => r.status === "fulfilled").map((r) => ({ ...r.value, cards: r.value.cards.filter((c) => byId.has(c.id)) }));
   if (!outs.length) throw all[0].reason;
   const rank = (c) => cat.rarities.findIndex((r) => r.id === byId.get(c.id).rarity);
   return {
