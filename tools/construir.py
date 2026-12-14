@@ -31,7 +31,7 @@ def quote(text):
 def sql():
     rules = {k: v for k, v in vars(reglas).items() if k.isupper() and isinstance(v, (int, float, str))}
     rules |= {
-        "TRADE_MIN_AGE": reglas.TRADE_MIN_DAYS * 86400,
+        "TRADE_MIN_AGE": reglas.TRADE_MIN_HOURS * 3600,
         "EMAIL_DOMAIN_RE": re.escape(reglas.EMAIL_DOMAIN),
         "RAREZAS": ",\n".join(f"  ({quote(r['id'])}, {i}, {r['points']}, {r['odds']})" for i, r in enumerate(RARITIES)),
         "CARTAS": ",\n".join(f"  ({quote(c['id'])}, {quote(c['rarity'])})" for c in CARDS),
@@ -56,7 +56,8 @@ def main():
         "cards": [{k: v for k, v in c.items() if k != "wiki"} for c in CARDS],
         "rarities": RARITIES, "fields": FIELDS, "types": TYPES, "renamed": RENAMED,
         "rules": {"size": reglas.PACK_SIZE, "every": reglas.PACK_SECONDS, "max": reglas.PACK_MAX, "holo": reglas.HOLO_ODDS,
-                  "holoMult": reglas.HOLO_MULT, "tradeMax": reglas.TRADE_MAX_CARDS, "tradeDays": reglas.TRADE_MIN_DAYS,
+                  "holoMult": reglas.HOLO_MULT, "tradeMax": reglas.TRADE_MAX_CARDS, "tradeHours": reglas.TRADE_MIN_HOURS,
+                  "nameMax": reglas.NAME_MAX,
                   "tradeOpened": reglas.TRADE_MIN_OPENED, "tradeRatio": reglas.TRADE_MAX_RATIO,
                   "tradeDaily": reglas.TRADE_MAX_DAILY},
     }))

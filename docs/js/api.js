@@ -66,6 +66,9 @@ function authError({ status, data }) {
 
 // ------------------------------------------------------------------ cuentas
 
+// Igual que NAME_MAX en tools/reglas.py.
+const NAME_MAX = 25;
+
 const signIn = (name, password) => send("POST", "/auth/v1/token?grant_type=password", { email: email(name), password });
 
 function checkPassword(password) {
@@ -73,7 +76,7 @@ function checkPassword(password) {
 }
 
 async function register({ name, password }) {
-  if (!/^[A-Za-z0-9_]{3,20}$/.test(name)) throw fail("El usuario debe tener entre 3 y 20 letras sin tilde, números o guiones bajos.", 400);
+  if (!new RegExp(`^[A-Za-z0-9_]{3,${NAME_MAX}}$`).test(name)) throw fail(`El usuario debe tener entre 3 y ${NAME_MAX} letras sin tilde, números o guiones bajos.`, 400);
   checkPassword(password);
   const res = await send("POST", "/auth/v1/signup", { email: email(name), password, data: { username: name } });
   if (!res.ok) throw authError(res);

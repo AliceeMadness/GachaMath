@@ -8,12 +8,13 @@ PACK_SIZE = 5
 HOLO_ODDS = 0.05  # una de cada 20 cartas
 HOLO_MULT = 10
 PAGE_SIZE = 50
+NAME_MAX = 25  # letras del nombre de usuario
 
 # Frenan las granjas de cuentas: crear muchas, abrir sus sobres y pasar lo bueno a una sola.
 TRADE_MAX_CARDS = 6
 TRADE_MAX_PENDING = 20
 TRADE_MAX_PROPOSALS = 60  # al día
-TRADE_MIN_DAYS = 3
+TRADE_MIN_HOURS = 12
 TRADE_MIN_OPENED = 30
 TRADE_MAX_RATIO = 3
 TRADE_MAX_DAILY = 5

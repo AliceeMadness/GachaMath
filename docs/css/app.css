@@ -206,8 +206,27 @@ button.card:hover .face { translate: 0 -4px; }
 /* ---------- diálogos */
 dialog { border: 0; color: var(--paper); background: none; padding: 0; }
 dialog::backdrop { background: rgb(8 18 34 / .9); }
-#reveal { width: 100vw; max-width: none; height: 100vh; max-height: none; }
+/* dvh: en el móvil, 100vh queda por debajo de la barra del navegador y esconde los botones. */
+#reveal { width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; }
 #reveal[open] { display: grid; align-content: safe center; justify-items: center; gap: 2.5rem; padding: 1.5rem; overflow-y: auto; }
+/* Cerrar siempre a mano: la barra mide 0 de alto y se pega arriba al bajar. */
+.closebar { position: sticky; top: 0; z-index: 5; height: 0; display: flex; justify-content: flex-end; justify-self: stretch; }
+.x { width: 2.75rem; height: 2.75rem; margin: .6rem .6rem 0 0; border: 0; border-radius: 50%; display: grid; place-items: center; font: 400 1.9rem/1 var(--sans); padding-bottom: .15rem; color: var(--paper); background: linear-gradient(#2d5690, #1c3a67); box-shadow: var(--lift), 0 0 0 2px rgb(169 196 234 / .35); }
+.x:hover { filter: brightness(1.15); }
+#reveal .closebar { position: fixed; top: max(.25rem, env(safe-area-inset-top)); right: .25rem; }
+
+/* Un sobre: montón de cartas boca arriba que se van apartando. */
+.stack { position: relative; width: min(300px, 72vw, calc((100dvh - 10rem) * 5 / 7.3)); aspect-ratio: 5 / 7.3; touch-action: none; }
+.pile { position: absolute; inset: 0; padding: 0; border: 0; background: none; z-index: calc(10 - var(--i)); translate: calc(var(--i) * 3px) calc(var(--i) * 4px); rotate: calc((var(--i) - 2) * 1.2deg); transition: translate .32s ease-out, rotate .32s ease-out, opacity .32s; animation: deal .4s backwards; animation-delay: calc(var(--i) * 60ms); -webkit-tap-highlight-color: transparent; }
+.pile:focus-visible { outline: none; }
+.pile:focus-visible .face { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.pile.top { translate: var(--dx, 0px) 0; rotate: calc(var(--dx, 0px) / 18px * 1deg); cursor: grab; }
+.pile.held { transition: none; cursor: grabbing; }
+.pile.gone { translate: calc(var(--dir, -1) * 125vw) -2rem; rotate: calc(var(--dir, -1) * 22deg); opacity: 0; pointer-events: none; }
+.pile:not(.top) .tag { opacity: 0; }
+.pile .tag { position: absolute; z-index: 2; left: 50%; top: -.9rem; translate: -50%; padding: .15rem .75rem; border-radius: 1rem; background: var(--gold); color: var(--ink); font-weight: 600; box-shadow: var(--lift); }
+#left { margin-top: .25rem; }
+.spread.shown .flip .turn { transition: none; }
 .spread { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; perspective: 1400px; }
 .flip { position: relative; width: clamp(130px, 17vw, 225px); aspect-ratio: 5 / 7.3; background: none; border: 0; padding: 0; animation: deal .4s backwards; animation-delay: calc(var(--i) * 70ms); }
 @keyframes deal { from { transform: translateY(60px) rotate(6deg); opacity: 0; } }
@@ -230,8 +249,8 @@ dialog::backdrop { background: rgb(8 18 34 / .9); }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; }
 
 dialog { border-radius: 18px; }
-#detail { width: min(860px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); overflow-y: auto; border: 4px solid transparent; background: linear-gradient(#1c3965, #12254a) padding-box, var(--steel) border-box; }
-.sheetview { display: grid; grid-template-columns: 300px 1fr; gap: 2.25rem; padding: 2.25rem; align-items: start; }
+#detail { width: min(860px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); overflow-y: auto; border: 4px solid transparent; background: linear-gradient(#1c3965, #12254a) padding-box, var(--steel) border-box; }
+.sheetview { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 2.25rem; padding: 2.25rem; align-items: start; }
 .sheetview .desc { font: 400 1.1rem/1.6 var(--serif); margin: 1rem 0 1.5rem; }
 .sheetview .formula { border-radius: 10px; box-shadow: inset 0 2px 6px rgb(60 40 0 / .25); background: var(--paper); color: var(--ink); padding: 1rem; margin-top: 1rem; overflow-x: auto; overflow-y: hidden; font-size: 1.15rem; text-align: center; }
 .story { grid-column: 1 / -1; min-width: 0; }
@@ -289,7 +308,7 @@ footer { margin-top: 4rem; color: var(--mute); font-size: .95rem; }
   .filters select { flex: 1 1 45%; }
   .filters label { flex-basis: 100%; }
   .who { margin-left: auto; }
-  .welcome, .desk, .sheetview { grid-template-columns: 1fr; }
+  .welcome, .desk, .sheetview { grid-template-columns: minmax(0, 1fr); }
   .sheetview > .card { max-width: 260px; margin: auto; }
   .hero { grid-template-columns: 1fr 1fr; padding: 1.5rem; }
   .hero .mid { grid-column: 1 / -1; grid-row: 1; }
@@ -309,16 +328,53 @@ footer { margin-top: 4rem; color: var(--mute); font-size: .95rem; }
   .trade .actions { justify-content: start; }
 }
 @media (max-width: 560px) {
-  .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .odds th, .odds td { padding: .4rem .35rem; }
   .spread { gap: .75rem .75rem; }
   .flip { width: 28vw; margin-bottom: 1.5rem; }
-  .spread.many { gap: 2.4rem .75rem; }
-  .many .flip { width: 42vw; }
   .hero .mid .actions { gap: .5rem; }
   .hero .mid .btn { padding-inline: 1rem; }
   #sum { width: 100%; text-align: center; }
-  #reveal[open] { gap: 1rem; }
+  #reveal[open] { gap: 1.25rem; padding: 3.5rem .75rem 1rem; }
+
+  /* Móvil: todo más compacto para que quepa más en pantalla. */
+  html { font-size: 15px; }
+  input, select { font-size: 16px; } /* con menos, el iPhone amplía la página al escribir */
+  h1 { font-size: 1.65rem; }
+  h2 { font-size: 1.2rem; }
+  .bar { padding: .35rem .75rem 0; min-height: 0; gap: 0 .75rem; }
+  .logo { font-size: 1.05rem; gap: .4rem; }
+  .logo svg { width: 22px; height: 24px; }
+  .who { gap: .75rem; font-size: .95rem; }
+  .bar nav { flex-wrap: nowrap; margin: 0 -.75rem; padding: 0 .4rem; }
+  .bar nav a { padding: .4rem .55rem; font-size: .95rem; }
+  main { padding: 1.1rem .75rem 4rem; }
+  section + section { margin-top: 2rem; }
+  .lead { margin: .5rem 0 1rem; }
+  .hero { padding: 1rem; gap: 1rem; border-width: 4px; border-radius: 16px; }
+  .hero .mid { gap: 1rem; }
+  .pack { width: 150px; }
+  .ring { width: 108px; height: 108px; font-size: .75rem; }
+  .ring b { font-size: 1.3rem; }
+  .hero .big { font-size: 3.4rem; }
+  .hero .big small { font-size: 1.1rem; }
+  .tally { gap: .6rem 1.5rem; }
+  .tally dd { font-size: 1.3rem; }
+  .row { grid-auto-columns: 112px; gap: 10px; }
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .spread.many { gap: 1.8rem .5rem; }
+  .many .flip { width: calc((100vw - 2.5rem) / 3); }
+  .flip .tag { font-size: .85rem; bottom: -1.6rem; }
+  .many + .actions { padding: .5rem .75rem; gap: .5rem; }
+  .many + .actions .btn { padding: .5rem .9rem; }
+  #detail { width: calc(100vw - 1rem); max-height: calc(100dvh - 1rem); border-width: 3px; }
+  .sheetview { padding: 1rem 1rem 1.25rem; gap: 1rem; }
+  .sheetview > .card { max-width: 180px; }
+  .sheetview h2 { font-size: 1.35rem; padding-right: 2.5rem; }
+  .sheetview .desc { font-size: 1rem; margin: .75rem 0 1rem; }
+  .story .text { font-size: 1rem; line-height: 1.6; }
+  .board li { padding: .55rem .8rem; }
+  .quest { padding: .7rem .9rem; gap: .4rem 1rem; }
+  .trade { padding: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }

@@ -246,7 +246,7 @@ end $$;
 
 create or replace function public.gm_leaderboard(p_page int default 1, p_q text default '') returns jsonb
 language plpgsql security definer set search_path = '' as $$
-declare v_busca text := lower(left(coalesce(p_q, ''), 20)); v_total int; v_pages int; v_page int;
+declare v_busca text := lower(left(coalesce(p_q, ''), {{NAME_MAX}})); v_total int; v_pages int; v_page int;
 begin
   select count(*) into v_total from juego.jugadores where strpos(lower(nombre), v_busca) > 0 or v_busca = '';
   v_pages := greatest(1, ceil(v_total / {{PAGE_SIZE}}.0));
@@ -356,7 +356,7 @@ begin
   end if;
   for v in select * from juego.jugadores where id in (p_a, p_b) loop
     if p_ahora - v.creado < {{TRADE_MIN_AGE}} or v.opened < {{TRADE_MIN_OPENED}} then
-      perform juego.fallo(403, v.nombre || ' aún no puede intercambiar. Hacen falta {{TRADE_MIN_DAYS}} días de antigüedad y {{TRADE_MIN_OPENED}} sobres abiertos.');
+      perform juego.fallo(403, v.nombre || ' aún no puede intercambiar. Hacen falta {{TRADE_MIN_HOURS}} horas de antigüedad y {{TRADE_MIN_OPENED}} sobres abiertos.');
     end if;
     if juego.hoy(v.id, p_ahora, 'trade') >= {{TRADE_MAX_DAILY}} then
       perform juego.fallo(409, v.nombre || ' ya ha hecho {{TRADE_MAX_DAILY}} intercambios hoy.');
@@ -456,7 +456,7 @@ end $$;
 create or replace function juego.alta() returns trigger language plpgsql security definer set search_path = '' as $$
 declare v_local text := split_part(new.email, '@', 1); v_nombre text; v_ahora bigint := juego.ahora();
 begin
-  if new.email is null or new.email !~ '^[a-z0-9_]{3,20}@{{EMAIL_DOMAIN_RE}}$' then
+  if new.email is null or new.email !~ '^[a-z0-9_]{3,{{NAME_MAX}}}@{{EMAIL_DOMAIN_RE}}$' then
     raise exception 'GachaMath: correo no permitido';
   end if;
   v_nombre := coalesce(new.raw_user_meta_data->>'username', new.raw_app_meta_data->>'username', v_local);
@@ -480,7 +480,7 @@ insert into juego.jugadores(id, nombre, creado, packs, tick)
   select u.id, case when lower(u.raw_app_meta_data->>'username') = split_part(u.email, '@', 1)
                     then u.raw_app_meta_data->>'username' else split_part(u.email, '@', 1) end,
          juego.ahora(), {{PACK_START}}, juego.ahora()
-  from auth.users u where u.email ~ '^[a-z0-9_]{3,20}@{{EMAIL_DOMAIN_RE}}$'
+  from auth.users u where u.email ~ '^[a-z0-9_]{3,{{NAME_MAX}}}@{{EMAIL_DOMAIN_RE}}$'
   on conflict do nothing;
 
 -- Por si han cambiado los puntos o las cartas.

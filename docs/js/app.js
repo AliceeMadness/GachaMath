@@ -130,11 +130,31 @@ function drawStory(box, detail) {
   });
 }
 
+// Botón de cerrar que se queda arriba aunque se baje por la ventana.
+const closeBar = '<div class="closebar"><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>';
+
+// Cada ventana abierta deja un paso en el historial: el botón «atrás» del móvil la cierra.
+let skipPop = false;
+function openModal(box) {
+  if (box.open) return;
+  box.showModal();
+  history.pushState({ modal: box.id }, "");
+}
+$$("dialog").forEach((d) => d.addEventListener("close", () => {
+  if (history.state?.modal === d.id) { skipPop = true; history.back(); }
+}));
+function onBack() {
+  if (skipPop) { skipPop = false; return true; }
+  const open = ["detail", "reveal"].map((id) => $("#" + id)).find((d) => d.open);
+  open?.close();
+  return !!open;
+}
+
 function openDetail(id, holo) {
   const card = byId.get(id), mine = owned.get(id), box = $("#detail");
   const rarity = cat.rarities.find((r) => r.id === card.rarity);
   const copies = mine ? [mine.n && plural(mine.n, "normal", "normales"), mine.h && `${mine.h} holo`].filter(Boolean).join(" y ") : "Ninguna";
-  box.innerHTML = `<div class="sheetview">
+  box.innerHTML = `${closeBar}<div class="sheetview">
     ${cardHtml(card, { holo, tag: "div" })}
     <div>
       <h2>${esc(card.name)}</h2>
@@ -152,7 +172,7 @@ function openDetail(id, holo) {
     </div>
     <div class="story"><h3>${card.type === "matematicos" ? "Su historia" : "En detalle"}</h3><div class="text"><p class="mute">Cargando la explicación…</p></div>
       <button class="btn" data-close>Cerrar</button></div></div>`;
-  if (!box.open) box.showModal();
+  openModal(box);
   box.scrollTop = 0;
   const story = $(".story .text", box);
   api("card", { id }).then((d) => drawStory(story, d), (e) => { story.innerHTML = `<p class="mute">${esc(e.message)}</p>`; });
@@ -317,24 +337,31 @@ function reveal(out) {
     owned.set(c.id, { id: c.id, n: n + !c.holo, h: h + c.holo });
   }
   const box = $("#reveal"), many = out.count > 1;
-  box.innerHTML = `<div class="spread${many ? " many" : ""}">${out.cards.map((c, i) => {
+  // Un sobre suelto se abre como uno de verdad: las cartas en un montón, boca arriba, y se van quitando.
+  const stack = many ? "" : `<div class="stack" role="group" aria-label="Montón de cartas">${out.cards.map((c, i) => {
+    const card = byId.get(c.id);
+    return `<button class="pile" style="--i:${i}" data-i="${i}" aria-label="${esc(card.name)}. Pulsa o desliza para ver la siguiente">
+      ${cardHtml(card, { holo: c.holo, tag: "span" })}${c.new ? '<span class="tag">Nueva</span>' : ""}</button>`;
+  }).join("")}</div><p class="mute num" id="left"></p>`;
+  box.innerHTML = `${closeBar}${stack}<div class="spread${many ? " many" : ""}" ${many ? "" : "hidden"}>${out.cards.map((c, i) => {
     const card = byId.get(c.id);
     return `<button class="flip r-${card.rarity}" style="--i:${i}" data-i="${i}" aria-label="Carta ${i + 1}, boca abajo">
       <span class="turn"><span class="back">${euclid}</span><span class="front">${cardHtml(card, { holo: c.holo, tag: "span" })}</span></span>
       <span class="tag">${c.new ? "Nueva" : ""}</span></button>`;
   }).join("")}</div>
-  <div class="actions"><p id="sum" hidden></p><button class="btn main" id="flip-all">Revelar todas</button>
+  <div class="actions"><p id="sum" hidden></p><button class="btn ${many ? "main" : ""}" id="flip-all">${many ? "Revelar todas" : "Ver todas"}</button>
     <button class="btn main" id="again" hidden>Abrir otro sobre</button><button class="btn" id="again-many" hidden></button><button class="btn" data-close hidden>Cerrar</button></div>`;
-  if (!box.open) box.showModal();
+  openModal(box);
   box.scrollTop = 0;
-  $$("[data-tex]", box).forEach(paint);
+  // Las fórmulas se miden al pintarlas: las de la tirada final esperan a que se vea.
+  $$(many ? "[data-tex]" : ".stack [data-tex]", box).forEach(paint);
 
   let again = 0;
   const flips = $$(".flip", box);
   const done = () => {
     if (!flips.every((f) => f.classList.contains("on"))) return;
     $("#flip-all").hidden = true;
-    $("[data-close]", box).hidden = false;
+    $(".actions [data-close]", box).hidden = false;
     $("#again").hidden = me.pack.packs < 1;
     again = batch();
     $("#again-many").hidden = again < 2;
@@ -342,7 +369,7 @@ function reveal(out) {
     const fresh = out.cards.filter((c) => c.new).length, holos = out.cards.filter((c) => c.holo).length;
     $("#sum").hidden = !many;
     $("#sum").textContent = `${out.count} sobres: ${plural(fresh, "carta nueva", "cartas nuevas")}${holos ? ` y ${holos} holo` : ""}`;
-    (me.pack.packs < 1 ? $("[data-close]", box) : $("#again")).focus();
+    (me.pack.packs < 1 ? $(".actions [data-close]", box) : $("#again")).focus({ preventScroll: true });
   };
   const turn = (f) => {
     const card = byId.get(out.cards[f.dataset.i].id);
@@ -354,31 +381,80 @@ function reveal(out) {
     turn(f);
     done();
   }));
-  $("#flip-all").onclick = (e) => {
-    const rest = flips.filter((f) => !f.classList.contains("on"));
-    if (!many) {
-      e.target.disabled = true;
-      return rest.forEach((f, i) => setTimeout(() => { turn(f); done(); }, i * 260));
-    }
-    // Con varios sobres se giran de 6 en 6, y otra pulsación gira de golpe las que queden.
-    e.target.textContent = "Revelar el resto";
-    let timer;
-    const row = (f) => Math.floor(f.dataset.i / 6);
-    const next = (all) => {
-      const group = rest.splice(0, all ? rest.length : rest.filter((f) => row(f) === row(rest[0])).length);
-      if (!group.length || !group[0].isConnected) return;
-      group.forEach(turn);
-      if (rest.length) {
-        group[group.length >> 1].scrollIntoView({ block: "center", behavior: "smooth" });
-        timer = setTimeout(next, 1100);
-      } else {
-        done();
-        box.scrollTo({ top: box.scrollHeight, behavior: "smooth" });
-      }
-    };
-    e.target.onclick = () => { clearTimeout(timer); next(true); };
-    next();
+  // Varios sobres: se giran todas a la vez y la vista se queda donde está.
+  $("#flip-all").onclick = () => {
+    if (!many) return spreadOut();
+    flips.forEach(turn);
+    done();
   };
+  if (!many) dealStack();
+
+  // Al acabar el montón se ven las cinco juntas, ya giradas.
+  function spreadOut() {
+    if (!$(".stack", box)) return;
+    $(".stack", box).remove();
+    $("#left").remove();
+    const spread = $(".spread", box);
+    spread.classList.add("shown");
+    spread.hidden = false;
+    $$("[data-tex]", spread).forEach(paint);
+    flips.forEach(turn);
+    done();
+  }
+
+  // Pulsar la carta de arriba la aparta; arrastrarla la lanza hacia ese lado.
+  function dealStack() {
+    const piles = $$(".pile", box);
+    let top = 0;
+    const count = () => { $("#left").textContent = `${top + 1} de ${piles.length}`; };
+    const raise = () => {
+      piles.forEach((p, i) => { p.classList.toggle("top", i === top); p.tabIndex = i === top ? 0 : -1; });
+      count();
+      piles[top].focus({ preventScroll: true });
+    };
+    const discard = (p, dir) => {
+      p.classList.remove("top");
+      p.classList.add("gone");
+      p.style.setProperty("--dir", dir);
+      p.style.removeProperty("--dx");
+      if (++top >= piles.length) return setTimeout(spreadOut, 280);
+      raise();
+    };
+    let drag = null;
+    piles.forEach((p) => {
+      p.onpointerdown = (e) => {
+        if (!p.classList.contains("top")) return;
+        drag = { x: e.clientX, dx: 0, moved: false };
+        p.setPointerCapture(e.pointerId);
+        p.classList.add("held");
+      };
+      p.onpointermove = (e) => {
+        if (!drag || !p.classList.contains("top")) return;
+        drag.dx = e.clientX - drag.x;
+        if (Math.abs(drag.dx) > 6) drag.moved = true;
+        p.style.setProperty("--dx", `${drag.dx}px`);
+      };
+      p.onpointercancel = () => {
+        drag = null;
+        p.classList.remove("held");
+        p.style.removeProperty("--dx");
+      };
+      p.onpointerup = () => {
+        if (!drag) return;
+        p.classList.remove("held");
+        const { dx, moved } = drag;
+        drag = moved ? { moved } : null; // un arrastre no cuenta además como pulsación
+        if (Math.abs(dx) > 60) discard(p, Math.sign(dx));
+        else p.style.removeProperty("--dx");
+      };
+      p.onclick = () => {
+        const moved = drag?.moved;
+        drag = null;
+        if (!moved && p.classList.contains("top")) discard(p, -1);
+      };
+    });
+    raise();
+  }
   $("#again").onclick = (e) => busy(e.target, async () => reveal(await openPacks(1)));
   $("#again-many").onclick = (e) => busy(e.target, async () => reveal(await openPacks(again)));
 }
@@ -394,7 +470,7 @@ function accountForm(mode) {
   const isNew = mode === "register";
   return `<form class="form" data-auth="${mode}">
     <h2>${isNew ? "Crea tu cuenta" : "Entra en tu cuenta"}</h2>
-    <label>Usuario<input name="name" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" title="Letras sin tilde, números y guiones bajos" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+    <label>Usuario<input name="name" required minlength="3" maxlength="${cat.rules.nameMax}" pattern="[A-Za-z0-9_]+" title="Letras sin tilde, números y guiones bajos" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
     <label>Contraseña<input name="password" type="password" required ${isNew ? 'minlength="8" maxlength="72"' : 'maxlength="128"'} autocomplete="${isNew ? "new-password" : "current-password"}"></label>
     ${isNew ? '<p class="mute">Mínimo 8 caracteres. Apúntala: sin correo no hay forma de recuperarla.</p>' : ""}
     <p class="error" role="alert"></p>
@@ -538,7 +614,7 @@ async function leaderboardPage(_, query) {
   return () => {
     show(`<section><h1>Clasificación</h1>
       <p class="lead">La primera copia de una carta vale más cuanto más rara es: ${cat.rarities.map((r) => `${r.name} ${fmt(r.points)}`).join(", ")}. Cada copia extra suma menos: la mitad la segunda, un tercio la tercera, y así. Las holo cuentan primero y valen ${cat.rules.holoMult} veces más.</p>
-      <form class="filters"><input type="search" name="q" value="${esc(q)}" placeholder="Buscar jugador" aria-label="Buscar jugador" maxlength="20"><button class="btn">Buscar</button></form>
+      <form class="filters"><input type="search" name="q" value="${esc(q)}" placeholder="Buscar jugador" aria-label="Buscar jugador" maxlength="${cat.rules.nameMax}"><button class="btn">Buscar</button></form>
       ${me ? `<p>Estás en el puesto <a href="#/clasificacion?p=${Math.ceil(me.rank / 50)}">${fmt(me.rank)}</a> de ${plural(b.players, "jugador", "jugadores")}.</p>` : ""}
       ${b.pages > 1 ? `<nav class="pager" aria-label="Páginas">${step(1, "Primera", b.page > 1)}${step(b.page - 1, "Anterior", b.page > 1)}<span class="num">Página ${fmt(b.page)} de ${fmt(b.pages)}</span>${step(b.page + 1, "Siguiente", b.page < b.pages)}${step(b.pages, "Última", b.page < b.pages)}</nav>` : "<br>"}
       ${b.rows.length ? `<ol class="board num">${b.rows.map((r) => `<li class="p${r.rank} ${me?.name === r.name ? "you" : ""}">
@@ -591,8 +667,8 @@ async function tradesPage() {
   };
   return () => {
     show(`<section><h1>Intercambios</h1><p class="lead">Escribe el nombre de otro jugador para ver sus cartas y proponerle un cambio. Las cartas solo se mueven si la otra persona acepta.</p>
-      <p class="mute">Para intercambiar, los dos necesitáis ${cat.rules.tradeDays} días de antigüedad y ${cat.rules.tradeOpened} sobres abiertos. Un lado no puede valer más de ${cat.rules.tradeRatio} veces lo que el otro, y hay un máximo de ${cat.rules.tradeDaily} intercambios al día.</p><br>
-      <form class="inline" id="who"><input name="name" placeholder="Nombre del jugador" aria-label="Nombre del jugador" required maxlength="20" autocapitalize="none"><button class="btn main">Ver sus cartas</button></form></section>
+      <p class="mute">Para intercambiar, los dos necesitáis ${cat.rules.tradeHours} horas de antigüedad y ${cat.rules.tradeOpened} sobres abiertos. Un lado no puede valer más de ${cat.rules.tradeRatio} veces lo que el otro, y hay un máximo de ${cat.rules.tradeDaily} intercambios al día.</p><br>
+      <form class="inline" id="who"><input name="name" placeholder="Nombre del jugador" aria-label="Nombre del jugador" required maxlength="${cat.rules.nameMax}" autocapitalize="none"><button class="btn main">Ver sus cartas</button></form></section>
       <section><h2>Pendientes</h2><br>${pending.map(box).join("") || '<p class="mute">No tienes propuestas pendientes.</p>'}</section>
       ${closed.length ? `<section><h2>Anteriores</h2><br>${closed.map(box).join("")}</section>` : ""}`, "Intercambios");
     $("#who").onsubmit = (e) => { e.preventDefault(); go("/intercambios/" + encodeURIComponent(e.target.name.value.trim())); };
@@ -711,7 +787,7 @@ async function go(url) {
   main.focus({ preventScroll: true });
 }
 
-addEventListener("popstate", route);
+addEventListener("popstate", () => onBack() || route());
 document.addEventListener("click", (e) => {
   const link = e.target.closest("a[href^='#']");
   if (link && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0) {

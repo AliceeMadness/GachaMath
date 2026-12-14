@@ -33,7 +33,7 @@ Supabase exige un correo, así que cada cuenta usa uno interno, `usuario@gachama
 - Cada sobre trae 5 cartas, y la quinta es siempre Rare o mejor.
 - Rarezas, de mayor a menor: Legendary, Mythic, Epic, Ultrarare, Rare y Common. Las Legendary son los problemas del milenio.
 - Cualquier carta puede salir en versión holo, 1 de cada 20 veces. Vale 10 veces más.
-- Para intercambiar, los dos jugadores necesitan 3 días de antigüedad y 30 sobres abiertos; un lado no puede valer más de 3 veces lo que el otro, y hay un máximo de 5 intercambios al día. Así no compensa crear cuentas falsas para pasarse cartas.
+- Para intercambiar, los dos jugadores necesitan 12 horas de antigüedad y 30 sobres abiertos; un lado no puede valer más de 3 veces lo que el otro, y hay un máximo de 5 intercambios al día. Así no compensa crear cuentas falsas para pasarse cartas.
 - Los logros cuentan las cartas que salen en tus sobres, no las que recibes.
 
 Los tiempos, los límites y las misiones están en `tools/reglas.py`. Las probabilidades y los puntos, en `tools/cartas.py`.
