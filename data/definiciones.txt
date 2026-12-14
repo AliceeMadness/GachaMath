@@ -10,13 +10,23 @@ Integral :: ana :: Newton y Leibniz :: \int_a^bf(x)\,dx :: Suma infinitas porcio
 Unidad imaginaria :: alg :: Bombelli, 1572 :: i^2=-1 :: Un número que parecía imposible y que hoy es imprescindible en física e ingeniería.
 Número áureo :: geo :: 1,61803… :: \varphi=\frac{1+\sqrt5}2 :: La proporción en la que el todo es a la parte mayor como la mayor a la menor.
 Función zeta de Riemann :: num :: Riemann, 1859 :: \zeta(s)=\sum_{n=1}^\infty\frac1{n^s}=\prod_p\frac1{1-p^{-s}} :: Une a los enteros con los primos en una sola función.
-Grupo :: alg :: Galois y Cayley :: g\cdot g^{-1}=e :: El lenguaje de la simetría: una operación asociativa con neutro e inversos.
+Grupo :: alg :: Galois y Cayley :: (ab)c=a(bc),\quad ea=a,\quad a^{-1}a=e :: El lenguaje de la simetría: una operación asociativa con neutro e inversos.
 Conjunto de Mandelbrot :: din :: Mandelbrot, 1980 :: z_{n+1}=z_n^2+c :: Los valores de c cuya órbita desde 0 no escapa. Su borde revela detalles nuevos a cualquier escala.
 Esquema :: geo :: Grothendieck, 1960 :: \operatorname{Spec}R :: El objeto básico de la geometría algebraica moderna: junta geometría y teoría de números.
 Máquina de Turing :: log :: Turing, 1936 :: \delta:Q\times\Gamma\to Q\times\Gamma\times\{L,R\} :: Una cinta, un cabezal y unas reglas. El modelo teórico de todo ordenador.
 Grupo monstruo :: alg :: Griess, 1982 :: 196884=196883+1 :: El mayor grupo simple esporádico. Está misteriosamente unido a las funciones modulares.
 Transformada de Fourier :: ana :: Fourier, 1822 :: \hat f(\xi)=\int f(x)e^{-2\pi ix\xi}dx :: Descompone una señal en sus frecuencias. Está detrás del sonido, las imágenes y las telecomunicaciones.
 Variedad :: top :: Riemann, 1854 :: U\cong\mathbb R^n :: Un espacio que de cerca parece plano, como la Tierra vista desde el suelo.
+Espacio de Sobolev :: ana :: Sobolev, años 30 :: \|u\|_{H^1}^2=\int|u|^2+|\nabla u|^2 :: Funciones cuyas derivadas, entendidas en sentido débil, tienen energía finita. El hábitat natural de las ecuaciones en derivadas parciales.
+Cohomología :: top :: Alexander y Kolmogórov, 1935 :: H^n=\ker d^n/\operatorname{im}d^{n-1} :: La homología vista del revés: en vez de agujeros, mide funciones sobre ellos, y además se pueden multiplicar.
+Homotopía :: top :: Jordan y Poincaré, s. XIX :: H(x,0)=f(x),\ H(x,1)=g(x) :: Una deformación continua que lleva una función hasta otra sin romper nada por el camino.
+Módulo :: alg :: Dedekind y Noether :: r(m+n)=rm+rn :: Como un espacio vectorial, pero con escalares en un anillo en lugar de un cuerpo. Cambia todo: puede no tener base.
+Haz :: geo :: Leray, 1946 :: \mathcal F(U)\to\mathcal F(V),\ V\subseteq U :: Reúne datos locales de un espacio y dice cuándo se pueden pegar en uno global.
+Superficie de Riemann :: ana :: Riemann, 1851 :: w^2=z :: Una superficie hecha de trozos del plano complejo. En ella, funciones con varios valores como la raíz cuadrada pasan a tener uno solo.
+Clase NP :: log :: Cook y Levin, 1971 :: \mathsf{P}\subseteq\mathsf{NP} :: Los problemas cuya solución, si alguien te la da, se comprueba en tiempo polinómico.
+Integral de Itô :: pro :: Itô, 1944 :: \int_0^tW_s\,dW_s=\tfrac12(W_t^2-t) :: Integra respecto a un movimiento browniano. Ese −t que sobra es la firma del cálculo estocástico.
+Variedad de Calabi-Yau :: geo :: Calabi, 1954, y Yau, 1977 :: \operatorname{Ric}=0 :: Espacios complejos con curvatura de Ricci nula. La teoría de cuerdas esconde en ellos seis dimensiones.
+Grupo de Galois :: alg :: Galois, hacia 1830 :: \operatorname{Gal}(L/K)=\operatorname{Aut}_K(L) :: Las simetrías de las raíces de un polinomio. Dice si la ecuación se puede resolver con radicales.
 = Ultrarare
 Límite :: ana :: Cauchy y Weierstrass :: 0<|x-a|<\delta\Rightarrow|f(x)-L|<\varepsilon :: La idea que dio rigor al cálculo: acercarse tanto como se quiera.
 Axioma de elección :: log :: Zermelo, 1904 :: \prod_{i\in I}X_i\neq\varnothing :: Permite escoger un elemento de cada conjunto de una familia de no vacíos, aunque sea infinita.
@@ -35,10 +45,10 @@ Botella de Klein :: top :: Klein, 1882 :: \chi(K)=0 :: Una superficie cerrada si
 Homología :: top :: Poincaré y Noether :: H_n=\ker\partial_n/\operatorname{im}\partial_{n+1} :: Detecta agujeros de cada dimensión con álgebra.
 Grupo fundamental :: top :: Poincaré, 1895 :: \pi_1(X,x_0) :: Los lazos de un espacio, considerados iguales si uno se deforma en el otro.
 Grupo de Lie :: alg :: Lie, hacia 1870 :: \exp:\mathfrak g\to G :: Grupos de simetrías continuas, como los giros del espacio.
-Tensor de curvatura de Riemann :: geo :: Riemann, 1854 :: R^\rho{}_{\sigma\mu\nu} :: Mide cuánto se tuerce un espacio. Es el corazón de la relatividad general.
+Tensor de curvatura de Riemann :: geo :: Riemann, 1854 :: R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z :: Mide cuánto se curva un espacio en cada dirección. Es el corazón de la relatividad general.
 Integral de Lebesgue :: ana :: Lebesgue, 1902 :: \int f\,d\mu=\sup_{s\le f}\int s\,d\mu :: Rebana la función en horizontal y no en vertical, y así integra muchas más funciones.
 Distribución normal :: pro :: De Moivre, 1733 :: \frac1{\sigma\sqrt{2\pi}}e^{-\frac{(x-\mu)^2}{2\sigma^2}} :: La campana de Gauss, que aparece al sumar muchos efectos pequeños.
-Atractor de Lorenz :: din :: Lorenz, 1963 :: \dot x=\sigma(y-x) :: Dos alas de mariposa cuya trayectoria caótica nunca se repite. El símbolo del caos.
+Atractor de Lorenz :: din :: Lorenz, 1963 :: \begin{cases}\dot x=\sigma(y-x)\\\dot y=x(\rho-z)-y\\\dot z=xy-\beta z\end{cases} :: Dos alas de mariposa cuya trayectoria caótica nunca se repite. El símbolo del caos.
 Fractal :: din :: Mandelbrot, 1975 :: D=\frac{\ln N}{\ln(1/r)} :: Una figura con detalle a todas las escalas y, a menudo, dimensión no entera.
 Función gamma :: ana :: Euler, 1729 :: \Gamma(z)=\int_0^\infty t^{z-1}e^{-t}dt :: Extiende el factorial más allá de los números enteros.
 Ecuación de Schrödinger :: apl :: Schrödinger, 1926 :: i\hbar\,\partial_t\Psi=\hat H\Psi :: Gobierna la evolución del estado de un sistema cuántico.
@@ -47,8 +57,51 @@ Ecuaciones de campo de Einstein :: apl :: Einstein, 1915 :: G_{\mu\nu}+\Lambda g
 Números p-ádicos :: num :: Hensel, 1897 :: |x|_p=p^{-v_p(x)} :: Otra forma de completar los racionales, en la que dos números están cerca si su diferencia es muy divisible por p.
 Número de Graham :: com :: Graham, 1977 :: g_{64}=3\uparrow^{g_{63}}3 :: Tan grande que no cabría en el universo observable ni escribiendo una cifra por volumen de Planck.
 Número trascendente :: num :: Liouville, 1844 :: \pi,\ e\notin\overline{\mathbb Q} :: No es raíz de ningún polinomio racional no nulo. Casi todos los reales lo son, pero cuesta demostrarlo para uno concreto.
+Convergencia uniforme :: ana :: Gudermann y Weierstrass :: \sup_x|f_n(x)-f(x)|\to0 :: Las funciones se acercan al límite a la vez en todas partes. Por eso conserva la continuidad, y la puntual no.
+Espacio dual :: ana :: Siglo XX :: V^*=\{\varphi:V\to\mathbb K\ \text{lineal}\} :: El espacio de las funciones lineales que toman un vector y devuelven un número. En dimensión infinita se piden además continuas.
+Espacios Lᵖ :: ana :: F. Riesz, 1910 :: \|f\|_p=\left(\int|f|^p\,d\mu\right)^{1/p} :: Funciones con potencia p integrable, donde dos que coinciden en casi todo punto son la misma.
+Medida de Lebesgue :: ana :: Lebesgue, 1902 :: \lambda([a,b])=b-a :: La forma correcta de extender longitud, área y volumen a conjuntos muy complicados.
+Integral de Riemann-Stieltjes :: ana :: Stieltjes, 1894 :: \int_a^bf\,dg=\lim\sum_if(c_i)\,[g(x_{i+1})-g(x_i)] :: Una integral que no pesa cada trozo por su longitud, sino por lo que crece otra función g.
+Distribución o función generalizada :: ana :: Schwartz, 1945 :: \langle T',\varphi\rangle=-\langle T,\varphi'\rangle :: Funciones generalizadas que siempre se pueden derivar, aunque den saltos o estén concentradas en un punto.
+Función de Weierstrass :: ana :: Weierstrass, 1872 :: \sum_{n\ge0}a^n\cos(b^n\pi x) :: Continua en todas partes y derivable en ninguna. Poincaré llamó monstruos a las funciones así.
+Álgebra de Lie :: alg :: Lie y Killing, s. XIX :: [x,[y,z]]+[y,[z,x]]+[z,[x,y]]=0 :: La versión infinitesimal de un grupo de Lie: un espacio vectorial con un corchete.
+Representación de un grupo :: alg :: Frobenius, 1896 :: \rho:G\to GL(V) :: Convierte los elementos de un grupo en matrices para poder calcular con ellos.
+Grupo simple :: alg :: Galois y Jordan :: N\trianglelefteq G\Rightarrow N\in\{1,G\} :: No tiene subgrupos normales propios. Son los átomos con los que se arman los grupos finitos.
+Grupo E₈ :: alg :: Killing, 1888 :: \dim E_8=248 :: El mayor de los grupos de Lie excepcionales. Dibujar sus 240 raíces da una de las figuras más famosas del álgebra.
+Cuaterniones de Hurwitz :: alg :: Hurwitz, 1919 :: \tfrac12(\pm1\pm i\pm j\pm k) :: Los enteros de los cuaterniones. Con ellos se prueba que todo número natural es suma de cuatro cuadrados.
+Número de Lefschetz :: top :: Lefschetz, 1926 :: L(f)=\sum_k(-1)^k\operatorname{tr}\big(f_*|_{H_k(X;\mathbb Q)}\big) :: Suma alternada de trazas que delata puntos fijos: si no es cero, f deja quieto algún punto.
+Cohomología de De Rham :: top :: De Rham, 1931 :: H^k_{dR}=\{\text{cerradas}\}/\{\text{exactas}\} :: Detecta agujeros con formas diferenciales: cuántas tienen derivada cero sin ser derivada de otra.
+Espacio recubridor :: top :: Poincaré, s. XIX :: p:\mathbb R\to S^1,\ p(t)=e^{2\pi it} :: Un espacio desenrollado sobre otro, como una hélice infinita que cubre una circunferencia.
+Grupos de homotopía superiores :: top :: Čech y Hurewicz, años 30 :: \pi_3(S^2)\cong\mathbb Z :: Como el grupo fundamental, pero con esferas en vez de lazos. Los de las propias esferas siguen sin conocerse del todo.
+Fibrado de Hopf :: top :: Hopf, 1931 :: S^1\hookrightarrow S^3\to S^2 :: La esfera de dimensión 3 formada por circunferencias enlazadas dos a dos, una por cada punto de la esfera normal.
+Fibrado vectorial :: geo :: Siglo XX :: E|_U\cong U\times\mathbb R^k :: Un espacio vectorial pegado a cada punto de una variedad, quizá con alguna torsión, como en la cinta de Möbius.
+Esfera exótica :: top :: Milnor, 1956 :: \Sigma^7\cong S^7,\ \Sigma^7\not\cong_{C^\infty}S^7 :: Una esfera para la topología que no lo es para el cálculo. En dimensión 7 hay 28 orientadas, contando la de siempre.
+K-teoría :: top :: Grothendieck, Atiyah y Hirzebruch :: K(X)=\langle[E]\rangle/\!\sim :: Convierte los fibrados de un espacio en un grupo. Aparece en geometría, álgebra y física.
+Curvatura de Ricci :: geo :: Ricci-Curbastro, hacia 1900 :: R_{ij}=R^k{}_{ikj} :: Mide cómo cambia el volumen de una bola pequeña por culpa de la curvatura. Es la mitad geométrica de la relatividad.
+Flujo de Ricci :: geo :: Hamilton, 1982 :: \partial_tg_{ij}=-2R_{ij} :: Una ecuación que redondea el espacio poco a poco, como el calor se reparte. Con ella Perelmán probó la conjetura de Poincaré.
+Conexión de Levi-Civita :: geo :: Levi-Civita, 1917 :: \nabla g=0,\ \nabla_XY-\nabla_YX=[X,Y] :: La única forma de derivar campos que respeta la métrica y no introduce torsión.
+Forma diferencial :: geo :: Élie Cartan, 1899 :: \omega=P\,dx+Q\,dy :: Lo que de verdad se integra. Unifica gradiente, rotacional y divergencia.
+Variedad algebraica :: geo :: Siglos XIX y XX :: V(f_1,\dots,f_m)=\{x:f_i(x)=0\} :: El conjunto de soluciones de un sistema de ecuaciones polinómicas.
+Variedad simpléctica :: geo :: Siglo XX :: d\omega=0,\ \omega^n\neq0 :: El escenario geométrico de la mecánica clásica: posiciones y momentos emparejados.
+Geometría no conmutativa :: geo :: Connes, años 80 :: xy\neq yx :: Estudia espacios a través de álgebras de funciones en las que el orden importa.
+Función L :: num :: Dirichlet, 1837 :: L(s,\chi)=\sum_{n\ge1}\frac{\chi(n)}{n^s} :: Parientes de la función zeta que guardan información aritmética en sus ceros y polos.
+Invariante j :: num :: Klein y Dedekind :: j(q)=q^{-1}+744+196884q+\cdots :: Un número que distingue las curvas elípticas. Su coeficiente 196884 llevó hasta el grupo monstruo.
+Adeles :: num :: Chevalley y Weil, años 30 :: \mathbb A_{\mathbb Q}=\mathbb R\times{\prod_p}'\mathbb Q_p :: Reúne los reales y todos los p-ádicos para mirar un número desde todos los primos a la vez.
+Números surreales :: num :: Conway, hacia 1970 :: \{0\mid1\}=\tfrac12 :: Un cuerpo enorme con todos los reales, los infinitos y los infinitésimos, construido como un juego.
+Números hiperreales :: log :: Robinson, 1960 :: 0<\varepsilon<\tfrac1n\ \ \forall n\in\mathbb N :: Los reales ampliados con infinitésimos de verdad. Dan la razón a Leibniz tres siglos después.
+Forcing :: log :: Cohen, 1963 :: M\subset M[G] :: Una técnica para ampliar un universo de conjuntos y probar que un enunciado es independiente de los axiomas.
+Cardinal inaccesible :: log :: Sierpinski y Tarski, 1930 :: \lambda<\kappa\Rightarrow2^\lambda<\kappa :: Un infinito tan grande que no se alcanza desde abajo con las operaciones normales. ZFC no puede probar que exista.
+Problema NP-completo :: log :: Cook, 1971, y Karp, 1972 :: \mathrm{SAT}\le_p X :: Los más difíciles de NP. Si resuelves rápido uno solo, los resuelves todos.
+Complejidad de Kolmogórov :: log :: Kolmogórov, 1965 :: K(x)=\min\{|p|:U(p)=x\} :: La longitud del programa más corto que escribe un texto. Es aleatorio lo que no se puede resumir.
+Caos :: din :: Poincaré y Lorenz :: |x_0-y_0|\approx0\not\Rightarrow|x_t-y_t|\approx0 :: Un sistema sin azar y aun así impredecible: diferencias diminutas al principio acaban siendo enormes.
+Ecuación diferencial estocástica :: pro :: Itô, años 40 :: dX_t=\mu\,dt+\sigma\,dW_t :: Una ecuación diferencial con ruido. Describe acciones, moléculas y neuronas.
+Transporte óptimo :: apl :: Monge, 1781, y Kantoróvich, 1942 :: \min_{\pi}\int c(x,y)\,d\pi(x,y) :: La forma más barata de llevar un montón de arena a un hoyo. Hoy también compara imágenes y datos.
+Cálculo de variaciones :: ana :: Euler y Lagrange, s. XVIII :: \delta J[y]=0 :: Busca la mejor función, y no el mejor número: la curva más corta, la más rápida o la de menor energía.
+Red neuronal :: apl :: McCulloch y Pitts, 1943 :: \hat y=\sigma(Wx+b) :: Capas de funciones lineales separadas por otras que no lo son. Apilando muchas se aproxima casi cualquier función.
+Espacio perfectoide :: num :: Scholze, 2012 :: K^\flat=\varprojlim_{x\mapsto x^p}K :: Un puente entre la aritmética de característica cero y la de característica p.
+Motivo :: geo :: Grothendieck, años 60 :: h(X)\mapsto H^*(X) :: La pieza común que estaría detrás de todas las cohomologías de una variedad. En parte sigue siendo un sueño.
 = Rare
-Continuidad :: ana :: Bolzano y Cauchy :: \lim_{x\to a}f(x)=f(a) :: Sin saltos ni agujeros: pequeños cambios dan pequeños cambios.
+Continuidad :: ana :: Bolzano y Cauchy :: \lim_{x\to a}f(x)=f(a) :: Sin saltos ni agujeros: pequeños cambios en la entrada dan pequeños cambios en la salida.
 Serie de Taylor :: ana :: Taylor, 1715 :: \sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(x-a)^n :: Un polinomio infinito construido con las derivadas de una función en un punto.
 Serie de Fourier :: ana :: Fourier, 1807 :: \sum_{n=-\infty}^\infty c_ne^{inx} :: Descompone una función periódica en senos y cosenos.
 Función holomorfa :: ana :: Cauchy y Riemann :: u_x=v_y,\quad u_y=-v_x :: Derivable en sentido complejo. Basta eso para que sea infinitamente derivable.
@@ -61,8 +114,8 @@ Ecuación del calor :: apl :: Fourier, 1822 :: \partial_tu=\alpha\Delta u :: Des
 Ecuación de ondas :: apl :: D'Alembert, 1747 :: \partial_{tt}u=c^2\Delta u :: La matemática de las cuerdas, el sonido y la luz.
 Espacio de Banach :: ana :: Banach, 1920 :: \|x_n-x_m\|\to0\Rightarrow x_n\to x :: Un espacio con norma en el que las sucesiones de Cauchy convergen.
 Espacio métrico :: top :: Fréchet, 1906 :: d(x,z)\le d(x,y)+d(y,z) :: Un conjunto con una noción razonable de distancia.
-Topología :: top :: Hausdorff, 1914 :: \varnothing,X\in\tau :: Lo mínimo para hablar de cercanía y continuidad sin medir distancias.
-Compacidad :: top :: Alexándrov y Urysohn, 1923 :: X=\bigcup_{i=1}^nU_i :: Todo recubrimiento abierto tiene un subrecubrimiento finito. Es lo más parecido a ser finito.
+Topología :: top :: Hausdorff, 1914 :: \varnothing,X\in\tau,\quad\bigcup_iU_i\in\tau,\quad U\cap V\in\tau :: Lo mínimo para hablar de cercanía y continuidad sin medir distancias.
+Compacidad :: top :: Alexándrov y Urysohn, 1923 :: X=\bigcup_{i\in I}U_i\Rightarrow X=U_{i_1}\cup\cdots\cup U_{i_n} :: Todo recubrimiento abierto tiene un subrecubrimiento finito. Es lo más parecido a ser finito.
 Homeomorfismo :: top :: Poincaré, 1895 :: f,\ f^{-1}\text{ continuas} :: Por esto una taza y un dónut son lo mismo para un topólogo.
 Característica de Euler :: top :: Euler, 1758 :: \chi=V-E+F :: Un número que no cambia por mucho que deformes la figura.
 Nudo :: top :: Tait, hacia 1880 :: S^1\hookrightarrow\mathbb R^3 :: Una circunferencia enredada en el espacio. La cuestión es saber si se puede deshacer.
@@ -94,7 +147,7 @@ Axiomas de Peano :: log :: Peano, 1889 :: S(n)\neq0 :: Los números naturales, c
 Paradoja de Russell :: log :: Russell, 1901 :: R=\{x:x\notin x\} :: ¿Se contiene a sí mismo el conjunto de los que no se contienen? Hundió la teoría ingenua de conjuntos.
 Cálculo lambda :: log :: Church, 1936 :: (\lambda x.M)N\to M[x:=N] :: Todo lo computable, expresado solo con funciones.
 Función de Ackermann :: log :: Ackermann, 1928 :: A(4,2)=2^{65536}-3 :: Computable, pero crece demasiado para ser recursiva primitiva.
-Número de Ramsey :: com :: Ramsey, 1930 :: 43\le R(5,5)\le46 :: El tamaño a partir del cual el orden es inevitable. El valor de R(5,5) sigue sin conocerse.
+Número de Ramsey :: com :: Ramsey, 1930 :: R(3,3)=6,\ R(4,4)=18,\ 43\le R(5,5)\le46 :: El tamaño a partir del cual el orden es inevitable. El valor de R(5,5) sigue sin conocerse.
 Grafo :: com :: Euler, 1736 :: G=(V,E) :: Puntos y conexiones. Sirve para redes sociales, mapas y moléculas.
 Función generatriz :: com :: De Moivre, 1730 :: \sum_{n\ge0}a_nx^n :: Un tendedero en el que colgar una sucesión para estudiarla.
 Números de Catalan :: com :: Euler y Catalan :: C_n=\frac1{n+1}\binom{2n}n :: Cuentan paréntesis, árboles binarios, triangulaciones y decenas de cosas más.
@@ -115,11 +168,339 @@ Transformada rápida de Fourier :: apl :: Cooley y Tukey, 1965 :: O(n\log n) :: 
 Equilibrio de Nash :: apl :: Nash, 1950 :: u_i(s^*)\ge u_i(s_i,s^*_{-i}) :: Nadie gana cambiando de estrategia por su cuenta.
 Multiplicadores de Lagrange :: apl :: Lagrange, 1788 :: \nabla f=\lambda\nabla g :: Encuentra máximos y mínimos sujetos a una restricción.
 Teselación de Penrose :: geo :: Penrose, 1974 :: \frac{N_1}{N_2}\to\varphi :: Cubre el plano entero con dos piezas sin repetirse nunca de forma periódica.
+Integral de Lebesgue-Stieltjes :: ana :: Lebesgue y Radon :: \mu_g((a,b])=g(b)-g(a) :: La integral de Lebesgue con la medida que genera una función creciente. Une sumas e integrales en una sola notación.
+Integral de Riemann :: ana :: Riemann, 1854 :: \int_a^bf=\lim_{\|P\|\to0}\sum_if(c_i)\Delta x_i :: Suma rectángulos cada vez más estrechos. Funciona justo cuando la función es acotada y continua en casi todo punto.
+Sucesión de funciones :: ana :: Siglo XIX :: f_n(x)=x^n :: Una lista de funciones en vez de números. Puede converger de varias maneras, y no todas conservan lo mismo.
+Serie de potencias :: ana :: Siglo XVIII :: \sum_{n\ge0}c_n(x-a)^n :: Un polinomio que no se acaba. Dentro de su radio de convergencia se deriva y se integra término a término.
+Serie de Laurent :: ana :: Laurent, 1843 :: \sum_{n=-\infty}^{\infty}c_n(z-a)^n :: Una serie de Taylor con potencias negativas, para describir una función alrededor de un agujero.
+Continuidad uniforme :: ana :: Heine, 1870 :: |x-y|<\delta\Rightarrow|f(x)-f(y)|<\varepsilon :: El mismo δ sirve en todos los puntos. En un intervalo cerrado y acotado, toda función continua lo es.
+Sucesión de Cauchy :: ana :: Cauchy, 1821 :: |a_n-a_m|<\varepsilon,\ n,m\ge N :: Sus términos se juntan entre sí. En los reales eso basta para tener límite.
+Función lipschitziana :: ana :: Lipschitz, 1864 :: |f(x)-f(y)|\le L|x-y| :: Su velocidad de cambio está limitada por una constante.
+Función de variación acotada :: ana :: Jordan, 1881 :: \sup_P\sum_i|f(x_{i+1})-f(x_i)|<\infty :: Sube y baja una cantidad total finita. Es siempre la diferencia de dos funciones crecientes.
+Función absolutamente continua :: ana :: Vitali, 1905 :: f(x)=f(a)+\int_a^xf' :: La clase exacta de funciones para las que el teorema fundamental del cálculo vale con la integral de Lebesgue.
+Límite superior e inferior :: ana :: Cauchy y Du Bois-Reymond :: \limsup a_n=\lim_{n\to\infty}\sup_{k\ge n}a_k :: Los límites extremos a los que se acerca una sucesión. Siempre existen, aunque el límite no exista.
+Matriz jacobiana :: ana :: Jacobi, 1841 :: J_{ij}=\frac{\partial f_i}{\partial x_j} :: La derivada de una función de varias variables: la mejor aproximación lineal en un punto.
+Matriz hessiana :: ana :: Hesse, s. XIX :: H_{ij}=\frac{\partial^2f}{\partial x_i\,\partial x_j} :: Las segundas derivadas ordenadas en una matriz. Distingue máximos, mínimos y puntos de silla.
+Divergencia :: ana :: Clifford, 1878 :: \nabla\cdot F=\sum_i\frac{\partial F_i}{\partial x_i} :: Cuánto brota o se hunde un campo en cada punto.
+Rotacional :: ana :: Maxwell, 1871 :: \nabla\times F :: Cuánto hace girar un campo a una ruedecita puesta en cada punto.
+Convolución :: ana :: Siglo XVIII :: (f*g)(x)=\int f(t)\,g(x-t)\,dt :: Mezcla dos funciones deslizando una sobre otra. Así se desenfoca una foto y así se suman variables aleatorias.
+Escalera del diablo :: ana :: Cantor, 1884 :: f'=0\ \text{c.t.p.},\ f(1)-f(0)=1 :: La función de Cantor: sube de 0 a 1 de forma continua aunque su derivada es cero en casi todas partes.
+Fenómeno de Gibbs :: ana :: Wilbraham, 1848, y Gibbs, 1899 :: \frac2\pi\int_0^\pi\frac{\sin t}t\,dt\approx1{,}179 :: Cerca de un salto, las sumas de Fourier se pasan casi un 9 % del tamaño del salto, por muchos términos que uses.
+Núcleo de Dirichlet :: ana :: Dirichlet, 1829 :: D_n(x)=\sum_{k=-n}^ne^{ikx}=\frac{\sin((n+\frac12)x)}{\sin(x/2)} :: Hacer la convolución con él da la suma parcial de una serie de Fourier.
+σ-álgebra :: ana :: Borel y Lebesgue, hacia 1900 :: A_n\in\Sigma\Rightarrow\bigcup_nA_n\in\Sigma :: La lista de conjuntos que se pueden medir: cerrada por complementarios y por uniones numerables.
+Función medible :: ana :: Lebesgue, 1902 :: f^{-1}((a,\infty))\in\Sigma :: El requisito mínimo para poder integrar una función según Lebesgue.
+Conjunto de Vitali :: ana :: Vitali, 1905 :: x\sim y\Leftrightarrow x-y\in\mathbb Q :: Un conjunto de números reales al que no se le puede asignar longitud. Necesita el axioma de elección.
+Conjunto de medida nula :: ana :: Borel y Lebesgue :: \lambda(\mathbb Q)=0 :: No ocupa nada, aunque tenga infinitos puntos. Los racionales son uno.
+Medida de Haar :: ana :: Haar, 1933 :: \mu(gA)=\mu(A) :: Mide conjuntos de un grupo sin que importe dónde los pongas.
+Espacio prehilbertiano :: ana :: Siglo XX :: \langle x,y\rangle=\overline{\langle y,x\rangle} :: Un espacio vectorial con producto interno. Si además es completo, es un espacio de Hilbert.
+Proyección ortogonal :: ana :: Siglo XIX :: P^2=P=P^* :: La sombra de un vector sobre un subespacio: el punto más cercano de todos.
+Base ortonormal :: alg :: Gram, 1883, y Schmidt, 1907 :: \langle e_i,e_j\rangle=\delta_{ij} :: Vectores de longitud 1 y perpendiculares entre sí. Con ellos, las coordenadas son productos escalares.
+Norma :: ana :: Siglo XX :: \|\lambda x\|=|\lambda|\,\|x\| :: La longitud de un vector. Hay muchas, y en dimensión finita todas dan la misma idea de cercanía.
+Operador acotado :: ana :: Banach, años 20 :: \|T\|=\sup_{\|x\|\le1}\|Tx\|<\infty :: Una aplicación lineal que no puede disparar vectores pequeños. Entre espacios normados equivale a ser continua.
+Operador compacto :: ana :: Hilbert y F. Riesz :: \overline{T(B)}\ \text{compacto} :: El tipo de operador en dimensión infinita que más se parece a una matriz.
+Operador autoadjunto :: ana :: Hilbert y Von Neumann :: \langle Tx,y\rangle=\langle x,Ty\rangle :: La versión infinita de una matriz simétrica. En mecánica cuántica, cada magnitud que se mide es uno de ellos.
+Espectro de un operador :: ana :: Hilbert, hacia 1906 :: \sigma(T)=\{\lambda:T-\lambda I\ \text{no invertible}\} :: Los autovalores, ampliados a dimensión infinita. El nombre se puso antes de saber que explicaba los espectros de los átomos.
+Convergencia débil :: ana :: Hilbert y Banach :: x_n\rightharpoonup x\Leftrightarrow\varphi(x_n)\to\varphi(x)\ \forall\varphi :: Converger solo a ojos de los funcionales. Es más fácil de conseguir que la convergencia en norma.
+Derivada débil :: ana :: Sobolev y Leray, años 30 :: \int u\,\varphi'=-\int v\,\varphi :: Una derivada definida integrando por partes. El valor absoluto la tiene, aunque no sea derivable en cero.
+Álgebra de Banach :: ana :: Gelfand, 1939 :: \|xy\|\le\|x\|\,\|y\| :: Un espacio de Banach donde además se puede multiplicar.
+C*-álgebra :: ana :: Gelfand y Naimark, 1943 :: \|a^*a\|=\|a\|^2 :: Álgebras de operadores cerradas. Las conmutativas son, en el fondo, espacios topológicos.
+Función de Green :: ana :: Green, 1828 :: LG(x,s)=\delta(x-s) :: La respuesta de un sistema a un golpe en un solo punto. Sumando golpes se resuelve todo lo demás.
+Espacio de Schwartz :: ana :: Schwartz, años 40 :: \sup_x|x^\alpha\partial^\beta f(x)|<\infty :: Funciones suaves que decaen más rápido que cualquier potencia. La transformada de Fourier lo deja igual.
+Función meromorfa :: ana :: Siglo XIX :: f=\frac gh :: Holomorfa salvo en unos polos aislados, donde se va a infinito.
+Singularidad esencial :: ana :: Casorati y Weierstrass :: e^{1/z},\ z\to0 :: El peor agujero posible: cerca de él, la función toma casi todos los valores complejos infinitas veces.
+Residuo :: ana :: Cauchy, 1826 :: \operatorname{Res}(f,a)=c_{-1} :: El único coeficiente de la serie de Laurent que sobrevive al integrar alrededor del punto.
+Índice de una curva :: ana :: Siglo XIX :: n(\gamma,a)=\frac1{2\pi i}\oint_\gamma\frac{dz}{z-a} :: Cuántas vueltas da una curva cerrada alrededor de un punto.
+Transformación de Möbius :: ana :: Möbius, 1855 :: z\mapsto\frac{az+b}{cz+d},\ ad-bc\neq0 :: Lleva circunferencias y rectas a circunferencias y rectas.
+Transformación conforme :: ana :: Gauss, 1825 :: f'(z)\neq0 :: Deforma las figuras pero conserva los ángulos.
+Esfera de Riemann :: ana :: Riemann, 1857 :: \hat{\mathbb C}=\mathbb C\cup\{\infty\} :: El plano complejo con un punto más, el infinito, enrollado en una esfera.
+Continuación analítica :: ana :: Weierstrass, s. XIX :: \zeta(-1)=-\tfrac1{12} :: Extiende una función más allá de donde su fórmula tenía sentido, y solo hay una manera de hacerlo.
+Función armónica :: ana :: Laplace, s. XVIII :: \Delta u=0 :: En cada punto vale justo la media de los valores que lo rodean.
+Función elíptica :: ana :: Abel y Jacobi, 1827 :: f(z+\omega_1)=f(z+\omega_2)=f(z) :: Meromorfa y periódica en dos direcciones del plano complejo.
+Función ℘ de Weierstrass :: ana :: Weierstrass, 1862 :: (\wp')^2=4\wp^3-g_2\wp-g_3 :: La función elíptica básica. Junto a su derivada dibuja una curva elíptica.
+Función theta :: ana :: Jacobi, 1829 :: \theta(q)=\sum_{n\in\mathbb Z}q^{n^2} :: Elevada a la cuarta, cuenta de cuántas formas un número es suma de cuatro cuadrados.
+Función beta :: ana :: Euler, 1730 :: B(x,y)=\frac{\Gamma(x)\Gamma(y)}{\Gamma(x+y)} :: Una integral de Euler que resultó describir choques de partículas y dio origen a la teoría de cuerdas.
+Funciones de Bessel :: ana :: Bessel, 1824 :: x^2y''+xy'+(x^2-\alpha^2)y=0 :: La forma en que vibra un tambor redondo.
+Función W de Lambert :: ana :: Lambert y Euler, s. XVIII :: W(x)\,e^{W(x)}=x :: Despeja la x cuando aparece dentro y fuera de una exponencial.
+Función hipergeométrica :: ana :: Euler y Gauss, 1812 :: {}_2F_1(a,b;c;z)=\sum_{n\ge0}\frac{(a)_n(b)_n}{(c)_n}\frac{z^n}{n!} :: Una serie con tres parámetros que contiene a muchísimas funciones conocidas como casos particulares.
+Integral elíptica :: ana :: Fagnano y Legendre :: \int_0^\varphi\frac{d\theta}{\sqrt{1-k^2\sin^2\theta}} :: Aparece al medir una elipse o un péndulo. No se puede escribir con funciones elementales.
+Polinomios ortogonales :: ana :: Legendre y Chebyshev :: \int P_mP_n\,w\,dx=0,\ m\neq n :: Familias de polinomios perpendiculares entre sí. Sirven para aproximar e integrar.
+Polinomios de Chebyshev :: ana :: Chebyshev, 1854 :: T_n(\cos\theta)=\cos n\theta :: Los que menos se separan de cero en [−1, 1]. Ayudan a interpolar sin sorpresas.
+Polinomios de Legendre :: ana :: Legendre, 1782 :: P_n(x)=\frac1{2^nn!}\frac{d^n}{dx^n}(x^2-1)^n :: Salieron del estudio de la gravedad de los planetas.
+Polinomios de Hermite :: ana :: Laplace y Hermite, 1864 :: H_n(x)=(-1)^ne^{x^2}\frac{d^n}{dx^n}e^{-x^2} :: Describen los estados del oscilador cuántico.
+Dimensión de Hausdorff :: din :: Hausdorff, 1918 :: \dim_HE=\inf\{s:\mathcal H^s(E)=0\} :: Una dimensión que puede tener decimales. La costa de una isla fractal está entre 1 y 2.
+Grupo cíclico :: alg :: Siglo XIX :: G=\langle g\rangle=\{g^k:k\in\mathbb Z\} :: Todo el grupo sale de repetir un solo elemento, como las horas de un reloj.
+Subgrupo normal :: alg :: Galois, 1832 :: gNg^{-1}=N :: Los subgrupos por los que se puede dividir un grupo.
+Grupo cociente :: alg :: Hölder, 1889 :: G/N=\{gN:g\in G\} :: Lo que queda de un grupo al tratar como iguales los elementos que difieren en algo de N.
+Grupo alternado :: alg :: Siglo XIX :: |A_n|=\frac{n!}2 :: Las permutaciones pares. A₅ es el grupo simple no abeliano más pequeño y por su culpa no hay fórmula para la quíntica.
+Grupo diédrico :: alg :: Siglo XIX :: r^n=s^2=1,\ srs=r^{-1} :: Los giros y reflejos que dejan igual un polígono regular.
+Grupo libre :: alg :: Dyck, 1882 :: F_2=\langle a,b\rangle :: Palabras con letras y sus inversas, sin más reglas que cancelar.
+Acción de un grupo :: alg :: Siglo XIX :: (gh)\cdot x=g\cdot(h\cdot x) :: Un grupo en marcha, moviendo los puntos de un conjunto.
+Clase de conjugación :: alg :: Siglo XIX :: \{gxg^{-1}:g\in G\} :: Elementos que son el mismo visto desde otro lado. En las permutaciones, los que tienen los mismos ciclos.
+Producto semidirecto :: alg :: Siglo XX :: G=N\rtimes H :: Pega dos grupos dejando que uno mueva al otro. Así se construye el diédrico.
+Grupo resoluble :: alg :: Galois, s. XIX :: 1=G_0\trianglelefteq G_1\trianglelefteq\cdots\trianglelefteq G_n=G :: Se desmonta en pasos abelianos. Son los de las ecuaciones que se resuelven con radicales.
+Grupo lineal general :: alg :: Jordan, 1870 :: GL_n(K)=\{A:\det A\neq0\} :: Todas las matrices invertibles de un tamaño.
+Grupo ortogonal :: alg :: Siglo XIX :: O(n)=\{A:A^\top A=I\} :: Los giros y reflexiones del espacio: todo lo que conserva distancias y deja quieto el origen.
+Grafo de Cayley :: alg :: Cayley, 1878 :: g\xrightarrow{\,s\,}gs :: El mapa de un grupo: cada elemento es un punto y cada generador, un camino.
+Grupo de trenzas :: alg :: Artin, 1925 :: \sigma_i\sigma_{i+1}\sigma_i=\sigma_{i+1}\sigma_i\sigma_{i+1} :: Trenzar cuerdas es multiplicar. Está emparentado con los nudos y con la computación cuántica.
+Grupo cuaternio :: alg :: Hamilton, 1843 :: Q_8=\{\pm1,\pm i,\pm j,\pm k\} :: Ocho elementos que no conmutan, aunque todos sus subgrupos son normales.
+Extensión de cuerpos :: alg :: Steinitz, 1910 :: [L:K]=\dim_KL :: Un cuerpo dentro de otro mayor, como los racionales dentro de ℚ(√2).
+Clausura algebraica :: alg :: Steinitz, 1910 :: \overline{\mathbb R}=\mathbb C :: Añade raíces hasta que todo polinomio no constante tenga alguna.
+Polinomio irreducible :: alg :: Siglo XIX :: p=fg\Rightarrow f\ \text{o}\ g\ \text{constante} :: El equivalente a un número primo entre los polinomios.
+Polinomio ciclotómico :: alg :: Gauss, 1801 :: x^n-1=\prod_{d\mid n}\Phi_d(x) :: Sus raíces son las raíces primitivas de la unidad. Los coeficientes son 0 y ±1 hasta que, en n = 105, aparece un −2.
+Anillos ℤₙ :: alg :: Gauss, 1801 :: \mathbb Z_n=\mathbb Z/n\mathbb Z=\{0,1,\dots,n-1\} :: La aritmética del reloj de n horas. Si n es compuesto, hay números no nulos que multiplicados dan cero.
+Cuerpos ℤₚ :: alg :: Gauss, 1801 :: p\ \text{primo}\Rightarrow\mathbb Z_p\ \text{cuerpo} :: Si el reloj tiene un número primo de horas, se puede dividir entre todo menos cero.
+Dominio de integridad :: alg :: Siglo XIX :: ab=0\Rightarrow a=0\ \text{o}\ b=0 :: Un anillo conmutativo donde no se llega a cero multiplicando cosas que no lo son.
+Dominio de ideales principales :: alg :: Siglo XX :: I=(a) :: Cada ideal es el conjunto de múltiplos de un solo elemento, como en los enteros.
+Dominio de factorización única :: alg :: Gauss y Kummer :: a=u\,p_1\cdots p_k :: Donde cada elemento se descompone en irreducibles de una sola forma. No siempre ocurre: en ℤ[√−5], 6 se factoriza de dos.
+Ideal primo :: alg :: Dedekind, 1871 :: ab\in P\Rightarrow a\in P\ \text{o}\ b\in P :: Los primos, en versión ideal. En geometría algebraica, cada uno es un punto.
+Ideal maximal :: alg :: Dedekind y Krull :: R/\mathfrak m\ \text{cuerpo} :: Un ideal propio que no cabe en otro mayor. Al dividir por él queda un cuerpo.
+Anillo cociente :: alg :: Dedekind, s. XIX :: \mathbb R[x]/(x^2+1)\cong\mathbb C :: Declara que los elementos de un ideal valen cero y mira lo que queda.
+Anillo noetheriano :: alg :: Noether, 1921 :: I_1\subseteq I_2\subseteq\cdots\Rightarrow I_n=I_{n+1}=\cdots :: Las cadenas crecientes de ideales se detienen. Es la condición de finitud que hace funcionar casi todo.
+Enteros de Gauss :: num :: Gauss, 1832 :: \mathbb Z[i]=\{a+bi:a,b\in\mathbb Z\} :: Una cuadrícula en el plano complejo con sus propios primos. Ahí, 5 = (2+i)(2−i) deja de serlo.
+Localización :: alg :: Krull, 1938 :: S^{-1}R=\left\{\tfrac rs:s\in S\right\} :: Permite dividir solo entre algunos elementos. Es mirar un anillo con lupa cerca de un punto.
+Sucesión exacta :: alg :: Hurewicz, 1941 :: 0\to A\to B\to C\to0 :: La imagen de cada flecha es el núcleo de la siguiente. Es el lenguaje del álgebra homológica.
+Carácter de un grupo :: alg :: Frobenius, 1896 :: \chi(g)=\operatorname{tr}\rho(g) :: La traza de una representación. Con eso solo ya se sabe cuál es.
+Sistema de raíces :: alg :: Killing y Cartan :: 2\frac{\langle\alpha,\beta\rangle}{\langle\beta,\beta\rangle}\in\mathbb Z :: Estrellas de vectores muy simétricas que clasifican las álgebras de Lie simples.
+Diagrama de Dynkin :: alg :: Dynkin, 1947 :: A_n,B_n,C_n,D_n,E_6,E_7,E_8,F_4,G_2 :: Unos pocos puntos y rayas que encierran toda la clasificación de las álgebras de Lie simples.
+Álgebra de Clifford :: alg :: Clifford, 1878 :: v^2=Q(v) :: Vectores que se multiplican y dan su longitud al cuadrado. Los espines de la física viven aquí.
+Funtor adjunto :: alg :: Kan, 1958 :: \operatorname{Hom}(FA,B)\cong\operatorname{Hom}(A,GB) :: Dos traducciones entre categorías que encajan de la mejor manera posible. Aparecen en todas partes.
+Transformación natural :: alg :: Eilenberg y Mac Lane, 1945 :: \eta_Y\circ F(f)=G(f)\circ\eta_X :: Una flecha entre funtores. Para poder definirla se inventaron las categorías.
+Topos :: log :: Grothendieck, años 60 :: \Omega :: Una categoría que se comporta como un universo de conjuntos, a veces con su propia lógica.
+Base de Gröbner :: alg :: Buchberger, 1965 :: \langle\operatorname{LT}(G)\rangle=\langle\operatorname{LT}(I)\rangle :: La eliminación de Gauss para sistemas de polinomios.
+Forma canónica de Jordan :: alg :: Jordan, 1870 :: J=\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix} :: Lo más parecido a una matriz diagonal cuando no se puede diagonalizar.
+Descomposición en valores singulares :: alg :: Beltrami y Jordan, 1873-1874 :: A=U\Sigma V^{*} :: Toda matriz gira, estira y vuelve a girar. Comprime imágenes y recomienda películas.
+Forma cuadrática :: alg :: Gauss, 1801 :: Q(x)=x^\top Ax :: Un polinomio con todos los términos de grado dos. Su matriz dice si dibuja una elipse o una hipérbola.
+Matriz definida positiva :: alg :: Siglo XIX :: x^\top Ax>0,\ x\neq0 :: La versión matricial de un número positivo. Garantiza un mínimo.
+Producto exterior :: alg :: Grassmann, 1844 :: u\wedge v=-v\wedge u :: Multiplica vectores para formar áreas y volúmenes orientados.
+Tensor :: alg :: Ricci y Levi-Civita, 1900 :: T^{i}{}_{jk} :: Generaliza números, vectores y matrices. Lo que importa es cómo cambia al cambiar de coordenadas.
+Exponencial de una matriz :: alg :: Siglo XIX :: e^A=\sum_{k\ge0}\frac{A^k}{k!} :: Resuelve de golpe los sistemas lineales de ecuaciones diferenciales.
+Cuerpo de números :: num :: Dedekind, 1871 :: [K:\mathbb Q]<\infty :: Los racionales ampliados con alguna raíz. Cada uno tiene sus propios enteros.
+Grupo de clases de ideales :: num :: Kummer y Dedekind :: \operatorname{Cl}(K)=I_K/P_K :: Mide cuánto falla la factorización única en los enteros de un cuerpo de números.
+Residuo cuadrático :: num :: Euler y Gauss :: x^2\equiv a\pmod p :: Un número que es un cuadrado en la aritmética de módulo p. Son la mitad de los no nulos.
+Símbolo de Legendre :: num :: Legendre, 1798 :: \left(\tfrac ap\right)\equiv a^{\frac{p-1}2}\pmod p :: Vale 1 si a es un cuadrado módulo p, −1 si no lo es y 0 si p lo divide.
+Raíz primitiva :: num :: Euler y Gauss :: \{g,g^2,\dots,g^{p-1}\}=\mathbb Z_p^* :: Un número cuyas potencias recorren todos los demás módulo p.
+Función contador de primos :: num :: Gauss, hacia 1792 :: \pi(10^3)=168 :: Cuántos primos hay hasta un número dado. Una escalera irregular que de lejos parece una curva suave.
+Carácter de Dirichlet :: num :: Dirichlet, 1837 :: \chi(ab)=\chi(a)\chi(b) :: Una función periódica que respeta la multiplicación. Separa los primos según su resto.
+Serie de Dirichlet :: num :: Dirichlet, s. XIX :: \sum_{n\ge1}\frac{a_n}{n^s} :: El formato en el que la teoría de números guarda sus sucesiones. La función zeta es la más sencilla.
+Función de Von Mangoldt :: num :: Von Mangoldt, s. XIX :: \Lambda(p^k)=\ln p :: Solo mira las potencias de primos y les da su logaritmo. Es la forma cómoda de contar primos.
+Número de Carmichael :: num :: Carmichael, 1910 :: 561=3\cdot11\cdot17 :: Un impostor: es compuesto, pero pasa el test de Fermat con toda base coprima con él. Hay infinitos.
+Número normal :: num :: Borel, 1909 :: 0{,}123456789101112\dots :: En sus cifras, todos los bloques salen con la frecuencia esperada. El del ejemplo lo es en base 10. Casi todos los reales lo son en cualquier base, pero no se sabe si π lo es.
+Número de Liouville :: num :: Liouville, 1844 :: \sum_{k\ge1}10^{-k!} :: Se aproxima demasiado bien con fracciones, y por eso tiene que ser trascendente.
+Constante de Apéry :: num :: Apéry, 1978 :: \zeta(3)=1{,}2020569\dots :: La suma de los inversos de los cubos. Apéry probó que es irracional a los 61 años, ante un público incrédulo.
+Partición de un entero :: num :: Euler, 1748 :: p(5)=7 :: Las maneras de escribir un número como suma sin que importe el orden. Para 100 ya son 190 569 292.
+Función tau de Ramanujan :: num :: Ramanujan, 1916 :: \sum_{n\ge1}\tau(n)q^n=q\prod_{n\ge1}(1-q^n)^{24} :: Ramanujan adivinó sus propiedades. La más profunda tardó casi sesenta años en demostrarse.
+Espiral de Ulam :: num :: Ulam, 1963 :: 4n^2+2n+41 :: Escribe los números en espiral y marca los primos: aparecen diagonales. Ulam la descubrió aburrido en una conferencia.
+Número de Skewes :: num :: Skewes, 1933 :: e^{e^{e^{79}}} :: Una cota para el primer lugar donde hay más primos de los que predice el logaritmo integral. Hoy se sabe que ocurre antes de 10³¹⁷.
+Ecuación diofántica :: num :: Diofanto, s. III :: ax+by=c :: Una ecuación de la que solo interesan las soluciones enteras. Ningún algoritmo puede decidir todas.
+Función divisor :: num :: Euler :: \sigma(n)=\sum_{d\mid n}d :: Suma los divisores de un número. Un perfecto cumple σ(n) = 2n.
+Curva modular :: num :: Klein y Fricke, s. XIX :: X(1)=\overline{\mathrm{SL}_2(\mathbb Z)\backslash\mathbb H} :: Una superficie en la que cada punto es una curva elíptica.
+Números constructibles :: geo :: Wantzel, 1837 :: [\mathbb Q(\alpha):\mathbb Q]=2^k :: Los que se dibujan con regla y compás: solo raíces cuadradas, una dentro de otra.
+Test de Miller-Rabin :: num :: 1976-1980 :: a^{2^rd}\equiv-1\pmod n :: Dice en un instante si un número enorme es primo, con un riesgo de error tan pequeño como quieras.
+Superficie mínima :: geo :: Lagrange, 1762 :: H=0 :: Lo que dibuja una pompa de jabón entre alambres: curvatura media nula en todos sus puntos.
+Catenoide :: geo :: Euler, 1744 :: \sqrt{x^2+y^2}=a\cosh\frac za :: La película de jabón entre dos aros. Se transforma en un helicoide sin estirarse.
+Helicoide :: geo :: Meusnier, 1776 :: (u\cos v,\ u\sin v,\ cv) :: Una escalera de caracol que es superficie mínima y además está hecha de rectas.
+Pseudoesfera :: geo :: Beltrami, 1868 :: K=-\tfrac1{R^2} :: Una trompeta con curvatura negativa constante. Sobre ella se cumple, localmente, la geometría hiperbólica.
+Curvatura de una curva :: geo :: Siglo XVII :: \kappa=\frac{|x'y''-y'x''|}{(x'^2+y'^2)^{3/2}} :: Lo cerrado que es el giro: la inversa del radio de la circunferencia que mejor se ajusta.
+Torsión de una curva :: geo :: Siglo XIX :: \tau=\frac{(\gamma'\times\gamma'')\cdot\gamma'''}{\|\gamma'\times\gamma''\|^2} :: Cuánto se sale una curva de su plano. Es cero justo cuando la curva es plana.
+Triedro de Frenet :: geo :: Frenet, 1847, y Serret, 1851 :: T'=\kappa N,\ N'=-\kappa T+\tau B,\ B'=-\tau N :: Tres ejes que viajan sobre la curva, como los de un avión haciendo acrobacias.
+Primera forma fundamental :: geo :: Gauss, 1827 :: ds^2=E\,du^2+2F\,du\,dv+G\,dv^2 :: Las reglas para medir longitudes, ángulos y áreas sin salir de una superficie.
+Segunda forma fundamental :: geo :: Gauss, 1827 :: \mathrm{II}=L\,du^2+2M\,du\,dv+N\,dv^2 :: Cuánto se aparta una superficie de su plano tangente. Describe cómo se dobla en el espacio.
+Curvatura de Gauss :: geo :: Gauss, 1827 :: K=\kappa_1\kappa_2 :: Positiva en una esfera, nula en un cilindro y negativa en una silla de montar.
+Curvatura media :: geo :: Sophie Germain, 1831 :: H=\frac{\kappa_1+\kappa_2}2 :: El promedio de las curvaturas principales. Las pompas de jabón la mantienen constante.
+Curvaturas principales :: geo :: Euler, 1760 :: \kappa_n=\kappa_1\cos^2\theta+\kappa_2\sin^2\theta :: La mayor y la menor curvatura en un punto. Siempre salen en direcciones perpendiculares.
+Aplicación de Gauss :: geo :: Gauss, 1827 :: N:S\to S^2 :: Asocia a cada punto de una superficie la flecha que sale perpendicular. Lo que se mueve la flecha es la curvatura.
+Superficie reglada :: geo :: Monge, s. XVIII :: \alpha(u)+v\,\beta(u) :: Una superficie hecha de rectas. Con rectas se levantan torres de refrigeración y bóvedas de Gaudí.
+Superficie desarrollable :: geo :: Euler, 1772 :: K=0 :: Se puede extender sobre una mesa sin arrugas ni cortes, como un cilindro o un cono de papel.
+Triángulo geodésico :: geo :: Gauss, 1827 :: \alpha+\beta+\gamma-\pi=\iint_TK\,dA :: Un triángulo con lados geodésicos. Sus ángulos suman más de 180° si la superficie es como una esfera y menos si es como una silla.
+Triángulo esférico :: geo :: Menelao, s. I :: A=R^2(\alpha+\beta+\gamma-\pi) :: Formado por arcos de círculo máximo. Puede tener tres ángulos rectos: uno desde el polo hasta el ecuador.
+Símbolos de Christoffel :: geo :: Christoffel, 1869 :: \Gamma^k_{ij}=\tfrac12g^{kl}(\partial_ig_{jl}+\partial_jg_{il}-\partial_lg_{ij}) :: Corrigen las derivadas cuando las coordenadas se curvan.
+Derivada covariante :: geo :: Ricci y Levi-Civita, 1900 :: \nabla_iv^j=\partial_iv^j+\Gamma^j_{ik}v^k :: Cómo derivar un campo de vectores en un espacio curvo.
+Transporte paralelo :: geo :: Levi-Civita, 1917 :: \nabla_{\dot\gamma}V=0 :: Llevar una flecha por un camino sin girarla. En un espacio curvo puede volver apuntando a otro sitio.
+Curvatura seccional :: geo :: Riemann, 1854 :: K(u,v)=\frac{\langle R(u,v)v,u\rangle}{\|u\|^2\|v\|^2-\langle u,v\rangle^2} :: La curvatura de Gauss de cada plano de direcciones. Entre todas determinan el tensor de Riemann.
+Curvatura escalar :: geo :: Siglo XX :: R=g^{ij}R_{ij} :: Un solo número en cada punto que compara el volumen de una bola pequeña con el que tendría en el espacio plano.
+Variedad riemanniana :: geo :: Riemann, 1854 :: g_p(u,v)=\langle u,v\rangle_p :: Una variedad con una regla en cada punto para medir longitudes y ángulos.
+Aplicación exponencial :: geo :: Siglo XX :: \exp_p(v)=\gamma_v(1) :: Sal de un punto en una dirección y camina por la geodésica: esto dice adónde llegas.
+Campo de Jacobi :: geo :: Jacobi, s. XIX :: J''+R(J,\dot\gamma)\dot\gamma=0 :: Mide cómo se separan o se juntan geodésicas vecinas.
+Fórmula de la primera variación :: geo :: Siglos XVIII y XIX :: L'(0)=-\int_a^b\langle V,\nabla_T T\rangle\,ds+\langle V,T\rangle\Big|_a^b :: Cómo cambia la longitud de una curva al deformarla. Si es cero para toda variación con extremos fijos, la curva es una geodésica.
+Fórmula de la segunda variación :: geo :: Synge, años 20 :: L''(0)=\int_a^b\left(\|V'\|^2-\langle R(V,T)T,V\rangle\right)ds :: Para variaciones normales con extremos fijos, dice si una geodésica es de verdad el camino más corto o solo lo parecía.
+Holonomía :: geo :: Élie Cartan, 1926 :: \operatorname{Hol}_p(\nabla)\subseteq GL(T_pM) :: Todo lo que puede girar un vector al transportarlo por lazos que vuelven al punto de partida.
+Derivada de Lie :: geo :: Ślebodziński, 1931 :: \mathcal L_X\omega=d(\iota_X\omega)+\iota_X\,d\omega :: Cómo cambia algo cuando lo arrastra la corriente de un campo.
+Derivada exterior :: geo :: Élie Cartan, 1899 :: d(d\omega)=0 :: Deriva formas diferenciales. Aplicada dos veces siempre da cero.
+Espacio tangente :: geo :: Siglo XIX :: T_pM\cong\mathbb R^n :: Todas las velocidades posibles al pasar por un punto de una variedad.
+Fibrado principal :: geo :: Ehresmann, hacia 1940 :: G\hookrightarrow P\to M :: Un grupo de simetrías en cada punto del espacio. Es el lenguaje de las fuerzas de la física.
+Clases de Chern :: geo :: Chern, 1946 :: c(E)=1+c_1(E)+c_2(E)+\cdots :: Números y clases que miden cuánto se retuerce un fibrado complejo.
+Variedad de Kähler :: geo :: Kähler, 1933 :: d\omega=0,\ \omega(u,v)=g(Ju,v) :: Geometría compleja, riemanniana y simpléctica a la vez, y compatibles entre sí.
+Topología de Zariski :: geo :: Zariski, años 40 :: \text{cerrados}=V(I) :: Sus cerrados son soluciones de ecuaciones polinómicas. Tiene tan pocos abiertos que casi todos se cortan.
+Género de una superficie :: top :: Riemann y Clebsch :: \chi=2-2g :: El número de asas: 0 la esfera, 1 el dónut, 2 la montura de unas gafas.
+Grassmanniana :: geo :: Grassmann y Plücker :: \dim\operatorname{Gr}(k,n)=k(n-k) :: El espacio de todos los planos de dimensión k que pasan por el origen.
+Variedad abeliana :: geo :: Siglo XIX :: \mathbb C^g/\Lambda :: La generalización de las curvas elípticas a más dimensiones: variedades proyectivas cuyos puntos se suman.
+Disco de Poincaré :: geo :: Beltrami, 1868, y Poincaré :: ds^2=\frac{4(dx^2+dy^2)}{(1-x^2-y^2)^2} :: Todo el plano hiperbólico dentro de un disco. Cerca del borde las cosas solo parecen pequeñas.
+Razón doble :: geo :: Papo y Chasles :: (a,b;c,d)=\frac{(a-c)(b-d)}{(a-d)(b-c)} :: Lo único que conservan las perspectivas. Con ella se mide sobre una foto.
+Inversión geométrica :: geo :: Steiner, hacia 1830 :: OP\cdot OP'=r^2 :: Da la vuelta al plano alrededor de una circunferencia. Convierte problemas de círculos en problemas de rectas.
+Proyección estereográfica :: geo :: Hiparco, s. II a. C. :: (X,Y)=\left(\frac x{1-z},\frac y{1-z}\right) :: Dibuja la esfera en el plano desde el polo norte. Conserva los ángulos.
+Teseracto :: geo :: Hinton, 1888 :: V-A+C-T=16-32+24-8=0 :: El cubo de cuatro dimensiones, con ocho cubos como caras.
+Grupos cristalográficos planos :: geo :: Fiódorov, 1891 :: 17 :: Solo hay 17 maneras de repetir un dibujo por el plano. Las paredes de la Alhambra exhiben muchísimas de ellas.
+Geometría esférica :: geo :: Antigua Grecia :: K=\tfrac1{R^2} :: Las rectas son círculos máximos y siempre se cortan. No hay paralelas.
+Espacio de Minkowski :: geo :: Minkowski, 1908 :: ds^2=-c^2dt^2+dx^2+dy^2+dz^2 :: El tiempo y el espacio en una sola geometría, donde la luz recorre distancia cero.
+Diagrama de Voronói :: geo :: Dirichlet y Voronói, 1908 :: V_i=\{x:d(x,p_i)\le d(x,p_j)\ \forall j\} :: Reparte el plano según cuál es el punto más cercano. Así se dividen los barrios entre hospitales.
+Triangulación de Delaunay :: geo :: Delaunay, 1934 :: p_l\notin\operatorname{int}\,\bigcirc(p_i,p_j,p_k) :: Une puntos en triángulos evitando los muy afilados. Ningún punto cae dentro de la circunferencia de otro triángulo.
+Cuadratura del círculo :: geo :: Anaxágoras, s. V a. C. :: \pi r^2=\ell^2 :: Construir con regla y compás un cuadrado de igual área que un círculo. Es imposible, porque π es trascendente.
+Duplicación del cubo :: geo :: Delos, s. V a. C. :: x^3=2 :: Un oráculo pidió un altar el doble de grande. Con regla y compás no se puede.
+Trisección del ángulo :: geo :: Antigua Grecia :: 4\cos^3\tfrac\theta3-3\cos\tfrac\theta3=\cos\theta :: Dividir en tres un ángulo cualquiera con regla y compás. Es imposible, aunque con papiroflexia sí se puede.
+Geometría proyectiva :: geo :: Desargues y Poncelet :: \mathbb R^2\subset\mathbb P^2 :: La geometría de la perspectiva: las vías del tren se juntan en el horizonte.
+Triangulación :: top :: Poincaré, 1899 :: |K|\cong X :: Corta un espacio en triángulos, o sus análogos en más dimensiones, que encajan por sus caras. Contando piezas ya sale la característica de Euler.
+Complejo simplicial :: top :: Poincaré, 1899 :: \sigma\in K,\ \tau\subseteq\sigma\Rightarrow\tau\in K :: Puntos, aristas, triángulos y tetraedros bien pegados. Una forma de dar un espacio a un ordenador.
+Complejo CW :: top :: J. H. C. Whitehead, 1949 :: X^n=X^{n-1}\cup\bigcup_\alpha e^n_\alpha :: Espacios construidos pegando discos, cada vez de más dimensión.
+Números de Betti :: top :: Betti, 1871, y Poincaré :: b_k=\operatorname{rg}H_k(X) :: Cuentan agujeros: piezas, túneles y cavidades. En el dónut son 1, 2 y 1.
+Equivalencia homotópica :: top :: Hurewicz, años 30 :: g\circ f\simeq\mathrm{id},\ f\circ g\simeq\mathrm{id} :: Dos espacios que se deforman uno en otro, aunque haya que aplastar. La letra O y un anillo grueso son lo mismo.
+Espacio simplemente conexo :: top :: Riemann, s. XIX :: \pi_1(X)=0 :: De una pieza y sin túneles: todo lazo se puede recoger hasta un punto.
+Grado de una aplicación :: top :: Brouwer, 1911 :: \deg(z\mapsto z^n)=n :: Cuántas veces una esfera envuelve a otra, con signo.
+Espacio de Hausdorff :: top :: Hausdorff, 1914 :: x\neq y\Rightarrow\exists\,U\ni x,\,V\ni y:\ U\cap V=\varnothing :: Dos puntos distintos se pueden separar con abiertos. En ellos, los límites son únicos.
+Topología producto :: top :: Tíjonov, 1930 :: \pi_i^{-1}(U_i) :: La topología natural de un producto de espacios: converger es converger en cada coordenada.
+Topología cociente :: top :: Siglo XX :: [0,1]/(0\sim1)\cong S^1 :: Pega puntos. Con un cuadrado y pegamento se hacen un toro, una cinta de Möbius y una botella de Klein.
+Compactificación de Alexándrov :: top :: Alexándrov, 1924 :: \mathbb R^n\cup\{\infty\}\cong S^n :: Añade un solo punto y el espacio pasa a ser compacto.
+Curva seno del topólogo :: top :: Siglo XX :: \overline{\left\{\left(x,\sin\tfrac1x\right):x>0\right\}} :: Un espacio de una sola pieza en el que no puedes caminar de un extremo al otro.
+Variedad orientable :: top :: Möbius y Klein :: w_1(M)=0 :: Donde tiene sentido distinguir izquierda y derecha en todas partes. La cinta de Möbius no lo es.
+Plano proyectivo real :: top :: Siglo XIX :: \mathbb{RP}^2=S^2/(x\sim-x) :: Una superficie que resulta de identificar los puntos opuestos de una esfera. No cabe en tres dimensiones sin cortarse.
+Suma conexa :: top :: Siglo XX :: \chi(M\#N)=\chi(M)+\chi(N)-2 :: Corta un disco a dos superficies y cose los bordes. Así se añaden asas.
+Esfera cornuda de Alexander :: top :: Alexander, 1924 :: \pi_1(\mathbb R^3\setminus S)\neq1 :: Es una esfera, pero se enreda consigo misma sin fin y un lazo no se puede soltar de ella.
+Polinomio de Jones :: top :: Jones, 1984 :: t^{-1}V_{+}-tV_{-}=(t^{1/2}-t^{-1/2})V_0 :: Un polinomio que ayuda a distinguir nudos. Salió de la física matemática y le valió la medalla Fields.
+Polinomio de Alexander :: top :: Alexander, 1923 :: \Delta_{3_1}(t)=t-1+t^{-1} :: El primer polinomio capaz de distinguir nudos. El del trébol no es 1, así que no se deshace.
+Movimientos de Reidemeister :: top :: Reidemeister, 1927 :: \text{I},\ \text{II},\ \text{III} :: Tres movimientos bastan para pasar de un dibujo de un nudo a cualquier otro del mismo nudo.
+Número de enlace :: top :: Gauss, 1833 :: \operatorname{lk}=\tfrac12\sum_c\varepsilon(c) :: Cuántas veces una curva cerrada rodea a otra. Los biólogos lo usan con el ADN.
+Anillos de Borromeo :: top :: Escudo de los Borromeo :: \operatorname{lk}(A,B)=\operatorname{lk}(B,C)=\operatorname{lk}(A,C)=0 :: Tres anillos inseparables aunque no hay dos enganchados. Si cortas uno, se sueltan todos.
+Función de Morse :: top :: Morse, años 20 :: \chi(M)=\sum_p(-1)^{\operatorname{ind}(p)} :: Una función de altura que revela la forma de una variedad por sus cimas, valles y puertos.
+Cobordismo :: top :: Thom, 1954 :: \partial W=M\sqcup N :: Dos variedades lo son si juntas forman el borde de otra, como los extremos de un pantalón.
+Difeomorfismo :: top :: Siglo XX :: f,\ f^{-1}\in C^\infty :: Un homeomorfismo sin esquinas: derivable en los dos sentidos.
+Partición de la unidad :: top :: Dieudonné, 1937 :: \sum_i\varphi_i(x)=1 :: Funciones que se reparten el espacio y siempre suman uno. Sirven para pegar lo local y hacerlo global.
+Homología persistente :: top :: Edelsbrunner y otros, 2000 :: H_k(X_s)\to H_k(X_t) :: Busca la forma de una nube de datos mirando qué agujeros aguantan al cambiar la escala.
+Espacio métrico completo :: top :: Fréchet y Hausdorff :: (x_n)\ \text{de Cauchy}\Rightarrow x_n\to x\in X :: No le faltan puntos. Los racionales no lo son; los reales, sí.
+Grafo plano :: com :: Euler y Kuratowski :: E\le3V-6 :: Planaridad: el grafo se puede dibujar en el plano sin que se crucen las aristas. La desigualdad vale si es simple y tiene al menos tres vértices.
+Coloración de grafos :: com :: Guthrie, 1852 :: \chi(G)=\min\{k:G\ \text{es}\ k\text{-coloreable}\} :: Pintar vértices sin que dos vecinos compartan color. Sirve para hacer horarios y para el sudoku.
+Polinomio cromático :: com :: Birkhoff, 1912 :: P(K_3,k)=k(k-1)(k-2) :: Cuenta de cuántas maneras se puede pintar un grafo con k colores.
+Grafo de Petersen :: com :: Petersen, 1898 :: |V|=10,\ |E|=15 :: Diez vértices que sirven de contraejemplo para casi todo.
+Matriz laplaciana :: com :: Kirchhoff, 1847 :: L=D-A :: Guarda en sus autovalores cuántas piezas tiene un grafo y lo bien conectado que está.
+Grafo aleatorio :: com :: Erdős y Rényi, 1959 :: G(n,p) :: Cada arista se decide a cara o cruz. Al pasar de cierta densidad aparece de golpe una pieza gigante.
+Grafo expansor :: com :: Pinsker, 1973 :: |\partial S|\ge h\,|S| :: Pocas aristas y muy bien conectado. Es muy útil en informática teórica.
+Menor de un grafo :: com :: Wagner, 1937 :: H\preceq G :: Lo que queda de un grafo al borrar y contraer aristas.
+Problema del viajante :: com :: Siglo XX :: \min_\sigma\sum_id(\sigma_i,\sigma_{i+1}) :: Visitar todas las ciudades y volver por el camino más corto. Fácil de explicar y difícil de resolver.
+Números de Stirling :: com :: Stirling, 1730 :: \left\{{n\atop k}\right\}=k\left\{{n-1\atop k}\right\}+\left\{{n-1\atop k-1}\right\} :: Cuentan maneras de repartir n objetos en k grupos. Los de primera especie cuentan ciclos.
+Números de Bell :: com :: Bell, 1934 :: B_{n+1}=\sum_{k=0}^n\binom nkB_k :: Todas las formas de agrupar n objetos: 1, 1, 2, 5, 15, 52…
+Plano de Fano :: com :: Fano, 1892 :: 7\ \text{puntos},\ 7\ \text{rectas} :: La geometría proyectiva más pequeña: tres puntos en cada recta y tres rectas por cada punto.
+Matroide :: com :: Whitney, 1935 :: |A|<|B|\Rightarrow\exists\,b\in B\setminus A:\ A\cup\{b\}\in\mathcal I :: Lo que tienen en común la independencia de vectores y los bosques de un grafo.
+Tabla de Young :: com :: Young, 1900 :: f^\lambda=\frac{n!}{\prod h_{ij}} :: Cajas con números que crecen. Cuentan las representaciones del grupo simétrico.
+Conjunto parcialmente ordenado :: log :: Hausdorff, 1914 :: a\le b,\ b\le c\Rightarrow a\le c :: Un orden en el que puede haber elementos que no se pueden comparar, como «ser divisor de».
+Contraste de hipótesis :: pro :: Fisher, Neyman y Pearson :: H_0\ \text{frente a}\ H_1 :: Supón que no pasa nada raro y mira si los datos encajan. Si encajan muy mal, descarta la suposición.
+Intervalo de confianza :: pro :: Neyman, 1937 :: \bar x\pm z_{\alpha/2}\frac\sigma{\sqrt n} :: Un método que acierta el 95 % de las veces. No es la probabilidad de que este intervalo concreto acierte.
+P-valor :: pro :: Pearson y Fisher :: p=P(T\ge t_{\text{obs}}\mid H_0) :: Lo raros que serían tus datos, o unos más extremos, si no pasara nada. No es la probabilidad de que no pase nada.
+Máxima verosimilitud :: pro :: Fisher, 1922 :: \hat\theta=\arg\max_\theta\prod_if(x_i;\theta) :: Elige los parámetros que hacen más probables los datos que has visto.
+Regresión lineal :: pro :: Galton, 1886 :: y=\beta_0+\beta_1x+\varepsilon :: Busca la recta que mejor explica unos datos con otros.
+Inferencia bayesiana :: pro :: Bayes y Laplace :: p(\theta\mid x)\propto p(x\mid\theta)\,p(\theta) :: Parte de una creencia y la corrige con los datos.
+Análisis de componentes principales :: pro :: Pearson, 1901 :: \max_{\|w\|=1}w^\top\Sigma w :: Encuentra las direcciones en las que los datos varían más. Resume muchas columnas en pocas.
+Función característica :: pro :: Lévy, años 20 :: \varphi_X(t)=\mathbb E[e^{itX}] :: La transformada de Fourier de una variable aleatoria. Existe siempre y la determina por completo.
+Esperanza condicionada :: pro :: Kolmogórov, 1933 :: \mathbb E[\mathbb E[X\mid Y]]=\mathbb E[X] :: Tu mejor predicción con la información que tienes.
+Proceso estocástico :: pro :: Siglo XX :: \{X_t\}_{t\ge0} :: Una cantidad que cambia con el tiempo y en parte al azar.
+Paseo aleatorio :: pro :: Pearson, 1905, y Pólya, 1921 :: S_n=\sum_{i=1}^nX_i :: Pasos a cara o cruz. En el plano vuelves a casa seguro; en el espacio, solo unas 34 veces de cada 100.
+Proceso de Poisson :: pro :: Principios del s. XX :: P(N_t=k)=\frac{(\lambda t)^ke^{-\lambda t}}{k!} :: Llegadas al azar a un ritmo fijo: llamadas, goles o desintegraciones.
+Distribución t de Student :: pro :: Gosset, 1908 :: t=\frac{\bar X-\mu}{S/\sqrt n} :: Para muestras pequeñas. Gosset trabajaba en la cervecera Guinness y tuvo que firmar con seudónimo.
+Distribución χ² :: pro :: Helmert, 1876, y Pearson, 1900 :: \chi^2_k=\sum_{i=1}^kZ_i^2 :: Suma de cuadrados de normales independientes. Comprueba si unos datos encajan con un modelo.
+Distribución de Cauchy :: pro :: Poisson y Cauchy :: f(x)=\frac1{\pi(1+x^2)} :: Parece una campana, pero no tiene media. Promediar muchos datos no sirve de nada.
+Distribución de Pareto :: pro :: Pareto, 1896 :: P(X>x)=\left(\frac{x_m}x\right)^\alpha :: Pocos tienen mucho y muchos tienen poco.
+Convergencia en probabilidad :: pro :: Siglo XX :: P(|X_n-X|>\varepsilon)\to0 :: Alejarse del límite es cada vez más improbable, aunque pueda pasar de vez en cuando.
+Convergencia casi segura :: pro :: Borel y Cantelli :: P\left(\lim_{n\to\infty}X_n=X\right)=1 :: La sucesión converge de verdad, salvo en casos de probabilidad cero.
+Convergencia en distribución :: pro :: Siglo XX :: F_n(x)\to F(x) :: Solo se parecen los histogramas. Es la del teorema central del límite.
+Percolación :: pro :: Broadbent y Hammersley, 1957 :: p_c=\tfrac12 :: ¿Atraviesa el agua una piedra porosa? Hay un umbral exacto; en la cuadrícula plana, por aristas, es 1/2.
+Matriz aleatoria :: pro :: Wishart y Wigner :: \rho(x)=\frac1{2\pi}\sqrt{4-x^2} :: Llena una matriz simétrica de números al azar: sus autovalores dibujan un semicírculo. También aparecen en los ceros de la función zeta.
+Aguja de Buffon :: pro :: Buffon, 1777 :: P=\frac{2\ell}{\pi d} :: Tira agujas a un suelo de tablas y cuenta cuántas pisan una raya: obtienes π.
+Paradoja de San Petersburgo :: pro :: N. Bernoulli, 1713 :: \sum_{k\ge1}\frac1{2^k}\,2^k=\infty :: Un juego con ganancia media infinita por el que nadie pagaría gran cosa.
+Paradoja de Simpson :: pro :: Yule, 1903, y Simpson, 1951 :: \frac ab<\frac cd,\ \frac{a'}{b'}<\frac{c'}{d'}\not\Rightarrow\frac{a+a'}{b+b'}<\frac{c+c'}{d+d'} :: Un tratamiento puede ser mejor en cada grupo y parecer peor al juntarlos.
+Paradoja de Bertrand :: pro :: Bertrand, 1889 :: P\in\left\{\tfrac12,\tfrac13,\tfrac14\right\} :: ¿Qué probabilidad hay de que una cuerda al azar sea larga? Depende de qué signifique «al azar».
+Método de Montecarlo :: apl :: Ulam y Von Neumann, años 40 :: \int f\,dx\approx\frac1N\sum_{i=1}^Nf(x_i) :: Calcula a base de azar. Nació en Los Álamos y debe el nombre a un casino.
+Hipótesis del continuo :: log :: Cantor, 1878 :: 2^{\aleph_0}=\aleph_1 :: Dice que no hay tamaños entre los naturales y los reales. No se puede demostrar ni refutar con los axiomas usuales.
+Conjunto numerable :: log :: Cantor, 1874 :: |\mathbb Q|=|\mathbb N|=\aleph_0 :: Se puede poner en una lista. Los racionales, aunque parezcan muchos más, también.
+Argumento diagonal de Cantor :: log :: Cantor, 1891 :: d_n\neq a_{nn} :: Dada cualquier lista de números reales, fabrica uno que no está. Es la misma idea que hay detrás de Gödel y de Turing.
+Hotel de Hilbert :: log :: Hilbert, 1924 :: n\mapsto n+1 :: Está lleno y siempre cabe alguien más: basta con que cada huésped se mude a la habitación siguiente.
+Lógica de primer orden :: log :: Frege, 1879 :: \forall x\,(P(x)\to\exists y\,R(x,y)) :: El idioma en el que se escriben los axiomas: variables, predicados, «para todo» y «existe».
+Modelo :: log :: Tarski, años 30 :: \mathcal M\models\varphi :: Un mundo donde los axiomas son ciertos. La misma teoría puede tener muchos, y muy raros.
+Tesis de Church-Turing :: log :: Church y Turing, 1936 :: \text{calculable}=\text{Turing-computable} :: Todo lo que se puede calcular paso a paso lo calcula una máquina de Turing. No es un teorema, pero nadie ha encontrado una excepción.
+Conjunto recursivamente enumerable :: log :: Post, 1944 :: A=\operatorname{dom}(\varphi_e) :: Un programa puede ir listando sus elementos, pero quizá nunca sepas si uno falta.
+Función recursiva :: log :: Gödel y Kleene, años 30 :: f(n+1)=g(n,f(n)) :: Se define a partir de sí misma con valores más pequeños. Fue una de las primeras definiciones de lo computable.
+Clase P :: log :: Cobham y Edmonds, 1965 :: \mathsf P=\bigcup_k\mathsf{TIME}(n^k) :: Los problemas que un ordenador resuelve en un tiempo razonable aunque crezcan.
+Castor atareado :: log :: Radó, 1962 :: BB(5)=47\,176\,870 :: Lo máximo que puede trabajar una máquina de n estados antes de pararse. Crece más que cualquier función computable. El valor para 5 se probó en 2024.
+Ultrafiltro :: log :: Henri Cartan, 1937 :: A\in\mathcal U\ \text{o}\ X\setminus A\in\mathcal U :: Decide, para cada conjunto, si es grande o pequeño, sin empates.
+Número de Gödel :: log :: Gödel, 1931 :: \ulcorner\varphi\urcorner=2^{a_1}3^{a_2}5^{a_3}\cdots :: Convierte cada fórmula en un número. Así la aritmética puede hablar de sí misma.
+Lógica intuicionista :: log :: Brouwer y Heyting, 1930 :: \not\vdash p\lor\neg p :: Para decir que algo existe hay que construirlo. No acepta el tercio excluso.
+Teoría de tipos :: log :: Russell, 1908, y Martin-Löf :: t:A :: Cada objeto lleva puesto su tipo. Es la base de Lean y de otros asistentes de demostración.
+Asistente de demostración :: log :: De Bruijn, 1967 :: \text{demostración}=\text{programa} :: Un programa que comprueba cada paso de una prueba. Lean, Coq e Isabelle son los más usados.
+Paradoja del mentiroso :: log :: Eubúlides, s. IV a. C. :: L\leftrightarrow\neg L :: «Esta frase es falsa». Si es cierta, es falsa; y si es falsa, es cierta.
+Paradojas de Zenón :: ana :: Zenón, s. V a. C. :: \tfrac12+\tfrac14+\tfrac18+\cdots=1 :: Aquiles no alcanzaría a la tortuga porque debe dar infinitos pasos. Una suma infinita puede ser finita, y eso deshace el enredo.
+Autómata finito :: log :: McCulloch, Pitts y Kleene :: \delta:Q\times\Sigma\to Q :: Una máquina sin más memoria que su estado. Un torno de metro es uno.
+Inducción transfinita :: log :: Cantor, 1897 :: (\forall\beta<\alpha\ P(\beta))\Rightarrow P(\alpha) :: La inducción que no se para en el infinito.
+Diagrama de fases :: din :: Poincaré, s. XIX :: \dot x=f(x,y),\ \dot y=g(x,y) :: Dibuja todas las trayectorias de un sistema a la vez. De un vistazo se ven equilibrios, ciclos y adónde va cada cosa.
+Punto de equilibrio :: din :: Siglo XIX :: f(x^*)=0 :: Un estado que no cambia. Una bola en un valle y una bola en una cima lo son, pero solo una aguanta un soplido.
+Estabilidad de Liapunov :: din :: Liapunov, 1892 :: \|x(0)-x^*\|<\delta\Rightarrow\|x(t)-x^*\|<\varepsilon :: Si empiezas cerca, te quedas cerca para siempre.
+Función de Liapunov :: din :: Liapunov, 1892 :: V(x)>0,\ \dot V(x)\le0 :: Una especie de energía que nunca sube. Prueba la estabilidad sin resolver las ecuaciones.
+Nodo, foco y silla :: din :: Poincaré, 1881 :: \lambda^2-\tau\lambda+\Delta=0 :: Las formas en que se comportan las trayectorias cerca de un equilibrio. Lo deciden dos autovalores.
+Ciclo límite :: din :: Poincaré, 1881 :: \gamma(t+T)=\gamma(t) :: Una órbita cerrada que atrae o repele a sus vecinas, como el latido del corazón.
+Bifurcación :: din :: Poincaré, 1885 :: \dot x=\mu-x^2 :: Cambias un poco un parámetro y el sistema entero cambia de comportamiento.
+Bifurcación de Hopf :: din :: Andrónov, 1929, y Hopf, 1942 :: \lambda=\pm i\omega :: Un equilibrio pierde la calma y nace una oscilación.
+Constante de Feigenbaum :: din :: Feigenbaum, 1978 :: \delta=4{,}6692\dots :: El ritmo al que se duplica el período camino del caos. Es el mismo en sistemas muy distintos.
+Herradura de Smale :: din :: Smale, 1960 :: f(S)\cap S :: Estira, dobla y repite. La receta geométrica del caos.
+Sección de Poincaré :: din :: Poincaré, 1890 :: P:\Sigma\to\Sigma :: Mira una órbita solo cuando cruza una pantalla. Un flujo se convierte en una lista de puntos.
+Ergodicidad :: din :: Boltzmann y Birkhoff :: T^{-1}A=A\Rightarrow\mu(A)\in\{0,1\} :: El sistema no se puede partir en dos que no se mezclen.
+Gato de Arnold :: din :: Arnold, años 60 :: \begin{pmatrix}2&1\\1&1\end{pmatrix}\pmod1 :: Estira y recorta la foto de un gato. Se vuelve irreconocible y, con un número finito de píxeles, al cabo de unos pasos reaparece.
+Oscilador de Van der Pol :: din :: Van der Pol, 1920 :: \ddot x-\mu(1-x^2)\dot x+x=0 :: Un circuito con válvulas que siempre acaba oscilando igual.
+Ecuaciones de Lotka-Volterra :: din :: 1925-1926 :: \begin{cases}\dot x=\alpha x-\beta xy\\\dot y=\delta xy-\gamma y\end{cases} :: Conejos y zorros que suben y bajan por turnos.
+Modelo SIR :: din :: Kermack y McKendrick, 1927 :: \dot I=\beta SI-\gamma I :: Sanos, infectados y recuperados. Explica por qué una epidemia sube, llega al pico y baja.
+Sistema hamiltoniano :: din :: Hamilton, 1833 :: \dot q=\frac{\partial H}{\partial p},\ \dot p=-\frac{\partial H}{\partial q} :: La mecánica contada con la energía. Conserva volumen en el espacio de fases.
+Ecuación de Euler-Lagrange :: ana :: Euler y Lagrange, 1755 :: \frac{\partial L}{\partial y}-\frac d{dx}\frac{\partial L}{\partial y'}=0 :: La condición que cumplen las funciones óptimas. De ella sale casi toda la física.
+Braquistócrona :: ana :: Johann Bernoulli, 1696 :: T=\int\frac{ds}{\sqrt{2gy}} :: El tobogán más rápido entre dos puntos no es la recta: es una cicloide.
+Ecuación en derivadas parciales :: ana :: Siglo XVIII :: F(x,u,\partial_iu,\partial_i\partial_ju,\dots)=0 :: Una ecuación sobre una función de varias variables. Con ellas se escriben el calor, las olas y la gravedad.
+Ecuación de Laplace :: ana :: Laplace, 1782 :: \Delta u=0 :: Describe el equilibrio: calor que ya se ha repartido o una membrana en reposo.
+Ecuación de Poisson :: ana :: Poisson, 1813 :: \Delta u=f :: La de Laplace con fuentes. Da el potencial que crea una masa o una carga.
+Ecuación KdV :: ana :: Korteweg y De Vries, 1895 :: u_t+6uu_x+u_{xxx}=0 :: Describe olas solitarias que viajan sin deshacerse.
+Solitón :: ana :: Russell, 1834 :: u=\tfrac c2\operatorname{sech}^2\!\left(\tfrac{\sqrt c}2(x-ct)\right) :: Una ola que no se deforma. Russell persiguió una a caballo por un canal de Edimburgo.
+Ecuación de Burgers :: ana :: Bateman y Burgers :: u_t+uu_x=\nu u_{xx} :: Un modelo sencillo de choque. Sirve para entender atascos y turbulencia.
+Solución débil :: ana :: Leray, 1934 :: \int\nabla u\cdot\nabla\varphi=\int f\varphi :: Una función que cumple una ecuación sin poder derivarse tanto como la ecuación pide.
+Efecto Runge :: apl :: Runge, 1901 :: f(x)=\frac1{1+25x^2} :: Pasar un polinomio por muchos puntos equiespaciados puede salir fatal: cerca de los extremos oscila sin control.
+Nodos de Chebyshev :: apl :: Chebyshev, s. XIX :: x_k=\cos\left(\frac{2k-1}{2n}\pi\right) :: Puntos más apretados en los extremos. Con ellos se esquiva el efecto Runge.
+Métodos de Runge-Kutta :: apl :: Runge, 1895, y Kutta, 1901 :: y_{n+1}=y_n+\tfrac h6(k_1+2k_2+2k_3+k_4) :: Miran la pendiente varias veces antes de dar cada paso. El de orden 4 es el caballo de batalla para resolver ecuaciones diferenciales.
+Método de Euler implícito :: apl :: Euler :: y_{n+1}=y_n+h\,f(t_{n+1},y_{n+1}) :: Usa la pendiente del punto al que aún no ha llegado. Hay que resolver una ecuación en cada paso, pero a cambio es muy estable.
+Problema rígido :: apl :: Curtiss y Hirschfelder, 1952 :: y'=-1000\,(y-\cos t) :: Una ecuación con ritmos muy distintos. Los métodos explícitos necesitan pasos ridículamente pequeños.
+Método multipaso :: apl :: Adams y Bashforth, 1883 :: y_{n+1}=y_n+\tfrac h2(3f_n-f_{n-1}) :: Aprovecha los pasos ya dados en vez de olvidarlos.
+Método de Crank-Nicolson :: apl :: Crank y Nicolson, 1947 :: \frac{u^{n+1}-u^n}{\Delta t}=\tfrac12(F^{n+1}+F^n) :: Promedia el presente y el futuro para resolver la ecuación del calor.
+Diferencias finitas :: apl :: Taylor, 1715 :: f''(x)\approx\frac{f(x+h)-2f(x)+f(x-h)}{h^2} :: Cambia derivadas por restas sobre una rejilla.
+Método de los elementos finitos :: apl :: Courant, 1943 :: u_h=\sum_ic_i\varphi_i :: Trocea un puente en triangulitos y calcula en cada uno. Sin él no habría ingeniería moderna.
+Condición CFL :: apl :: Courant, Friedrichs y Lewy, 1928 :: \frac{c\,\Delta t}{\Delta x}\le1 :: Si la onda avanza más de una casilla por paso, el cálculo explota.
+Cuadratura de Gauss :: apl :: Gauss, 1814 :: \int_{-1}^1f\approx\sum_{i=1}^nw_if(x_i) :: Elige bien n puntos e integra de forma exacta todos los polinomios hasta grado 2n − 1.
+Regla de Simpson :: apl :: Kepler, 1615, y Simpson, 1743 :: \int_a^bf\approx\frac{b-a}6\left(f(a)+4f\!\left(\tfrac{a+b}2\right)+f(b)\right) :: Cambia la curva por una parábola. Kepler la usó para medir barriles de vino.
+Spline cúbico :: apl :: Schoenberg, 1946 :: S''(x_0)=S''(x_n)=0 :: Trozos de cúbicas cosidos con suavidad. Era una varilla flexible de los constructores de barcos.
+Curva de Bézier :: apl :: De Casteljau y Bézier, años 60 :: B(t)=\sum_{i=0}^n\binom ni(1-t)^{n-i}t^iP_i :: Nació para diseñar coches y hoy dibuja las letras que estás leyendo.
+Descomposición LU :: apl :: Turing, 1948 :: A=LU :: La eliminación de Gauss guardada en dos matrices triangulares.
+Descomposición QR :: apl :: Francis, 1961 :: A=QR :: Un giro por una triangular. Repetirla muchas veces calcula autovalores.
+Descomposición de Cholesky :: apl :: Cholesky, hacia 1910 :: A=LL^\top :: La raíz cuadrada de una matriz definida positiva. La ideó un militar que hacía mapas.
+Número de condición :: apl :: Turing, 1948 :: \kappa(A)=\|A\|\,\|A^{-1}\| :: Cuánto agranda un problema los errores de los datos.
+Coma flotante :: apl :: Norma IEEE 754, 1985 :: 0{,}1+0{,}2\neq0{,}3 :: Cómo guarda decimales un ordenador. No caben todos, y por eso la cuenta de arriba falla.
+Gradiente conjugado :: apl :: Hestenes y Stiefel, 1952 :: p_i^\top Ap_j=0,\ i\neq j :: Resuelve sistemas enormes yendo por direcciones que no se estorban.
+Descenso por gradiente :: apl :: Cauchy, 1847 :: x_{k+1}=x_k-\eta\,\nabla f(x_k) :: Bajar la montaña con niebla: siempre hacia donde más cae. Así aprenden las redes neuronales.
+Programación lineal :: apl :: Kantoróvich, 1939 :: \max\ c^\top x\ :\ Ax\le b,\ x\ge0 :: Repartir recursos de la mejor manera cuando todo es proporcional.
+Método símplex :: apl :: Dantzig, 1947 :: x_B=A_B^{-1}b :: Camina por los vértices de un poliedro hasta dar con el mejor.
+Condiciones de Karush-Kuhn-Tucker :: apl :: 1939 y 1951 :: \nabla f+\sum_i\mu_i\nabla g_i=0,\ \mu_ig_i=0 :: Los multiplicadores de Lagrange cuando las restricciones son desigualdades.
+Programación dinámica :: apl :: Bellman, años 50 :: V(s)=\max_a\{r(s,a)+V(s')\} :: Resuelve un problema grande guardando las respuestas de los pequeños.
+Ondícula :: apl :: Haar, 1909, y Daubechies :: \psi_{j,k}(t)=2^{j/2}\psi(2^jt-k) :: Ondas cortas que dicen qué frecuencia suena y cuándo. Comprimen las imágenes JPEG 2000.
+Algoritmo de Dijkstra :: apl :: Dijkstra, 1956 :: d(v)=\min_u\{d(u)+w(u,v)\} :: Encuentra el camino más corto. Tu navegador desciende de él.
+Código corrector de errores :: apl :: Hamming, 1950 :: d\ge2t+1 :: Añade información de sobra para arreglar lo que se pierde por el camino. Un código QR se lee aunque esté roto.
+Criptografía de curva elíptica :: apl :: Koblitz y Miller, 1985 :: Q=kP :: Sumar un punto consigo mismo es fácil. Adivinar cuántas veces, no.
+Intercambio de Diffie-Hellman :: apl :: 1976 :: (g^a)^b=(g^b)^a\pmod p :: Dos desconocidos acuerdan una clave secreta hablando delante de todo el mundo.
+Dilema del prisionero :: apl :: Flood y Dresher, 1950 :: T>R>P>S :: Lo mejor para cada uno lleva a lo peor para los dos.
+Óptimo de Pareto :: apl :: Pareto, 1906 :: \nexists\,y:\ u_i(y)\ge u_i(x)\ \forall i,\ u_j(y)>u_j(x) :: Nadie puede mejorar sin que otro empeore. No quiere decir que sea justo.
+Valor de Shapley :: apl :: Shapley, 1953 :: \varphi_i=\sum_{S\not\ni i}\frac{|S|!\,(n-|S|-1)!}{n!}\,[v(S\cup i)-v(S)] :: El reparto justo de lo ganado en equipo: tu aportación media.
+Modelo de Black-Scholes :: apl :: Black, Scholes y Merton, 1973 :: V_t+\tfrac12\sigma^2S^2V_{SS}+rSV_S-rV=0 :: Pone precio a una opción. Es la ecuación del calor disfrazada de bolsa.
 = Common
 Número natural :: num :: Antigüedad :: \mathbb N=\{0,1,2,3,\dots\} :: Los números para contar. Si incluyen o no el cero es motivo de discusión.
 Número entero :: num :: China, antigüedad :: \mathbb Z=\{\dots,-1,0,1,\dots\} :: Los naturales y sus opuestos.
 Número racional :: num :: Antigüedad :: \mathbb Q=\left\{\tfrac pq:q\neq0\right\} :: Los que se escriben como fracción de enteros.
-Número real :: num :: Dedekind y Cantor, 1872 :: \mathbb R :: Todos los puntos de la recta, sin huecos.
+Número real :: num :: Dedekind y Cantor, 1872 :: \varnothing\neq A\le M\Rightarrow\exists\,\sup A\in\mathbb R :: Todos los puntos de la recta, sin huecos.
 Número irracional :: num :: Antigüedad :: \mathbb R\setminus\mathbb Q :: Sus decimales no terminan ni se repiten periódicamente.
 Número par e impar :: num :: Antigüedad :: 2k,\quad 2k+1 :: La primera clasificación de números que aprendemos.
 Número compuesto :: num :: Antigüedad :: n=ab,\ 1<a,b<n :: Se puede romper en factores más pequeños.
@@ -139,12 +520,12 @@ Valor absoluto :: num :: Weierstrass, 1841 :: |x|=\sqrt{x^2} :: La distancia al 
 Factorial :: com :: Notación de Kramp, 1808 :: n!=1\cdot2\cdot3\cdots n :: Las formas de ordenar n objetos. Una baraja bien barajada es casi seguro irrepetible.
 Permutación :: com :: India, s. XII :: P(n,k)=\frac{n!}{(n-k)!} :: Elegir cuando importa el orden.
 Combinación :: com :: India y Persia :: \binom nk=\frac{n!}{k!(n-k)!} :: Elegir cuando el orden da igual.
-Triángulo de Pascal :: com :: Jia Xian, s. XI :: 1\quad4\quad6\quad4\quad1 :: Se conocía en Persia y China siglos antes de Pascal.
+Triángulo de Pascal :: com :: Jia Xian, s. XI :: \begin{matrix}1\\1\ \ 1\\1\ \ 2\ \ 1\\1\ \ 3\ \ 3\ \ 1\end{matrix} :: Se conocía en Persia y China siglos antes de Pascal.
 Árbol :: com :: Cayley, 1857 :: |E|=|V|-1 :: Un grafo conexo y sin ciclos.
-Cuadrado mágico :: com :: China, antigüedad :: 4+9+2=15 :: Filas, columnas y diagonales suman lo mismo.
-Cuadrado latino :: com :: Euler, 1782 :: n\times n :: Cada símbolo aparece una vez por fila y columna. Un sudoku resuelto es uno de ellos.
-Camino hamiltoniano :: com :: Hamilton, 1857 :: v_1\to v_2\to\cdots\to v_n :: Pasa por cada vértice una sola vez.
-Camino euleriano :: com :: Euler, 1736 :: e_1\to e_2\to\cdots\to e_m :: Recorre cada arista una sola vez, sin levantar el lápiz.
+Cuadrado mágico :: com :: China, antigüedad :: \begin{matrix}4&9&2\\3&5&7\\8&1&6\end{matrix} :: Filas, columnas y diagonales suman lo mismo.
+Cuadrado latino :: com :: Euler, 1782 :: \begin{matrix}1&2&3\\2&3&1\\3&1&2\end{matrix} :: Cada símbolo aparece una vez por fila y columna. Un sudoku resuelto es uno de ellos.
+Camino hamiltoniano :: com :: Hamilton, 1857 :: v_1\to v_2\to\cdots\to v_n :: Pasa por cada vértice una sola vez. Aunque se parece al euleriano, no se conoce ningún criterio sencillo para saber si existe.
+Camino euleriano :: com :: Euler, 1736 :: \#\{v:\deg(v)\ \text{impar}\}\in\{0,2\} :: Recorre cada arista una sola vez, sin levantar el lápiz. En un grafo conexo existe si ningún vértice, o justo dos, tienen grado impar.
 Punto :: geo :: Euclides :: P=(x,y) :: «Lo que no tiene partes», según la primera definición de los Elementos.
 Recta :: geo :: Euclides :: y=mx+n :: Una longitud sin anchura que sigue hasta el infinito.
 Ángulo :: geo :: Babilonia :: \theta=\frac sr :: La abertura entre dos semirrectas. Los 360 grados son herencia babilónica.
@@ -157,13 +538,13 @@ Hipérbola :: geo :: Menecmo y Apolonio :: \frac{x^2}{a^2}-\frac{y^2}{b^2}=1 :: 
 Triángulo equilátero :: geo :: Euclides :: A=\frac{\sqrt3}4a^2 :: La primera construcción de los Elementos.
 Hexágono regular :: geo :: Antigüedad :: A=\frac{3\sqrt3}2a^2 :: Uno de los tres polígonos regulares que cubren el plano.
 Sólidos platónicos :: geo :: Teeteto, s. IV a. C. :: \tfrac1p+\tfrac1q>\tfrac12 :: Solo hay cinco poliedros regulares convexos.
-Cubo :: geo :: Antigüedad :: V=a^3 :: Seis caras cuadradas, doce aristas y ocho vértices.
+Cubo :: geo :: Antigüedad :: V=a^3,\quad8-12+6=2 :: Seis caras cuadradas, doce aristas y ocho vértices.
 Esfera :: geo :: Arquímedes :: V=\frac43\pi r^3 :: Ocupa dos tercios del cilindro que la contiene. Arquímedes lo quiso en su tumba.
 Cono :: geo :: Eudoxo :: V=\frac13\pi r^2h :: Un tercio del cilindro con la misma base y altura.
 Cilindro :: geo :: Antigüedad :: V=\pi r^2h :: Un círculo que se desplaza.
 Pirámide :: geo :: Eudoxo :: V=\frac13A_bh :: Un tercio del prisma con la misma base y altura.
-Teselación :: geo :: Antigüedad :: \frac1p+\frac1q=\frac12 :: Cubrir el plano sin huecos ni solapes.
-Simetría :: geo :: Antigüedad :: T(X)=X :: Un cambio que deja todo igual.
+Teselación :: geo :: Antigüedad :: \frac1p+\frac1q=\frac12 :: Cubrir el plano sin huecos ni solapes. Con un solo polígono regular hay tres formas: triángulos, cuadrados y hexágonos.
+Simetría :: geo :: Antigüedad :: T(X)=X :: Una transformación que deja la figura igual que estaba. Las de una misma figura forman un grupo.
 Homotecia :: geo :: Antigüedad :: P'=O+k(P-O) :: Ampliar o reducir desde un centro.
 Vector :: geo :: Hamilton y Grassmann :: \vec v=(v_1,v_2,v_3) :: Módulo, dirección y sentido.
 Producto escalar :: geo :: Gibbs, s. XIX :: u\cdot v=\|u\|\|v\|\cos\theta :: Vale cero cuando dos vectores son perpendiculares.
@@ -189,7 +570,7 @@ Progresión aritmética :: ana :: Antigüedad :: a_n=a_1+(n-1)d :: Siempre se su
 Progresión geométrica :: ana :: Antigüedad :: a_n=a_1r^{n-1} :: Siempre se multiplica por lo mismo, como los granos de trigo en el ajedrez.
 Asíntota :: ana :: Apolonio :: \lim_{x\to\infty}\left(f(x)-mx-n\right)=0 :: Una recta a la que la curva se acerca tanto como se quiera.
 Función convexa :: ana :: Jensen, 1905 :: f''\ge0 :: Ninguna cuerda queda por debajo de la gráfica.
-Punto de inflexión :: ana :: Siglo XVII :: f''(x_0)=0 :: Donde cambia el signo de la curvatura. Que la segunda derivada se anule no basta para garantizarlo.
+Punto de inflexión :: ana :: Siglo XVII :: f''(x_0)=0,\ f''\ \text{cambia de signo} :: Donde la curva deja de doblarse hacia un lado y empieza a doblarse hacia el otro.
 Funciones hiperbólicas :: ana :: Riccati, 1757 :: \cosh^2x-\sinh^2x=1 :: Son a la hipérbola lo que seno y coseno a la circunferencia.
 Polinomio :: alg :: Antigüedad :: a_nx^n+\dots+a_1x+a_0 :: Sumas de potencias con coeficientes.
 Ecuación :: alg :: Recorde, 1557 :: A=B :: Robert Recorde inventó el signo igual para no repetir «es igual a».
@@ -217,7 +598,7 @@ Esperanza matemática :: pro :: Huygens, 1657 :: \mathbb E[X]=\sum_ix_ip_i :: Lo
 Varianza :: pro :: Fisher, 1918 :: \operatorname{Var}(X)=\mathbb E[X^2]-\mathbb E[X]^2 :: Cuánto se dispersan los datos alrededor de la media.
 Desviación típica :: pro :: Pearson, 1893 :: \sigma=\sqrt{\operatorname{Var}(X)} :: La dispersión, en las mismas unidades que los datos.
 Distribución binomial :: pro :: Jakob Bernoulli, 1713 :: \binom nkp^k(1-p)^{n-k} :: La probabilidad de sacar k caras al tirar n monedas.
-Distribución uniforme :: pro :: Siglo XVIII :: f(x)=\frac1{b-a} :: Todos los resultados son igual de probables.
+Distribución uniforme :: pro :: Siglo XVIII :: f(x)=\frac1{b-a},\ a\le x\le b :: Todos los resultados son igual de probables.
 Independencia de sucesos :: pro :: De Moivre, 1718 :: P(A\cap B)=P(A)P(B) :: La moneda no tiene memoria.
 Correlación :: pro :: Galton y Pearson :: \rho=\frac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y} :: Mide relación lineal, no causa.
 Media, mediana y moda :: pro :: Antigüedad :: \bar x=\frac1n\sum_{i=1}^nx_i :: Tres formas de resumir muchos datos en uno.
@@ -225,12 +606,240 @@ Mínimos cuadrados :: apl :: Legendre, 1805, y Gauss :: \min_\beta\|y-X\beta\|^2
 Interpolación de Lagrange :: apl :: Waring, 1779 :: \sum_jy_j\prod_{m\neq j}\frac{x-x_m}{x_j-x_m} :: El polinomio que pasa justo por los puntos que le des.
 Eliminación de Gauss :: apl :: China, antigüedad :: [A\mid b]\to[I\mid x] :: Resuelve sistemas lineales fila a fila. Ya salía en un texto chino muy anterior a Gauss.
 Método de bisección :: apl :: Bolzano :: c=\frac{a+b}2 :: Parte el intervalo por la mitad hasta atrapar la raíz.
-Método de Euler :: apl :: Euler, 1768 :: y_{n+1}=y_n+hf(t_n,y_n) :: Resuelve ecuaciones diferenciales a pasitos.
+Método de Euler explícito :: apl :: Euler, 1768 :: y_{n+1}=y_n+hf(t_n,y_n) :: Resuelve ecuaciones diferenciales a pasitos: mira la pendiente donde estás y avanza en línea recta.
 Sistema binario :: apl :: Leibniz, 1703 :: 1011_2=11_{10} :: Todo el mundo digital escrito con ceros y unos.
-Algoritmo :: apl :: De al-Juarismi :: x\to f\to y :: Una receta sin ambigüedades. La palabra viene del nombre de un matemático persa.
+Algoritmo :: apl :: De al-Juarismi :: \text{entrada}\to\text{pasos}\to\text{salida} :: Una receta sin ambigüedades. La palabra viene del nombre de un matemático persa.
 Notación O grande :: apl :: Bachmann, 1894 :: f(n)=O(g(n)) :: Cómo crece algo cuando los números se hacen enormes.
 Interés compuesto :: apl :: Babilonia :: C=C_0(1+r)^t :: Intereses que generan intereses.
 Autómata celular :: din :: Ulam y Von Neumann :: s_i^{t+1}=f(s_{i-1}^t,s_i^t,s_{i+1}^t) :: Celdas con reglas simples que producen patrones complejísimos.
 Juego de la vida :: din :: Conway, 1970 :: \text{B3/S23} :: Unas pocas reglas en una cuadrícula infinita que pueden simular cualquier ordenador.
 Punto fijo :: din :: Siglo XIX :: f(x)=x :: Lo que una transformación deja en su sitio.
 Péndulo doble :: din :: Daniel Bernoulli, 1738 :: \ddot\theta_1=f(\theta_1,\theta_2,\dot\theta_1,\dot\theta_2) :: Dos varillas articuladas bastan para producir caos.
+Supremo :: ana :: Bolzano, 1817 :: \sup A=\min\{M:a\le M\ \forall a\in A\} :: La menor de las cotas superiores. El intervalo (0, 1) no tiene máximo, pero su supremo es 1.
+Ínfimo :: ana :: Siglo XIX :: \inf\left\{\tfrac1n:n\ge1\right\}=0 :: La mayor de las cotas inferiores. No hace falta que esté en el conjunto.
+Máximo y mínimo :: ana :: Fermat, s. XVII :: f(c)\ge f(x)\ \forall x :: Los valores más alto y más bajo que una función llega a tomar.
+Convergencia puntual :: ana :: Siglo XIX :: f_n(x)\to f(x)\ \ \forall x :: Cada punto converge a su ritmo. Un límite así de funciones continuas puede no ser continuo.
+Convergencia absoluta :: ana :: Cauchy y Dirichlet :: \sum|a_n|<\infty :: La serie converge incluso sin signos que la ayuden, y entonces el orden de los sumandos da igual.
+Radio de convergencia :: ana :: Cauchy, 1821 :: \frac1R=\limsup_{n\to\infty}\sqrt[n]{|c_n|} :: Hasta dónde funciona una serie de potencias.
+Serie numérica :: ana :: Siglo XVII :: \sum_{n=1}^\infty a_n=\lim_{N\to\infty}\sum_{n=1}^Na_n :: Una suma que no termina, pero que puede dar un número.
+Subsucesión :: ana :: Siglo XIX :: (a_{n_k}),\ n_1<n_2<\cdots :: Lo que queda de una sucesión al tachar términos sin cambiar el orden.
+Derivada parcial :: ana :: Siglo XVIII :: \frac{\partial f}{\partial x}=\lim_{h\to0}\frac{f(x+h,y)-f(x,y)}h :: Deriva respecto a una variable y deja quietas las demás.
+Derivada direccional :: ana :: Siglo XIX :: D_vf=\nabla f\cdot v :: Cuánto sube el terreno si caminas en una dirección concreta.
+Primitiva :: ana :: Leibniz, s. XVII :: F'=f :: Una función cuya derivada es la que te dan. Hay infinitas, y se diferencian en una constante.
+Integral impropia :: ana :: Cauchy, 1823 :: \int_1^\infty\frac{dx}{x^2}=1 :: Áreas de regiones infinitas que a veces son finitas.
+Integral doble :: ana :: Euler, 1769 :: \iint_Df(x,y)\,dA :: Suma sobre una región del plano. Calcula volúmenes.
+Integral de línea :: ana :: Siglo XIX :: \int_\gamma F\cdot dr=\int_a^bF(r(t))\cdot r'(t)\,dt :: Acumula un campo a lo largo de un camino, como el trabajo de una fuerza.
+Cambio de variable :: ana :: Siglo XVIII :: \int f(g(t))\,g'(t)\,dt=\int f(x)\,dx :: Reescribe una integral con otra letra hasta que se deja hacer.
+Campo vectorial :: ana :: Faraday y Maxwell :: F:\mathbb R^n\to\mathbb R^n :: Una flecha en cada punto, como un mapa del viento.
+Campo conservativo :: ana :: Siglo XVIII :: F=\nabla\varphi\Rightarrow\oint F\cdot dr=0 :: El trabajo solo depende de dónde sales y adónde llegas. La gravedad es así.
+Punto crítico :: ana :: Siglo XVII :: \nabla f(x_0)=0 :: Donde la pendiente es cero. Ahí se esconden los máximos, los mínimos y las sillas.
+Punto de silla :: ana :: Siglo XIX :: z=x^2-y^2 :: Un mínimo en una dirección y un máximo en otra, como una silla de montar o una patata frita.
+Función de Dirichlet :: ana :: Dirichlet, 1829 :: \mathbf 1_{\mathbb Q}(x) :: Vale 1 en los racionales y 0 en los irracionales. No es continua en ningún punto.
+Función de Thomae :: ana :: Thomae, 1875 :: f\!\left(\tfrac pq\right)=\tfrac1q,\ f(\text{irracional})=0 :: Continua en los irracionales y discontinua en los racionales.
+Función escalón de Heaviside :: ana :: Heaviside, s. XIX :: H(x)=\mathbf 1_{x\ge0} :: Apagado y encendido. Su derivada es la delta de Dirac.
+Función periódica :: ana :: Siglo XVIII :: f(x+T)=f(x) :: Se repite cada cierto tiempo, como las mareas.
+Función par e impar :: ana :: Euler, 1727 :: f(-x)=\pm f(x) :: Simétrica respecto al eje o respecto al origen. Toda función es suma de una de cada.
+Función biyectiva :: ana :: Bourbaki :: \forall y\ \exists!\,x:\ f(x)=y :: Empareja todo con todo, sin repetir ni dejar nada fuera. Es la que tiene inversa.
+Función inversa :: ana :: Siglo XVIII :: f^{-1}(f(x))=x :: Deshace lo que hizo la función.
+Composición de funciones :: ana :: Siglo XIX :: (g\circ f)(x)=g(f(x)) :: Una función detrás de otra. El orden importa: calcetines y luego zapatos.
+Parte entera :: ana :: Gauss, 1808 :: \lfloor x\rfloor=\max\{n\in\mathbb Z:n\le x\} :: El mayor entero que no supera a x. Ojo: la parte entera de −1,5 es −2.
+Función suave :: ana :: Siglo XX :: f\in C^\infty :: Se puede derivar todas las veces que quieras.
+Función error :: ana :: Glaisher, 1871 :: \operatorname{erf}(x)=\frac2{\sqrt\pi}\int_0^xe^{-t^2}dt :: El área bajo la campana. No tiene fórmula elemental, así que se tabula.
+Conjugado complejo :: alg :: Cauchy, 1821 :: \overline{a+bi}=a-bi :: El reflejo de un número en el eje real.
+Módulo de un número complejo :: alg :: Argand, 1814 :: |a+bi|=\sqrt{a^2+b^2} :: La distancia al cero en el plano complejo. Es Pitágoras.
+Forma polar :: alg :: Wessel, Argand y Euler :: z=re^{i\theta} :: Un número complejo dado por distancia y ángulo. Multiplicar es girar y escalar.
+Raíces de la unidad :: alg :: Euler y Gauss :: z^n=1,\ z=e^{2\pi ik/n} :: Las n soluciones se reparten en la circunferencia y forman un polígono regular.
+Acotación del módulo :: ana :: Darboux, s. XIX :: \left|\int_\gamma f\,dz\right|\le M\,L(\gamma) :: El módulo de una integral no supera al máximo del integrando por la longitud del camino. Se usa sin parar en análisis complejo.
+Función entera :: ana :: Siglo XIX :: f(z)=\sum_{n\ge0}c_nz^n :: Holomorfa en todo el plano complejo, como la exponencial o los polinomios.
+Polo :: ana :: Siglo XIX :: f(z)=\frac{g(z)}{(z-a)^m} :: Un punto donde la función se va a infinito de forma controlada.
+Base :: alg :: Siglo XIX :: v=\sum_i\lambda_iv_i :: Vectores justos para llegar a todo el espacio, sin que sobre ninguno.
+Dimensión :: alg :: Grassmann y Steinitz :: \dim V=|\mathcal B| :: Cuántos números hacen falta para señalar un punto. Todas las bases tienen el mismo tamaño.
+Subespacio vectorial :: alg :: Siglo XIX :: u,v\in W\Rightarrow\lambda u+\mu v\in W :: Un espacio dentro de otro: rectas y planos que pasan por el origen.
+Independencia lineal :: alg :: Siglo XIX :: \sum_i\lambda_iv_i=0\Rightarrow\lambda_i=0 :: Ningún vector se puede fabricar con los demás.
+Combinación lineal :: alg :: Siglo XIX :: \lambda_1v_1+\cdots+\lambda_nv_n :: Sumar vectores después de estirarlos. Es casi toda el álgebra lineal.
+Aplicación lineal :: alg :: Siglo XIX :: T(u+v)=T(u)+T(v) :: Respeta sumas y escalas. Cada una es una matriz en cuanto eliges bases.
+Núcleo de una aplicación lineal :: alg :: Siglo XX :: \ker T=\{v:Tv=0\} :: Todo lo que la aplicación aplasta hasta cero.
+Rango de una matriz :: alg :: Frobenius, 1879 :: \operatorname{rg}A=\dim\operatorname{im}A :: Cuántas filas son de verdad distintas. Coincide con el de las columnas.
+Matriz de cambio de base :: alg :: Siglo XIX :: A'=P^{-1}AP :: El diccionario entre dos sistemas de coordenadas.
+Matriz traspuesta :: alg :: Cayley, 1858 :: (A^\top)_{ij}=A_{ji} :: Cambia filas por columnas.
+Matriz simétrica :: alg :: Siglo XIX :: A=A^\top :: Igual a su traspuesta. Si es real, sus autovalores son reales.
+Matriz ortogonal :: alg :: Siglo XIX :: Q^\top Q=I :: Gira o refleja sin deformar.
+Matriz hermítica :: alg :: Hermite, 1855 :: A=A^* :: La versión compleja de una matriz simétrica. Sus autovalores son siempre reales.
+Matriz triangular :: alg :: Siglo XIX :: \det A=\prod_ia_{ii} :: Con ceros a un lado de la diagonal. Los sistemas se resuelven de abajo arriba.
+Matriz diagonalizable :: alg :: Siglo XIX :: A=PDP^{-1} :: En la base adecuada, solo estira cada eje.
+Producto de matrices :: alg :: Cayley, 1858 :: (AB)_{ij}=\sum_ka_{ik}b_{kj} :: Filas por columnas. Equivale a aplicar una transformación detrás de otra.
+Polinomio característico :: alg :: Cauchy, s. XIX :: p_A(\lambda)=\det(\lambda I-A) :: Sus raíces son los autovalores.
+Polinomio mínimo :: alg :: Frobenius, 1878 :: m_A(A)=0 :: El de menor grado que anula a una matriz. Si no tiene raíces repetidas, la matriz es diagonalizable sobre los complejos.
+Matriz de Vandermonde :: alg :: Vandermonde, s. XVIII :: \det V=\prod_{i<j}(x_j-x_i) :: Sus filas son las potencias de unos números. Garantiza que el polinomio interpolador existe y es único.
+Matriz nilpotente :: alg :: Peirce, 1870 :: N^k=0 :: Multiplicada por sí misma varias veces, desaparece.
+Sistema de ecuaciones lineales :: alg :: China, antigüedad :: Ax=b :: O no tiene solución, o tiene una, o tiene infinitas. Nunca dos.
+Ortogonalidad :: alg :: Siglo XIX :: \langle u,v\rangle=0 :: Ser perpendicular, también para funciones.
+Espacio afín :: geo :: Euler, 1748 :: \overrightarrow{PQ}+\overrightarrow{QR}=\overrightarrow{PR} :: Un espacio vectorial que ha olvidado dónde está el origen.
+Espacio cociente :: alg :: Siglo XX :: \dim V/W=\dim V-\dim W :: Un espacio donde todo lo que está en W se considera cero.
+Suma directa :: alg :: Siglo XX :: V=U\oplus W :: Parte un espacio en dos trozos que solo comparten el cero.
+Subgrupo :: alg :: Jordan, s. XIX :: a,b\in H\Rightarrow ab^{-1}\in H :: Un grupo dentro de otro, con la misma operación.
+Grupo abeliano :: alg :: En honor a Abel :: ab=ba :: Un grupo donde el orden no importa.
+Grupo de Klein :: alg :: Klein, 1884 :: V_4\cong\mathbb Z_2\times\mathbb Z_2 :: Cuatro elementos y cada uno es su propio inverso. Las simetrías de un rectángulo.
+Orden de un elemento :: alg :: Siglo XIX :: g^n=e :: Las veces que hay que repetirlo para volver al principio.
+Clase lateral :: alg :: Galois, s. XIX :: gH=\{gh:h\in H\} :: Copias de un subgrupo desplazadas. Cubren el grupo entero sin solaparse.
+Centro de un grupo :: alg :: Siglo XIX :: Z(G)=\{z:zg=gz\ \forall g\} :: Los elementos que conmutan con todos. En el cubo de Rubik solo hay dos.
+Conmutador :: alg :: Dedekind, s. XIX :: [a,b]=aba^{-1}b^{-1} :: Mide cuánto dejan de conmutar dos elementos. Es el truco para resolver el cubo de Rubik.
+Isomorfismo :: alg :: Siglo XIX :: G\cong H :: Dos estructuras que son la misma con otros nombres.
+Característica de un anillo :: alg :: Siglo XX :: \underbrace{1+1+\cdots+1}_{n}=0 :: Cuántos unos hay que sumar para llegar a cero. Si no se llega nunca, es 0.
+Divisor de cero :: alg :: Siglo XIX :: 2\cdot3\equiv0\pmod6 :: Un elemento no nulo que, por otro no nulo, da cero.
+Elemento invertible :: alg :: Siglo XIX :: ab=1 :: Tiene inverso para la multiplicación. En los enteros solo lo tienen 1 y −1.
+Anillo de polinomios :: alg :: Siglo XIX :: K[x] :: Los polinomios se suman, se multiplican y se dividen con resto, igual que los enteros.
+Monoide :: alg :: Siglo XX :: (ab)c=a(bc),\ ea=ae=a :: Un grupo al que no se le piden inversos. Las palabras, pegadas una tras otra, forman uno.
+Elemento neutro :: alg :: Siglo XIX :: e\cdot a=a\cdot e=a :: El que no hace nada: 0 al sumar y 1 al multiplicar.
+Retículo :: log :: Dedekind, hacia 1900 :: a\lor b,\ a\land b :: Un orden en el que cada pareja tiene supremo e ínfimo.
+Divisibilidad :: num :: Euclides :: a\mid b\Leftrightarrow b=ak :: Un número cabe en otro un número exacto de veces.
+División euclídea :: num :: Euclides :: a=bq+r,\ 0\le r<b :: Dividir con cociente y resto, como en el colegio.
+Números coprimos :: num :: Euclides :: \operatorname{mcd}(a,b)=1 :: No comparten factores. Dos números al azar lo son con probabilidad 6/π².
+Inverso modular :: num :: Gauss, 1801 :: ax\equiv1\pmod n :: Dividir en la aritmética del reloj. Existe si a y n son coprimos.
+Primos gemelos :: num :: Stäckel, hacia 1916 :: (3,5),(5,7),(11,13),(17,19) :: Parejas de primos que se llevan dos. Nadie sabe si se acaban.
+Primo de Sophie Germain :: num :: Germain, hacia 1825 :: p,\ 2p+1\ \text{primos} :: Un primo cuyo doble más uno también lo es, como 11 y 23.
+Ternas pitagóricas :: num :: Babilonia :: (m^2-n^2,\ 2mn,\ m^2+n^2) :: Tres enteros que forman un triángulo rectángulo, como 3, 4 y 5. Una tablilla de hace 3800 años ya tenía una lista.
+Números de Lucas :: num :: Lucas, 1878 :: L_n=\varphi^n+\psi^n :: 2, 1, 3, 4, 7, 11… La misma regla que Fibonacci con otro comienzo.
+Números poligonales :: num :: Escuela pitagórica :: P(s,n)=\frac{(s-2)n^2-(s-4)n}2 :: Puntos que forman triángulos, cuadrados, pentágonos… Fermat dijo que bastan s de ellos para sumar cualquier número.
+Cuadrado perfecto :: num :: Antigüedad :: 1,4,9,16,25,\dots :: El producto de un entero por sí mismo. Nunca termina en 2, 3, 7 ni 8.
+Número abundante :: num :: Nicómaco, s. I :: \sigma(n)>2n :: Sus divisores propios suman más que él. El primero es 12.
+Número capicúa :: num :: Del catalán «cap i cua» :: 12321 :: Se lee igual en los dos sentidos.
+Decimal periódico :: num :: Siglo XVII :: \tfrac17=0{,}\overline{142857} :: Todo número racional acaba repitiendo sus cifras, aunque sea repitiendo ceros.
+0,999… :: num :: Igualdad exacta :: 0{,}999\ldots=1 :: No se acerca a 1: es 1. No hay ningún número entre los dos.
+Raíz cuadrada :: num :: Babilonia :: \sqrt{x}\cdot\sqrt{x}=x :: El lado de un cuadrado del que conoces el área.
+Potencia :: num :: Antigüedad :: a^m\cdot a^n=a^{m+n} :: Multiplicar un número por sí mismo varias veces. Al multiplicar potencias, los exponentes se suman.
+Proporción :: num :: Eudoxo, s. IV a. C. :: \frac ab=\frac cd :: La igualdad de dos razones. De aquí sale la regla de tres.
+Notación científica :: num :: Siglo XX :: 6{,}022\times10^{23} :: Escribe números enormes y diminutos sin perderte contando ceros.
+Gúgol :: num :: Sirotta, hacia 1920 :: 10^{100} :: Un uno con cien ceros. Lo bautizó un niño de nueve años y de ahí viene el nombre de Google.
+Infinitésimo :: ana :: Leibniz, s. XVII :: dx :: Una cantidad más pequeña que cualquier otra, pero no nula. Se prohibió y volvió con todo el rigor en 1960.
+Media aritmética, geométrica y armónica :: num :: Escuela pitagórica :: \frac2{\frac1a+\frac1b}\le\sqrt{ab}\le\frac{a+b}2 :: Tres maneras de promediar. Para velocidades en trayectos iguales, la buena es la armónica.
+Triángulo rectángulo :: geo :: Antigüedad :: \alpha+\beta=90^\circ :: El que tiene un ángulo recto. Toda la trigonometría empieza en él.
+Triángulo isósceles :: geo :: Euclides :: a=b\Leftrightarrow\alpha=\beta :: Dos lados iguales y, frente a ellos, dos ángulos iguales.
+Cuadrado :: geo :: Antigüedad :: d=a\sqrt2 :: Cuatro lados iguales y cuatro ángulos rectos. Su diagonal trajo los irracionales.
+Paralelogramo :: geo :: Euclides :: 2(a^2+b^2)=d_1^2+d_2^2 :: Cuatro lados, paralelos dos a dos. Los cuadrados de sus diagonales suman lo que los de sus cuatro lados.
+Rombo :: geo :: Euclides :: A=\frac{d_1d_2}2 :: Cuatro lados iguales y diagonales perpendiculares.
+Trapecio :: geo :: Euclides :: A=\frac{(a+b)h}2 :: Un cuadrilátero con dos lados paralelos.
+Polígono regular :: geo :: Antigüedad :: \alpha=\frac{(n-2)\,180^\circ}n :: Todos los lados y todos los ángulos iguales. Con muchos lados ya parece un círculo.
+Pentágono regular :: geo :: Escuela pitagórica :: \frac da=\varphi :: La razón entre su diagonal y su lado es el número áureo.
+Heptadecágono :: geo :: Gauss, 1796 :: 17=2^{2^2}+1 :: Gauss descubrió con 18 años que se puede construir con regla y compás. Lo quiso en su tumba.
+Mediatriz :: geo :: Euclides :: PA=PB :: Los puntos a igual distancia de dos dados.
+Circuncentro :: geo :: Euclides :: R=\frac{abc}{4A} :: Donde se cortan las mediatrices de un triángulo. De ahí sale la circunferencia que pasa por sus vértices.
+Incentro :: geo :: Euclides :: r=\frac As :: Donde se cortan las bisectrices. Es el centro de la mayor circunferencia que cabe en el triángulo.
+Ortocentro :: geo :: Antigüedad :: \overrightarrow{OH}=\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC} :: Donde se cortan las tres alturas. La fórmula lo mide desde el circuncentro O.
+Semejanza de triángulos :: geo :: Euclides :: \frac a{a'}=\frac b{b'}=\frac c{c'} :: Misma forma y distinto tamaño.
+Rectas paralelas :: geo :: Euclides :: m_1=m_2 :: Van en la misma dirección y, en el plano de siempre, no se cortan.
+Quinto postulado de Euclides :: geo :: Euclides, hacia 300 a. C. :: \alpha+\beta<180^\circ\Rightarrow r\cap s\neq\varnothing :: El axioma de las paralelas. Dos mil años intentando demostrarlo llevaron a descubrir otras geometrías.
+Prisma :: geo :: Antigüedad :: V=A_bh :: Una base que se repite a lo alto. Su volumen es base por altura.
+Tetraedro regular :: geo :: Antigüedad :: V=\frac{a^3}{6\sqrt2} :: Cuatro triángulos equiláteros. El poliedro más sencillo.
+Octaedro regular :: geo :: Teeteto, s. IV a. C. :: V=\frac{\sqrt2}3a^3 :: Dos pirámides pegadas por la base. Es el dual del cubo.
+Dodecaedro regular :: geo :: Escuela pitagórica :: 20-30+12=2 :: Doce pentágonos. Platón lo asoció al universo entero.
+Icosaedro regular :: geo :: Teeteto, s. IV a. C. :: 12-30+20=2 :: Veinte triángulos, como los dados de rol y la cápside de muchos virus.
+Sólidos arquimedianos :: geo :: Arquímedes, s. III a. C. :: 13 :: Poliedros con caras regulares de varios tipos y todos los vértices iguales. Hay trece.
+Icosaedro truncado :: geo :: Arquímedes :: 60-90+32=2 :: Doce pentágonos y veinte hexágonos: el balón de fútbol clásico.
+Polígono estrellado :: geo :: Bradwardine, s. XIV :: \{5/2\} :: Estrellas que se dibujan sin levantar el lápiz uniendo vértices salteados.
+Cónica :: geo :: Menecmo, s. IV a. C. :: Ax^2+Bxy+Cy^2+Dx+Ey+F=0 :: Corta un cono con un plano y sale una elipse, una parábola o una hipérbola.
+Excentricidad :: geo :: Papo, s. IV :: e=\frac{d(P,F)}{d(P,\ell)} :: Distingue las cónicas: menor que 1, elipse; igual a 1, parábola; mayor que 1, hipérbola.
+Elipsoide :: geo :: Arquímedes :: \frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1 :: Una esfera estirada. La Tierra se parece a uno un poco aplastado.
+Paraboloide :: geo :: Arquímedes :: z=\frac{x^2}{a^2}\pm\frac{y^2}{b^2} :: Con el signo más, una antena parabólica; con el menos, una patata frita.
+Hiperboloide :: geo :: Wren, 1669 :: \frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=1 :: Parece curvo y está hecho de rectas. Es la forma de las torres de refrigeración.
+Lemniscata :: geo :: Jakob Bernoulli, 1694 :: (x^2+y^2)^2=2a^2(x^2-y^2) :: Un ocho tumbado, muy parecido al símbolo del infinito.
+Astroide :: geo :: Siglo XVII :: x^{2/3}+y^{2/3}=a^{2/3} :: La estrella de cuatro puntas que traza un círculo al rodar por dentro de otro cuatro veces mayor.
+Curva de Agnesi :: geo :: Agnesi, 1748 :: y=\frac{8a^3}{x^2+4a^2} :: La llaman la bruja de Agnesi por un error de traducción del italiano.
+Folium de Descartes :: geo :: Descartes, 1638 :: x^3+y^3=3axy :: Una hoja con un lazo. Descartes retó a Fermat a hallar sus tangentes, y Fermat pudo.
+Clotoide :: geo :: Euler, 1744, y Cornu :: \kappa(s)=\frac s{a^2} :: Su curvatura crece poco a poco. Por eso las salidas de las autopistas tienen esta forma.
+Tractriz :: geo :: Perrault y Huygens, 1692 :: y'=-\frac{\sqrt{a^2-x^2}}x :: El rastro de un objeto arrastrado con una cuerda por alguien que camina en línea recta.
+Hélice :: geo :: Antigüedad :: (a\cos t,\ a\sin t,\ bt) :: Un muelle. Tiene curvatura y torsión constantes.
+Longitud de arco :: geo :: Siglo XVII :: L=\int_a^b\sqrt{1+f'(x)^2}\,dx :: Estirar una curva y medirla con una regla.
+Circunferencia osculatriz :: geo :: Leibniz, 1686 :: r=\frac1\kappa :: La que mejor se pega a una curva en un punto. Leibniz le puso un nombre que significa besar.
+Evoluta :: geo :: Huygens, 1673 :: E=\gamma+\tfrac1\kappa N :: La curva que recorren los centros de curvatura de otra.
+Isometría :: geo :: Siglo XIX :: d(f(x),f(y))=d(x,y) :: Un movimiento que conserva las distancias: traslaciones, giros y reflexiones.
+Rotación :: geo :: Antigüedad :: \begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix} :: Girar el plano un ángulo alrededor del origen.
+Reflexión :: geo :: Antigüedad :: s^2=\mathrm{id} :: Mirarse en un espejo. Si lo haces dos veces, vuelves al principio.
+Conjunto convexo :: geo :: Minkowski, s. XIX :: tx+(1-t)y\in C,\ t\in[0,1] :: Contiene el segmento entre dos de sus puntos. Una naranja lo es y un plátano no.
+Envolvente convexa :: geo :: Siglo XX :: \operatorname{conv}(S)=\left\{\sum\lambda_ix_i:\lambda_i\ge0,\ \sum\lambda_i=1\right\} :: La goma elástica alrededor de unos clavos.
+Triángulo de Reuleaux :: geo :: Reuleaux, 1876 :: \text{ancho}(\theta)=a :: Mide lo mismo en todas las direcciones sin ser un círculo. Sirve para hacer agujeros casi cuadrados.
+Coordenadas esféricas :: geo :: Siglo XVIII :: dV=r^2\sin\theta\,dr\,d\theta\,d\varphi :: Una distancia y dos ángulos, como la latitud y la longitud.
+Coordenadas homogéneas :: geo :: Möbius, 1827 :: [x:y:z]=[\lambda x:\lambda y:\lambda z] :: Un número de más que permite escribir el infinito. Las usa toda la animación 3D.
+Coordenadas baricéntricas :: geo :: Möbius, 1827 :: P=\alpha A+\beta B+\gamma C,\ \alpha+\beta+\gamma=1 :: Señalan un punto por el peso que pondrías en cada vértice de un triángulo.
+Loxodrómica :: geo :: Pedro Nunes, 1537 :: \frac{d\lambda}{d\varphi}=\frac{\tan\beta}{\cos\varphi} :: El camino con rumbo constante de brújula. En la esfera se enrolla en espiral hacia el polo.
+Proyección de Mercator :: geo :: Mercator, 1569 :: y=\ln\tan\left(\tfrac\pi4+\tfrac\varphi2\right) :: El mapa en el que los rumbos son rectas. A cambio, Groenlandia parece tan grande como África.
+Conexión :: top :: Siglo XIX :: X\neq U\sqcup V :: Un espacio de una sola pieza.
+Conexión por caminos :: top :: Siglo XX :: \gamma(0)=x,\ \gamma(1)=y :: Se puede ir de cualquier punto a cualquier otro sin salir del espacio.
+Conjunto abierto :: top :: Siglo XIX :: \forall x\in U\ \exists\varepsilon>0:\ B(x,\varepsilon)\subseteq U :: Alrededor de cada punto hay sitio para moverse un poco.
+Conjunto cerrado :: top :: Cantor, 1884 :: x_n\in C,\ x_n\to x\Rightarrow x\in C :: Contiene sus puntos límite. No es lo contrario de abierto: hay conjuntos que son las dos cosas.
+Frontera :: top :: Cantor, s. XIX :: \partial A=\overline A\setminus\mathring A :: Los puntos que tocan a la vez el conjunto y lo de fuera.
+Punto de acumulación :: top :: Cantor, 1872 :: (B(x,\varepsilon)\setminus\{x\})\cap A\neq\varnothing :: Por cerca que mires, siempre hay otro punto del conjunto a su lado.
+Topología discreta :: top :: Siglo XX :: \tau=\mathcal P(X) :: Todos los conjuntos son abiertos y cada punto vive aislado.
+Símplice :: top :: Schoute, 1902 :: \Delta^n=\left\{t\in\mathbb R^{n+1}:t_i\ge0,\ \sum t_i=1\right\} :: Punto, segmento, triángulo, tetraedro… y lo que sigue.
+Espacio contráctil :: top :: Siglo XX :: X\simeq\{*\} :: Se puede encoger hasta un punto sin romperlo.
+Nudo trébol :: top :: Listing, 1847 :: (2,3) :: El nudo más sencillo que no se puede deshacer. Es distinto de su imagen en el espejo.
+Enlace de Hopf :: top :: Gauss y Hopf :: \operatorname{lk}=\pm1 :: Dos anillos enganchados una sola vez.
+Bola y esfera :: top :: Siglo XX :: \partial B^n=S^{n-1} :: La bola es maciza y la esfera es solo la piel.
+Grafo completo :: com :: Siglo XIX :: |E(K_n)|=\binom n2 :: Todos conectados con todos.
+Grafo bipartito :: com :: Kőnig, 1916 :: E\subseteq A\times B :: Dos grupos y aristas solo de un grupo al otro. No tiene ciclos impares.
+Grafo dirigido :: com :: Siglo XX :: (u,v)\neq(v,u) :: Las aristas son flechas de sentido único, como los seguidores de una red social.
+Matriz de adyacencia :: com :: Siglo XX :: (A^k)_{ij}=\#\{\text{caminos de longitud }k\} :: Un grafo escrito con ceros y unos. Sus potencias cuentan recorridos.
+Árbol generador :: com :: Borůvka, 1926 :: |E(T)|=|V|-1 :: Conecta todos los puntos sin cerrar ningún ciclo. Borůvka buscaba la red eléctrica más barata para Moravia.
+Grafo dual :: com :: Siglo XIX :: V^*=F,\ F^*=V :: Cambia cada cara de un mapa por un punto y une las vecinas.
+Número de Erdős :: com :: Goffman, 1969 :: d(x,\text{Erdős}) :: A cuántos artículos en común estás de Paul Erdős. Él es el cero.
+Desarreglo :: com :: Montmort, 1708 :: D_n=n!\sum_{k=0}^n\frac{(-1)^k}{k!}\approx\frac{n!}e :: Nadie recupera su propio sombrero. Pasa más o menos una de cada e veces.
+Coeficiente multinomial :: com :: Leibniz, 1695 :: \frac{n!}{k_1!\,k_2!\cdots k_m!} :: Cuenta anagramas: las formas de ordenar letras cuando algunas se repiten.
+Combinaciones con repetición :: com :: Siglo XX :: \binom{n+k-1}k :: Elegir bolas de helado cuando puedes repetir sabor.
+Torres de Hanói :: com :: Lucas, 1883 :: 2^n-1 :: Mover una torre de discos de uno en uno sin poner uno grande sobre otro pequeño. Con 64 discos tardarías más que la edad del universo.
+Relación de recurrencia :: com :: Siglo XVIII :: a_{n+1}=2a_n+1 :: Cada término se calcula a partir de los anteriores.
+Poliominó :: com :: Golomb, 1953 :: 1,1,2,5,12,35,\dots :: Cuadraditos pegados por los lados. Los de cuatro son las piezas del Tetris.
+Problema de las ocho reinas :: com :: Bezzel, 1848 :: 92 :: Ocho reinas en un tablero sin amenazarse. Hay 92 soluciones.
+Recorrido del caballo :: com :: Al-Adli, s. IX :: (\pm1,\pm2),\ (\pm2,\pm1) :: Pasar por las 64 casillas sin repetir con saltos de caballo. Euler lo estudió a fondo.
+Cubo de Rubik :: com :: Rubik, 1974 :: 43\,252\,003\,274\,489\,856\,000 :: Un grupo que se gira con las manos. Cualquier posición se resuelve en 20 movimientos o menos.
+Sudoku :: com :: Garns, 1979 :: 6\,670\,903\,752\,021\,072\,936\,960 :: Esa es la cantidad de sudokus rellenos posibles. Hacen falta al menos 17 pistas para que haya una sola solución.
+Distancia de Hamming :: com :: Hamming, 1950 :: d(10110,11100)=2 :: En cuántas posiciones se diferencian dos palabras de igual longitud.
+Espacio muestral :: pro :: Von Mises, 1931 :: \Omega=\{1,2,3,4,5,6\} :: Todo lo que puede pasar.
+Variable aleatoria :: pro :: Siglo XX :: X:\Omega\to\mathbb R :: Un número que depende del azar. En rigor, es una función.
+Función de distribución :: pro :: Siglo XX :: F(x)=P(X\le x) :: La probabilidad acumulada hasta cada valor. Sube de 0 a 1 sin bajar nunca.
+Función de densidad :: pro :: Siglo XIX :: P(a\le X\le b)=\int_a^bf(x)\,dx :: La probabilidad es el área bajo su curva, no su altura.
+Probabilidad condicionada :: pro :: De Moivre y Bayes :: P(A\mid B)=\frac{P(A\cap B)}{P(B)} :: La probabilidad de algo cuando ya sabes otra cosa.
+Covarianza :: pro :: Galton y Fisher :: \operatorname{Cov}(X,Y)=\mathbb E[XY]-\mathbb E[X]\,\mathbb E[Y] :: Positiva si dos cantidades suben juntas. Que sea cero no significa que sean independientes.
+Distribución de Bernoulli :: pro :: Jakob Bernoulli, 1713 :: P(X=1)=p :: Una sola moneda, quizá trucada.
+Distribución geométrica :: pro :: Siglo XVIII :: P(X=k)=(1-p)^{k-1}p :: Cuántos sobres abres hasta que te sale la carta que buscas.
+Distribución exponencial :: pro :: Siglo XX :: f(x)=\lambda e^{-\lambda x} :: El tiempo hasta el próximo suceso. No tiene memoria: esperar no acerca el autobús.
+Distribución hipergeométrica :: pro :: De Moivre, 1711 :: \frac{\binom Kk\binom{N-K}{n-k}}{\binom Nn} :: Sacar cartas de una baraja sin devolverlas.
+Distribución gamma :: pro :: Laplace y Pearson :: f(x)=\frac{\beta^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-\beta x} :: Cuánto hay que esperar hasta el suceso número α, cuando α es entero.
+Distribución beta :: pro :: Bayes, 1763 :: f(x)\propto x^{\alpha-1}(1-x)^{\beta-1} :: Una distribución sobre probabilidades. Útil cuando no sabes si la moneda está trucada.
+Estimador insesgado :: pro :: Gauss y Fisher :: \mathbb E[\hat\theta]=\theta :: Unas veces se pasa y otras se queda corto, pero de media acierta.
+Cuasivarianza muestral :: pro :: Bessel, s. XIX :: S^2=\frac1{n-1}\sum_i(x_i-\bar x)^2 :: Se divide entre n − 1 y no entre n para no quedarse corto.
+Errores de tipo I y II :: pro :: Neyman y Pearson, 1928 :: \alpha=P(\text{rechazar }H_0\mid H_0) :: La falsa alarma y el despiste. Si bajas uno sin más datos, sube el otro.
+Cuartiles :: pro :: Galton, 1882 :: \mathrm{IQR}=Q_3-Q_1 :: Parten los datos ordenados en cuatro grupos iguales.
+Histograma :: pro :: Pearson, 1895 :: \text{área}\propto\text{frecuencia} :: Barras que muestran cómo se reparten los datos.
+Tipificación :: pro :: Siglo XX :: Z=\frac{X-\mu}\sigma :: A cuántas desviaciones típicas estás de la media.
+Ruina del jugador :: pro :: Pascal y Huygens, 1657 :: P(\text{ruina})=1-\frac kN :: En un juego justo contra alguien con mucho más dinero, casi seguro que te arruinas tú.
+Subconjunto :: log :: Cantor, s. XIX :: A\subseteq B :: Todo lo que está en A está también en B.
+Complementario :: log :: Siglo XIX :: A^c=\{x\in U:x\notin A\} :: Lo que no está en el conjunto.
+Implicación :: log :: Lógica estoica :: p\to q\equiv\neg p\lor q :: Solo es falsa cuando lo primero es cierto y lo segundo no. Si los cerdos vuelan, vale todo.
+Contrarrecíproco :: log :: Antigüedad :: (p\to q)\equiv(\neg q\to\neg p) :: Si llueve, me mojo. Si no me mojo, no llueve. Es lo mismo.
+Tautología :: log :: Wittgenstein, 1921 :: \models p\lor\neg p :: Cierta pase lo que pase.
+Axioma :: log :: Euclides, hacia 300 a. C. :: \vdash A :: Lo que se acepta sin demostrar para poder demostrar lo demás.
+Demostración :: log :: Antigua Grecia :: \Gamma\vdash\varphi\ \blacksquare :: Una cadena de pasos que no deja dudas. Es lo que separa las matemáticas de todo lo demás.
+Contraejemplo :: log :: Antigua Grecia :: \exists x\,\neg P(x)\Rightarrow\neg\forall x\,P(x) :: Un solo caso basta para tumbar una afirmación general.
+Relación de orden :: log :: Siglo XIX :: a\le b\le a\Rightarrow a=b :: Dice qué va antes y qué va después.
+Conjunto cociente :: log :: Siglo XIX :: A/{\sim}=\{[a]:a\in A\} :: Mete en la misma caja lo que consideras igual y quédate con las cajas.
+Partición de un conjunto :: log :: Siglo XIX :: A=\bigsqcup_iA_i :: Trozos que no se pisan y que juntos lo cubren todo.
+Aleph cero :: log :: Cantor, 1895 :: \aleph_0+1=\aleph_0 :: El infinito más pequeño: el de los números de contar.
+Problema de valor inicial :: ana :: Cauchy, s. XIX :: y'=f(t,y),\ y(t_0)=y_0 :: Una ecuación diferencial y un punto de partida. Con eso, el futuro suele quedar decidido.
+Ecuación de variables separables :: ana :: Johann Bernoulli, 1694 :: \int\frac{dy}{g(y)}=\int f(x)\,dx :: Cada variable a un lado y a integrar.
+Factor integrante :: ana :: Euler, s. XVIII :: \mu(x)=e^{\int p(x)\,dx} :: Multiplica la ecuación por algo mágico y se convierte en la derivada de un producto.
+Wronskiano :: ana :: Wronski, 1812 :: W(f,g)=fg'-f'g :: Si no es cero en algún punto, las dos funciones son independientes.
+Problema de contorno :: ana :: Siglo XVIII :: y(0)=y(L)=0 :: Condiciones en los dos extremos, como una cuerda de guitarra.
+Oscilador armónico :: din :: Hooke, 1678 :: \ddot x+\omega^2x=0 :: Un muelle ideal. Casi todo lo que vibra un poco se le parece.
+Péndulo simple :: din :: Galileo y Huygens :: \ddot\theta+\frac g\ell\sin\theta=0 :: Para oscilaciones pequeñas, el período no depende de la amplitud. Huygens hizo con eso el primer reloj preciso.
+Curva logística :: din :: Verhulst, 1838 :: \dot P=rP\left(1-\frac PK\right) :: Crece deprisa y luego se frena al quedarse sin sitio.
+Órbita :: din :: Siglo XIX :: x,\ f(x),\ f(f(x)),\dots :: Todos los lugares por los que pasa un punto.
+Atractor :: din :: Siglo XX :: d(f^n(x),A)\to0 :: El sitio donde acaban las trayectorias cercanas.
+Efecto mariposa :: din :: Lorenz, 1972 :: |\delta(t)|\approx|\delta_0|\,e^{\lambda t} :: Un aleteo en Brasil puede cambiar el tiempo en Texas semanas después.
+Regla del trapecio :: apl :: Babilonia :: \int_a^bf\approx\frac{b-a}2\,(f(a)+f(b)) :: Cambia la curva por una recta y calcula el área. Los babilonios ya seguían así a Júpiter.
+Método de la secante :: apl :: Antigüedad :: x_{n+1}=x_n-f(x_n)\frac{x_n-x_{n-1}}{f(x_n)-f(x_{n-1})} :: El método de Newton sin tener que derivar.
+Iteración de punto fijo :: apl :: Siglo XIX :: x_{n+1}=g(x_n) :: Pulsa cos en la calculadora una y otra vez: siempre acabas en 0,739.
+Método de Jacobi :: apl :: Jacobi, 1845 :: x_i\leftarrow\frac1{a_{ii}}\Big(b_i-\sum_{j\neq i}a_{ij}x_j\Big) :: Despeja cada incógnita con los valores anteriores y repite.
+Método de las potencias :: apl :: Von Mises, 1929 :: v_{k+1}=\frac{Av_k}{\|Av_k\|} :: Multiplica por la matriz muchas veces y aparece el autovector dominante.
+Error absoluto y relativo :: apl :: Siglo XIX :: \varepsilon_r=\frac{|x-\tilde x|}{|x|} :: Equivocarse en un metro es mucho al medir una mesa y nada al medir la Luna.
+Análisis dimensional :: apl :: Fourier, 1822 :: T\propto\sqrt{\ell/g} :: No se pueden sumar metros y segundos. Solo con eso ya se adivinan fórmulas.
+Función hash :: apl :: Luhn, 1953 :: h:\{0,1\}^*\to\{0,1\}^{256} :: Resume cualquier archivo en una huella corta. Si cambias una letra, cambia entera.

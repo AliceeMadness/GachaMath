@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import reglas
-from cartas import BY_RARITY, CARDS, DETAILS, FIELDS, RARITIES, TYPES
+from cartas import BY_RARITY, CARDS, DETAILS, FIELDS, RARITIES, RENAMED, TYPES
 
 
 def write(path, text):
@@ -35,6 +35,7 @@ def sql():
         "EMAIL_DOMAIN_RE": re.escape(reglas.EMAIL_DOMAIN),
         "RAREZAS": ",\n".join(f"  ({quote(r['id'])}, {i}, {r['points']}, {r['odds']})" for i, r in enumerate(RARITIES)),
         "CARTAS": ",\n".join(f"  ({quote(c['id'])}, {quote(c['rarity'])})" for c in CARDS),
+        "RENOMBRADAS": ",\n".join(f"  ({quote(a)}, {quote(b)})" for a, b in RENAMED.items()),
     }
     rows = []
     for daily, group in ((True, reglas.DAILY), (False, reglas.MILESTONES)):
@@ -53,7 +54,7 @@ def main():
         raise SystemExit("Cartas sin explicación: " + ", ".join(missing))
     write(ROOT / "docs/data/cartas.json", dump({
         "cards": [{k: v for k, v in c.items() if k != "wiki"} for c in CARDS],
-        "rarities": RARITIES, "fields": FIELDS, "types": TYPES,
+        "rarities": RARITIES, "fields": FIELDS, "types": TYPES, "renamed": RENAMED,
         "rules": {"size": reglas.PACK_SIZE, "every": reglas.PACK_SECONDS, "max": reglas.PACK_MAX, "holo": reglas.HOLO_ODDS,
                   "holoMult": reglas.HOLO_MULT, "tradeMax": reglas.TRADE_MAX_CARDS, "tradeDays": reglas.TRADE_MIN_DAYS,
                   "tradeOpened": reglas.TRADE_MIN_OPENED, "tradeRatio": reglas.TRADE_MAX_RATIO,

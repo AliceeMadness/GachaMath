@@ -104,7 +104,7 @@ class Reglas(unittest.TestCase):
         me = self.ok(self.ana, "gm_me")
         self.assertEqual((me["opened"], me["total"], me["unique"], me["name"]), (10, 50, len(have), "Ana"))
         points = {r["id"]: r["points"] for r in RARITIES}
-        score = sum(points[BY_ID[c["id"]]["rarity"]] * sum((3 if k <= c["h"] else 1) / k for k in range(1, c["n"] + c["h"] + 1))
+        score = sum(points[BY_ID[c["id"]]["rarity"]] * sum((reglas.HOLO_MULT if k <= c["h"] else 1) / k for k in range(1, c["n"] + c["h"] + 1))
                     for c in me["owned"])
         self.assertEqual(me["score"], int(score + 1e-6))
 
@@ -115,12 +115,12 @@ class Reglas(unittest.TestCase):
         seen = {r: c for r, c, _ in rows}
         for r in RARITIES:
             self.assertAlmostEqual(seen.get(r["id"], 0) / n, r["odds"], delta=0.009)
-        self.assertAlmostEqual(sum(h for *_, h in rows) / n, reglas.HOLO_ODDS, delta=0.006)
+        self.assertAlmostEqual(sum(h for *_, h in rows) / n, reglas.HOLO_ODDS, delta=0.002)
         self.assertGreater(ENV.sql("select count(distinct s.carta) from generate_series(1, 20000) g "
-                                   "cross join lateral (select * from juego.sortea(g * 0)) s")[0][0], 550)
+                                   "cross join lateral (select * from juego.sortea(g * 0)) s")[0][0], 1000)
 
     def test_puntuacion(self):
-        for n, h, score in ((1, 0, 10), (2, 0, 15), (3, 0, 18), (1, 1, 35)):
+        for n, h, score in ((1, 0, 10), (2, 0, 15), (3, 0, 18), (1, 1, 10 * reglas.HOLO_MULT + 5)):
             ENV.sql("delete from juego.owned")
             self.grant(self.ana, COMMON[0], n, h)
             self.assertEqual(self.ok(self.ana, "gm_me")["score"], score)
@@ -157,7 +157,7 @@ class Reglas(unittest.TestCase):
 
     def test_intercambio(self):
         self.veterans()
-        x, y = COMMON[0], COMMON[1]
+        x, y = BY_RARITY["ultrarare"][0], COMMON[1]  # valen parecido: la holo multiplica
         self.grant(self.ana, x, 1), self.grant(self.blas, y, 0, 1)
         deal = dict(p_to="BLAS", p_give=item(x), p_want=item(y, holo=True))
         first, second = self.ok(self.ana, "gm_trade", **deal)["id"], self.ok(self.ana, "gm_trade", **deal)["id"]
@@ -170,7 +170,7 @@ class Reglas(unittest.TestCase):
         self.assertEqual(self.status(self.blas, "gm_answer", p_id=second, p_accept=True), 409)
         self.assertEqual(self.ok(self.ana, "gm_answer", p_id=second, p_accept=False), {"status": "cancelled"})
         self.assertEqual(self.status(self.blas, "gm_trade", p_to="ana", p_give=item(x, x), p_want=item(y, y, holo=True)), 409)
-        self.assertEqual(self.ok(self.ana, "gm_me")["score"], 30)
+        self.assertEqual(self.ok(self.ana, "gm_me")["score"], 10 * reglas.HOLO_MULT)
 
     def test_reinstalar_conserva_las_colecciones(self):
         self.ok(self.ana, "gm_open")
@@ -178,6 +178,13 @@ class Reglas(unittest.TestCase):
         ENV.install()
         self.assertEqual(self.have(self.ana), before)
         self.assertEqual(self.packs()["packs"], 9)
+
+    def test_renombrar_conserva_la_carta(self):
+        before, now = next(iter(construir.RENAMED.items()))
+        self.grant(self.ana, before, 2, 1)
+        ENV.install()
+        self.assertEqual(self.have(self.ana), {now: (2, 1)})
+        self.assertGreater(self.ok(self.ana, "gm_me")["score"], 0)
 
     # ---------------------------------------------------------------- trampas
 

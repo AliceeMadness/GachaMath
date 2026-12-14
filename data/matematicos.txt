@@ -35,6 +35,7 @@ Al-Juarismi :: alg :: Persia, s. IX :: Al-Khwarizmi :: De su libro viene la pala
 René Descartes :: geo :: Francia, 1596-1650 :: René Descartes :: Unió el álgebra y la geometría con un sistema de coordenadas.
 Blaise Pascal :: pro :: Francia, 1623-1662 :: Blaise Pascal :: Fundó la probabilidad con Fermat y construyó una calculadora mecánica.
 Sofia Kovalévskaya :: ana :: Rusia, 1850-1891 :: Sofya Kovalevskaya :: De las primeras mujeres con un doctorado moderno en matemáticas. También escribió novelas.
+Levent Alpöge :: num :: Estados Unidos, 1992 :: Levent Alpöge :: Publicó en 2026 una demostración en Lean de la hipótesis de Riemann, hallada con ayuda de una IA, y un contraejemplo a la conjetura jacobiana.
 = Ultrarare
 Tales de Mileto :: geo :: Mileto, s. VI a. C. :: Thales of Miletus :: La tradición le atribuye las primeras demostraciones geométricas.
 Apolonio de Perga :: geo :: Perga, s. III a. C. :: Apollonius of Perga :: Dio nombre a la elipse, la parábola y la hipérbola.
@@ -89,6 +90,27 @@ William Thurston :: top :: Estados Unidos, 1946-2012 :: William Thurston :: Veí
 Benoît Mandelbrot :: din :: Polonia, 1924-2010 :: Benoit Mandelbrot :: Puso nombre a los fractales y encontró rugosidad en todas partes.
 Edward Witten :: apl :: Estados Unidos, 1951 :: Edward Witten :: El primer físico que recibió una medalla Fields.
 Maryna Viazovska :: num :: Ucrania, 1984 :: Maryna Viazovska :: Resolvió el empaquetamiento de esferas en dimensiones 8 y 24.
+Thomas Joannes Stieltjes :: ana :: Países Bajos, 1856-1894 :: Thomas Joannes Stieltjes :: Suspendió sus exámenes por leer a Gauss en la biblioteca. Generalizó la integral y murió a los 38 años.
+Carl Runge :: apl :: Alemania, 1856-1927 :: Carl Runge :: Enseñó a calcular con ecuaciones diferenciales y avisó de que los polinomios pueden traicionarte.
+Pierre Fatou :: ana :: Francia, 1878-1929 :: Pierre Fatou :: Trabajó toda su vida como astrónomo y fundó, a la vez que Julia, el estudio de los fractales complejos.
+Witold Hurewicz :: top :: Polonia, 1904-1956 :: Witold Hurewicz :: Creó los grupos de homotopía superiores. Murió al caer de una pirámide maya en México.
+Samuel Eilenberg :: top :: Polonia, 1913-1998 :: Samuel Eilenberg :: Inventó las categorías con Mac Lane y coleccionaba arte del sudeste asiático.
+Saunders Mac Lane :: alg :: Estados Unidos, 1909-2005 :: Saunders Mac Lane :: Las categorías se inventaron para hablar de funtores, y los funtores para hablar de transformaciones naturales. Lo decía él.
+Laurent Schwartz :: ana :: Francia, 1915-2002 :: Laurent Schwartz :: Dio rigor a la delta de Dirac, ganó la medalla Fields y reunió unas 20 000 mariposas.
+Serguéi Sóbolev :: ana :: Rusia, 1908-1989 :: Sergei Sobolev :: Sus espacios son el lugar donde se resuelven casi todas las ecuaciones de la física.
+Jean Leray :: ana :: Francia, 1906-1998 :: Jean Leray :: Inventó los haces preso en un campo alemán, para que no le pidieran matemáticas útiles para la guerra.
+Henri Cartan :: alg :: Francia, 1904-2008 :: Henri Cartan :: Hijo de Élie, fundador de Bourbaki y maestro de una generación entera. Vivió 104 años.
+Georges de Rham :: top :: Suiza, 1903-1990 :: Georges de Rham :: Unió la topología con las integrales y escaló los Alpes con la misma elegancia.
+Hassler Whitney :: top :: Estados Unidos, 1907-1989 :: Hassler Whitney :: Puso cimientos a las variedades. También abrió una vía de escalada que lleva su nombre.
+Richard Hamilton :: geo :: Estados Unidos, 1943-2024 :: Richard S. Hamilton :: Inventó el flujo de Ricci y dejó el camino trazado hasta la conjetura de Poincaré.
+Vaughan Jones :: top :: Nueva Zelanda, 1952-2020 :: Vaughan Jones :: Encontró por sorpresa un polinomio que distingue nudos. Recogió la medalla Fields con la camiseta de los All Blacks.
+Vladímir Voevodski :: alg :: Rusia, 1966-2017 :: Vladimir Voevodsky :: Encontró un error en un artículo suyo y dedicó el resto de su vida a que los ordenadores comprobaran las demostraciones.
+Alain Connes :: geo :: Francia, 1947 :: Alain Connes :: Inventó una geometría en la que xy no es lo mismo que yx.
+Barry Mazur :: num :: Estados Unidos, 1937 :: Barry Mazur :: Empezó en la topología y acabó en las curvas elípticas. Sin sus ideas no habría prueba de Fermat.
+Saharon Shelah :: log :: Israel, 1945 :: Saharon Shelah :: Ha publicado más de mil artículos. Encontrar problemas que no haya mirado ya es difícil.
+Jean Bourgain :: ana :: Bélgica, 1954-2018 :: Jean Bourgain :: Entraba en un campo nuevo, resolvía su problema más difícil y se iba al siguiente.
+Maxim Kontsevich :: geo :: Rusia, 1964 :: Maxim Kontsevich :: Convirtió intuiciones de la física en teoremas sobre curvas, nudos y espejos.
+Cathleen Morawetz :: ana :: Canadá, 1923-2017 :: Cathleen Synge Morawetz :: Demostró que no existen alas sin ondas de choque al acercarse a la velocidad del sonido.
 = Rare
 Zenón de Elea :: log :: Elea, s. V a. C. :: Zeno of Elea :: Aquiles nunca alcanza a la tortuga. O eso decía él.
 Eudoxo de Cnido :: geo :: Cnido, s. IV a. C. :: Eudoxus of Cnidus :: Su método de exhaución anticipa los límites.
@@ -197,6 +219,91 @@ Pierre Deligne :: geo :: Bélgica, 1944 :: Pierre Deligne :: Demostró la últim
 Shing-Tung Yau :: geo :: China, 1949 :: Shing-Tung Yau :: Demostró la conjetura de Calabi. Las cuerdas viven en sus espacios.
 Simon Donaldson :: top :: Inglaterra, 1957 :: Simon Donaldson :: Halló rarezas que solo pasan en cuatro dimensiones.
 Gerd Faltings :: num :: Alemania, 1954 :: Gerd Faltings :: Demostró la conjetura de Mordell con 28 años.
+Alfréd Haar :: ana :: Hungría, 1885-1933 :: Alfréd Haar :: Su medida funciona en cualquier grupo razonable y su ondícula fue la primera de todas.
+Frigyes Riesz :: ana :: Hungría, 1880-1956 :: Frigyes Riesz :: Demostró que los funcionales son productos escalares disfrazados.
+Wilhelm Kutta :: apl :: Alemania, 1867-1944 :: Martin Kutta :: Afinó el método de Runge y explicó por qué vuelan los aviones.
+Otto Hölder :: alg :: Alemania, 1859-1937 :: Otto Hölder :: Una desigualdad, un exponente y los grupos cociente.
+Rudolf Lipschitz :: ana :: Alemania, 1832-1903 :: Rudolf Lipschitz :: Puso un límite de velocidad a las funciones y, con él, unicidad a las ecuaciones diferenciales.
+Hermann Schwarz :: ana :: Prusia, 1843-1921 :: Hermann Schwarz :: En sus ratos libres era jefe de bomberos y ayudaba al jefe de estación a cerrar las puertas de los trenes.
+Ulisse Dini :: ana :: Italia, 1845-1918 :: Ulisse Dini :: Dejó bien atada la función implícita y fue senador.
+Erhard Schmidt :: ana :: Alemania, 1876-1959 :: Erhard Schmidt :: Dio a los espacios de Hilbert el aspecto geométrico que tienen hoy.
+Otto Hesse :: geo :: Prusia, 1811-1874 :: Otto Hesse :: Su matriz separa las cimas de los puertos de montaña.
+Jean Frédéric Frenet :: geo :: Francia, 1816-1900 :: Jean Frédéric Frenet :: Puso tres flechas a viajar por una curva.
+Elwin Bruno Christoffel :: geo :: Alemania, 1829-1900 :: Elwin Bruno Christoffel :: Sus símbolos llenan las páginas de la relatividad general.
+Eugenio Beltrami :: geo :: Italia, 1835-1900 :: Eugenio Beltrami :: Demostró que la geometría hiperbólica es tan coherente como la de Euclides.
+Luigi Bianchi :: geo :: Italia, 1856-1928 :: Luigi Bianchi :: Sus identidades hacen que la ecuación de Einstein conserve la energía.
+Ludwig Bieberbach :: ana :: Alemania, 1886-1982 :: Ludwig Bieberbach :: Su conjetura tardó 68 años en caer. Fue un nazi activo que persiguió a sus colegas judíos.
+Jean-Baptiste Meusnier :: geo :: Francia, 1754-1793 :: Jean Baptiste Meusnier :: Descubrió que el helicoide es una superficie mínima, dibujó un dirigible y murió en la guerra.
+Jesse Douglas :: geo :: Estados Unidos, 1897-1965 :: Jesse Douglas :: Resolvió el problema de las pompas de jabón y ganó una de las dos primeras medallas Fields.
+Lars Ahlfors :: ana :: Finlandia, 1907-1996 :: Lars Ahlfors :: Ganó una de las dos primeras medallas Fields y tuvo que empeñarla para huir de la guerra.
+Olga Ladýzhenskaya :: ana :: Rusia, 1922-2004 :: Olga Ladyzhenskaya :: Resolvió las ecuaciones de los fluidos en dos dimensiones. En tres siguen dando guerra.
+Olga Taussky-Todd :: alg :: Austria-Hungría, 1906-1995 :: Olga Taussky-Todd :: Pasó de editar a Hilbert a convertir la teoría de matrices en una disciplina.
+Emma Castelnuovo :: geo :: Italia, 1913-2014 :: Emma Castelnuovo :: Enseñaba geometría con cuerdas, varillas y papel. Vivió 100 años.
+Wolfgang Doeblin :: pro :: Alemania, 1915-1940 :: Wolfgang Doeblin :: Envió desde el frente un sobre cerrado con el cálculo estocástico dentro. Se abrió sesenta años después.
+Joseph Doob :: pro :: Estados Unidos, 1910-2004 :: Joseph L. Doob :: Hizo de las martingalas una teoría. Antes era solo una forma de arruinarse.
+Harald Cramér :: pro :: Suecia, 1893-1985 :: Harald Cramér :: Trató a los números primos como si fueran lotería y acertó bastante.
+Jerzy Neyman :: pro :: Rusia, 1894-1981 :: Jerzy Neyman :: Inventó los intervalos de confianza y discutió con Fisher toda la vida.
+William Sealy Gosset :: pro :: Inglaterra, 1876-1937 :: William Sealy Gosset :: Maestro cervecero de Guinness. Firmaba como Student porque la empresa no le dejaba publicar.
+Gertrude Cox :: pro :: Estados Unidos, 1900-1978 :: Gertrude Mary Cox :: Enseñó a varias generaciones a diseñar experimentos que respondan a la pregunta.
+Andréi Tíjonov :: top :: Rusia, 1906-1993 :: Andrey Nikolayevich Tikhonov :: Demostró un teorema clave de topología siendo estudiante y enseñó a resolver problemas mal planteados.
+Pável Alexándrov :: top :: Rusia, 1896-1982 :: Pavel Alexandrov :: Añadió un punto al infinito y lo dejó todo compacto.
+Pável Urysohn :: top :: Ucrania, 1898-1924 :: Pavel Urysohn :: En tres años construyó media topología. Se ahogó nadando en Bretaña con 26 años.
+Kurt Reidemeister :: top :: Alemania, 1893-1971 :: Kurt Reidemeister :: Tres movimientos bastan para entender todos los nudos.
+Egbert van Kampen :: top :: Bélgica, 1908-1942 :: Egbert van Kampen :: Dijo cómo calcular el grupo fundamental pegando trozos. Murió a los 33 años.
+Marston Morse :: top :: Estados Unidos, 1892-1977 :: Marston Morse :: Leyó la forma de los espacios en sus montañas y sus valles.
+James Waddell Alexander :: top :: Estados Unidos, 1888-1971 :: James Waddell Alexander II :: Un polinomio para nudos, una esfera con cuernos y una ventana abierta para entrar escalando a su despacho.
+Serguéi Nóvikov :: top :: Rusia, 1938-2024 :: Sergei Novikov (mathematician) :: No le dejaron ir a recoger su medalla Fields.
+Daniel Quillen :: alg :: Estados Unidos, 1940-2011 :: Daniel Quillen :: Construyó la K-teoría algebraica superior y rehízo los cimientos de la homotopía.
+Heisuke Hironaka :: geo :: Japón, 1931 :: Heisuke Hironaka :: Demostró que toda singularidad se puede deshacer, en característica cero.
+Kunihiko Kodaira :: geo :: Japón, 1915-1997 :: Kunihiko Kodaira :: Clasificó las superficies complejas y fue la primera medalla Fields de Japón.
+Shigefumi Mori :: geo :: Japón, 1951 :: Shigefumi Mori :: Extendió la clasificación de superficies a tres dimensiones.
+Teiji Takagi :: num :: Japón, 1875-1960 :: Teiji Takagi :: Creó la teoría de cuerpos de clases aislado de Europa durante la Primera Guerra Mundial.
+Shinichi Mochizuki :: num :: Japón, 1969 :: Shinichi Mochizuki :: Publicó 500 páginas con una prueba de la conjetura abc que casi nadie ha logrado entender ni aceptar.
+Wolfgang Krull :: alg :: Alemania, 1899-1971 :: Wolfgang Krull :: Trajo la palabra dimensión al mundo de los anillos.
+Ernst Steinitz :: alg :: Alemania, 1871-1928 :: Ernst Steinitz :: Escribió en 1910 el artículo que fundó la teoría abstracta de cuerpos.
+Joseph Wedderburn :: alg :: Escocia, 1882-1948 :: Joseph Wedderburn :: Probó que los anillos de división finitos conmutan y clasificó las álgebras simples.
+William Burnside :: alg :: Inglaterra, 1852-1927 :: William Burnside :: Escribió el primer libro de teoría de grupos en inglés. Su lema famoso no es suyo.
+Kurt Hensel :: num :: Prusia, 1861-1941 :: Kurt Hensel :: Inventó los números p-ádicos. Era nieto de la compositora Fanny Mendelssohn.
+Helmut Hasse :: num :: Alemania, 1898-1979 :: Helmut Hasse :: Resolver una ecuación en todos los p-ádicos a la vez, a veces, basta para resolverla de verdad.
+Louis Mordell :: num :: Estados Unidos, 1888-1972 :: Louis J. Mordell :: Vio que los puntos de una curva elíptica salen de unos pocos. Aprendió en libros de segunda mano.
+Klaus Roth :: num :: Alemania, 1925-2015 :: Klaus Roth :: Cerró la cuestión de cuánto se puede aproximar un número algebraico. Le encantaba bailar salsa y tango.
+Chen Jingrun :: num :: China, 1933-1996 :: Chen Jingrun :: Se quedó a un paso de Goldbach trabajando en un cuartito durante la Revolución Cultural.
+Harald Helfgott :: num :: Perú, 1977 :: Harald Helfgott :: Demostró que todo impar mayor que 5 es suma de tres primos.
+Roger Apéry :: num :: Francia, 1916-1994 :: Roger Apéry :: A los 61 años probó que ζ(3) es irracional, y al principio casi nadie le creyó.
+Édouard Lucas :: num :: Francia, 1842-1891 :: Édouard Lucas :: Puso nombre a los números de Fibonacci e inventó las torres de Hanói.
+Derrick Henry Lehmer :: num :: Estados Unidos, 1905-1991 :: D. H. Lehmer :: Buscaba primos con máquinas hechas de cadenas de bicicleta.
+Adolf Hurwitz :: num :: Alemania, 1859-1919 :: Adolf Hurwitz :: Maestro de Hilbert y de Minkowski, y dueño de unos enteros cuaterniónicos.
+Rudolf Clebsch :: geo :: Prusia, 1833-1872 :: Alfred Clebsch :: Fundó la revista Mathematische Annalen y murió de difteria a los 39 años.
+Julius Plücker :: geo :: Alemania, 1801-1868 :: Julius Plücker :: Puso coordenadas a las rectas y descubrió los rayos catódicos.
+Max Dehn :: top :: Alemania, 1878-1952 :: Max Dehn :: Resolvió el primero de los problemas de Hilbert: no siempre se puede cortar un poliedro y montar otro.
+Ernst Witt :: alg :: Alemania, 1911-1991 :: Ernst Witt :: Dio una prueba brevísima de que los cuerpos finitos conmutan. Fue miembro de las SA nazis.
+Stephen Kleene :: log :: Estados Unidos, 1909-1994 :: Stephen Cole Kleene :: Las expresiones regulares de tu editor de texto son suyas.
+Gerhard Gentzen :: log :: Alemania, 1909-1945 :: Gerhard Gentzen :: Probó la consistencia de la aritmética usando inducción hasta ε₀. Fue nazi y murió de hambre en una cárcel de Praga.
+Emil Post :: log :: Rusia, 1897-1954 :: Emil Leon Post :: Pensó las máquinas de Turing a la vez que Turing y se adelantó a Gödel sin llegar a publicarlo.
+Abraham Robinson :: log :: Alemania, 1918-1974 :: Abraham Robinson :: Devolvió los infinitésimos a las matemáticas, esta vez con papeles.
+Dana Scott :: log :: Estados Unidos, 1932 :: Dana Scott :: Dio significado matemático a los programas.
+Stephen Cook :: log :: Estados Unidos, 1939 :: Stephen Cook :: Formuló la pregunta de si P es igual a NP.
+Leonid Levin :: log :: Ucrania, 1948 :: Leonid Levin :: Descubrió los problemas NP-completos al otro lado del telón de acero.
+Hilary Putnam :: log :: Estados Unidos, 1926-2016 :: Hilary Putnam :: Filósofo que ayudó a probar que el décimo problema de Hilbert no tiene solución.
+Martin Davis :: log :: Estados Unidos, 1928-2023 :: Martin Davis (mathematician) :: Persiguió el décimo problema de Hilbert durante veinte años y escribió un libro de cabecera sobre computabilidad.
+William Lawvere :: alg :: Estados Unidos, 1937-2023 :: William Lawvere :: Propuso fundar las matemáticas en las categorías y no en los conjuntos.
+Aleksandr Sharkovski :: din :: Ucrania, 1936-2022 :: Oleksandr Mykolayovych Sharkovsky :: Ordenó los números naturales de una forma que nadie había imaginado.
+Mitchell Feigenbaum :: din :: Estados Unidos, 1944-2019 :: Mitchell Feigenbaum :: Encontró una constante universal del caos con una calculadora de bolsillo.
+Balthasar van der Pol :: din :: Países Bajos, 1889-1959 :: Balthasar van der Pol :: Oyó ruidos irregulares en un circuito y sin saberlo estaba escuchando el caos.
+Alfred Lotka :: din :: Austria-Hungría, 1880-1949 :: Alfred J. Lotka :: Escribió las ecuaciones de los depredadores y sus presas mientras trabajaba en una aseguradora.
+Jürgen Moser :: din :: Alemania, 1928-1999 :: Jürgen Moser :: La M del teorema KAM.
+Richard Courant :: apl :: Alemania, 1888-1972 :: Richard Courant :: Huyó de los nazis y fundó en Nueva York el instituto que lleva su nombre.
+Kurt Otto Friedrichs :: apl :: Alemania, 1901-1982 :: Kurt Otto Friedrichs :: La F de la condición CFL. Emigró para poder casarse con Nellie Bruell, que era judía.
+Hans Lewy :: ana :: Alemania, 1904-1988 :: Hans Lewy :: Encontró una ecuación de aspecto inocente que no tiene ninguna solución.
+Peter Lax :: apl :: Hungría, 1926-2025 :: Peter Lax :: Ondas de choque, solitones y cálculo numérico. Trabajó en Los Álamos con 19 años.
+James Wilkinson :: apl :: Inglaterra, 1919-1986 :: James H. Wilkinson :: Enseñó a los ordenadores a no fiarse de sus propios decimales.
+Cleve Moler :: apl :: Estados Unidos, 1939 :: Cleve Moler :: Escribió MATLAB para que sus alumnos calcularan con matrices sin aprender Fortran.
+Leonid Kantoróvich :: apl :: Rusia, 1912-1986 :: Leonid Kantorovich :: Le preguntaron cómo cortar mejor la madera contrachapada e inventó la programación lineal. Ganó el Nobel de Economía.
+George Dantzig :: apl :: Estados Unidos, 1914-2005 :: George Dantzig :: Llegó tarde a clase, creyó que dos problemas abiertos eran los deberes y los resolvió.
+Richard Bellman :: apl :: Estados Unidos, 1920-1984 :: Richard E. Bellman :: Eligió el nombre de programación dinámica porque nadie podría ponerle pegas.
+Lloyd Shapley :: apl :: Estados Unidos, 1923-2016 :: Lloyd Shapley :: Calculó el reparto justo y cómo formar parejas estables. Le dieron el Nobel de Economía.
+Andrew Yao :: apl :: China, 1946 :: Andrew Yao :: Preguntó cómo pueden dos millonarios saber quién es más rico sin decir cuánto tienen.
+John Wallis Tukey :: apl :: Estados Unidos, 1915-2000 :: John Tukey :: Inventó el diagrama de caja, la palabra «bit» y media transformada rápida de Fourier.
 = Common
 Aristóteles :: log :: Estagira, 384-322 a. C. :: Aristotle :: Sus silogismos dominaron la lógica durante dos mil años.
 Platón :: geo :: Atenas, hacia 427-347 a. C. :: Plato :: Dicen que en su puerta ponía: «No entre quien no sepa geometría».
@@ -305,3 +412,46 @@ Ingrid Daubechies :: apl :: Bélgica, 1954 :: Ingrid Daubechies :: Sus ondícula
 Yuri Matiyasévich :: log :: Rusia, 1947 :: Yuri Matiyasevich :: Puso la última pieza del décimo problema de Hilbert a los 22 años.
 Endre Szemerédi :: com :: Hungría, 1940 :: Endre Szemerédi :: Encontró orden dentro de cualquier conjunto denso.
 László Lovász :: com :: Hungría, 1948 :: László Lovász :: Une los grafos con los algoritmos.
+Pedro Sánchez Ciruelo :: alg :: España, 1470-1548 :: Pedro Ciruelo :: Escribió uno de los primeros cursos de matemáticas impresos por un español.
+Pedro Puig Adam :: geo :: España, 1900-1960 :: Pedro Puig Adam :: Escribió los manuales con los que estudió media España y un decálogo para enseñar.
+María Josepa Wonenburger :: alg :: España, 1927-2014 :: María Wonenburger :: Gallega, primera española con una beca Fulbright en matemáticas. Dirigió la tesis de Robert Moody, uno de los padres de las álgebras de Kac-Moody.
+Enrique Zuazua :: ana :: España, 1961 :: Enrique Zuazua :: Estudia cómo controlar ondas, calor y fluidos con ecuaciones.
+Luis Caffarelli :: ana :: Argentina, 1948 :: Luis Caffarelli :: Premio Abel en 2023 por entender qué aspecto tienen las soluciones de las ecuaciones de la naturaleza.
+Alberto Calderón :: ana :: Argentina, 1920-1998 :: Alberto Calderón :: Trabajaba de ingeniero cuando Zygmund lo descubrió en Buenos Aires.
+Cora Sadosky :: ana :: Argentina, 1940-2010 :: Cora Sadosky :: Analista y activista. Tuvo que exiliarse y presidió la asociación de mujeres matemáticas.
+Claire Voisin :: geo :: Francia, 1962 :: Claire Voisin :: Es una de las personas que más sabe de la conjetura de Hodge. También pinta.
+Dusa McDuff :: geo :: Inglaterra, 1945 :: Dusa McDuff :: Explora la geometría que hay detrás de la mecánica clásica.
+Frances Kirwan :: geo :: Inglaterra, 1959 :: Frances Kirwan :: Estudia qué queda de un espacio cuando se divide por sus simetrías.
+Nalini Anantharaman :: din :: Francia, 1976 :: Nalini Anantharaman :: Mira cómo se reparten las ondas cuánticas cuando el sistema clásico es caótico.
+Sylvia Serfaty :: ana :: Francia, 1975 :: Sylvia Serfaty :: Explica por qué los remolinos de un superconductor se ordenan en triángulos.
+Sun-Yung Alice Chang :: geo :: China, 1948 :: Sun-Yung Alice Chang :: Usa ecuaciones para deformar espacios hasta la forma más bonita.
+Marina Ratner :: din :: Rusia, 1938-2017 :: Marina Ratner :: Sus teoremas más importantes llegaron después de cumplir los 50 años.
+Nina Uráltseva :: ana :: Rusia, 1934 :: Nina Uraltseva :: Compañera de Ladýzhenskaya y experta en ecuaciones elípticas.
+Dorothy Wrinch :: apl :: Argentina, 1894-1976 :: Dorothy Maud Wrinch :: Llevó la topología a las proteínas, se equivocó en el modelo y abrió camino.
+Hedy Lamarr :: apl :: Austria-Hungría, 1914-2000 :: Hedy Lamarr :: Estrella de Hollywood que patentó un sistema de salto de frecuencias. La idea está en el Bluetooth.
+Mary Jackson :: apl :: Estados Unidos, 1921-2005 :: Mary Jackson (engineer) :: Primera ingeniera negra de la NASA. Tuvo que pedir un permiso a la ciudad para ir a clase en un instituto solo para blancos.
+Annie Easley :: apl :: Estados Unidos, 1933-2011 :: Annie Easley :: Empezó como calculadora humana en la NASA y acabó programando cohetes.
+Marjorie Rice :: geo :: Estados Unidos, 1923-2017 :: Marjorie Rice :: Ama de casa sin estudios de matemáticas que descubrió cuatro pentágonos que cubren el plano.
+Maurits Cornelis Escher :: geo :: Países Bajos, 1898-1972 :: M. C. Escher :: Decía que no entendía de matemáticas mientras las dibujaba mejor que nadie.
+Ernő Rubik :: com :: Hungría, 1944 :: Ernő Rubik :: Inventó el cubo para sus clases y tardó un mes en resolverlo.
+Sam Loyd :: com :: Estados Unidos, 1841-1911 :: Sam Loyd :: Rey de los acertijos y de la exageración.
+Solomon Golomb :: com :: Estados Unidos, 1932-2016 :: Solomon W. Golomb :: Puso nombre a los poliominós. De ahí salió el Tetris.
+Neil Sloane :: com :: Gales, 1939 :: Neil Sloane :: Colecciona sucesiones de números. Su enciclopedia pasa de las 370 000.
+Simon Plouffe :: num :: Canadá, 1956 :: Simon Plouffe :: Ayudó a encontrar una fórmula que da cifras de π en binario sin calcular las anteriores.
+Dattathreya Ramchandra Kaprekar :: num :: India, 1905-1986 :: D. R. Kaprekar :: Maestro de escuela. Su constante, 6174, atrapa a casi cualquier número de cuatro cifras.
+Shakuntala Devi :: num :: India, 1929-2013 :: Shakuntala Devi :: Multiplicó de cabeza dos números de 13 cifras en 28 segundos.
+Wang Zhenyi :: geo :: China, 1768-1797 :: Wang Zhenyi (astronomer) :: Explicó los eclipses con una lámpara, un espejo y una mesa.
+Subbayya Sivasankaranarayana Pillai :: num :: India, 1901-1950 :: Subbayya Sivasankaranarayana Pillai :: Avanzó en el problema de Waring. Murió en un accidente de avión camino de un congreso.
+Calyampudi Radhakrishna Rao :: pro :: India, 1920-2023 :: C. R. Rao :: Una de sus cotas lleva en los manuales desde que tenía 25 años. Vivió 102.
+Prasanta Chandra Mahalanobis :: pro :: India, 1893-1972 :: Prasanta Chandra Mahalanobis :: Inventó una distancia que tiene en cuenta cómo se mueven juntos los datos.
+Hugo Hadwiger :: geo :: Suiza, 1908-1981 :: Hugo Hadwiger :: Dejó conjeturas en geometría y en grafos que siguen dando trabajo.
+Klaus Wagner :: com :: Alemania, 1910-2000 :: Klaus Wagner :: Entendió los grafos planos contrayendo aristas.
+Dénes Kőnig :: com :: Hungría, 1884-1944 :: Dénes Kőnig :: Escribió el primer libro de teoría de grafos.
+Paul Halmos :: ana :: Hungría, 1916-2006 :: Paul Halmos :: Puso el cuadradito ∎ al final de las demostraciones.
+Serge Lang :: num :: Francia, 1927-2005 :: Serge Lang :: Escribió tantos manuales que estudiar matemáticas sin tropezar con uno es difícil.
+Walter Rudin :: ana :: Austria, 1921-2010 :: Walter Rudin :: Su libro de análisis es corto, elegante y temido.
+Michael Spivak :: geo :: Estados Unidos, 1940-2020 :: Michael Spivak :: Escribió el libro de cálculo que muchos recuerdan con cariño y con sudor.
+Tom Apostol :: ana :: Estados Unidos, 1923-2016 :: Tom M. Apostol :: Sus dos tomos de Calculus han pasado por miles de mochilas.
+Gilbert Strang :: alg :: Estados Unidos, 1934 :: Gilbert Strang :: Medio mundo ha aprendido álgebra lineal con sus vídeos del MIT.
+Grant Sanderson :: com :: Estados Unidos, 1996 :: 3Blue1Brown :: Explica matemáticas con animaciones en su canal 3Blue1Brown.
+Eduardo Sáenz de Cabezón :: alg :: España, 1972 :: Eduardo Sáenz de Cabezón :: Investigador, cuentacuentos y divulgador. «Los teoremas son para siempre».

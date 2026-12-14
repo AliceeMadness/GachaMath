@@ -21,8 +21,9 @@ async function send(method, path, body, token) {
   return { ok: res.ok, status: res.status, data: await res.json().catch(() => ({})) };
 }
 
+// «no-cache» pregunta si hay versión nueva: así el catálogo no se queda atrás al añadir cartas.
 async function getJson(path) {
-  const res = await fetch(path).catch(() => null);
+  const res = await fetch(path, { cache: "no-cache" }).catch(() => null);
   if (!res?.ok) throw fail("No se ha podido cargar. Comprueba tu red y vuelve a intentarlo.", res?.status || 0);
   return res.json();
 }

@@ -76,6 +76,14 @@ insert into juego.cartas(id, rareza) values
 {{CARTAS}}
 on conflict (id) do update set rareza = excluded.rareza, activa = true;
 
+-- Cartas que han cambiado de nombre: quien las tenía las conserva.
+update juego.owned x set carta = r.ahora from (values
+{{RENOMBRADAS}}) r(antes, ahora) where x.carta = r.antes;
+update juego.pulled x set carta = r.ahora from (values
+{{RENOMBRADAS}}) r(antes, ahora) where x.carta = r.antes;
+update juego.trade_items x set carta = r.ahora from (values
+{{RENOMBRADAS}}) r(antes, ahora) where x.carta = r.antes;
+
 delete from juego.misiones;
 insert into juego.misiones(id, orden, texto, clave, meta, premio, diaria) values
 {{MISIONES}};
@@ -208,6 +216,7 @@ language sql stable set search_path = '' as $$
         when 'mythic' then (select count(*) from sacadas where rareza = 'mythic')
         when 'legendary' then (select count(*) from sacadas where rareza = 'legendary')
         when 'opened' then p.opened
+        when 'holos' then (select coalesce(sum(n), 0) from juego.progreso where jugador = p.id and clave = 'holo')
         else juego.hoy(p.id, p_ahora, m.clave) end::int as va,
       exists(select 1 from juego.recogidas r where r.jugador = p.id and r.mision = m.id
              and r.dia = case when m.diaria then p_ahora / 86400 else 0 end) as ya
@@ -473,6 +482,9 @@ insert into juego.jugadores(id, nombre, creado, packs, tick)
          juego.ahora(), {{PACK_START}}, juego.ahora()
   from auth.users u where u.email ~ '^[a-z0-9_]{3,20}@{{EMAIL_DOMAIN_RE}}$'
   on conflict do nothing;
+
+-- Por si han cambiado los puntos o las cartas.
+do $$ begin perform juego.recalcula(id) from juego.jugadores; end $$;
 
 -- ---------------------------------------------------------------- permisos
 

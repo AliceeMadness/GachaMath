@@ -28,7 +28,13 @@ TYPES = {
     "problemas": "Problema del milenio", "matematicos": "Matemáticos",
     "teoremas": "Teoremas", "definiciones": "Definiciones", "conjeturas": "Conjeturas",
 }
-GREEK = {"π": "pi", "φ": "phi", "γ": "gamma"}
+GREEK = {"π": "pi", "φ": "phi", "γ": "gamma", "σ": "sigma", "χ": "chi", "℘": "p"}
+
+# Cartas publicadas que han cambiado de nombre: id antiguo -> id actual. Así nadie las pierde.
+RENAMED = {
+    "metodo-de-euler": "metodo-de-euler-explicito",
+    "teorema-de-los-siete-puentes-de-konigsberg": "problema-de-los-siete-puentes-de-konigsberg",
+}
 
 
 def slug(name):

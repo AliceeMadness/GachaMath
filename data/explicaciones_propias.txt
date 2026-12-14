@@ -166,3 +166,758 @@ Hoy se le recuerda sobre todo por la integral de Bromwich, la fórmula que desha
 Las superficies cerradas se pueden clasificar según la geometría que admiten: la de la esfera, la del plano o la hiperbólica. En tres dimensiones no basta con una geometría para cada espacio. William Thurston propuso hacia 1980 que todo espacio tridimensional cerrado se puede cortar de forma natural en piezas, y que cada pieza tiene una de solo ocho geometrías posibles.
 Thurston demostró muchos casos, y por ese trabajo recibió la medalla Fields en 1982. Faltaba una idea para el caso general.
 La idea fue el flujo de Ricci, introducido por Richard Hamilton: una ecuación que va alisando la curvatura de un espacio, parecida a la que describe cómo se reparte el calor. El obstáculo eran los puntos donde la curvatura se dispara. Grigori Perelmán encontró en 2002 y 2003 cómo cortar esas zonas y seguir adelante, y así demostró el teorema completo. La conjetura de Poincaré es una consecuencia.
+
+= conjetura-jacobiana
+Toma una transformación del espacio dada por polinomios. En cada punto se puede calcular su jacobiano, que dice cuánto estira o encoge cerca de él. Si la transformación tiene una inversa que también es polinómica, el jacobiano es una constante distinta de cero. Ott-Heinrich Keller preguntó en 1939 si vale el recíproco: ¿basta con que el jacobiano sea constante y no nulo para que exista esa inversa?
+Pocas preguntas han acumulado tantas demostraciones erróneas. El enunciado parece de primer curso de universidad, pero durante más de ochenta años nadie encontró ni una prueba ni un contraejemplo. Stephen Smale la incluyó en 1998 en su lista de problemas para el siglo XXI.
+El 19 de julio de 2026, Levent Alpöge presentó un contraejemplo en tres variables, hallado con el modelo de IA Claude Fable 5. Comprobarlo es fácil con cualquier programa de cálculo simbólico: el jacobiano es constante y, sin embargo, la transformación lleva por lo general tres puntos distintos al mismo sitio. La conjetura es, por tanto, falsa a partir de tres variables. Con dos sigue abierta.
+
+= conjetura-de-kothe
+En algunos anillos hay elementos que se anulan al multiplicarse por sí mismos varias veces: si \(x^n=0\) para algún \(n\), se dice que \(x\) es nilpotente. Un ideal es nil cuando todos sus elementos lo son.
+Al sumar dos ideales nil por los dos lados se obtiene otro ideal nil. Gottfried Köthe conjeturó en 1930 que lo mismo pasa con los ideales por un solo lado, en los que solo se puede multiplicar por la izquierda o solo por la derecha. Se comprobó en muchas familias de anillos, entre ellas los noetherianos, pero el caso general resistió casi un siglo.
+En 2026, el modelo de IA GPT-6 Astra encontró un contraejemplo explícito a petición de Tom Adamczewski, de Epoch AI. Dos especialistas en anillos, Bernhard Böhmler y Rene Marczinzik, escribieron con él una exposición de la prueba, y otro equipo halló después un segundo contraejemplo. La conjetura es falsa.
+
+= conjetura-de-caratheodory
+En cada punto de una superficie hay una dirección en la que se curva más y otra en la que se curva menos. Un punto es umbilical si se curva igual en todas. En una esfera lo son todos; en un elipsoide con los tres ejes distintos hay exactamente cuatro.
+Se atribuye a Constantin Carathéodory, hacia 1924, la idea de que toda superficie cerrada, convexa y suave tiene al menos dos. Hans Hamburger demostró el caso de las superficies analíticas en los años cuarenta con un argumento largo y difícil, que otros revisaron y simplificaron durante décadas.
+Para las superficies suaves en general, Levent Alpöge anunció en agosto de 2026 un contraejemplo con un solo punto umbilical, comprobado con John-Paul Smith y con ayuda del modelo de IA Claude. Es un resultado muy reciente.
+
+= estructura-compleja-en-la-esfera-s6
+Una variedad compleja es un espacio que, visto de cerca, se parece a \(\mathbb C^n\), de modo que tiene sentido hacer análisis complejo en él. La esfera corriente lo es: es la esfera de Riemann, el plano complejo con un punto en el infinito.
+En cada punto, eso exige una operación \(J\) que haga el papel de multiplicar por \(i\), con \(J^2=-1\). Armand Borel y Jean-Pierre Serre demostraron en los años cincuenta que, entre todas las esferas, solo las de dimensión 2 y 6 admiten una operación así. En la de dimensión 6 se construye con los octoniones, pero esa \(J\) concreta no procede de una estructura compleja. ¿Habrá otra que sí? Es el problema de Hopf.
+Se han publicado varias respuestas, en los dos sentidos, que no llegaron a convencer. En agosto de 2026, Levent Alpöge anunció que la estructura compleja existe. A mediados de diciembre de 2026 la respuesta aún no se considera establecida.
+
+= hipotesis-de-riemann-generalizada
+La función zeta de Riemann controla cómo se reparten los números primos. Las funciones L de Dirichlet, \(L(s,\chi)\), hacen lo mismo con los primos que dejan un resto determinado, por ejemplo los que terminan en 7. La hipótesis generalizada dice que todas ellas cumplen lo mismo que la zeta: sus ceros no triviales tienen parte real 1/2.
+Tiene muchas consecuencias prácticas. Con ella, por ejemplo, se sabía desde los años setenta que hay un método rápido y sin azar para decidir si un número es primo, y se podía demostrar la conjetura débil de Goldbach, que no se probó sin ella hasta 2013.
+La demostración que Levent Alpöge publicó el 20 de noviembre de 2026, hallada con ayuda de la IA Claude y escrita en Lean, cubre también este caso. La comprobaron los equipos de Lean y de su biblioteca Mathlib, y días después Luke Sernau publicó una versión mucho más corta.
+
+= levent-alpoge
+Nació en Nueva York en 1992, en una familia llegada de Turquía. Estudió en Harvard y en Cambridge, y se doctoró en Princeton en 2020 con Manjul Bhargava, medalla Fields. Trabaja en teoría de números, sobre todo en cuántas soluciones enteras o racionales tienen ciertas ecuaciones. Desde 2024 está en la empresa de inteligencia artificial Anthropic.
+En 2025 dio con otros colaboradores una segunda prueba de que no existe un método general para resolver ecuaciones diofánticas sobre los enteros de ningún cuerpo de números, una versión amplia del décimo problema de Hilbert.
+Se hizo famoso en 2026 por usar la IA para atacar problemas abiertos. En julio presentó un contraejemplo a la conjetura jacobiana. En agosto anunció otro a la de Carathéodory y una respuesta al problema de Hopf sobre la esfera de dimensión 6. El 20 de noviembre publicó una demostración de la hipótesis de Riemann y de su versión generalizada, escrita en Lean para que un ordenador compruebe cada paso.
+
+= transporte-optimo
+Tienes un montón de arena y un hoyo con la misma capacidad. ¿Qué grano hay que llevar a cada sitio para gastar el mínimo esfuerzo? Gaspard Monge planteó esta pregunta en 1781, pensando en obras y fortificaciones, y resultó ser muy difícil.
+Leonid Kantoróvich la reformuló en 1942. En lugar de enviar cada grano a un solo destino, permitió repartirlo: un plan \(\pi(x,y)\) dice cuánta masa va de \(x\) a \(y\), y se busca el que minimiza el coste total. Así el problema se vuelve lineal y siempre tiene solución en condiciones muy generales. Sus ideas sobre el reparto de recursos le valieron el Nobel de Economía en 1975.
+El coste del mejor plan sirve además para medir distancias entre distribuciones. Con esa distancia se comparan imágenes, se entrenan modelos de inteligencia artificial y se estudia la curvatura de los espacios. Cédric Villani y Alessio Figalli, dos de sus especialistas, han recibido la medalla Fields.
+
+= teorema-de-dirac-sobre-ciclos
+Un ciclo hamiltoniano recorre todos los vértices de un grafo una sola vez y vuelve al punto de partida. Decidir si un grafo tiene uno es, en general, un problema muy difícil: no se conoce ningún método rápido que funcione siempre.
+Gabriel Dirac, hijastro del físico Paul Dirac, dio en 1952 una condición sencilla que lo garantiza. Si el grafo es simple, tiene \(n\ge3\) vértices y cada uno está unido al menos a \(n/2\), entonces el ciclo existe.
+La condición basta, pero no es necesaria: un polígono de cien lados es él mismo un ciclo hamiltoniano, y cada vértice solo tiene dos vecinos. Tampoco se puede rebajar: si se unen dos grupos de personas que solo comparten a una, esa persona tendría que aparecer dos veces en la mesa.
+
+= triangulo-geodesico
+En una superficie curva no hay rectas, pero sí geodésicas: las líneas que localmente dan el camino más corto, como los meridianos de la Tierra. Un triángulo geodésico es una región limitada por tres de ellas.
+En el plano, los ángulos de un triángulo suman \(\pi\). Gauss demostró en 1827 que en una superficie la diferencia es exactamente la curvatura que el triángulo encierra: \(\alpha+\beta+\gamma-\pi=\iint_T K\,dA\). En una esfera, el triángulo formado por el polo norte y dos puntos del ecuador separados 90° tiene tres ángulos rectos, y suma 270°.
+Si la curvatura es negativa, como en una silla de montar, suman menos de 180°. Por eso un habitante de la superficie podría descubrir que su mundo es curvo midiendo ángulos, sin salir de él. Es el caso más sencillo del teorema de Gauss-Bonnet.
+
+= nodo-foco-y-silla
+Cerca de un punto de equilibrio, un sistema de dos ecuaciones diferenciales suele comportarse como uno lineal, \(\dot x=Ax\). Henri Poincaré clasificó en 1881 los dibujos que aparecen, y todo depende de los dos autovalores de la matriz.
+Si son reales y del mismo signo, hay un nodo: las trayectorias entran o salen sin girar. Si son reales y de signos opuestos, hay una silla: se acercan por una dirección y se escapan por otra. Si son complejos con parte real no nula, hay un foco y las trayectorias giran en espiral.
+No hace falta calcular los autovalores. Basta con la traza \(\tau\) y el determinante \(\Delta\) de la matriz: con \(\Delta<0\) es una silla; con \(\Delta>0\) es un nodo si \(\tau^2>4\Delta\), y un foco si \(\tau^2<4\Delta\) y \(\tau\ne0\). El signo de \(\tau\) dice si atrae o repele.
+
+= torsion-de-una-curva
+La curvatura mide cuánto se aparta una curva de la línea recta. La torsión mide cuánto se aparta del plano en el que parece estar en cada instante. Una circunferencia tiene curvatura, pero torsión nula, porque no sale de su plano. Una hélice, como un muelle, tiene las dos constantes.
+Su signo distingue la mano: una hélice que gira como un sacacorchos corriente tiene torsión positiva, y su imagen en el espejo, negativa.
+Solo tiene sentido donde la curvatura no es cero. Junto con ella determina por completo la forma de la curva: dos curvas con la misma curvatura y la misma torsión en cada punto son iguales, salvo un movimiento.
+
+= teorema-de-hopf-rinow
+En una superficie con un agujero, una geodésica puede llegar al borde y acabarse de golpe. Heinz Hopf y su alumno Willi Rinow demostraron en 1931 que eso es lo único que puede fallar.
+Para una variedad riemanniana conexa, son equivalentes que el espacio sea completo, es decir, que no le falten puntos, y que todas las geodésicas se puedan prolongar para siempre. Y si ocurre, entre dos puntos cualesquiera hay una geodésica de longitud mínima.
+El recíproco de esto último no vale: en un disco abierto del plano, dos puntos se unen siempre con un segmento mínimo, pero el espacio no es completo. Tampoco vale en la relatividad, donde la distancia no es positiva.
+
+= teorema-de-uniformizacion
+Una superficie de Riemann es una superficie en la que se puede hacer análisis complejo. Hay una cantidad enorme, pero Henri Poincaré y Paul Koebe demostraron en 1907, cada uno por su lado, que si no tienen agujeros solo hay tres: la esfera \(\hat{\mathbb C}\), el plano \(\mathbb C\) y el disco \(\mathbb D\).
+Las demás se obtienen plegando una de esas tres sobre sí misma. La esfera solo se cubre a sí misma. Del plano salen el propio plano, el cilindro y los toros. Todo el resto, incluidas las superficies con dos agujeros o más, sale del disco.
+En términos de geometría, cada superficie admite una forma ideal de curvatura constante: positiva, nula o negativa. William Thurston buscó algo parecido en dimensión tres, y de ahí salió su teorema de geometrización.
+
+= conjetura-de-poincare-diferenciable-en-dimension-4
+La conjetura de Poincaré dice que un espacio con la forma básica de una esfera es una esfera. Se puede preguntar en cualquier dimensión y de dos maneras: si coincide con la esfera al deformarlo de forma continua, o si coincide también para el cálculo, sin picos ni pliegues.
+La versión continua es cierta en todas las dimensiones. Smale la resolvió de 5 en adelante, Freedman en dimensión 4 y Perelmán en dimensión 3. La versión diferenciable falla a partir de algunas dimensiones: en la 7, Milnor encontró en 1956 esferas exóticas.
+Quedaba la dimensión 4, que está llena de rarezas: \(\mathbb R^4\) admite infinitas estructuras diferenciables distintas, algo que no pasa en ninguna otra dimensión. Muchos especialistas sospechaban que ahí también es falsa. En diciembre de 2026, OpenAI y Levent Alpöge anunciaron por separado esferas exóticas de dimensión 4. A mediados de ese mes, nadie lo había verificado de forma independiente.
+
+= teorema-de-plancherel
+La transformada de Fourier descompone una señal en frecuencias. Michel Plancherel demostró en 1910 que en ese paso no se pierde ni se gana nada: la suma de los cuadrados de la señal es igual a la de sus frecuencias, \(\int|f|^2=\int|\hat f|^2\), si se usa la normalización adecuada.
+En física, esa cantidad es la energía. Se puede medir en el tiempo o sumando la que aporta cada frecuencia, y el resultado es el mismo. Para las series de Fourier la igualdad se llama identidad de Parseval.
+También permite definir la transformada para cualquier función de cuadrado integrable, aunque la integral habitual no converja. Es una rotación, por decirlo así, en un espacio de infinitas dimensiones, y la mecánica cuántica la usa para pasar de la posición al momento.
+
+= desigualdad-de-sobolev
+Si una función se anula lejos y su pendiente es pequeña en promedio, la función no puede ser muy grande. Serguéi Sóbolev precisó esa idea en 1938: \(\|u\|_{L^{p^*}}\le C\|\nabla u\|_{L^p}\), donde \(p^*=\frac{np}{n-p}\) depende de la dimensión \(n\), y se pide \(1\le p<n\).
+El exponente \(p^*\) no es arbitrario. Es el único posible, porque al cambiar la escala de la función los dos lados tienen que cambiar igual.
+Es una de las herramientas básicas para las ecuaciones en derivadas parciales. Una ecuación suele dar información sobre las derivadas de la solución, y con esta desigualdad se convierte en información sobre la solución misma. El caso \(p=1\) equivale a la desigualdad isoperimétrica: entre todas las figuras con la misma superficie, la esfera es la que más volumen encierra.
+
+= teorema-de-la-estructura-de-los-grupos-abelianos
+Un grupo abeliano es aquel en el que el orden no importa: \(a+b=b+a\). Si se puede generar con un número finito de elementos, este teorema dice exactamente cómo es: una suma de copias de los enteros y de relojes \(\mathbb Z_n\).
+Se puede escribir de forma que cada \(n_i\) divida al siguiente, y entonces los números son únicos. Así se cuentan los grupos de cada tamaño. De orden 8 hay tres abelianos: \(\mathbb Z_8\), \(\mathbb Z_2\oplus\mathbb Z_4\) y \(\mathbb Z_2\oplus\mathbb Z_2\oplus\mathbb Z_2\).
+Leopold Kronecker probó en 1870 el caso finito. La misma demostración, aplicada a matrices en lugar de a números, da la forma canónica de Jordan.
+
+= teorema-de-burnside
+Un grupo resoluble es el que se puede desmontar, paso a paso, en piezas conmutativas. William Burnside demostró en 1904 que lo son todos los grupos finitos cuyo número de elementos tiene como mucho dos factores primos distintos, \(p^aq^b\).
+Con tres ya no es cierto. El grupo de giros del icosaedro tiene \(60=2^2\cdot3\cdot5\) elementos y no se puede desmontar: es simple.
+La prueba llamó la atención porque el enunciado solo habla de grupos, pero Burnside usó números complejos a través de la teoría de caracteres, que entonces era nueva. Una demostración sin caracteres no llegó hasta los años setenta.
+
+= teorema-de-luroth
+Las fracciones de polinomios en una variable, como \(\frac{t^2+1}{t-3}\), forman un cuerpo, \(K(t)\). Jacob Lüroth demostró en 1876 que cualquier cuerpo situado entre \(K\) y \(K(t)\), y mayor que \(K\), es de la misma clase: todos sus elementos son fracciones en una sola expresión \(u\).
+Tiene una lectura geométrica. Si una curva se puede recorrer con fórmulas racionales, aunque pasen varias veces por cada punto, también se puede recorrer con otras que pasen casi siempre una sola vez.
+Para superficies sobre los números complejos también es cierto, y lo probó Guido Castelnuovo. En dimensión tres falla: en los años setenta se encontraron varios contraejemplos, entre ellos algunas hipersuperficies cúbicas.
+
+= teorema-de-mazur
+Los puntos de una curva elíptica se pueden sumar entre sí. Algunos, al sumarlos consigo mismos varias veces, vuelven al punto de partida: son los puntos de torsión. ¿Cuántos puede haber con coordenadas racionales?
+Barry Mazur demostró en 1977 que forman siempre uno de quince grupos: los cíclicos de orden 1 a 10 y 12, y los productos de \(\mathbb Z_2\) por \(\mathbb Z_2\), \(\mathbb Z_4\), \(\mathbb Z_6\) o \(\mathbb Z_8\). Como mucho son 16 puntos, por complicada que sea la curva. No hay ninguna con un punto racional de orden 11.
+Mazur lo obtuvo estudiando las curvas modulares. Sus métodos se usaron después en el camino hacia el último teorema de Fermat. En 1996, Loïc Merel probó que en cualquier otro cuerpo de números también hay un límite.
+
+= teorema-de-hurewicz
+Hay dos formas de contar los agujeros de un espacio. Los grupos de homotopía, \(\pi_n\), miran cómo se puede colocar en él una esfera de dimensión \(n\). Son muy finos, pero calcularlos es dificilísimo. Los de homología, \(H_n\), son más toscos, y se calculan con álgebra lineal.
+Witold Hurewicz demostró en 1935 que, si un espacio es conexo y sus grupos de homotopía son triviales por debajo del grado \(n\ge2\), entonces los dos coinciden en ese grado. En grado 1 hay que quitar antes el orden: \(H_1\) es el grupo fundamental hecho conmutativo.
+Así se sabe, por ejemplo, que \(\pi_n(S^n)=\mathbb Z\): una esfera se puede enrollar sobre otra un número entero de veces. Por encima de ese grado los dos se separan. La esfera corriente tiene \(H_3=0\), pero \(\pi_3=\mathbb Z\).
+
+= teorema-de-poincare-hopf
+Pon una flecha tangente en cada punto de una superficie cerrada. Donde la flecha se anula puede haber un remolino, una fuente, un sumidero o una silla. A cada uno le corresponde un índice: las vueltas que da la flecha al rodearlo. Un remolino o una fuente valen 1, y una silla, \(-1\).
+La suma de todos los índices es siempre la característica de Euler, sin importar qué flechas hayas elegido. Henri Poincaré lo demostró para superficies en 1885, y Heinz Hopf para cualquier dimensión en 1926.
+En la esfera la suma es 2, así que siempre hay algún punto donde la flecha se anula. Por eso no se puede peinar una bola de pelo sin dejar un remolino y, si el viento fuera un campo continuo sobre la Tierra, en cada momento habría un punto en calma. En el toro la suma es 0, y un dónut sí se puede peinar.
+
+= teorema-de-inmersion-de-whitney
+Una variedad se puede definir de manera abstracta, pegando trozos, sin decir dónde está. Hassler Whitney demostró que eso no añade nada nuevo: toda variedad diferenciable es una superficie, quizá de muchas dimensiones, dentro de algún espacio \(\mathbb R^N\).
+Que cabe en dimensión \(2n+1\) lo probó en 1936, moviendo un poco la variedad para que no se cruce. Bajar a \(2n\) le llevó hasta 1944 y exigió una idea nueva, el truco de Whitney, que elimina los cruces por parejas. Ese truco fue después la clave para estudiar las variedades de dimensión 5 o más.
+En general no se puede mejorar. La botella de Klein tiene dimensión 2 y necesita cuatro: en el espacio ordinario siempre se atraviesa a sí misma.
+
+= teorema-de-la-esfera
+Si la curvatura de un espacio se parece bastante a la de una esfera, ¿tiene que ser una esfera? Heinz Hopf lo preguntó, Harry Rauch dio una primera respuesta en 1951, y Marcel Berger y Wilhelm Klingenberg encontraron la condición exacta hacia 1960.
+Si la variedad es completa, no tiene agujeros y todas sus curvaturas seccionales están en \((\frac14,1]\), entonces se puede deformar en una esfera. El número 1/4 no se puede cambiar por otro menor: el plano proyectivo complejo tiene curvaturas entre 1/4 y 1, y no es una esfera.
+Quedaba la duda de si podía salir una esfera exótica, igual en forma pero distinta para el cálculo. En 2007, Simon Brendle y Richard Schoen demostraron que no, con el flujo de Ricci, la misma herramienta con la que Perelmán resolvió la conjetura de Poincaré.
+
+= teorema-de-hilbert-sobre-superficies
+La pseudoesfera tiene curvatura constante \(-1\), como el plano hiperbólico, y se puede construir en el espacio ordinario. Pero tiene un borde afilado donde se acaba. ¿Se podría hacer una superficie así completa, sin bordes ni picos?
+David Hilbert demostró en 1901 que no. No hay ninguna superficie suave y completa de curvatura constante negativa en \(\mathbb R^3\). El plano hiperbólico entero no cabe, aunque sí quepan trozos de él.
+La palabra «suave» es importante. Con superficies mucho más irregulares, que solo se pueden derivar una vez, Nicolaas Kuiper probó en 1955, a partir de una idea de John Nash, que sí es posible. Y una versión aproximada se puede tejer a ganchillo, como hizo Daina Taimina.
+
+= teorema-de-gromov-sobre-crecimiento
+Elige unos cuantos movimientos de un grupo y cuenta a cuántos elementos llegas con \(r\) pasos como mucho. En una cuadrícula son del orden de \(r^2\). En un árbol, donde cada paso abre caminos nuevos, crecen de manera exponencial.
+Mijaíl Grómov demostró en 1981 que los grupos en los que ese número crece como una potencia de \(r\) son justo los virtualmente nilpotentes: salvo un número finito de piezas, son casi conmutativos. Un dato tan tosco como la velocidad de crecimiento revela la estructura algebraica.
+Lo más original fue el método. Grómov miró el grupo desde cada vez más lejos, hasta que sus puntos sueltos se funden en un espacio continuo. De esa idea nació la teoría geométrica de grupos.
+
+= teorema-de-robertson-seymour
+Un grafo es menor de otro si se obtiene de él borrando vértices o aristas y contrayendo aristas. Neil Robertson y Paul Seymour demostraron que, en cualquier lista infinita de grafos, siempre hay uno que es menor de otro posterior. Klaus Wagner lo había planteado décadas antes.
+La prueba ocupa veinte artículos, más de quinientas páginas, publicados entre 1983 y 2004. Es una de las demostraciones más largas de la combinatoria.
+La consecuencia es llamativa. Los grafos planos se reconocen por dos grafos prohibidos, \(K_5\) y \(K_{3,3}\). El teorema asegura que cualquier propiedad que se conserve al pasar a menores tiene también una lista finita de prohibidos. Lo que no dice es cuál: para el toro se conocen ya más de diecisiete mil, y la lista no está completa.
+
+= teorema-de-hartman-grobman
+Las ecuaciones lineales se resuelven; las demás, casi nunca. Este teorema, demostrado por David Grobman y Philip Hartman hacia 1960, cada uno por su cuenta, dice cuándo se pueden cambiar unas por otras.
+Si en un punto de equilibrio ningún autovalor de la parte lineal tiene parte real cero, el equilibrio es hiperbólico. Entonces, cerca de él, el sistema completo y su versión lineal tienen el mismo dibujo: se pasa de uno a otro con una deformación continua.
+La condición es necesaria. Si hay autovalores imaginarios puros, la parte lineal predice órbitas cerradas, y el término no lineal más pequeño puede convertirlas en espirales que entran o que salen. Además, la deformación puede no ser derivable: conserva la forma general, pero no los detalles.
+
+= esfera-exotica
+John Milnor estudiaba en 1956 ciertos espacios de dimensión 7. Comprobó que se podían deformar en una esfera, pero un cálculo le decía que no lo eran para el cálculo diferencial. Al principio pensó que se había equivocado. Había descubierto que un mismo espacio puede admitir formas distintas de derivar.
+En una esfera exótica se puede pasar a la ordinaria de forma continua, pero al hacerlo siempre aparece algún punto con un pliegue. Con Michel Kervaire, Milnor contó después cuántas hay: en dimensión 7 son 28, contando la orientación y la ordinaria.
+En dimensiones 1, 2, 3, 5 y 6 no hay ninguna. En la 11 hay 992 en total. En dimensión 4 se anunciaron ejemplos en diciembre de 2026, todavía sin verificar. Milnor recibió la medalla Fields en 1962, y este trabajo abrió la topología diferencial.
+
+= adeles
+Los números racionales se pueden completar de varias maneras. Con la distancia habitual se obtienen los reales. Con la que mide cuántas veces se puede dividir entre un primo \(p\) se obtienen los números \(p\)-ádicos, uno por cada primo. Ninguna es mejor que las otras.
+Un adele reúne todas a la vez: es una lista con un número real y un número \(p\)-ádico para cada primo. Se exige que todos menos un número finito sean enteros \(p\)-ádicos, y gracias a eso el conjunto se maneja bien. El nombre viene de «elemento ideal aditivo». Su versión multiplicativa, los ideles, la introdujo Claude Chevalley en los años treinta.
+Los racionales están dentro de los adeles como los enteros dentro de la recta real: separados unos de otros. John Tate aprovechó en 1950 esa semejanza para hacer análisis de Fourier sobre ellos y explicar de golpe la ecuación funcional de la función zeta.
+
+= espacio-perfectoide
+En los números \(p\)-ádicos conviven dos mundos. En uno, sumar \(p\) veces 1 da \(p\). En el otro, de característica \(p\), da cero, y entonces elevar a \(p\) es compatible con la suma: \((x+y)^p=x^p+y^p\). Eso hace que muchas preguntas sean más fáciles allí.
+Peter Scholze introdujo en 2012, en su tesis, los espacios perfectoides: objetos en los que siempre se pueden sacar raíces de orden \(p\), al menos de forma aproximada. Para cada uno construye un gemelo en característica \(p\), su inclinación, con la misma información esencial sobre las extensiones. Así se puede resolver un problema en el mundo fácil y traer la respuesta.
+La idea generaliza un resultado de Jean-Marc Fontaine y Jean-Pierre Wintenberger de los años setenta. En muy poco tiempo resolvió preguntas antiguas de geometría aritmética, y Scholze recibió la medalla Fields en 2018.
+
+= motivo
+A una figura definida por polinomios se le pueden asociar varias cohomologías, que describen sus agujeros. Cada una se construye de manera muy distinta, pero todas dan resultados que se parecen demasiado para ser casualidad. Alexander Grothendieck propuso en los años sesenta que detrás hay un objeto común, el motivo, del que cada cohomología es una imagen.
+Él lo comparaba con una melodía y sus distintas versiones: cambian los instrumentos, pero el tema, el motivo, es el mismo.
+Grothendieck dio una definición, pero para que tenga todas las propiedades deseadas hacen falta unas conjeturas que siguen abiertas. Vladímir Voevodski construyó una versión más flexible y con ella demostró la conjetura de Milnor, lo que le valió la medalla Fields en 2002.
+
+= conjetura-de-erdos-sobre-progresiones-aritmeticas
+Una progresión aritmética es una lista de números a la misma distancia, como 5, 11, 17, 23. ¿Qué conjuntos las contienen tan largas como se quiera? Paul Erdős propuso un criterio: basta con que la suma de los inversos de sus elementos sea infinita.
+La suma mide si el conjunto es abundante. La de los inversos de las potencias de 2 es finita, y la de los inversos de los primos es infinita. Que los primos contienen progresiones de cualquier longitud lo demostraron Ben Green y Terence Tao en 2004, con un método propio para ellos.
+El caso de progresiones de tres términos lo resolvieron Thomas Bloom y Olof Sisask en 2020. En 2023, Zander Kelley y Raghu Meka mejoraron mucho el resultado. Erdős ofrecía 5000 dólares por el caso general. En octubre de 2026, OpenAI publicó una prueba hecha con IA y acompañada de una versión en Lean, que los matemáticos aún están estudiando.
+
+= conjetura-de-novikov
+Al deformar una variedad suele cambiar casi todo lo que se mide con cálculo. Algunas cantidades resisten. La signatura, por ejemplo, se calcula con las clases de Pontriaguin, que dependen de cómo se deriva, y sin embargo solo depende de la forma básica del espacio, su tipo de homotopía.
+Serguéi Nóvikov propuso a mediados de los años sesenta que ocurre lo mismo con toda una familia de números, las signaturas superiores, que combinan esas clases con información del grupo fundamental.
+Se ha probado para clases muy amplias de grupos, entre ellos los hiperbólicos, con técnicas que mezclan topología, geometría y análisis. No se conoce ningún contraejemplo, pero tampoco una demostración general.
+
+= conjetura-de-hilbert-polya
+Los ceros de la función zeta parecen estar todos en una recta. ¿Por qué? Una explicación sería que fueran las frecuencias de algo que vibra. Si se escriben como \(\frac12+iE_n\) y los \(E_n\) son los niveles de energía de un sistema cuántico, tienen que ser números reales, y entonces la hipótesis de Riemann se cumple sola.
+La idea se atribuye a David Hilbert y George Pólya, hacia 1910. Apenas hay rastro escrito de ella: casi todo se sabe por una carta de Pólya de 1982.
+Ganó fuerza en 1972, cuando Hugh Montgomery y el físico Freeman Dyson descubrieron, tomando el té, que los ceros se reparten como los niveles de energía de los núcleos atómicos pesados. Aún no se ha encontrado un sistema físico natural del que salgan.
+
+= luigi-bianchi
+Nació en Parma y estudió en Pisa, en la Escuela Normal Superior, que después dirigió durante años. Fue discípulo de Enrico Betti y Ulisse Dini, y completó su formación en Alemania con Felix Klein.
+Es uno de los grandes nombres de la geometría diferencial. En 1902 publicó las identidades que llevan su nombre, unas relaciones que cumple siempre la curvatura. Gregorio Ricci-Curbastro las había visto antes. En la relatividad general son esenciales: gracias a ellas, la ecuación de Einstein es compatible con la conservación de la energía.
+En 1898 clasificó los espacios de tres dimensiones con muchas simetrías en nueve tipos. Los cosmólogos los usan hoy para estudiar universos que se expanden de forma distinta en cada dirección.
+
+= kurt-reidemeister
+Nació en Brunswick y se doctoró en Hamburgo. En 1927 demostró que dos dibujos representan el mismo nudo si y solo si se puede pasar de uno a otro con tres movimientos sencillos: hacer o deshacer un bucle, pasar una hebra por encima de otra y mover una hebra por encima de un cruce. Con eso, la teoría de nudos se volvió un asunto de combinatoria.
+En 1932 publicó el primer libro dedicado a los nudos. También inventó la torsión que lleva su nombre, la primera herramienta capaz de distinguir espacios con la misma forma básica.
+En 1933 los nazis lo apartaron de su cátedra de Königsberg por haberse opuesto a ellos. Pudo seguir después en Marburgo, y terminó su carrera en Gotinga.
+
+= egbert-van-kampen
+Nació en Amberes, en una familia neerlandesa, y estudió en Leiden. Fue un talento precoz: a los 19 años ya discutía problemas de topología con los principales especialistas de Europa. En 1931 se marchó a Estados Unidos, a la Universidad Johns Hopkins.
+En 1933 publicó el teorema por el que se le recuerda. Dice cómo obtener el grupo fundamental de un espacio si se conocen los de dos trozos que lo cubren y el de su intersección. Herbert Seifert había llegado a un resultado parecido, y por eso suele llamarse teorema de Seifert-Van Kampen.
+También encontró qué espacios de dimensión \(n\) no caben en \(\mathbb R^{2n}\), una versión general del problema de los grafos planos. Murió de cáncer en 1942, con 33 años.
+
+= james-waddell-alexander
+Creció en una familia rica de Estados Unidos y trabajó en Princeton, primero en la universidad y luego en el Instituto de Estudios Avanzados, del que fue uno de los primeros profesores. Durante mucho tiempo renunció a cobrar.
+En 1923 descubrió el primer polinomio que distingue nudos. También demostró una dualidad entre los agujeros de una figura y los de lo que la rodea, y en 1924 construyó una esfera con cuernos infinitos que no separa el espacio como una esfera normal.
+Era un alpinista excelente. Dejaba abierta la ventana de su despacho, en el último piso, para poder entrar escalando la fachada. Simpatizaba con la izquierda, y durante el macartismo se apartó de la vida pública hasta su muerte.
+
+= joseph-wedderburn
+Escocés, estudió en Edimburgo y amplió estudios en Alemania y en Chicago. En 1905 demostró que todo anillo de división finito es conmutativo: si hay un número finito de elementos y se puede dividir, el orden de la multiplicación no importa. No existen unos cuaterniones finitos.
+En 1907 describió las álgebras simples como matrices con entradas en un anillo de división. Emil Artin lo amplió después, y el resultado es el teorema de Wedderburn-Artin, un pilar del álgebra moderna.
+Enseñó en Princeton desde 1909 y volvió a Europa para combatir en la Primera Guerra Mundial, en la que diseñó un sistema para localizar la artillería enemiga por el sonido. Era muy tímido, y en sus últimos años vivió casi aislado.
+
+= roger-apery
+Nació en Ruan, de padre griego. Pasó parte de la Segunda Guerra Mundial prisionero y después participó en la Resistencia. Fue profesor en Caen durante más de treinta años, al margen de la escuela de Bourbaki, con la que nunca simpatizó.
+En junio de 1978, en Marsella, anunció que \(\zeta(3)=1+\frac1{2^3}+\frac1{3^3}+\cdots\) es irracional. Tenía 61 años. Presentó unas fórmulas tan sorprendentes y con tan pocas explicaciones que buena parte del público pensó que era una broma.
+Henri Cohen, Hendrik Lenstra y Alfred van der Poorten comprobaron en las semanas siguientes que era cierto. Hoy \(\zeta(3)\) se llama constante de Apéry. Euler había calculado los valores pares de la función zeta, pero los impares seguían siendo un misterio, y en gran parte lo son todavía.
+
+= aleksandr-sharkovski
+Matemático ucraniano, nacido en Kiev. En 1964 publicó un resultado sobre lo que ocurre al repetir una y otra vez una función continua de la recta. Ordenó los números naturales así: 3, 5, 7, 9…; luego los dobles de los impares, 6, 10, 14…; luego los cuádruples, y al final las potencias de dos de mayor a menor, …, 8, 4, 2, 1.
+Demostró que si una función tiene un ciclo de una longitud, tiene también ciclos de todas las que van detrás en esa lista. Como el 3 es el primero, un ciclo de tres pasos obliga a que haya de todos los demás.
+El trabajo apareció en una revista ucraniana y en Occidente casi nadie se enteró. En 1975, Tien-Yien Li y James Yorke redescubrieron un caso particular, lo titularon «Periodo tres implica caos» y lo hicieron famoso.
+
+= teorema-de-la-convergencia-monotona
+¿Se puede intercambiar un límite con una integral? En general no. Este teorema da el caso más cómodo: si las funciones son medibles, no negativas y cada una es mayor o igual que la anterior, la integral del límite es el límite de las integrales, aunque el resultado sea infinito.
+Lo demostró Beppo Levi en 1906, poco después de que Lebesgue creara su integral. Con la de Riemann no funciona igual, porque el límite puede dejar de ser integrable.
+Es el primero de los tres grandes teoremas de paso al límite. De él se deduce el lema de Fatou, y de este el teorema de la convergencia dominada. También permite integrar término a término cualquier serie de funciones no negativas.
+
+= lema-de-schwarz
+Sea \(f\) una función holomorfa que lleva el disco unidad a sí mismo y deja quieto el centro. El lema dice que \(|f(z)|\le|z|\) para todo \(z\): ningún punto se aleja del centro. Además, \(|f'(0)|\le1\).
+Si en algún punto distinto del centro hay igualdad, la función es un simple giro, \(f(z)=e^{i\theta}z\). Las funciones reales no son tan rígidas: \(\operatorname{sen}(\frac{\pi x}2)\) cumple las mismas condiciones en el intervalo \([-1,1]\) y sí aleja los puntos.
+La demostración cabe en dos líneas: se aplica el principio del módulo máximo a \(f(z)/z\). Con él se encuentran todas las transformaciones holomorfas del disco, y Georg Pick le dio en 1916 una lectura geométrica: las funciones holomorfas nunca aumentan la distancia hiperbólica.
+
+= desigualdad-de-young
+Si \(a\) y \(b\) son no negativos y \(\frac1p+\frac1q=1\) con \(p,q>1\), entonces \(ab\le\frac{a^p}p+\frac{b^q}q\). Con \(p=q=2\) es \(ab\le\frac{a^2+b^2}2\), que sale de desarrollar \((a-b)^2\ge0\).
+William Henry Young la publicó en 1912 con un dibujo. El rectángulo de lados \(a\) y \(b\) queda cubierto por dos regiones: el área bajo la curva \(y=x^{p-1}\) hasta \(a\), y el área entre la curva y el eje vertical hasta \(b\). La igualdad se da solo si la curva pasa por la esquina, es decir, si \(a^p=b^q\).
+De ella se deduce en pocas líneas la desigualdad de Hölder. En ecuaciones diferenciales se usa con un truco: multiplicando y dividiendo por un número pequeño, un término molesto se parte en dos, y uno de ellos se hace tan pequeño como convenga.
+
+= teorema-de-la-proyeccion
+En el espacio ordinario, el punto de un plano más cercano a otro dado se encuentra bajando la perpendicular. Este teorema dice que lo mismo funciona en cualquier espacio de Hilbert, aunque tenga infinitas dimensiones, siempre que el subespacio sea cerrado.
+Cada vector se escribe de una única forma como suma de dos: uno dentro del subespacio \(M\) y otro perpendicular a él. Vale también para conjuntos cerrados y convexos: siempre hay un punto más cercano, y solo uno.
+Es la base del método de mínimos cuadrados, en el que se buscan los valores más cercanos a los datos entre los que permite un modelo. Las sumas de Fourier son proyecciones, y la esperanza condicionada también. De él se deduce además el teorema de representación de Riesz.
+
+= teorema-de-fejer
+La serie de Fourier de una función continua puede no converger en algunos puntos. Paul du Bois-Reymond dio un ejemplo en 1873, y fue una mala noticia. Lipót Fejér encontró en 1900, con solo veinte años, una solución muy simple: en lugar de las sumas parciales, usar su promedio.
+Esos promedios, \(\sigma_n=\frac{S_0+S_1+\cdots+S_{n-1}}n\), convergen siempre a la función, y lo hacen de manera uniforme si es continua y periódica.
+Funciona porque el núcleo de Fejér, al contrario que el de Dirichlet, nunca es negativo y concentra su masa en un punto. Como consecuencia, toda función continua y periódica se puede aproximar tanto como se quiera con senos y cosenos, y dos funciones continuas con los mismos coeficientes de Fourier son la misma.
+
+= teorema-de-lusin
+Una función medible puede ser discontinua en todos sus puntos. La que vale 1 en los racionales y 0 en los irracionales es un ejemplo. Nikolái Luzin demostró en 1912 que, aun así, está muy cerca de ser continua.
+Dada una función medible en un intervalo y un margen \(\varepsilon\), se puede quitar un conjunto de medida menor que \(\varepsilon\) de forma que, en lo que queda, la función sea continua. En el ejemplo basta con quitar un entorno diminuto de cada racional: sobre el resto, la función vale siempre cero.
+John Littlewood lo resumió en tres principios: todo conjunto medible es casi una unión finita de intervalos, toda función medible es casi continua, y toda sucesión convergente de funciones medibles converge casi uniformemente.
+
+= teorema-de-egorov
+Que unas funciones converjan en cada punto es una condición débil, porque unos puntos pueden ir mucho más lentos que otros. Que converjan uniformemente es mucho más útil: todos van a la vez.
+Dmitri Egórov demostró en 1911 que, en un conjunto de medida finita, la diferencia entre las dos cosas es pequeña. Si las funciones son medibles y convergen en casi todo punto a una función finita, se puede quitar un conjunto de medida tan pequeña como se quiera, y en lo que queda la convergencia es uniforme.
+Con \(f_n(x)=x^n\) en \([0,1]\) se ve bien: todo el problema está pegado al 1, y basta con recortar un trozo a su lado. Si la medida es infinita puede fallar, como ocurre con una ola que se aleja sin fin por la recta.
+
+= teorema-de-diferenciacion-de-lebesgue
+Toma una función integrable y calcula su promedio en una bola alrededor de un punto. Al encoger la bola, el promedio se acerca al valor de la función. Si es continua, es evidente. Henri Lebesgue demostró en 1904 que, en casi todo punto, también es cierto para funciones que no son continuas en ningún sitio.
+En una dimensión es la forma moderna del teorema fundamental del cálculo: al derivar la integral de una función se recupera la función, salvo en un conjunto de medida cero.
+Aplicado a un conjunto, dice que casi todos sus puntos están rodeados del propio conjunto si se miran lo bastante de cerca. No existe, por ejemplo, un conjunto medible que ocupe exactamente la mitad de cada intervalo.
+
+= lema-de-nakayama
+Un módulo es como un espacio vectorial, pero los números con los que se multiplica forman un anillo, en el que no siempre se puede dividir. Por eso muchas cosas fáciles en álgebra lineal dejan de serlo.
+El lema dice que, si el anillo es local, con ideal maximal \(\mathfrak m\), y el módulo \(M\) está generado por un número finito de elementos, entonces \(\mathfrak mM=M\) solo puede ocurrir si \(M=0\). En la práctica se usa así: para saber si unos elementos generan \(M\), basta con comprobar que generan el cociente \(M/\mathfrak mM\), que es un espacio vectorial corriente.
+En geometría significa que lo que pasa en un punto se extiende un poco a su alrededor. Lleva el nombre de Tadashi Nakayama, aunque él mismo lo atribuía a Wolfgang Krull y Gorō Azumaya.
+
+= teorema-de-lagrange-sobre-fracciones-continuas
+Todo número irracional se puede escribir como una fracción continua infinita: \(a_0+\frac1{a_1+\frac1{a_2+\cdots}}\). Los decimales de \(\sqrt2\) no siguen ningún patrón visible, pero su fracción continua es \([1;2,2,2,\dots]\).
+Joseph-Louis Lagrange demostró en 1770 que no es casualidad. La fracción continua acaba repitiéndose justo cuando el número es solución irracional de una ecuación de segundo grado con coeficientes enteros. Euler había probado antes la mitad fácil: si se repite, cumple una ecuación así. La más sencilla de todas, \([1;1,1,1,\dots]\), es la razón áurea.
+El periodo de \(\sqrt n\) da además las soluciones de la ecuación de Pell, \(x^2-ny^2=1\). Para números como \(\sqrt[3]2\) no se conoce ningún patrón, y ni siquiera se sabe si sus términos están acotados.
+
+= teorema-de-zeckendorf
+Los números de Fibonacci, 1, 2, 3, 5, 8, 13, 21…, sirven para escribir cualquier número natural. El teorema dice que todo entero positivo es suma de números de Fibonacci distintos, sin usar dos consecutivos, y que solo hay una manera de hacerlo. Por ejemplo, \(100=89+8+3\).
+Se encuentra restando siempre el mayor que quepa. No quedan dos consecutivos porque, si los hubiera, su suma sería el siguiente, y ese es el que se habría elegido.
+Lleva el nombre de Édouard Zeckendorf, un médico y militar belga aficionado a las matemáticas, que lo publicó en 1972, aunque Gerrit Lekkerkerker lo había publicado veinte años antes. Sirve para escribir números con ceros y unos sin dos unos seguidos, y da la estrategia ganadora del nim de Fibonacci.
+
+= teorema-de-holditch
+Una cuerda de longitud fija se desliza por dentro de una curva cerrada y convexa, con los dos extremos siempre apoyados en ella. Un punto la divide en dos partes, de longitudes \(p\) y \(q\). Al dar la vuelta completa, ese punto dibuja otra curva.
+Hamnet Holditch, que dirigía un colegio de Cambridge, observó en 1858 que el área entre las dos curvas es siempre \(\pi pq\). No depende de la forma ni del tamaño de la curva exterior: da igual que sea un círculo, una elipse o un óvalo irregular. Es la misma área que la de una elipse con semiejes \(p\) y \(q\).
+Con el círculo se comprueba fácilmente, porque el punto describe otro círculo. La única condición es que la cuerda sea lo bastante corta para poder dar la vuelta.
+
+= teorema-de-clairaut
+Una superficie de revolución se obtiene girando una curva alrededor de un eje, como en un torno. Alexis Clairaut encontró qué tienen en común sus geodésicas: en todos los puntos del camino, \(r\cos\theta\) vale lo mismo. Aquí \(r\) es la distancia al eje, y \(\theta\), el ángulo con el paralelo.
+Con eso se sabe por dónde irá una geodésica sin resolver ninguna ecuación. Al acercarse al eje, \(r\) disminuye y el coseno tiene que crecer, así que la curva se va tumbando hacia el paralelo. Cuando \(r\) llega al valor de la constante, no puede seguir: lo roza y se da la vuelta.
+En el fondo es la conservación del momento angular. Una partícula que se mueve libremente por la superficie lo mantiene constante, porque la superficie es simétrica respecto al eje.
+
+= teorema-de-van-der-waerden
+Pinta los números naturales de rojo y azul como quieras. Por mucho que lo intentes, habrá progresiones aritméticas de un solo color tan largas como pidas. Vale con cualquier número finito de colores.
+Para tres términos y dos colores basta con los nueve primeros números. Con ocho aún se puede evitar, por ejemplo con rojo, rojo, azul, azul, rojo, rojo, azul, azul. Con el noveno, cualquiera que sea su color, aparece una.
+Bartel van der Waerden lo demostró en 1927. Las cotas que daba su prueba crecen a una velocidad difícil de imaginar. Timothy Gowers encontró en 2001 otras mucho menores, aunque siguen siendo enormes. En 1975, Endre Szemerédi probó una versión más fuerte: cualquier conjunto con una proporción positiva de los números contiene progresiones de cualquier longitud.
+
+= teorema-de-vizing
+Quieres colorear las aristas de un grafo de modo que las que salen de un mismo vértice tengan colores distintos. Si en algún vértice hay \(\Delta\) aristas, hacen falta al menos \(\Delta\) colores. Vadim Vizing demostró en 1964 que nunca se necesita más de uno extra.
+Así, todos los grafos simples son de clase 1, si bastan \(\Delta\) colores, o de clase 2, si hacen falta \(\Delta+1\). Un triángulo es de clase 2: cada vértice tiene dos aristas, pero se necesitan tres colores. Saber de qué clase es un grafo cualquiera es un problema NP-completo.
+Sirve para organizar ligas. Los equipos son vértices, los partidos son aristas y los colores, jornadas. Con un número par de equipos que juegan todos contra todos, bastan tantas jornadas como rivales tiene cada uno.
+
+= teorema-de-glivenko-cantelli
+Si lanzas muchas veces un experimento, puedes dibujar la distribución de lo que ha salido: para cada \(x\), la proporción de datos menores o iguales que \(x\). Es una escalera, \(F_n(x)\), y se supone que se parece a la distribución verdadera, \(F(x)\).
+La ley de los grandes números dice que, para cada \(x\) por separado, la escalera se acerca al valor correcto. Valeri Glivenko y Francesco Cantelli demostraron en 1933 algo más fuerte: el mayor error en toda la recta tiende a cero con probabilidad 1, sin importar cuál sea la distribución.
+Por su importancia se le ha llamado teorema fundamental de la estadística. Kolmogórov calculó ese mismo año cómo se reparte el error, y de ahí salió el contraste que lleva su nombre. Vladímir Vápnik y Alekséi Chervonenkis lo ampliaron en 1971, y su versión explica por qué una máquina puede aprender de ejemplos.
+
+= teorema-del-votante
+En unas elecciones, la candidata A recibe \(a\) votos y el candidato B recibe \(b\), con \(a>b\). Si las papeletas se cuentan en orden aleatorio, ¿cuál es la probabilidad de que A vaya estrictamente por delante durante todo el recuento? La respuesta es \(\frac{a-b}{a+b}\).
+Si gana por 60 a 40, es solo del 20 %. Lo normal es que en algún momento haya habido empate o haya ido perdiendo.
+William Whitworth lo publicó en 1878, y Joseph Bertrand lo redescubrió en 1887. Ese mismo año, Désiré André dio una demostración muy corta. La versión más conocida usa el método de reflexión: cada recuento se dibuja como un camino que sube o baja, y los que tocan el cero se cuentan dándoles la vuelta como en un espejo. El mismo truco aparece en el estudio de los paseos aleatorios y en la valoración de algunos productos financieros.
+
+= sucesion-de-funciones
+Igual que se toma el límite de una lista de números, se puede tomar el de una lista de funciones \(f_1,f_2,f_3,\dots\) Pero hay varias formas de hacerlo. La más simple es fijar un punto \(x\) y mirar los números \(f_n(x)\): es la convergencia puntual.
+El ejemplo clásico es \(f_n(x)=x^n\) en \([0,1]\). Todas son continuas, pero el límite vale 0 en todo el intervalo salvo en 1, donde vale 1. Al pasar al límite se ha perdido la continuidad. Cauchy creyó en 1821 que eso no podía suceder.
+Para evitarlo hace falta la convergencia uniforme: que la mayor distancia entre \(f_n\) y el límite tienda a cero, y no solo la distancia en cada punto. Con ella se conservan la continuidad y, en un intervalo cerrado, las integrales. Las series de potencias y las de Fourier son casos particulares.
+
+= nucleo-de-dirichlet
+Al sumar los primeros términos de la serie de Fourier de una función se obtiene una aproximación. Peter Gustav Lejeune Dirichlet observó que esa suma es en realidad un promedio de la función, en el que cada punto pesa según una función fija, \(D_n(x)=\frac{\sin((n+\frac12)x)}{\sin(x/2)}\).
+Es una onda con un pico de altura \(2n+1\) en el centro y ondulaciones a los lados. Al crecer \(n\), el pico se estrecha y la suma mira cada vez más cerca del punto. Con eso demostró Dirichlet en 1829 el primer teorema riguroso sobre la convergencia de estas series.
+Las ondulaciones laterales son el problema. Toman valores negativos, y su tamaño total crece como el logaritmo de \(n\). Por esa razón hay funciones continuas cuya serie de Fourier no converge en algunos puntos, y aparecen picos junto a los saltos, el fenómeno de Gibbs.
+
+= convergencia-debil
+En un espacio de infinitas dimensiones no siempre se puede sacar una sucesión convergente de una acotada. Los vectores \(e_1,e_2,e_3,\dots\) de una base ortonormal están todos a la misma distancia unos de otros, así que no se acercan a nada.
+La convergencia débil pide menos. Una sucesión \(x_n\) converge débilmente a \(x\) si, al medirla con cualquier funcional continuo \(\varphi\), los números \(\varphi(x_n)\) tienden a \(\varphi(x)\). Los \(e_n\) convergen débilmente a cero, aunque todos tengan longitud 1: cada medición los pierde de vista.
+A cambio se recupera algo muy útil: en un espacio de Hilbert, toda sucesión acotada tiene una parte que converge débilmente. Así se demuestra que muchos problemas de mínimos y muchas ecuaciones diferenciales tienen solución. Primero se encuentra un límite débil, y después se comprueba que sirve.
+
+= localizacion
+Para pasar de los enteros a los racionales se permite dividir entre cualquier número distinto de cero. La localización hace lo mismo, pero eligiendo entre qué se puede dividir. Si solo se permite dividir entre 10, de \(\mathbb Z\) salen los números con un número finito de decimales.
+El caso más usado es dividir entre todo lo que no está en un ideal primo. Con el primo 5, quedan las fracciones cuyo denominador no es múltiplo de 5. Los demás primos dejan de molestar, y solo se ve lo que pasa con el 5.
+El nombre viene de la geometría. Si los elementos del anillo son funciones sobre una figura, dividir entre las que no se anulan en un punto equivale a mirar solo lo que ocurre muy cerca de él. Muchas propiedades se pueden comprobar así, primo a primo, y luego juntar la información.
+
+= aplicacion-de-gauss
+En cada punto de una superficie orientada se puede dibujar el vector perpendicular de longitud 1. Si se llevan todos esos vectores al mismo origen, sus puntas caen en una esfera. Esa es la aplicación de Gauss: a cada punto de la superficie le asigna uno de la esfera.
+Si la superficie es un plano, todos los puntos van al mismo. Si es un cilindro, van a una circunferencia. Cuanto más se dobla la superficie, más se extiende su imagen. Gauss definió en 1827 la curvatura como la razón entre el área en la esfera y el área en la superficie.
+Su derivada se llama operador de forma, y sus autovalores son las dos curvaturas principales. El producto es la curvatura de Gauss, y la media, la curvatura media. Lo asombroso es que ese producto se puede calcular sin salir de la superficie: es el teorema egregio.
+
+= curvatura-seccional
+En una superficie, la curvatura en un punto es un número. En un espacio de más dimensiones hay muchas direcciones, y la curvatura depende de hacia dónde se mire. Bernhard Riemann lo resolvió en 1854 cortando: se elige un plano de direcciones \(u,v\), se sigue la superficie que forman las geodésicas que salen en ese plano y se calcula su curvatura de Gauss.
+Si es positiva, las geodésicas que salen juntas tienden a acercarse, como los meridianos. Si es negativa, se separan cada vez más deprisa.
+El conjunto de todas las curvaturas seccionales contiene la misma información que el tensor de curvatura completo. Cuando es constante solo hay tres modelos: la esfera, el espacio euclídeo y el espacio hiperbólico. Su signo influye en la forma global: si es siempre menor o igual que cero y el espacio es completo y no tiene agujeros, es como \(\mathbb R^n\).
+
+= formula-de-la-primera-variacion
+Para buscar el mínimo de una función se deriva y se iguala a cero. Para buscar la curva más corta entre dos puntos se hace lo mismo, pero lo que varía es una curva entera. Se toma una familia de curvas que la deforman poco a poco y se deriva la longitud.
+Si la curva se recorre a velocidad 1, con tangente \(T\), y se empuja en la dirección \(V\), la derivada es \(L'(0)=-\int_a^b\langle V,\nabla_TT\rangle\,ds+\langle V,T\rangle\big|_a^b\). El último término solo cuenta si se mueven los extremos.
+Con los extremos fijos, la derivada es cero para cualquier empujón solo si \(\nabla_TT=0\), es decir, si la curva no acelera dentro de la superficie. Esa es la ecuación de las geodésicas. Y si un extremo se puede mover por otra curva, el término del borde dice que hay que llegar a ella en perpendicular. Hay una fórmula análoga para el área, de la que salen las superficies mínimas.
+
+= formula-de-la-segunda-variacion
+Que la derivada sea cero no basta para tener un mínimo: puede ser un máximo o un punto de silla. Con las curvas ocurre igual. Una geodésica anula la primera variación de la longitud, pero para saber si es de verdad la más corta hay que mirar la segunda.
+Para un empujón \(V\) perpendicular a la curva y con los extremos fijos, la segunda derivada es \(\int_a^b(\|V'\|^2-\langle R(V,T)T,V\rangle)\,ds\). El primer término ayuda. El segundo es la curvatura, y si es positiva juega en contra.
+En una esfera se ve claro. Un arco de meridiano es el camino más corto mientras no pase del polo opuesto; después, desviarse un poco lo acorta. Con esta fórmula se demuestra el teorema de Bonnet-Myers: si la curvatura es positiva y no baja de cierto valor, el espacio tiene un tamaño limitado.
+
+= clases-de-chern
+Un fibrado vectorial coloca un espacio vectorial sobre cada punto de una variedad. Puede estar torcido, como una banda de Möbius. Las clases de Chern miden esa torcedura cuando los espacios vectoriales son complejos.
+Shiing-Shen Chern las definió en 1946. Su idea más fecunda fue que se pueden calcular con la curvatura: se elige cualquier conexión en el fibrado, se forman ciertos polinomios con su curvatura, y al integrarlos sale siempre lo mismo, sin importar la elección. Un cálculo de geometría da un número que es pura topología.
+La primera clase clasifica por completo los fibrados de dimensión 1. La última, la del grado más alto, dice si hay que esperar ceros en una sección: para el espacio tangente de una variedad compleja es la característica de Euler. En física aparecen en la teoría de Yang-Mills y en el efecto Hall cuántico, cuyos valores enteros son números de Chern.
+
+= triangulacion
+Triangular un espacio es cortarlo en piezas simples que encajan por sus caras: puntos, segmentos, triángulos, tetraedros y sus análogos en más dimensiones. Dos piezas solo pueden compartir una cara entera, nunca media.
+Henri Poincaré lo usó en 1899 para convertir la topología en un problema de contar. Con los vértices, las aristas y las caras se obtienen la característica de Euler, \(V-A+C\), y la homología. El resultado no depende de cómo se haya cortado. Una esfera necesita al menos 4 triángulos; un toro, 14.
+Tibor Radó demostró en 1925 que todas las superficies se pueden triangular, y Edwin Moise en 1952 que también los espacios de dimensión 3. En dimensión 4 hay algunos que no. Ciprian Manolescu probó en 2013 que tampoco es siempre posible de 5 en adelante. En informática, los modelos 3D de los videojuegos son triangulaciones.
+
+= grado-de-una-aplicacion
+Enrolla una goma elástica alrededor de un vaso. El número de vueltas, con signo según el sentido, es el grado. L. E. J. Brouwer extendió la idea en 1911 a esferas y variedades cerradas y orientadas de cualquier dimensión.
+Se calcula eligiendo un punto de llegada cualquiera y contando cuántos puntos van a parar a él, sumando 1 si se conserva la orientación y restando 1 si se invierte. El resultado es el mismo para casi cualquier punto que se elija y no cambia al deformar la aplicación. La función \(z\mapsto z^n\) de la circunferencia en sí misma tiene grado \(n\).
+Con eso se demuestran resultados muy distintos: el teorema del punto fijo de Brouwer, que no se puede peinar una esfera o el teorema fundamental del álgebra, porque un polinomio de grado \(n\) da \(n\) vueltas en una circunferencia muy grande y no podría darlas si nunca se anulara.
+
+= polinomio-de-alexander
+¿Cómo demostrar que un nudo no se puede deshacer? No basta con intentarlo y fracasar. Hace falta un invariante: algo que se calcule a partir de un dibujo y que no cambie al mover la cuerda. James Alexander encontró el primero con forma de polinomio en los años veinte.
+El del nudo trivial es 1. El del trébol es \(t-1+t^{-1}\), y el del nudo en forma de ocho, \(-t+3-t^{-1}\). Como son distintos, los tres nudos también lo son. Se calcula con un determinante a partir de los cruces, y John Conway encontró después una regla para obtenerlo cambiando un cruce cada vez.
+No lo distingue todo. El trébol y su imagen en el espejo tienen el mismo, y hay nudos complicados cuyo polinomio es 1. Vaughan Jones descubrió en 1984 otro que sí separa los dos tréboles.
+
+= movimientos-de-reidemeister
+Un nudo se dibuja como una curva con cruces en los que una hebra pasa por encima de otra. El mismo nudo tiene infinitos dibujos. Kurt Reidemeister demostró en 1927 que siempre se puede ir de uno a otro con tres movimientos, además de estirar el dibujo sin cambiar sus cruces. James Alexander y Garland Briggs llegaron a lo mismo por su lado.
+El primero hace o deshace un bucle, y cambia un cruce. El segundo desliza una hebra por encima de otra, y cambia dos. El tercero pasa una hebra al otro lado de un cruce, sin cambiar cuántos hay.
+Su gran utilidad es esta: para comprobar que una cantidad es propia del nudo y no del dibujo, basta con ver que no cambia con esos tres movimientos. Así se demuestra con un simple juego de colores que el trébol no se puede deshacer. Lo que no dice el teorema es cuántos pasos harán falta, y pueden ser muchísimos.
+
+= cobordismo
+Piensa en unos pantalones. La cintura es una circunferencia, y los bajos son dos. La tela une una cosa con la otra. Dos variedades son cobordantes cuando juntas forman el borde de otra con una dimensión más, como la circunferencia y las dos circunferencias.
+Es una forma muy generosa de considerar iguales dos espacios, y por eso se puede clasificar del todo, algo imposible con criterios más finos en dimensiones altas. René Thom lo consiguió en 1954 al convertir el problema en uno de homotopía, y recibió la medalla Fields en 1958.
+Con esa clasificación, Friedrich Hirzebruch demostró su teorema de la signatura, y fue la base de la primera prueba del teorema del índice de Atiyah-Singer. Stephen Smale resolvió la conjetura de Poincaré en dimensiones altas estudiando cuándo un cobordismo es trivial. En física, describe cómo una cuerda se parte en dos.
+
+= polinomio-cromatico
+Dado un grafo, \(P(G,k)\) cuenta de cuántas maneras se puede pintar con \(k\) colores sin que dos vértices unidos tengan el mismo. Para un triángulo, el primer vértice tiene \(k\) opciones, el segundo \(k-1\) y el tercero \(k-2\): en total, \(k(k-1)(k-2)\).
+George Birkhoff lo introdujo en 1912 para atacar el problema de los cuatro colores. Siempre resulta ser un polinomio en \(k\), y se puede usar todo el análisis sobre él. El teorema de los cuatro colores equivale a decir que, para un mapa, 4 nunca es una raíz. La prueba, sin embargo, llegó por otro camino.
+Se calcula quitando aristas: el de un grafo es el que queda al borrar una arista, menos el que queda al contraerla. June Huh demostró en 2012 que sus coeficientes, sin signo, primero suben y luego bajan, una conjetura de más de cuarenta años. Recibió la medalla Fields en 2022.
+
+= grafo-expansor
+Es un grafo con pocas aristas en el que, sin embargo, no hay cuellos de botella: cualquier grupo de vértices que no pase de la mitad tiene muchas aristas hacia fuera. Para desconectar una buena parte hay que cortar mucho.
+Parece contradictorio, pero son muy comunes. Mark Pinsker vio en 1973 que casi cualquier grafo elegido al azar, con el mismo número de vecinos en cada vértice, lo es. Lo difícil es construirlos con una regla concreta. Grigori Margulis lo consiguió ese mismo año con teoría de grupos, y los mejores posibles, los grafos de Ramanujan, se construyeron en los años ochenta con teoría de números.
+Un paseo al azar por un expansor se mezcla muy rápido, en un número de pasos proporcional al logaritmo del tamaño. Por eso sirven para diseñar redes, códigos que corrigen errores y generadores de números casi aleatorios.
+
+= ciclo-limite
+Es una órbita cerrada y aislada: las trayectorias vecinas no son cerradas, sino que se acercan a ella en espiral o se alejan. Henri Poincaré las descubrió en 1881 al estudiar ecuaciones diferenciales en el plano.
+No es como un péndulo ideal, que puede oscilar con cualquier amplitud según cómo lo empujes. Un sistema con un ciclo límite estable vuelve siempre al mismo ritmo, aunque lo perturbes. Así funcionan el corazón, muchos relojes biológicos, una cuerda de violín frotada y los circuitos que estudió Balthasar van der Pol.
+En el plano, el teorema de Poincaré-Bendixson ayuda a encontrarlos: si una trayectoria queda atrapada en una región sin equilibrios, tiende a una órbita cerrada. Cuántos puede haber cuando las ecuaciones son polinomios es la segunda parte del problema 16 de Hilbert, abierto desde 1900.
+
+= bifurcacion-de-hopf
+Un sistema está en reposo. Cambias poco a poco un parámetro y, al pasar cierto valor, empieza a oscilar. Es lo que ocurre cuando un micrófono se acerca demasiado al altavoz y aparece un pitido, o cuando el ala de un avión empieza a vibrar a cierta velocidad.
+Matemáticamente, los autovalores del equilibrio son dos números complejos conjugados que cruzan el eje imaginario, \(\lambda=\pm i\omega\). En ese momento el equilibrio deja de ser estable y nace un ciclo límite, con una frecuencia cercana a \(\omega\).
+Hay dos clases. En la supercrítica, la oscilación empieza siendo diminuta y crece poco a poco, en proporción a la raíz cuadrada de lo que se ha cambiado el parámetro. En la subcrítica salta de golpe, y es mucho más peligrosa. Poincaré conocía la idea, Aleksandr Andrónov la estudió en el plano y Eberhard Hopf la demostró en cualquier dimensión en 1942.
+
+= herradura-de-smale
+Toma un cuadrado, estíralo hasta que sea largo y fino, dóblalo en forma de herradura y colócalo otra vez sobre el cuadrado inicial. Repite. Stephen Smale ideó esta receta hacia 1960, según contaba, en las playas de Río de Janeiro.
+Los puntos que nunca salen del cuadrado, ni hacia el futuro ni hacia el pasado, forman una especie de polvo, un conjunto de Cantor. A cada uno se le puede asignar una lista infinita de ceros y unos, que dice en cuál de las dos mitades está en cada paso, y todas las listas son posibles. Así que hay órbitas periódicas de todas las longitudes y otras que no se repiten nunca.
+Lo importante es que no es una rareza. Si se modifica un poco la regla, la herradura sigue ahí. Y aparece en cualquier sistema en el que las trayectorias que salen de una silla se crucen con las que entran, como ya había intuido Poincaré en el problema de los tres cuerpos.
+
+= gato-de-arnold
+Coloca la foto de un gato en un cuadrado. Transforma cada punto \((x,y)\) en \((2x+y,\,x+y)\) y, si se sale del cuadrado, vuelve a meterlo quitando la parte entera. La imagen se estira, se corta y se recoloca. A las pocas repeticiones solo se ve ruido.
+Vladímir Arnold lo dibujó en los años sesenta para explicar el caos. La transformación conserva las áreas y tiene inversa, pero en una dirección separa los puntos, multiplicando su distancia por \(\frac{3+\sqrt5}2\approx2{,}618\) en cada paso. Dos puntos muy próximos acaban en sitios que no tienen nada que ver.
+Con una imagen de \(N\times N\) píxeles ocurre algo curioso: como solo hay un número finito de posiciones, el gato vuelve a aparecer intacto. Freeman Dyson y Harold Falk demostraron que lo hace en \(3N\) pasos como mucho. Con 150 píxeles de lado bastan 300.
+
+= conjetura-de-artin-sobre-raices-primitivas
+Divide 1 entre 7: sale 0,142857142857…, y se repiten seis cifras, el máximo posible. Con el 17 y el 19 también ocurre, se repiten 16 y 18. Con el 11 no: solo se repiten dos. Se dice que 10 es raíz primitiva de 7, 17 y 19. ¿Hay infinitos primos así?
+Emil Artin conjeturó en 1927 que sí, y no solo para el 10: para cualquier entero que no sea \(-1\) ni un cuadrado. Además predijo la proporción. Para el 10, y también para el 2, serían cerca del 37,4 % de los primos.
+Christopher Hooley la demostró en 1967 suponiendo cierta una versión de la hipótesis de Riemann generalizada. Roger Heath-Brown probó en 1986 que entre 2, 3 y 5 hay al menos uno que la cumple, aunque no se sabe cuál. En octubre de 2026, OpenAI anunció una prueba de que siempre hay infinitos primos, sin llegar a la proporción prevista. Aún no está confirmada.
+
+= conjetura-de-hadamard
+Una matriz de Hadamard es un cuadro de unos y menos unos en el que dos filas cualesquiera coinciden justo en la mitad de las posiciones. En términos de vectores, son perpendiculares: \(HH^{\mathsf T}=nI\). Son las matrices de ese tipo con el mayor determinante posible, como demostró Jacques Hadamard en 1893.
+Salvo en los tamaños 1 y 2, el lado tiene que ser múltiplo de 4. La conjetura dice que existe una para cada múltiplo de 4. Para las potencias de 2 la construcción de James Sylvester es muy sencilla, y Raymond Paley encontró otras en 1933 con números primos.
+Durante unos veinte años, el caso más pequeño sin resolver fue 668. En agosto de 2026, Levent Alpöge, Philippe Voinov y Saul Reynolds-Haertle anunciaron, con ayuda de la IA Claude, matrices para los doce tamaños que faltaban por debajo de 2000. La conjetura general sigue abierta. Estas matrices se usan en códigos que corrigen errores: la sonda Mariner 9 envió con una de ellas sus fotos de Marte.
+
+= hipotesis-de-lindelof
+La función zeta de Riemann oscila cada vez más al subir por la recta crítica, la de los números con parte real 1/2. Ernst Lindelöf se preguntó en 1908 cuánto puede llegar a crecer, y propuso que muy poco: menos que cualquier potencia de la altura, por pequeña que sea, \(\zeta(\frac12+it)=O(t^\varepsilon)\).
+Es más débil que la hipótesis de Riemann: si esta es cierta, también lo es la de Lindelöf. En sentido contrario, la de Lindelöf solo dice que los ceros fuera de la recta son relativamente pocos. Tiene consecuencias sobre la distancia entre primos consecutivos.
+Durante más de un siglo se fue rebajando el exponente: de 1/4 a 1/6, y con mucho esfuerzo hasta \(13/84\), que Jean Bourgain obtuvo en 2017. La demostración de la hipótesis de Riemann publicada en noviembre de 2026 resuelve también este problema.
+
+= ultrafiltro
+Imagina un jurado que clasifica los subconjuntos de un conjunto \(X\) en grandes y pequeños con unas reglas: el vacío es pequeño, lo que contiene a uno grande es grande, la intersección de dos grandes es grande y, entre un conjunto y su complementario, siempre hay exactamente uno grande. Esa lista de conjuntos grandes es un ultrafiltro.
+Hay ejemplos aburridos: elegir un punto y llamar grandes a los conjuntos que lo contienen. Si \(X\) es infinito hay otros, los no principales, pero nadie puede describir uno de forma concreta, porque su existencia depende del axioma de elección.
+Sirven para tomar límites de cualquier sucesión acotada y para construir los números hiperreales, donde los infinitésimos existen de verdad. También dan una demostración corta del teorema de Tíjonov, y están detrás del teorema de Arrow: con un número finito de votantes, el ultrafiltro es principal, y el votante que lo genera es el dictador.
+
+= metodo-de-euler-implicito
+Para avanzar un paso en una ecuación \(y'=f(t,y)\), el método de Euler explícito usa la pendiente del punto en el que está. El implícito usa la del punto al que va a llegar: \(y_{n+1}=y_n+h\,f(t_{n+1},y_{n+1})\).
+Como \(y_{n+1}\) aparece en los dos lados, hay que despejarlo en cada paso, normalmente con el método de Newton. Es más trabajo, y la precisión es la misma: el error global es proporcional a \(h\).
+La ventaja es la estabilidad. Con \(y'=-1000y\), la solución verdadera se va a cero enseguida. El método explícito se dispara si el paso es mayor que 0,002, mientras que el implícito baja hacia cero con cualquier paso. Por eso es la opción sencilla para los problemas rígidos, como las reacciones químicas o los circuitos eléctricos.
+
+= problema-rigido
+Hay ecuaciones en las que conviven dos ritmos muy distintos. En \(y'=-1000(y-\cos t)\), la solución se pega en milésimas de segundo a una curva que después cambia despacio. Lo lógico sería usar pasos muy cortos al principio y largos después.
+Con un método explícito no se puede. Aunque la parte rápida ya haya desaparecido, obliga a seguir con pasos diminutos: si se alargan, el cálculo numérico estalla. Charles Curtiss y Joseph Hirschfelder describieron el fenómeno en 1952 al estudiar reacciones químicas, en las que unas sustancias cambian millones de veces más deprisa que otras.
+No hay una definición exacta en la que todos estén de acuerdo. La más práctica dice que un problema es rígido cuando los métodos implícitos funcionan mucho mejor que los explícitos.
+
+= conjetura-de-los-conjuntos-cerrados-por-uniones
+Toma una familia finita de conjuntos que no sea solo el vacío. Está cerrada por uniones si, al juntar dos cualesquiera, el resultado también está en la familia. Péter Frankl propuso en 1979 que siempre hay algún elemento que aparece en al menos la mitad de los conjuntos.
+Un niño puede entender el enunciado, y durante más de cuarenta años casi no hubo avances. Ni siquiera se sabía si algún elemento tenía que aparecer en una proporción fija, aunque fuera el 1 %.
+En noviembre de 2022, Justin Gilmer, que trabajaba en Google, demostró que sí, con al menos un 1 %, usando ideas de la teoría de la información. En pocos días, varios grupos subieron la cifra hasta \(\frac{3-\sqrt5}2\approx38{,}2\,\%\), el límite natural de su método, y poco después se superó por muy poco.
+
+= conjetura-de-reconstruccion
+Dibuja un grafo. Haz una copia por cada vértice y borra en cada una un vértice distinto, con sus aristas. Baraja las copias, sin etiquetas. ¿Se puede saber cuál era el grafo original? Paul Kelly y Stanisław Ulam conjeturaron en 1942 que sí, siempre que tenga tres vértices o más.
+Con dos no se puede: tanto si estaban unidos como si no, las copias son dos puntos sueltos.
+Muchas cosas sí se recuperan de las copias: el número de aristas, cuántos vecinos tiene cada vértice o si el grafo es conexo. Se sabe que es cierto para los árboles y para los grafos en los que todos los vértices tienen el mismo número de vecinos. Béla Bollobás probó en 1990 que, para casi todos los grafos, bastan tres copias bien elegidas. Con un ordenador se ha comprobado en todos los grafos pequeños.
+
+= conjetura-de-los-arboles-elegantes
+Un árbol con \(m\) aristas tiene \(m+1\) vértices. Reparte entre ellos los números de 0 a \(m\), y escribe en cada arista la diferencia entre sus extremos. Si salen todos los números de 1 a \(m\), cada uno una vez, la numeración es elegante.
+Con un camino es fácil: 0, 4, 1, 3, 2 da las diferencias 4, 3, 2, 1. La conjetura dice que todos los árboles tienen una. La propusieron Gerhard Ringel y Anton Kotzig en los años sesenta, y Alexander Rosa estudió estas numeraciones en 1967. El nombre «elegante» lo puso Solomon Golomb.
+Se ha demostrado para muchas familias de árboles y se ha comprobado con ordenador para todos los que tienen hasta 35 vértices. La conjetura de la que nació, que un grafo completo se puede descomponer en copias de un árbol, se demostró en 2020 para todos los tamaños suficientemente grandes.
+
+= conjetura-de-barnette
+Un ciclo hamiltoniano recorre los vértices de un poliedro por sus aristas, pasa una vez por cada uno y vuelve al principio. Peter Tait creyó en 1884 que todos los poliedros con tres aristas en cada vértice tenían uno, y de ahí habría salido una prueba del teorema de los cuatro colores. William Tutte encontró en 1946 un contraejemplo con 46 vértices.
+David Barnette propuso en 1969 una condición más: que todas las caras tengan un número par de lados. En términos de grafos, que sea bipartito. El cubo cumple las condiciones, y es fácil encontrar su ciclo.
+No se conoce ninguna demostración ni ningún contraejemplo. Se ha comprobado con ordenador que, si existe alguno, tiene que tener más de 80 vértices.
+
+= conjetura-de-andrews-curtis
+Un grupo se puede describir con unos generadores y unas relaciones. A veces, una descripción complicada resulta ser la del grupo trivial, el que solo tiene un elemento. James Andrews y Morton Curtis se preguntaron en 1965 si, cuando hay tantas relaciones como generadores, siempre se puede simplificar hasta la descripción evidente con unos pocos movimientos: multiplicar una relación por otra, invertirla o conjugarla.
+Hay candidatos a contraejemplo, como \(\langle x,y\mid xyx=yxy,\ x^{n+1}=y^n\rangle\), de Selman Akbulut y Robion Kirby. Para \(n=2\) se encontró la simplificación con un algoritmo genético. Para \(n\ge3\) no se conoce.
+Importa en topología de dimensión 4, porque de esos ejemplos salen esferas que podrían ser exóticas. En los últimos años se usa también como banco de pruebas para la inteligencia artificial: a veces hacen falta cientos de pasos antes de que se note que se va por buen camino.
+
+= conjetura-de-singmaster
+En el triángulo de Pascal, el 1 aparece infinitas veces. Los demás números, no. Cualquier número \(n\) mayor que 1 está como mucho en las primeras \(n\) filas, así que sale un número finito de veces. David Singmaster se preguntó en 1971 si hay un tope común para todos.
+Casi todos los números que salen aparecen solo dos veces, por la simetría del triángulo. El 120 sale seis, y el 3003, ocho: es el único conocido que llega a tantas. Singmaster sospechaba que el tope es 8, 10 o 12.
+Paul Erdős opinaba que seguramente es cierta, pero que debe de ser muy difícil. Se conocen cotas que crecen muy despacio con \(n\). En 2021, un grupo en el que estaba Terence Tao demostró que, en la parte central del triángulo, un número bastante grande sale como mucho cuatro veces.
+
+= maria-josepa-wonenburger
+Nació en Montrove, cerca de La Coruña, en 1927, y estudió en Madrid. En 1953 consiguió una de las primeras becas Fulbright concedidas a una española para doctorarse en Estados Unidos. Hizo la tesis en Yale con Nathan Jacobson. Al volver a España no le reconocieron el título, y tuvo que escribir otra.
+Siguió su carrera en Canadá y Estados Unidos. En Toronto fue directora de tesis de Robert Moody, que poco después descubrió, a la vez que Víktor Kac, las álgebras que llevan el nombre de los dos. Son una ampliación de las álgebras de Lie, y se usan en física teórica.
+En 1983 dejó la universidad y regresó a Galicia para cuidar de su madre. Durante años, su trabajo fue casi desconocido en España. Los homenajes llegaron en los últimos años de su vida, y desde 2007 un premio de la Xunta de Galicia para mujeres científicas lleva su nombre.
+
+= sylvia-serfaty
+Matemática francesa, nacida en París en 1975. Ha trabajado en la Universidad de Nueva York y en la de París. Estudia problemas que vienen de la física con las herramientas del análisis y de las ecuaciones en derivadas parciales.
+Su tema más conocido son los superconductores, unos materiales que conducen la electricidad sin resistencia. Al acercarles un imán fuerte aparecen dentro pequeños remolinos. Los físicos habían visto que se colocan formando una red de triángulos. Con Étienne Sandier, Serfaty desarrolló la teoría que describe cuántos aparecen y dónde, y relacionó esa red con problemas de cargas que se repelen.
+Que los triángulos son de verdad la mejor forma es una pregunta muy profunda, emparentada con el empaquetamiento de esferas. En 2012 recibió el premio Henri Poincaré, uno de los más importantes de la física matemática.
+
+= simon-plouffe
+Matemático canadiense, nacido en Quebec en 1956. De joven logró un récord mundial al memorizar 4096 cifras de \(\pi\).
+Con Neil Sloane publicó en 1995 la Enciclopedia de las sucesiones de enteros, el libro que después se convirtió en la gran base de datos en línea. También creó un buscador inverso de constantes: se escribe un número con muchos decimales y responde qué fórmula podría haberlo producido.
+En 1995 encontró con ayuda del ordenador una fórmula para \(\pi\) que publicó con David Bailey y Peter Borwein, \(\pi=\sum_{k\ge0}\frac1{16^k}\left(\frac4{8k+1}-\frac2{8k+4}-\frac1{8k+5}-\frac1{8k+6}\right)\). Gracias a ella se puede calcular una cifra lejana de \(\pi\) en base 16 sin conocer ninguna de las anteriores, algo que nadie esperaba.
+
+= klaus-wagner
+Matemático alemán que pasó casi toda su carrera en Colonia y en Duisburgo. Se dedicó a la teoría de grafos.
+En 1937 caracterizó los grafos que se pueden dibujar en el plano sin cruces: son aquellos de los que no se pueden obtener \(K_5\) ni \(K_{3,3}\) borrando y contrayendo aristas. Es una variante del teorema de Kuratowski, pero con una idea nueva, la de menor de un grafo. También demostró que el teorema de los cuatro colores equivale a un caso de la futura conjetura de Hadwiger. Un año antes había probado que todo grafo plano se puede dibujar con aristas rectas.
+La pregunta de si algo así vale para cualquier superficie se conoce como conjetura de Wagner. Neil Robertson y Paul Seymour la demostraron en una serie de veinte artículos que acabó en 2004, cuatro años después de su muerte.
+
+= grant-sanderson
+Estudió matemáticas en Stanford. En 2015 empezó a publicar vídeos en YouTube con el nombre de 3Blue1Brown, en referencia a los colores de su ojo derecho: tres partes azules y una marrón.
+Sus vídeos explican ideas difíciles con animaciones muy cuidadas: qué hace una matriz con el espacio, por qué la derivada del seno es el coseno o cómo aprende una red neuronal. En lugar de empezar por la definición, busca que quien mira pueda llegar a ella por su cuenta. Las series sobre álgebra lineal, cálculo y redes neuronales se recomiendan en muchas universidades.
+Las animaciones las hace con Manim, un programa que escribió él mismo y que publicó con código abierto. Desde 2021 ha organizado concursos para animar a otras personas a explicar matemáticas.
+
+= criterio-integral
+¿Converge \(1+\frac12+\frac13+\frac14+\cdots\)? Dibuja cada término como un rectángulo de anchura 1. Su suma es el área de una escalera, y se puede comparar con el área bajo la curva \(y=\frac1x\).
+El criterio dice que, si \(f\) es positiva y decreciente, la serie \(\sum f(n)\) y la integral \(\int_1^\infty f(x)\,dx\) convergen las dos o divergen las dos. La razón es que la escalera cabe entre dos copias de la misma curva. Como \(\int_1^N\frac{dx}x=\ln N\) crece sin límite, la serie armónica diverge, aunque muy despacio: para pasar de 100 harían falta unos \(10^{43}\) términos.
+Con él se ve que \(\sum\frac1{n^p}\) converge justo cuando \(p>1\). No da el valor de la suma, pero sí permite estimar el error al cortar la serie. Lo usó Colin Maclaurin en 1742 y Cauchy lo redescubrió después.
+
+= criterio-de-comparacion
+Para saber si una suma infinita de números no negativos es finita no siempre hace falta calcularla. Basta con compararla, término a término, con otra conocida. Si cada término es menor o igual que el de una serie que converge, también converge. Si es mayor o igual que el de una que diverge, también diverge.
+Por ejemplo, \(\sum\frac1{n^2+n+3}\) converge porque cada término es menor que \(\frac1{n^2}\). Y \(\sum\frac1{\sqrt n}\) diverge porque cada término es mayor o igual que \(\frac1n\).
+No importa lo que pase con los primeros términos, sino a partir de alguno. Cuando las desigualdades son incómodas se usa la versión con límite: si el cociente de los términos tiende a un número positivo y finito, las dos series se comportan igual. Los criterios del cociente y de la raíz son comparaciones con una serie geométrica.
+
+= teorema-de-la-convergencia-monotona-de-sucesiones
+Si una sucesión de números reales nunca baja y nunca pasa de cierto valor, tiene límite. Y ese límite es su supremo, la menor de sus cotas superiores. Lo mismo vale para una que nunca sube y está acotada por abajo.
+Parece evidente, pero es una propiedad especial de los números reales. Con los racionales falla: 1; 1,4; 1,41; 1,414… crece y no pasa de 2, y sin embargo se acerca a \(\sqrt2\), que no es racional. Los reales no tienen huecos, y este teorema es una de las formas de decirlo.
+Su gran utilidad es que asegura que el límite existe sin tener que conocerlo. Así se define el número \(e\), porque \((1+\frac1n)^n\) crece y no llega a 3. También es la base de los criterios para series de términos positivos: sus sumas parciales nunca bajan, así que solo hay que ver si están acotadas.
+
+= formula-del-angulo-suma
+El seno de una suma no es la suma de los senos: \(\sin60^\circ\) no es el doble de \(\sin30^\circ\). Lo correcto es \(\sin(a+b)=\sin a\cos b+\cos a\sin b\), y para el coseno, \(\cos(a+b)=\cos a\cos b-\sin a\sin b\).
+Claudio Ptolomeo usó en el siglo II un resultado equivalente, con cuerdas de una circunferencia, para construir sus tablas astronómicas. A partir de unos pocos ángulos conocidos podía obtener todos los demás.
+De aquí salen las fórmulas del ángulo doble y del ángulo mitad, las que convierten productos en sumas y la derivada del seno. Con números complejos no hay nada que memorizar: las dos fórmulas son la parte imaginaria y la parte real de \(e^{i(a+b)}=e^{ia}e^{ib}\). Y con matrices dicen que girar un ángulo \(b\) y después un ángulo \(a\) es girar \(a+b\).
+
+= formula-del-angulo-doble
+Si en las fórmulas del ángulo suma los dos ángulos son iguales, queda \(\sin2\theta=2\sin\theta\cos\theta\) y \(\cos2\theta=\cos^2\theta-\sin^2\theta\). Usando que \(\sin^2\theta+\cos^2\theta=1\), la segunda se puede escribir también como \(2\cos^2\theta-1\) o como \(1-2\sin^2\theta\).
+Leídas al revés, sirven para quitar cuadrados: \(\sin^2\theta=\frac{1-\cos2\theta}2\). Es el truco habitual para integrar potencias de senos y cosenos.
+Tiene consecuencias cotidianas. El alcance de un balón lanzado con un ángulo \(\theta\) es proporcional a \(\sin2\theta\), si no se cuenta el aire, y por eso llega más lejos a 45°. También explica que lanzarlo a 30° y a 60° dé el mismo alcance.
+
+= teorema-de-los-angulos-opuestos
+Elige cuatro puntos en una circunferencia y únelos en orden. En el cuadrilátero que resulta, cada ángulo y el de enfrente suman 180°. Euclides lo demostró en el libro III de los Elementos.
+La razón está en los ángulos inscritos. Cada ángulo mide la mitad del arco que abarca. Dos ángulos opuestos abarcan entre los dos la circunferencia entera, así que suman la mitad de 360°.
+El recíproco también es cierto: si en un cuadrilátero convexo dos ángulos opuestos suman 180°, sus cuatro vértices están en una circunferencia. Por eso se usa para descubrir circunferencias escondidas en los problemas de geometría. De aquí se sigue que los rectángulos siempre se pueden inscribir, y que los rombos que no son cuadrados, nunca.
+
+= suma-de-angulos-de-un-poligono
+Desde un vértice de un polígono convexo se pueden trazar diagonales a todos los demás. Un polígono de \(n\) lados queda partido en \(n-2\) triángulos. Como los ángulos de cada triángulo suman 180°, los del polígono suman \((n-2)\cdot180^\circ\): 360° en un cuadrilátero, 540° en un pentágono, 720° en un hexágono.
+También vale para los polígonos que no son convexos, mientras no se crucen consigo mismos, porque siempre se pueden partir en \(n-2\) triángulos.
+Los ángulos exteriores son más sencillos: suman siempre 360°, porque al recorrer el borde se da una vuelta completa. De aquí sale que solo hay tres mosaicos con un único polígono regular. Su ángulo tiene que dividir exactamente a 360°, y eso solo lo cumplen el triángulo, el cuadrado y el hexágono.
+
+= diagonales-de-un-poligono
+Una diagonal une dos vértices que no son vecinos. Desde cada uno de los \(n\) vértices salen \(n-3\), porque no cuentan ni él mismo ni sus dos vecinos. Al multiplicar, cada diagonal se cuenta dos veces, una por cada extremo, y por eso se divide entre 2: \(\frac{n(n-3)}2\).
+Un triángulo no tiene ninguna, un cuadrado tiene 2, un pentágono 5 y un hexágono 9. El pentágono es el único que tiene tantas diagonales como lados, y con ellas se dibuja la estrella de cinco puntas.
+Hay otra forma de verlo. Entre \(n\) puntos se pueden trazar \(\binom n2\) segmentos. Si se quitan los \(n\) lados, quedan las diagonales. Y si en un polígono convexo no hay tres diagonales que pasen por el mismo punto, los cruces interiores son \(\binom n4\), porque cada grupo de cuatro vértices da exactamente uno.
+
+= suma-de-los-primeros-cuadrados
+Apila bolas en una pirámide de base cuadrada: una arriba, cuatro debajo, nueve debajo, y así. El total con \(n\) pisos es \(1^2+2^2+\cdots+n^2=\frac{n(n+1)(2n+1)}6\). Con cuatro pisos son 30.
+Arquímedes ya usó una relación equivalente para calcular el área de la espiral. Es el primer paso del cálculo integral: al dividir entre \(n^3\) y hacer \(n\) muy grande, la suma tiende a \(\frac13\), que es el área bajo la parábola \(y=x^2\) entre 0 y 1.
+Se puede demostrar por inducción, o encajando seis pirámides iguales para formar un bloque de lados \(n\), \(n+1\) y \(2n+1\). Édouard Lucas preguntó en 1875 cuándo ese total es un cuadrado perfecto. Solo ocurre con 1 piso y con 24, que da \(4900=70^2\). Esa coincidencia aparece en la construcción de la red de Leech.
+
+= criterio-de-divisibilidad-por-11
+Toma un número, por ejemplo 2728. Suma y resta sus cifras por turnos, empezando por la derecha: \(8-2+7-2=11\). Como el resultado es múltiplo de 11, el número también lo es: \(2728=11\cdot248\).
+Funciona porque 10 es una unidad menos que 11. Al trabajar con los restos de dividir entre 11, el 10 se comporta como \(-1\), y sus potencias valen 1, \(-1\), 1, \(-1\)… Cada cifra cuenta con el signo que le toca, y el resultado tiene el mismo resto que el número.
+Sirve para detectar errores. Si se intercambian dos cifras vecinas distintas, el resto entre 11 cambia siempre, algo que no pasa al dividir entre 9. Por esa razón, el antiguo código ISBN de los libros, de diez cifras, usaba un control basado en el 11, y a veces terminaba en X para representar el 10.
+
+= identidad-de-sophie-germain
+La diferencia de dos cuadrados se factoriza enseguida. La suma, en cambio, no se puede con números reales. Pero \(a^4+4b^4\) sí: es \((a^2+2b^2+2ab)(a^2+2b^2-2ab)\).
+El truco es sumar y restar lo que falta para completar un cuadrado: \(a^4+4a^2b^2+4b^4-4a^2b^2=(a^2+2b^2)^2-(2ab)^2\), que ya es una diferencia de cuadrados.
+Con ella se ve sin hacer cuentas que \(n^4+4\) nunca es primo si \(n>1\), porque los dos factores son mayores que 1. También que \(4^{545}+545^4\) es compuesto. Aparece a menudo en olimpiadas. Lleva el nombre de Sophie Germain, que a principios del siglo XIX trabajó en teoría de números y se escribió con Gauss con el nombre falso de señor Le Blanc.
+
+= determinante-de-un-producto
+El determinante de una matriz dice por cuánto multiplica los volúmenes la transformación que representa, con signo negativo si invierte la orientación. Multiplicar dos matrices es aplicar una transformación después de otra. Si la primera duplica los volúmenes y la segunda los triplica, las dos juntas los multiplican por seis: \(\det(AB)=\det A\cdot\det B\).
+No es nada evidente si se miran las fórmulas. Con matrices de \(2\times2\) sale una identidad entre productos de cuatro números que ya conocían los matemáticos indios. Binet y Cauchy lo demostraron en general en 1812.
+Tiene muchas consecuencias. Una matriz tiene inversa justo cuando su determinante no es cero, y \(\det(A^{-1})=\frac1{\det A}\). Al cambiar de base el determinante no varía, y \(\det(AB)=\det(BA)\) aunque \(AB\) y \(BA\) sean distintas. Con la suma no pasa nada parecido.
+
+= suma-de-los-binomios
+En la fila \(n\) del triángulo de Pascal están los números \(\binom n0,\binom n1,\dots,\binom nn\). Al sumarlos sale siempre una potencia de dos: \(1+4+6+4+1=16=2^4\).
+Se puede ver contando de dos maneras los subconjuntos de un conjunto de \(n\) elementos. Por tamaños: hay \(\binom nk\) con \(k\) elementos. Y decidiendo, elemento a elemento, si entra o no: son dos opciones cada vez, \(2^n\) en total. Como se cuenta lo mismo, los dos resultados coinciden.
+También sale del binomio de Newton con \(a=b=1\). Si se toma \(b=-1\), la suma con signos alternos da cero, así que hay tantos subconjuntos de tamaño par como impar. En la India, el comentarista Halayudha ya conocía la propiedad en el siglo X, al contar las formas de combinar sílabas largas y breves en un verso.
+
+= teorema-de-los-amigos-y-los-extranos
+En cualquier reunión de seis personas hay tres que se conocen todas entre sí, o tres que no se conocen ninguna con ninguna. Con cinco puede no pasar: siéntalas en círculo y supón que cada una conoce solo a las dos que tiene al lado.
+La demostración es breve. Elige a una persona. De las otras cinco, conoce al menos a tres o desconoce al menos a tres. Supón que conoce a tres. Si dos de ellas se conocen, ya hay un trío de conocidos. Si ninguna se conoce, son un trío de extraños. El otro caso es igual.
+Es el caso más sencillo del teorema de Ramsey: en un sistema bastante grande siempre aparece orden. Para cuatro conocidos o cuatro extraños hacen falta 18 personas. Para cinco, solo se sabe que el número está entre 43 y 46. La pregunta de las seis personas salió en 1953 en el concurso Putnam.
+
+= distributividad-de-conjuntos
+Igual que \(a(b+c)=ab+ac\), para los conjuntos se cumple \(A\cap(B\cup C)=(A\cap B)\cup(A\cap C)\). Estar en A y además en B o en C es lo mismo que estar en A y B, o en A y C. Con un diagrama de Venn se ve de un vistazo.
+Hay una diferencia con los números. Aquí también vale al revés: \(A\cup(B\cap C)=(A\cup B)\cap(A\cup C)\). Con números sería \(a+bc=(a+b)(a+c)\), que casi nunca es cierto.
+Es la misma regla que siguen las palabras «y» y «o» en lógica, y las puertas de los circuitos digitales, donde sirve para ahorrar componentes. George Boole construyó sobre reglas de este tipo su álgebra de la lógica a mediados del siglo XIX.
+
+= linealidad-de-la-esperanza
+La media de una suma es la suma de las medias: \(\mathbb E[X+Y]=\mathbb E[X]+\mathbb E[Y]\). Al lanzar dos dados, cada uno da 3,5 de media, así que la suma da 7.
+Lo sorprendente es que no hace falta que las variables sean independientes. Diez personas dejan su sombrero, y se los devuelven al azar. ¿Cuántas recuperan el suyo de media? Cada una tiene una probabilidad de 1/10, y sumando las diez sale 1. Con un millón de personas también sale 1. Los sucesos están relacionados entre sí, pero para la media da igual.
+Se usa constantemente para contar: se parte una cantidad complicada en muchas variables que solo valen 0 o 1, y se suman sus probabilidades. Así se calcula el tiempo medio del algoritmo quicksort, o la respuesta al problema de la aguja de Buffon. Con los productos no pasa lo mismo: ahí sí hace falta alguna condición, como la independencia.
+
+= acotacion-del-modulo
+Si una función compleja no pasa de \(M\) en valor absoluto a lo largo de un camino \(\gamma\), su integral no puede pasar de \(M\) por la longitud del camino: \(\left|\int_\gamma f\,dz\right|\le M\,L(\gamma)\). Es la versión continua de la desigualdad triangular: el módulo de una suma no supera a la suma de los módulos.
+Parece muy tosca, pero casi siempre basta. El uso típico es una integral sobre una semicircunferencia de radio \(R\). Si \(|f|\) es del orden de \(\frac1{R^2}\), la cota es \(\frac{\pi R}{R^2}\), que tiende a cero. Así se calculan integrales reales como \(\int_{-\infty}^\infty\frac{dx}{1+x^2}=\pi\) con el teorema de los residuos.
+También está en la demostración del teorema de Liouville y en las desigualdades de Cauchy. Cuando no es suficiente, porque \(f\) decrece solo como \(\frac1R\), se recurre al lema de Jordan, que aprovecha además las cancelaciones.
+
+= forma-polar
+Un número complejo \(a+bi\) es un punto del plano. Se puede señalar con sus dos coordenadas, o diciendo a qué distancia \(r\) está del origen y en qué dirección \(\theta\). Esa es la forma polar: \(z=r(\cos\theta+i\sin\theta)\), o de manera más breve, \(z=re^{i\theta}\).
+Para sumar es incómoda. Para multiplicar es perfecta: las distancias se multiplican y los ángulos se suman. Multiplicar por \(i\), que está a distancia 1 y ángulo de 90°, es dar un cuarto de vuelta. Al hacerlo dos veces se da media vuelta, y por eso \(i^2=-1\).
+Elevar a una potencia es igual de sencillo: \((1+i)^8\) está a distancia \((\sqrt2)^8=16\) y ángulo \(8\cdot45^\circ=360^\circ\), así que vale 16. Y las raíces de orden \(n\) de un número forman siempre un polígono regular de \(n\) lados. Caspar Wessel y Jean-Robert Argand la descubrieron hacia 1800, cada uno por su lado.
+
+= teorema-de-tales-de-la-semicircunferencia
+Dibuja una semicircunferencia de diámetro \(AB\) y elige en ella cualquier otro punto \(C\). El ángulo \(ACB\) es siempre recto.
+La prueba usa solo triángulos isósceles. El centro \(O\) está a la misma distancia de los tres puntos, así que \(OAC\) y \(OBC\) son isósceles, cada uno con dos ángulos iguales, \(\alpha\) y \(\beta\). Los ángulos del triángulo grande suman \(2\alpha+2\beta=180^\circ\), y el de \(C\) es \(\alpha+\beta=90^\circ\).
+También vale al revés: si el ángulo en \(C\) es recto, \(C\) está en la circunferencia de diámetro \(AB\). Con él se trazan tangentes a una circunferencia desde un punto exterior, y se encuentra el centro de un círculo usando solo una escuadra. La tradición cuenta que Tales de Mileto sacrificó un buey al descubrirlo, aunque se dice lo mismo de Pitágoras con su teorema. Es un caso particular del teorema del ángulo inscrito.
+
+= teorema-de-bolzano
+Si una función continua vale algo negativo en un extremo de un intervalo y algo positivo en el otro, en medio tiene que pasar por cero. Dibujando la gráfica sin levantar el lápiz, no hay forma de cruzar el eje sin tocarlo.
+Bernard Bolzano, un sacerdote de Praga, fue el primero en ver que eso necesitaba una demostración, y la publicó en 1817. Depende de que los números reales no tengan huecos. Con los racionales es falso: \(x^2-2\) cambia de signo entre 1 y 2 y no se anula en ninguna fracción. Su trabajo pasó desapercibido durante décadas.
+Se usa para encontrar soluciones. Se parte el intervalo por la mitad, se elige la mitad en la que cambia el signo y se repite: es el método de la bisección. Y permite demostrar curiosidades, como que en todo momento hay dos puntos opuestos del ecuador con la misma temperatura. El teorema de los valores intermedios es una consecuencia inmediata.
+
+= segundo-teorema-de-isomorfia
+Sea \(G\) un grupo con un subgrupo \(H\) y un subgrupo normal \(N\). Los productos de elementos de \(H\) y de \(N\) forman otro subgrupo, \(HN\). El teorema dice que \(HN/N\) y \(H/(H\cap N)\) son el mismo grupo con distinto nombre.
+Si se considera igual todo lo que está en \(N\), de \(HN\) solo queda lo que aporta \(H\). Y los elementos de \(H\) que desaparecen son justo los que ya estaban en \(N\).
+Con números enteros se ve bien. Toma los múltiplos de 4 y los de 6. Sus sumas son los múltiplos de 2, y los que están en ambos son los de 12. El teorema dice que \(2\mathbb Z/6\mathbb Z\) y \(4\mathbb Z/12\mathbb Z\) son iguales: los dos tienen tres elementos. Es una forma de decir que el producto de dos números es el de su máximo común divisor por su mínimo común múltiplo. Emmy Noether enunció estos teoremas en general en 1927. En algunos libros aparecen numerados en otro orden.
+
+= teorema-de-stone-weierstrass
+Karl Weierstrass demostró en 1885 que toda función continua en un intervalo cerrado se puede aproximar con polinomios tanto como se quiera. Marshall Stone se preguntó en 1937 qué tienen de especial los polinomios, y descubrió que muy poco.
+Sea un espacio compacto y una familia de funciones continuas reales que se pueden sumar y multiplicar entre sí sin salir de la familia. Basta con que contenga las constantes y con que distinga los puntos, es decir, que para cada dos puntos haya alguna función que tome valores distintos en ellos. Entonces aproxima cualquier función continua.
+De aquí salen a la vez el teorema de Weierstrass, la aproximación de funciones periódicas con senos y cosenos, y la de funciones de varias variables con polinomios. Para funciones complejas hay que pedir además que la familia contenga los conjugados. Sin eso falla: los polinomios en \(z\) no pueden aproximar a \(\bar z\) en un disco.
+
+= series-de-maclaurin
+Una serie de Taylor reconstruye una función a partir de sus derivadas en un punto. Si ese punto es el cero, se llama serie de Maclaurin: \(f(x)=f(0)+f'(0)x+\frac{f''(0)}{2!}x^2+\cdots\)
+Las más famosas son \(e^x=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots\), la del seno, que solo tiene potencias impares, y la del coseno, que solo tiene pares. Las tres valen para cualquier número. Otras, como \(\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\cdots\), solo convergen si \(-1<x\le1\).
+Con ellas se calculan valores con sumas y productos: con cinco términos del seno ya se tienen más de seis decimales correctos hasta 1 radián. No siempre funcionan. La función \(e^{-1/x^2}\), con valor 0 en el cero, tiene allí todas las derivadas nulas, así que su serie da siempre cero y no la recupera. Colin Maclaurin las usó en 1742, y él mismo las atribuía a Brook Taylor. En la India, la escuela de Madhava conocía las del seno y el coseno siglos antes.
+
+= funcion-entera
+Es una función que se puede derivar, en sentido complejo, en todo el plano. Los polinomios, la exponencial, el seno y el coseno lo son. \(\frac1z\) no, porque falla en el cero. Todas se pueden escribir como una serie de potencias que converge en todas partes, una especie de polinomio de grado infinito.
+Son muy rígidas. El teorema de Liouville dice que si una función entera está acotada, es constante. El seno, que entre los reales no pasa de 1, crece sin límite en la dirección imaginaria. Y el teorema de Picard dice que una función entera no constante toma todos los valores complejos, salvo uno como mucho: la exponencial solo se salta el cero.
+Igual que un polinomio se factoriza a partir de sus raíces, Weierstrass y Hadamard mostraron cómo construir una función entera con sus ceros, aunque sean infinitos. Euler ya lo había hecho con el seno para calcular \(1+\frac14+\frac19+\cdots=\frac{\pi^2}6\).
+
+= densidad-de-los-racionales
+Entre dos números reales distintos, por cerca que estén, siempre hay una fracción. Para encontrarla, elige un denominador \(n\) tan grande que \(\frac1n\) sea menor que la distancia entre ellos. Al avanzar por la recta con pasos de \(\frac1n\), alguno tiene que caer en medio.
+Y si hay una, hay infinitas, porque se puede repetir con los trozos que quedan. Por eso cualquier número real se puede aproximar con fracciones tanto como haga falta, y por eso basta con un número finito de decimales para medir cualquier cosa.
+Lo extraño es que, aun así, los racionales son muy pocos. Georg Cantor demostró que se pueden poner en una lista, mientras que los irracionales no. Los irracionales también son densos, y en un sentido preciso son casi todos: si se elige un punto al azar en la recta, la probabilidad de que sea una fracción es cero.
+
+= modulo-de-un-numero-complejo
+El módulo de \(a+bi\) es \(\sqrt{a^2+b^2}\). Si se dibuja el número como un punto del plano, es su distancia al origen, y la fórmula es el teorema de Pitágoras. Por ejemplo, \(|3+4i|=5\). Para un número real coincide con el valor absoluto.
+Se puede calcular con el conjugado: \(|z|^2=z\bar z\). Con esa relación se divide entre números complejos, multiplicando arriba y abajo por el conjugado.
+El módulo de un producto es el producto de los módulos, \(|zw|=|z||w|\). Escrito con coordenadas, dice que el producto de dos sumas de dos cuadrados es también una suma de dos cuadrados. El de una suma cumple la desigualdad triangular, \(|z+w|\le|z|+|w|\). Y \(|z-w|\) es la distancia entre dos números, así que con el módulo se describen círculos y discos, como el conjunto \(|z|<1\).
+
+= cuasivarianza-muestral
+La varianza mide cuánto se separan los datos de su media. Si se conocen todos los datos, se promedian los cuadrados de las distancias. Pero con una muestra hay un problema: no se sabe la media verdadera, y se usa la de la propia muestra.
+La media de la muestra es justo el punto más cercano a esos datos, así que las distancias salen algo más pequeñas de lo debido. Para compensarlo se divide entre \(n-1\) en vez de entre \(n\). Con esa corrección, en promedio se acierta con la varianza verdadera.
+Otra forma de verlo: cuando ya se ha calculado la media, solo \(n-1\) de las distancias son libres, porque la última queda fijada por las demás. Son los grados de libertad. La corrección lleva el nombre de Friedrich Bessel. Con muchos datos apenas se nota, pero con cinco cambia el resultado un 25 %. Su raíz cuadrada se usa en el contraste t de Student.
+
+= numero-de-lefschetz
+Una función continua de un espacio en sí mismo mueve los puntos, y también mueve los agujeros. Ese segundo movimiento se puede describir con matrices, una por cada dimensión: son las aplicaciones que la función induce en la homología. El número de Lefschetz es la suma alternada de sus trazas, \(L(f)=\sum_k(-1)^k\operatorname{tr}(f_*|_{H_k})\).
+Solomon Lefschetz demostró en 1926 que, si el espacio es compacto y razonable, por ejemplo una superficie cerrada, y ese número no es cero, la función deja quieto algún punto. En realidad cuenta los puntos fijos, cada uno con un signo. Como solo depende de la homología, no cambia al deformar la función.
+Para la identidad, las trazas son los números de Betti, y sale la característica de Euler. Para cualquier función de un disco en sí mismo sale 1, y ese es el teorema del punto fijo de Brouwer. Si vale cero no se puede asegurar nada: un giro del toro no fija ningún punto. André Weil soñó con usarlo para contar soluciones de ecuaciones en cuerpos finitos, y de ahí nacieron sus conjeturas.
+
+= equivalencia-homotopica
+Dos espacios son homeomorfos si se puede pasar de uno a otro estirando, sin cortar ni pegar. La equivalencia homotópica es más permisiva: también deja aplastar. Un disco se puede encoger hasta un punto, y un anillo grueso, hasta una circunferencia. Su dimensión cambia, pero sus agujeros no.
+Con precisión, hacen falta dos funciones continuas, \(f\) de ida y \(g\) de vuelta, de modo que ir y volver se pueda deformar poco a poco en no moverse. No se exige que sean inversas exactas.
+Con esta regla, las letras A, D, O, P, Q y R son iguales: todas tienen un agujero. La B tiene dos, y las demás se encogen a un punto. El grupo fundamental y la homología no distinguen espacios equivalentes, así que se puede sustituir uno complicado por otro más simple antes de calcular. Henry Whitehead demostró en 1949 que, para los espacios hechos pegando células, los grupos de homotopía bastan para detectar cuándo una aplicación es una equivalencia.
+
+= conjunto-de-medida-nula
+Un conjunto de la recta tiene medida nula si se puede cubrir con intervalos cuya longitud total sea tan pequeña como se quiera. Un punto lo cumple. Un conjunto numerable, también: se cubre el primer punto con un intervalo de longitud \(\frac\varepsilon2\), el segundo con uno de \(\frac\varepsilon4\), el tercero con uno de \(\frac\varepsilon8\), y la suma no pasa de \(\varepsilon\).
+Así que todas las fracciones juntas no ocupan nada, aunque estén por todas partes. Y no hace falta que sea numerable: el conjunto de Cantor tiene tantos puntos como la recta entera y su medida es cero.
+Cuando algo falla solo en un conjunto así, se dice que ocurre en casi todo punto. Para la integral de Lebesgue, lo que pase en él no cuenta. Henri Lebesgue demostró que una función acotada se puede integrar en el sentido de Riemann justo cuando sus discontinuidades forman un conjunto de medida nula. En probabilidad corresponde a un suceso posible que tiene probabilidad cero, como acertar un número real exacto.
+
+= regla-del-paralelogramo
+Para sumar dos vectores se dibujan con el mismo origen y se completa el paralelogramo. La diagonal que sale de ese origen es la suma. También se puede colocar uno a continuación del otro: el resultado es el mismo, y se ve de paso que el orden no importa. Con coordenadas, basta con sumar las componentes.
+Simon Stevin la aplicó a las fuerzas en 1586, y Newton la incluyó en los Principia como primera consecuencia de sus leyes. Si dos personas tiran de un mueble en direcciones distintas, se mueve como si alguien tirase en la dirección de la diagonal.
+La otra diagonal es la diferencia de los vectores. Las longitudes de las dos cumplen una relación que se llama igual y a veces se confunde con esta, la identidad del paralelogramo: la suma de los cuadrados de las diagonales es igual a la suma de los cuadrados de los cuatro lados.
+
+= formula-de-las-clases
+En un grupo, dos elementos son conjugados si uno es \(xgx^{-1}\) para algún \(x\): son el mismo movimiento visto desde dos sitios distintos. Eso reparte el grupo en clases. Si es finito, al sumar los tamaños se obtiene el total: \(|G|=|Z(G)|+\sum_i[G:C_G(g_i)]\).
+El primer término es el centro, los elementos que conmutan con todos, que forman clases de un solo elemento. Los demás son los tamaños de las otras clases, y cada uno divide al orden del grupo. Para los movimientos de un triángulo es \(6=1+2+3\): la identidad, los dos giros y las tres reflexiones.
+Esa condición de divisibilidad da mucho de sí. Si el grupo tiene \(p^n\) elementos, con \(p\) primo y \(n\ge1\), el total y todos los sumandos de la derecha son múltiplos de \(p\). Entonces el centro también, y no puede tener solo un elemento. De ahí se deduce que todo grupo de \(p^2\) elementos es conmutativo. También se usa para demostrar los teoremas de Sylow y el de Wedderburn.
+
+= teorema-de-la-orbita-y-el-estabilizador
+Un grupo de movimientos actúa sobre unos puntos. La órbita de un punto son todos los sitios a los que puede llegar. Su estabilizador, los movimientos que lo dejan donde está. El teorema dice que, si el grupo es finito, el número de movimientos es el producto de los dos tamaños: \(|G|=|G\cdot x|\,|G_x|\).
+Con él se cuentan simetrías sin hacer una lista. Una cara de un cubo puede ir a cualquiera de las 6, y hay 4 giros que la dejan en su sitio: \(6\cdot4=24\) rotaciones. Con los vértices sale lo mismo, \(8\cdot3\), y con las aristas, \(12\cdot2\).
+La razón es que dos movimientos llevan el punto al mismo lugar justo cuando se diferencian en un elemento del estabilizador. De aquí salen la fórmula de las clases y el lema de Burnside, con el que se cuenta, por ejemplo, de cuántas formas distintas se puede pintar un collar.
+
+= nodos-de-chebyshev
+Para aproximar una función con un polinomio se eligen unos puntos y se busca el que pasa por ellos. Lo natural es repartirlos por igual, pero es mala idea: cerca de los extremos el polinomio puede oscilar cada vez más. Es el efecto Runge.
+Los nodos de Chebyshev evitan ese problema. Coloca puntos igual de separados en una semicircunferencia y proyéctalos sobre el diámetro. Quedan apretados en los extremos y más sueltos en el centro: \(x_k=\cos\left(\frac{2k-1}{2n}\pi\right)\), para \(k=1,\dots,n\).
+Son las raíces del polinomio de Chebyshev de grado \(n\), el que, con coeficiente principal fijado, se aleja menos del cero en \([-1,1]\). Por eso hacen mínima la parte del error que depende de los puntos. Con ellos, el polinomio converge a cualquier función que tenga derivada continua, y para las muy suaves la precisión es excelente con pocos puntos. Muchos programas de cálculo científico se basan en esta idea.
+
+= anillos-zn
+Un reloj de 12 horas no distingue las 3 de las 15. Al contar en él, \(9+5=2\). \(\mathbb Z_n\) es lo mismo con \(n\) horas: los números de 0 a \(n-1\), que se suman y se multiplican quedándose con el resto al dividir entre \(n\). También se escribe \(\mathbb Z/n\mathbb Z\). Gauss organizó estos cálculos en 1801.
+Con la suma es un grupo cíclico: se recorre entero sumando 1. Con el producto pasan cosas raras. En \(\mathbb Z_6\), \(2\cdot3=0\) sin que ninguno de los dos sea cero, y no se puede simplificar: \(2\cdot1=2\cdot4\).
+Tienen inverso los números que no comparten factores con \(n\). Son \(\varphi(n)\), la función de Euler, y para ellos \(a^{\varphi(n)}=1\). Si \(n=ab\), con \(a\) y \(b\) sin factores comunes, el teorema chino del resto dice que \(\mathbb Z_n\) se puede separar en \(\mathbb Z_a\times\mathbb Z_b\). El cifrado RSA hace sus cuentas en un anillo de estos en el que \(n\) es el producto de dos primos enormes.
+
+= cuerpos-zp
+Si el reloj tiene un número primo \(p\) de horas, desaparecen los problemas: todo número distinto de cero tiene inverso, y se puede dividir. En \(\mathbb Z_7\), el inverso de 3 es 5, porque \(3\cdot5=15=1\). Así que \(\mathbb Z_p\) es un cuerpo, como los racionales o los reales, pero con un número finito de elementos. También se escribe \(\mathbb F_p\).
+El inverso se calcula con el algoritmo de Euclides, o con el pequeño teorema de Fermat: como \(a^{p-1}=1\), el inverso de \(a\) es \(a^{p-2}\).
+En ellos funcionan el álgebra lineal, los polinomios y la geometría. Una ecuación de grado \(n\) tiene como mucho \(n\) soluciones, cosa que en \(\mathbb Z_8\) falla: \(x^2=1\) tiene cuatro. Además, todos los elementos no nulos son potencias de uno de ellos, una raíz primitiva. Sumar 1 consigo mismo \(p\) veces da cero, y por eso se dice que tienen característica \(p\). Son la base de la criptografía de curva elíptica y de muchos códigos que corrigen errores. No hay que confundirlos con los enteros \(p\)-ádicos, que a veces se escriben igual.
+
+= primera-forma-fundamental
+Una superficie se describe con dos coordenadas \(u\) y \(v\), como la latitud y la longitud. Pero un grado de longitud no mide lo mismo en el ecuador que cerca del polo. Hace falta una regla que diga cuánto se recorre de verdad al moverse un poco: \(ds^2=E\,du^2+2F\,du\,dv+G\,dv^2\).
+Esa es la primera forma fundamental, que Gauss estudió en 1827. Los tres números \(E\), \(F\) y \(G\) son productos escalares de los vectores tangentes, y cambian de un punto a otro. En el plano es el teorema de Pitágoras, \(dx^2+dy^2\). En una esfera de radio 1, con la colatitud \(\theta\), es \(d\theta^2+\sin^2\theta\,d\varphi^2\).
+Con ella se calculan longitudes, ángulos y áreas sin salir de la superficie. Todo lo que depende solo de ella se llama intrínseco, y Gauss descubrió que la curvatura lo es. Un cilindro y un plano tienen la misma, y por eso se puede enrollar un papel sin arrugarlo. Riemann generalizó la idea a cualquier dimensión, y es la métrica de la relatividad general.
+
+= segunda-forma-fundamental
+La primera forma fundamental mide distancias dentro de una superficie. La segunda mide cómo se dobla esa superficie en el espacio. Al alejarse un poco de un punto, la superficie se separa de su plano tangente, y esa separación es, en primera aproximación, la mitad de \(L\,du^2+2M\,du\,dv+N\,dv^2\).
+Si al moverse en cualquier dirección la superficie queda al mismo lado del plano tangente, como en un huevo, el punto es elíptico. Si queda a un lado en unas direcciones y al otro en otras, como en una silla de montar, es hiperbólico.
+Comparando las dos formas se obtienen las curvaturas principales. Su producto es la curvatura de Gauss, \(K=\frac{LN-M^2}{EG-F^2}\). Un papel plano y un cilindro tienen la misma primera forma, pero distinta segunda: el cilindro está doblado, aunque quien vive en él no lo pueda notar. Las dos no son independientes. Tienen que cumplir las ecuaciones de Gauss y de Codazzi y, si las cumplen, determinan la superficie salvo su posición en el espacio.
+
+= relacion-de-orden
+Es una manera de decir qué va antes y qué va después. Tiene que cumplir tres reglas: cada elemento es menor o igual que sí mismo; si \(a\le b\) y \(b\le a\), son el mismo; y si \(a\le b\) y \(b\le c\), entonces \(a\le c\).
+No se exige que dos elementos cualesquiera se puedan comparar. Si siempre se puede, como con los números reales, el orden es total. Si no, es parcial. La inclusión de conjuntos es parcial: ni \(\{1\}\) contiene a \(\{2\}\) ni al revés. La divisibilidad entre números naturales también: 2 divide a 6, pero 4 y 6 no se pueden comparar.
+En un orden parcial hay que distinguir entre el máximo, que es mayor que todos, y un maximal, que no tiene a ninguno por encima. Puede haber varios maximales y ningún máximo. Las tareas de un proyecto, donde unas tienen que terminar antes que otras, forman un orden parcial, y siempre se pueden poner en fila respetándolo.
+
+= criterio-de-divisibilidad-por-3-y-9
+Suma las cifras de un número. Si el resultado es múltiplo de 3, el número también lo es, y lo mismo con el 9. Por ejemplo, \(5+8+2+3=18\), así que 5823 es múltiplo de 9. Si la suma es grande, se puede repetir.
+Funciona porque 10, 100, 1000… son todos un múltiplo de 9 más 1. Un número como 582 es \(5\cdot100+8\cdot10+2\), es decir, \(5\cdot99+8\cdot9\) más \(5+8+2\). La primera parte es múltiplo de 9, y solo importa la segunda. Además, el resto al dividir entre 9 es el mismo para el número y para la suma de sus cifras.
+De aquí sale la prueba del nueve, que se enseñaba en las escuelas para comprobar multiplicaciones, y que ya aparece en textos árabes e indios medievales. Detecta muchos errores, pero no todos: si se cambian dos cifras de sitio, no se entera. El mismo razonamiento vale en otras bases: en base 16 sirve para el 3, el 5 y el 15.
+
+= infimo
+Es la mayor de las cotas inferiores de un conjunto. Los números \(1,\frac12,\frac13,\frac14,\dots\) son todos mayores que 0, y ningún número mayor que 0 está por debajo de todos ellos. Su ínfimo es 0, aunque el 0 no esté en la lista.
+Esa es la diferencia con el mínimo, que tiene que pertenecer al conjunto. Si hay mínimo, coincide con el ínfimo. El intervalo \([0,1]\) tiene mínimo y el \((0,1]\) no, pero el ínfimo de los dos es 0.
+Todo conjunto no vacío de números reales que esté acotado por abajo tiene ínfimo. Es otra forma de decir que la recta no tiene huecos. Con los racionales falla: las fracciones positivas cuyo cuadrado pasa de 2 no tienen ínfimo racional. Se usa para definir distancias, como la que hay entre un punto y un conjunto, y la longitud del camino más corto, cuando no se sabe de antemano si ese mínimo se alcanza. Es el compañero del supremo: \(\inf A=-\sup(-A)\).
+
+= conexion-por-caminos
+Un espacio es conexo por caminos si se puede ir de cualquier punto a cualquier otro dibujando una línea continua sin salirse. El plano lo es, y también el plano sin un punto, porque se puede rodear. La recta sin un punto no: no hay manera de pasar de un lado al otro.
+Con ese detalle se demuestra que la recta y el plano no son el mismo espacio, algo que parece obvio y cuesta justificar de otro modo.
+Se parece mucho a ser conexo, que significa no poder partirse en dos abiertos separados. Si hay caminos, el espacio es conexo, pero al revés no siempre. El ejemplo clásico es la curva seno del topólogo: la gráfica de \(\sin\frac1x\) junto con el segmento vertical al que se acerca. Es de una sola pieza, pero ningún camino llega desde la curva hasta el segmento. En los abiertos del plano o del espacio, las dos ideas coinciden.
+
+= razon-doble
+En una foto, las distancias cambian, y las proporciones también: el punto medio de una calle no aparece en medio. ¿Queda algo? Con cuatro puntos alineados \(a,b,c,d\), sí: el cociente de cocientes \(\frac{(a-c)(b-d)}{(a-d)(b-c)}\) es el mismo en la realidad y en la foto.
+Papo de Alejandría ya lo conocía, y Michel Chasles lo convirtió en el siglo XIX en una pieza central de la geometría proyectiva. Cuando vale \(-1\), los puntos forman una cuaterna armónica. Al cambiar el orden de los cuatro puntos se obtienen como mucho seis valores distintos.
+Se usa para medir sobre imágenes. Si en una foto de un accidente hay cuatro puntos alineados y se conocen las distancias reales entre tres de ellos, se puede calcular dónde está el cuarto. Con números complejos, es lo que conservan las transformaciones de Möbius, y es real justo cuando los cuatro puntos están en una misma circunferencia o recta. La distancia en el plano hiperbólico es el logaritmo de una razón doble.
+
+= campo-conservativo
+Un campo de vectores pone una flecha en cada punto, como una fuerza. Es conservativo si existe una función \(\varphi\), el potencial, de la que esas flechas son el gradiente: \(F=\nabla\varphi\). Entonces el trabajo al moverse de un punto a otro es la diferencia de potencial, y no depende del camino. En un camino cerrado es cero.
+La gravedad es así. Al subir una maleta al quinto piso se gana la misma energía potencial por las escaleras que por el ascensor. El rozamiento no lo es: cuanto más largo el camino, más energía se pierde.
+Para comprobarlo se mira el rotacional, que tiene que ser cero. Es una condición necesaria, y también suficiente si la región no tiene agujeros. Con agujeros puede fallar. El campo \(\left(\frac{-y}{x^2+y^2},\frac x{x^2+y^2}\right)\) tiene rotacional nulo fuera del origen, pero al dar una vuelta alrededor de él se obtiene \(2\pi\). Ese fallo es una manera de detectar agujeros con cálculo, la idea de la cohomología de De Rham.
+
+= elemento-invertible
+En un anillo se puede sumar, restar y multiplicar, pero no siempre dividir. Un elemento es invertible, o una unidad, si hay otro que multiplicado por él da 1. En los números enteros solo lo son 1 y \(-1\). En los racionales, todos menos el 0.
+En \(\mathbb Z_n\) lo son los números que no comparten factores con \(n\): en \(\mathbb Z_{10}\), el 1, el 3, el 7 y el 9. Entre las matrices, las que tienen determinante invertible. Entre los enteros de Gauss hay cuatro: 1, \(-1\), \(i\) y \(-i\).
+El producto de dos invertibles también lo es, así que forman un grupo. Importan para hablar de factorización: \(6=2\cdot3=(-2)(-3)\) se considera la misma descomposición, porque solo se diferencian en unidades. Pueden ser infinitos. En los números de la forma \(a+b\sqrt2\) está \(1+\sqrt2\), porque \((1+\sqrt2)(\sqrt2-1)=1\), y todas sus potencias. Dirichlet explicó en 1846 cuántas hay en cada cuerpo de números.
+
+= conjunto-cociente
+Una relación de equivalencia dice cuándo dos cosas cuentan como iguales. El conjunto cociente es lo que queda al hacerle caso: todas las que son equivalentes se meten en una misma caja, y los elementos nuevos son las cajas.
+Los días de la semana salen así. Dos fechas son equivalentes si se separan un múltiplo de siete días, y en lugar de infinitas fechas quedan siete cajas. Las fracciones también: \(\frac12\), \(\frac24\) y \(\frac36\) son parejas de números distintas que representan el mismo racional. Casi todos los números se construyen de esta forma: los enteros con parejas de naturales, los racionales con parejas de enteros, y los reales con sucesiones de racionales.
+Para trabajar con las cajas hay que comprobar que el resultado no dependa de qué elemento se elige dentro de cada una. Si el conjunto tenía más estructura, el cociente puede heredarla: de ahí salen los grupos cociente, los espacios vectoriales cociente y las superficies que se obtienen pegando los lados de un cuadrado.
+
+= teorema-de-lax-milgram
+Muchas ecuaciones de la física, como la del calor en reposo o la de una membrana tensa, se pueden escribir de otra manera. En lugar de exigir que la ecuación se cumpla en cada punto, se pide que se cumpla al promediarla con cualquier función de prueba \(v\): \(a(u,v)=F(v)\). Es la formulación débil, y admite soluciones menos suaves.
+Peter Lax y Arthur Milgram demostraron en 1954 cuándo tiene solución, y solo una. Se trabaja en un espacio de Hilbert, \(F\) tiene que ser lineal y continuo, y \(a\) tiene que ser lineal en cada variable, continua y coerciva, es decir, \(a(u,u)\ge c\,\|u\|^2\) con \(c>0\). Esta última condición impide que la energía se haga cero sin que se anule la función.
+Si \(a\) es simétrica, la solución es la que minimiza una energía, y el teorema se reduce al de representación de Riesz. La ventaja es que no hace falta la simetría. Es la base teórica del método de los elementos finitos, con el que se calculan puentes, coches y aviones: al buscar la solución en un espacio de dimensión finita, el teorema sigue valiendo.
+
+= percolacion
+Echa agua sobre una piedra porosa. ¿Llegará al otro lado? Simon Broadbent y John Hammersley lo plantearon en 1957 con un modelo muy simple. En una cuadrícula infinita, cada arista está abierta con probabilidad \(p\) y cerrada con probabilidad \(1-p\), sin relación entre unas y otras. ¿Hay un camino abierto infinito?
+Para valores pequeños de \(p\) no lo hay, y para valores grandes sí. Lo interesante es que el cambio es brusco: hay un valor crítico \(p_c\), y por debajo la probabilidad es 0 y por encima es 1. En la cuadrícula plana, Harry Kesten demostró en 1980 que \(p_c=\frac12\). En tres dimensiones solo se conoce de forma aproximada, cerca de 0,2488.
+Justo en el punto crítico aparecen figuras fractales. Stanislav Smirnov demostró en 2001 que en la red triangular no dependen de la escala ni de la orientación, y recibió la medalla Fields en 2010. El mismo modelo sirve para estudiar incendios forestales, epidemias y la resistencia de una red a las averías.
+
+= formulas-de-prostaferesis
+Convierten productos de senos y cosenos en sumas: \(\cos a\cos b=\frac{\cos(a-b)+\cos(a+b)}2\). Se obtienen sumando las fórmulas del coseno de una suma y de una diferencia. El nombre viene de las palabras griegas para sumar y restar.
+A finales del siglo XVI se usaban para multiplicar. Los astrónomos tenían tablas de cosenos muy precisas. Para multiplicar dos números largos, los buscaban en la tabla como cosenos de dos ángulos, sumaban y restaban los ángulos, volvían a mirar y hacían la media. Una multiplicación de siete cifras se quedaba en unas pocas sumas. Johannes Werner fue uno de los primeros en usar la idea, y Tycho Brahe la aprovechó en su observatorio.
+Los logaritmos de John Napier, publicados en 1614, hacían lo mismo con menos pasos, y la dejaron en el olvido. Las fórmulas siguen vivas: con ellas se integran productos de ondas, se calculan los coeficientes de Fourier y se explica el batido que se oye cuando dos notas casi iguales suenan a la vez.
+
+= emil-post
+Nació en Augustów, hoy en Polonia y entonces parte del Imperio ruso, y llegó a Nueva York de niño. De pequeño perdió un brazo en un accidente. Quería ser astrónomo, pero acabó dedicándose a las matemáticas.
+En su tesis, de 1920, demostró que la lógica de proposiciones es completa y consistente, y popularizó las tablas de verdad. Poco después vio que los sistemas formales tienen límites parecidos a los que Gödel demostraría en 1931, pero no lo publicó porque pensaba que el análisis estaba incompleto. En 1936 describió, sin conocer el trabajo de Alan Turing, una máquina de calcular casi idéntica a la suya.
+En 1946 planteó el problema de correspondencia que lleva su nombre, un rompecabezas con fichas de dominó que ningún ordenador puede resolver en general. Sufrió un trastorno bipolar durante toda su vida adulta, y se imponía un límite de horas de investigación al día para no recaer. Murió en 1954 de un ataque al corazón tras un tratamiento de electrochoque.
+
+= hans-lewy
+Nació en Breslavia y se doctoró en Gotinga con Richard Courant. En 1928 publicó con Courant y Kurt Friedrichs la condición que deben cumplir los pasos de tiempo y de espacio para que un cálculo numérico no se descontrole. Aún no había ordenadores, y hoy está en todos los programas que simulan el clima o el aire alrededor de un avión.
+En 1933, al llegar los nazis al poder, se marchó de Alemania, y desde 1935 trabajó en Berkeley. En 1950 la universidad lo despidió, con otros profesores, por negarse a firmar un juramento político. Los tribunales les dieron la razón y volvieron.
+En 1957 sorprendió a todos con una ecuación lineal en derivadas parciales, sencilla y con datos muy suaves, que no tiene ninguna solución. Hasta entonces se daba por hecho que algo así no podía existir. En 1984 recibió el premio Wolf.
+
+= grupo-diedrico
+Coge un polígono regular de cartón de \(n\) lados y piensa de cuántas formas puedes volver a colocarlo en su hueco. Puedes girarlo, con \(n\) posiciones, o darle la vuelta, con otras \(n\). Esos \(2n\) movimientos forman el grupo diédrico. Algunos autores lo escriben \(D_n\), y otros, \(D_{2n}\).
+Basta con dos movimientos para obtenerlos todos: un giro \(r\) de una vuelta partida por \(n\), y una reflexión \(s\). Cumplen \(r^n=1\), \(s^2=1\) y \(srs=r^{-1}\). Esta última dice que, visto en un espejo, un giro va al revés.
+Para \(n\ge3\) el orden importa: girar y reflejar no es igual que reflejar y girar. El del triángulo, con seis elementos, es el grupo no conmutativo más pequeño. Las reflexiones son de un solo tipo si \(n\) es impar, y de dos si es par, según si el eje pasa por vértices o por lados. Leonardo da Vinci estudió estas simetrías en las plantas de las iglesias: las figuras planas acotadas, si tienen un número finito de simetrías, solo pueden tener las de un grupo diédrico o las de uno cíclico.
+
+= grupo-de-clases-de-ideales
+En los enteros, cada número se descompone en primos de una sola manera. Al añadir \(\sqrt{-5}\) deja de ser cierto: \(6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})\), y ninguno de esos factores se puede partir más.
+Ernst Kummer y Richard Dedekind recuperaron la unicidad en el siglo XIX cambiando los números por ideales, que siempre se descomponen en ideales primos de una única forma. Algunos ideales vienen de un número y otros no. El grupo de clases agrupa los ideales de modo que dos están en la misma clase si se diferencian en un número. Si solo hay una clase, la factorización en números es única.
+Siempre es finito, y su tamaño, el número de clases, mide cuánto falla. Para \(\mathbb Z[\sqrt{-5}]\) es 2. Entre los cuerpos \(\mathbb Q(\sqrt{-d})\) solo hay nueve con número de clases 1, y el mayor es el de \(d=163\): lo intuyó Gauss y lo demostraron Kurt Heegner y Harold Stark. Kummer lo usó para probar el último teorema de Fermat para muchos exponentes.
+
+= conjunto-convexo
+Un conjunto es convexo si, al unir dos de sus puntos con un segmento, el segmento se queda siempre dentro. Un disco, un triángulo, un cubo y un plano lo son. Una estrella, un anillo y una herradura, no.
+La intersección de conjuntos convexos es convexa, aunque la unión no tiene por qué. Dada cualquier figura hay un convexo mínimo que la contiene, su envolvente convexa: la forma que tomaría una goma elástica que la rodea.
+Hermann Minkowski mostró a finales del siglo XIX lo útiles que son, incluso en teoría de números. Dos conjuntos convexos que no se tocan se pueden separar con una recta o con un plano, y esa idea sencilla sostiene buena parte de la economía matemática. En optimización son la frontera entre lo fácil y lo difícil: si se busca el mínimo de una función convexa en un conjunto convexo, cualquier mínimo local es también el mínimo global, así que basta con ir cuesta abajo.
+
+= cambio-de-variable
+Es la regla de la cadena leída al revés. Si en una integral aparece una función dentro de otra y también la derivada de la de dentro, se puede llamar \(x\) a la de dentro y trabajar con una integral más simple: \(\int f(g(t))\,g'(t)\,dt=\int f(x)\,dx\), con \(x=g(t)\).
+En \(\int2t\cos(t^2)\,dt\) se toma \(x=t^2\), con \(dx=2t\,dt\), y queda \(\int\cos x\,dx=\sin x+C\), es decir, \(\sin(t^2)+C\). En una integral definida hay que cambiar también los límites.
+A veces se usa en sentido contrario, introduciendo una función para que se simplifique una raíz: en \(\int\sqrt{1-x^2}\,dx\) se pone \(x=\sin t\). En varias variables, la derivada se sustituye por el valor absoluto del jacobiano, que dice cuánto se estiran las áreas. Al pasar a coordenadas polares aparece así el factor \(r\), y gracias a él se calcula la integral de Gauss, \(\int_{-\infty}^\infty e^{-x^2}dx=\sqrt\pi\).

@@ -5,8 +5,8 @@ PACK_SECONDS = 5 * 60
 PACK_MAX = 20
 PACK_START = 10
 PACK_SIZE = 5
-HOLO_ODDS = 0.06
-HOLO_MULT = 3
+HOLO_ODDS = 0.005  # una de cada 200 cartas
+HOLO_MULT = 10
 PAGE_SIZE = 50
 
 # Frenan las granjas de cuentas: crear muchas, abrir sus sobres y pasar lo bueno a una sola.
@@ -27,7 +27,7 @@ DAILY = [
     ("d-open", "Abre 5 sobres", "open", 5, 3),
     ("d-new", "Consigue 3 cartas que no tengas", "new", 3, 2),
     ("d-ultra", "Saca una carta Ultrarare o mejor", "ultra", 1, 2),
-    ("d-holo", "Saca una carta holo", "holo", 1, 1),
+    ("d-open-15", "Abre 15 sobres", "open", 15, 2),
     ("d-trade", "Completa un intercambio", "trade", 1, 1),
 ]
 MILESTONES = [
@@ -35,10 +35,15 @@ MILESTONES = [
     ("m-150", "Saca 150 cartas distintas en tus sobres", "unique", 150, 10),
     ("m-300", "Saca 300 cartas distintas en tus sobres", "unique", 300, 15),
     ("m-500", "Saca 500 cartas distintas en tus sobres", "unique", 500, 20),
+    ("m-750", "Saca 750 cartas distintas en tus sobres", "unique", 750, 25),
+    ("m-1000", "Saca 1000 cartas distintas en tus sobres", "unique", 1000, 30),
+    ("m-1500", "Saca 1500 cartas distintas en tus sobres", "unique", 1500, 40),
     ("m-all", "Saca todas las cartas de la colección", "unique", None, 50),
     ("m-mythic", "Saca tu primera Mythic", "mythic", 1, 5),
     ("m-legend", "Saca tu primer problema del milenio", "legendary", 1, 10),
     ("m-legends", "Saca los siete problemas del milenio", "legendary", None, 50),
+    ("m-holo", "Saca tu primera carta holo", "holos", 1, 10),
+    ("m-holo-10", "Saca 10 cartas holo", "holos", 10, 30),
     ("m-100p", "Abre 100 sobres", "opened", 100, 10),
     ("m-1000p", "Abre 1000 sobres", "opened", 1000, 40),
 ]

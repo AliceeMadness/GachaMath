@@ -18,6 +18,7 @@ SIN_RETRATO = {
     "qin-jiushao", "rafael-bombelli", "luitzen-brouwer",
     "al-karaji", "ludovico-ferrari", "christian-goldbach",
     "jean-robert-argand", "gilles-de-roberval", "papo-de-alejandria",
+    "ernst-steinitz", "klaus-wagner", "mitchell-feigenbaum", "grant-sanderson",
 }
 
 

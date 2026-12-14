@@ -32,6 +32,7 @@ Supabase exige un correo, así que cada cuenta usa uno interno, `usuario@gachama
 - Un sobre cada 5 minutos, hasta 20 acumulados. Las cuentas nuevas empiezan con 10.
 - Cada sobre trae 5 cartas, y la quinta es siempre Rare o mejor.
 - Rarezas, de mayor a menor: Legendary, Mythic, Epic, Ultrarare, Rare y Common. Las Legendary son los problemas del milenio.
+- Cualquier carta puede salir en versión holo, 1 de cada 200 veces. Vale 10 veces más.
 - Para intercambiar, los dos jugadores necesitan 3 días de antigüedad y 30 sobres abiertos; un lado no puede valer más de 3 veces lo que el otro, y hay un máximo de 5 intercambios al día. Así no compensa crear cuentas falsas para pasarse cartas.
 - Los logros cuentan las cartas que salen en tus sobres, no las que recibes.
 
@@ -43,7 +44,7 @@ Los tiempos, los límites y las misiones están en `tools/reglas.py`. Las probab
 2. Ejecuta `python tools/construir.py` (Python 3.12 o posterior).
 3. Vuelve a ejecutar `supabase/instalar.sql` en Supabase y sube los cambios a GitHub.
 
-El nombre identifica a la carta en las colecciones: si cambias el nombre de una carta publicada, quienes la tenían dejan de verla.
+El nombre identifica a la carta en las colecciones. Si cambias el de una carta publicada, añádela a `RENAMED` en `tools/cartas.py` para que quienes la tenían la conserven.
 
 La explicación larga de cada carta sale de la Wikipedia en español: `python tools/descargar_explicaciones.py` baja las que falten. Para escribir una tú, añádela a `data/explicaciones_propias.txt`, que tiene prioridad. Para bajar los retratos de matemáticos nuevos: `pip install pillow` y `python tools/descargar_retratos.py`.
 

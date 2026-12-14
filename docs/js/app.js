@@ -53,17 +53,22 @@ async function busy(button, action) {
 
 // ------------------------------------------------------------------ cartas
 
+// Nombres cortos de los campos para la cabecera de la carta.
+const SHORT = { geo: "Geometría", ana: "Análisis", alg: "Álgebra", num: "Números", top: "Topología", com: "Combinatoria", pro: "Probabilidad", log: "Lógica", din: "Dinámica", apl: "Aplicada" };
+
 function cardHtml(card, { holo = false, count = 0, missing = false, tag = "button" } = {}) {
   const rarity = cat.rarities.find((r) => r.id === card.rarity).name;
   const art = card.credit
-    ? `<span class="art photo"><img src="img/retratos/${card.id}.webp" alt="" loading="lazy"></span>`
-    : `<span class="art"><canvas data-art="${card.id}"></canvas>${card.tex ? `<span class="tex" data-tex="${card.id}"></span>` : ""}</span>`;
+    ? `<span class="art tall photo"><img src="img/retratos/${card.id}.webp" alt="" loading="lazy"></span>`
+    : `<span class="art ${card.tex ? "" : "tall"}"><canvas data-art="${card.id}"></canvas></span>`;
   const attrs = tag === "button" ? `type="button" data-card="${card.id}" ${holo ? "data-holo" : ""}` : "";
+  const size = card.name.length > 44 ? "longer" : card.name.length > 30 ? "long" : "";
   return `<${tag} class="card r-${card.rarity} ${holo ? "holo" : ""} ${missing ? "missing" : ""}" ${attrs}>
     <span class="face">
-      <span class="strip"><span class="num">${card.n}</span><span>${rarity}${holo ? " holo" : ""}</span></span>
+      <span class="strip"><span class="field">${holo ? "Holo" : SHORT[card.field]}</span><span class="pill">${rarity}</span></span>
       ${art}
-      <span class="sheet"><span class="name ${card.name.length > 34 ? "long" : ""}">${esc(card.name)}</span><span class="meta">${esc(card.meta)}</span></span>
+      <span class="sheet"><span class="name ${size}">${esc(card.name)}</span><span class="meta">${esc(card.meta)}</span></span>
+      ${card.tex ? `<span class="tex" data-tex="${card.id}"></span>` : ""}
       ${count > 1 ? `<span class="count">×${count}</span>` : ""}
       ${missing ? '<span hidden>No la tienes</span>' : ""}
     </span></${tag}>`;
@@ -71,19 +76,29 @@ function cardHtml(card, { holo = false, count = 0, missing = false, tag = "butto
 
 const ownedCard = (o) => cardHtml(byId.get(o.id), { holo: o.h > 0, count: o.n + o.h });
 
-// El dibujo y la fórmula se generan cuando la carta se acerca a la pantalla.
+// El dibujo y la fórmula se generan cuando la carta se acerca a la pantalla,
+// unos pocos por fotograma para que la página no dé tirones.
+const waiting = new Set();
 const lazy = new IntersectionObserver((entries) => {
-  for (const { isIntersecting, target } of entries) {
-    if (!isIntersecting) continue;
-    lazy.unobserve(target);
-    paint(target);
-  }
+  if (!waiting.size) requestAnimationFrame(paintSome);
+  for (const { isIntersecting, target } of entries) waiting[isIntersecting ? "add" : "delete"](target);
 }, { rootMargin: "300px" });
+
+function paintSome() {
+  const end = performance.now() + 10;
+  for (const el of waiting) {
+    waiting.delete(el);
+    lazy.unobserve(el);
+    if (el.isConnected) paint(el);
+    if (performance.now() > end) break;
+  }
+  if (waiting.size) requestAnimationFrame(paintSome);
+}
 
 function paint(el) {
   if (el.dataset.art) {
     const card = byId.get(el.dataset.art);
-    return drawArt(el, card.id, card.field, card.tex ? 204 : 282);
+    return drawArt(el, card.id, card.field, card.tex ? 204 : 300);
   }
   const inner = document.createElement("span");
   el.replaceChildren(inner);
@@ -421,7 +436,7 @@ function cardsPage() {
     return `<tr class="r-${r.id}"><th scope="row"><span class="sw"></span>${r.name}</th><td>${n}</td><td>${pct(r.odds, 1)}</td><td>${fmt(r.points)}</td></tr>`;
   }).join("");
   show(`<section><h1>Todas las cartas</h1>
-    <p class="lead">Cada sobre trae ${cat.rules.size} cartas. Cuatro siguen estas probabilidades y la quinta es siempre Rare o mejor. Cualquiera puede salir en versión holo con un ${pct(cat.rules.holo, 1)} de probabilidad.</p>
+    <p class="lead">Cada sobre trae ${cat.rules.size} cartas. Cuatro siguen estas probabilidades y la quinta es siempre Rare o mejor. Cualquiera puede salir en versión holo, pero solo ocurre 1 de cada ${fmt(Math.round(1 / cat.rules.holo))} veces.</p>
     <table class="odds num"><thead><tr><th scope="col">Rareza</th><th scope="col">Cartas</th><th scope="col">Probabilidad</th><th scope="col">Puntos</th></tr></thead><tbody>${rows}</tbody></table>
     ${filterBar()}</section>`, "Cartas");
   wireGrid(null);
@@ -450,7 +465,7 @@ async function leaderboardPage(_, query) {
   const step = (p, text, on) => (on ? `<a class="btn small" href="#${url(p)}">${text}</a>` : `<span class="btn small" style="opacity:.4" aria-hidden="true">${text}</span>`);
   return () => {
     show(`<section><h1>Clasificación</h1>
-      <p class="lead">La primera copia de una carta vale más cuanto más rara es: ${cat.rarities.map((r) => `${r.name} ${fmt(r.points)}`).join(", ")}. Cada copia extra suma menos: la mitad la segunda, un tercio la tercera, y así. Las holo cuentan primero y valen el triple.</p>
+      <p class="lead">La primera copia de una carta vale más cuanto más rara es: ${cat.rarities.map((r) => `${r.name} ${fmt(r.points)}`).join(", ")}. Cada copia extra suma menos: la mitad la segunda, un tercio la tercera, y así. Las holo cuentan primero y valen ${cat.rules.holoMult} veces más.</p>
       <form class="filters"><input type="search" name="q" value="${esc(q)}" placeholder="Buscar jugador" aria-label="Buscar jugador" maxlength="20"><button class="btn">Buscar</button></form>
       ${me ? `<p>Estás en el puesto <a href="#/clasificacion?p=${Math.ceil(me.rank / 50)}">${fmt(me.rank)}</a> de ${plural(b.players, "jugador", "jugadores")}.</p>` : ""}
       ${b.pages > 1 ? `<nav class="pager" aria-label="Páginas">${step(1, "Primera", b.page > 1)}${step(b.page - 1, "Anterior", b.page > 1)}<span class="num">Página ${fmt(b.page)} de ${fmt(b.pages)}</span>${step(b.page + 1, "Siguiente", b.page < b.pages)}${step(b.pages, "Última", b.page < b.pages)}</nav>` : "<br>"}
@@ -642,6 +657,8 @@ document.addEventListener("click", (e) => {
     const [cards, session] = await Promise.all([api("cards"), api("me").catch((e) => { if (e.status !== 401) throw e; return null; })]);
     cat = cards;
     byId = new Map(cat.cards.map((c) => [c.id, c]));
+    // La base de datos puede ir una versión por detrás y usar aún el nombre antiguo.
+    Object.entries(cat.renamed ?? {}).forEach(([before, now]) => byId.set(before, byId.get(now)));
     setMe(session);
     // Las fórmulas se escalan según su ancho, así que su tipografía debe estar lista.
     await Promise.all(["KaTeX_Main", "italic 1em KaTeX_Math", "KaTeX_AMS", "KaTeX_Size1", "KaTeX_Size2"]
