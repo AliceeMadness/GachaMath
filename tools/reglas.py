@@ -1,0 +1,44 @@
+"""Reglas del juego. Al cambiar algo, ejecuta `python tools/construir.py` y vuelve a
+pegar supabase/instalar.sql en el SQL Editor de Supabase."""
+
+PACK_SECONDS = 5 * 60
+PACK_MAX = 20
+PACK_START = 10
+PACK_SIZE = 5
+HOLO_ODDS = 0.06
+HOLO_MULT = 3
+PAGE_SIZE = 50
+
+# Frenan las granjas de cuentas: crear muchas, abrir sus sobres y pasar lo bueno a una sola.
+TRADE_MAX_CARDS = 6
+TRADE_MAX_PENDING = 20
+TRADE_MAX_PROPOSALS = 60  # al día
+TRADE_MIN_DAYS = 3
+TRADE_MIN_OPENED = 30
+TRADE_MAX_RATIO = 3
+TRADE_MAX_DAILY = 5
+
+# Supabase identifica las cuentas por correo. Este dominio está reservado para uso interno:
+# no existe ningún buzón y nunca se envía nada. Debe coincidir con docs/js/config.js.
+EMAIL_DOMAIN = "gachamath.internal"
+
+# id, texto, contador, objetivo (None: todas), sobres de premio
+DAILY = [
+    ("d-open", "Abre 5 sobres", "open", 5, 3),
+    ("d-new", "Consigue 3 cartas que no tengas", "new", 3, 2),
+    ("d-ultra", "Saca una carta Ultrarare o mejor", "ultra", 1, 2),
+    ("d-holo", "Saca una carta holo", "holo", 1, 1),
+    ("d-trade", "Completa un intercambio", "trade", 1, 1),
+]
+MILESTONES = [
+    ("m-50", "Saca 50 cartas distintas en tus sobres", "unique", 50, 5),
+    ("m-150", "Saca 150 cartas distintas en tus sobres", "unique", 150, 10),
+    ("m-300", "Saca 300 cartas distintas en tus sobres", "unique", 300, 15),
+    ("m-500", "Saca 500 cartas distintas en tus sobres", "unique", 500, 20),
+    ("m-all", "Saca todas las cartas de la colección", "unique", None, 50),
+    ("m-mythic", "Saca tu primera Mythic", "mythic", 1, 5),
+    ("m-legend", "Saca tu primer problema del milenio", "legendary", 1, 10),
+    ("m-legends", "Saca los siete problemas del milenio", "legendary", None, 50),
+    ("m-100p", "Abre 100 sobres", "opened", 100, 10),
+    ("m-1000p", "Abre 1000 sobres", "opened", 1000, 40),
+]

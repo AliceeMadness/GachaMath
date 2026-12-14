@@ -7,11 +7,11 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
-from gacha.cards import CARDS
+sys.path.insert(0, str(ROOT / "tools"))
+from cartas import CARDS
 
 API = "https://en.wikipedia.org/w/api.php?"
-OUT = ROOT / "static" / "img" / "retratos"
+OUT = ROOT / "docs" / "img" / "retratos"
 CREDITS = ROOT / "data" / "creditos.json"
 # Su imagen en la Wikipedia es una portada, un grupo o no se ve a la persona.
 SIN_RETRATO = {

@@ -1,0 +1,69 @@
+"""Genera lo que necesita la web a partir de data/ y tools/reglas.py:
+
+  docs/data/cartas.json           catálogo
+  docs/data/explicaciones/*.json  explicación larga de cada carta
+  supabase/instalar.sql           tablas y reglas, para pegar en el SQL Editor de Supabase
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import reglas
+from cartas import BY_RARITY, CARDS, DETAILS, FIELDS, RARITIES, TYPES
+
+
+def write(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, "utf8", newline="\n")
+
+
+def dump(data):
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+
+
+def quote(text):
+    return "'" + text.replace("'", "''") + "'"
+
+
+def sql():
+    rules = {k: v for k, v in vars(reglas).items() if k.isupper() and isinstance(v, (int, float, str))}
+    rules |= {
+        "TRADE_MIN_AGE": reglas.TRADE_MIN_DAYS * 86400,
+        "EMAIL_DOMAIN_RE": re.escape(reglas.EMAIL_DOMAIN),
+        "RAREZAS": ",\n".join(f"  ({quote(r['id'])}, {i}, {r['points']}, {r['odds']})" for i, r in enumerate(RARITIES)),
+        "CARTAS": ",\n".join(f"  ({quote(c['id'])}, {quote(c['rarity'])})" for c in CARDS),
+    }
+    rows = []
+    for daily, group in ((True, reglas.DAILY), (False, reglas.MILESTONES)):
+        for qid, text, key, goal, reward in group:
+            goal = goal or (len(CARDS) if key == "unique" else len(BY_RARITY[key]))
+            rows.append(f"  ({quote(qid)}, {len(rows)}, {quote(text)}, {quote(key)}, {goal}, {reward}, {str(daily).lower()})")
+    rules["MISIONES"] = ",\n".join(rows)
+    template = (ROOT / "supabase" / "plantilla.sql").read_text("utf8")
+    # Si falta una regla, KeyError: mejor aquí que en Supabase.
+    return re.sub(r"\{\{(\w+)\}\}", lambda m: str(rules[m[1]]), template)
+
+
+def main():
+    missing = [c["id"] for c in CARDS if c["id"] not in DETAILS]
+    if missing:
+        raise SystemExit("Cartas sin explicación: " + ", ".join(missing))
+    write(ROOT / "docs/data/cartas.json", dump({
+        "cards": [{k: v for k, v in c.items() if k != "wiki"} for c in CARDS],
+        "rarities": RARITIES, "fields": FIELDS, "types": TYPES,
+        "rules": {"size": reglas.PACK_SIZE, "every": reglas.PACK_SECONDS, "max": reglas.PACK_MAX, "holo": reglas.HOLO_ODDS,
+                  "holoMult": reglas.HOLO_MULT, "tradeMax": reglas.TRADE_MAX_CARDS, "tradeDays": reglas.TRADE_MIN_DAYS,
+                  "tradeOpened": reglas.TRADE_MIN_OPENED, "tradeRatio": reglas.TRADE_MAX_RATIO,
+                  "tradeDaily": reglas.TRADE_MAX_DAILY},
+    }))
+    for card in CARDS:
+        write(ROOT / f"docs/data/explicaciones/{card['id']}.json", dump(DETAILS[card["id"]]))
+    write(ROOT / "supabase/instalar.sql", sql())
+    print(f"{len(CARDS)} cartas. Si has cambiado cartas o reglas, vuelve a ejecutar supabase/instalar.sql en Supabase.")
+
+
+if __name__ == "__main__":
+    main()

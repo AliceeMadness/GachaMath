@@ -1,0 +1,314 @@
+"""Comprueba las reglas de supabase/instalar.sql, incluidos los intentos de hacer trampas.
+
+    pip install pgserver "psycopg[binary]"
+    python tests/test_reglas.py
+"""
+import sys
+import threading
+import unittest
+from collections import Counter
+from pathlib import Path
+
+import psycopg
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from entorno import ROOT, Entorno
+
+sys.path.insert(0, str(ROOT / "tools"))
+import construir
+import reglas
+from cartas import BY_ID, BY_RARITY, CARDS, RARITIES
+
+ENV = Entorno()
+COMMON, LEGEND = BY_RARITY["common"], BY_RARITY["legendary"]
+RANK = {r["id"]: i for i, r in enumerate(RARITIES)}
+
+
+def item(*cards, holo=False):
+    return [{"id": c, "holo": holo} for c in cards]
+
+
+def at_once(n, job):
+    out = []
+    threads = [threading.Thread(target=lambda i=i: out.append(job(i))) for i in range(n)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    return out
+
+
+class Reglas(unittest.TestCase):
+    def setUp(self):
+        ENV.sql("delete from auth.users")
+        self.ana, self.blas = ENV.signup("Ana"), ENV.signup("blas")
+
+    def ok(self, uid, fn, **args):
+        status, data = ENV.call(uid, fn, args)
+        self.assertEqual(status, 200, data)
+        return data
+
+    def status(self, uid, fn, **args):
+        return ENV.call(uid, fn, args)[0]
+
+    def packs(self, uid=None):
+        return self.ok(uid or self.ana, "gm_me")["pack"]
+
+    def back(self, seconds, uid=None):
+        """Hace como si hubieran pasado unos segundos."""
+        ENV.sql("update juego.jugadores set tick = tick - %s where id = %s", seconds, uid or self.ana)
+
+    def veterans(self):
+        ENV.sql("update juego.jugadores set creado = 0, opened = 500")
+
+    def grant(self, uid, card, n=1, h=0):
+        for holo in [False] * n + [True] * h:
+            ENV.sql("select juego.da_carta(%s, %s, %s, 1)", uid, card, holo)
+        ENV.sql("select juego.recalcula(%s)", uid)
+
+    def have(self, uid):
+        return {c["id"]: (c["n"], c["h"]) for c in self.ok(uid, "gm_me")["owned"]}
+
+    # ---------------------------------------------------------------- juego
+
+    def test_catalogo(self):
+        self.assertEqual(ENV.sql("select count(*) from juego.cartas where activa")[0][0], len(CARDS))
+        self.assertEqual(construir.sql(), (ROOT / "supabase/instalar.sql").read_text("utf8"), "ejecuta tools/construir.py")
+
+    def test_sobres_cada_cinco_minutos_hasta_veinte(self):
+        self.assertEqual(self.packs()["packs"], 10)
+        self.back(295)
+        self.assertEqual(self.packs()["packs"], 10)
+        self.assertLessEqual(self.packs()["next"], 5)
+        self.back(5)
+        self.assertEqual(self.packs()["packs"], 11)
+        self.back(10**6)
+        self.assertEqual((self.packs()["packs"], self.packs()["next"]), (20, None))
+        out = self.ok(self.ana, "gm_open")
+        self.assertEqual(out["pack"], {"packs": 19, "max": 20, "every": 300, "next": 300})
+        self.assertEqual(self.packs()["packs"], 19)
+
+    def test_abrir(self):
+        have = Counter()
+        for i in range(10):
+            out = self.ok(self.ana, "gm_open")
+            self.assertEqual(len(out["cards"]), 5)
+            ranks = [RANK[BY_ID[c["id"]]["rarity"]] for c in out["cards"]]
+            self.assertEqual(ranks, sorted(ranks))
+            self.assertGreaterEqual(ranks[-1], 1)
+            for c in out["cards"]:
+                self.assertEqual(c["new"], c["id"] not in have)
+                have[c["id"]] += 1
+        status, error = ENV.call(self.ana, "gm_open")
+        self.assertEqual((status, error["message"]), (409, "No te quedan sobres. Espera al siguiente."))
+        me = self.ok(self.ana, "gm_me")
+        self.assertEqual((me["opened"], me["total"], me["unique"], me["name"]), (10, 50, len(have), "Ana"))
+        points = {r["id"]: r["points"] for r in RARITIES}
+        score = sum(points[BY_ID[c["id"]]["rarity"]] * sum((3 if k <= c["h"] else 1) / k for k in range(1, c["n"] + c["h"] + 1))
+                    for c in me["owned"])
+        self.assertEqual(me["score"], int(score + 1e-6))
+
+    def test_probabilidades(self):
+        n = 40_000
+        rows = ENV.sql("""select c.rareza, count(*), count(*) filter (where s.holo) from generate_series(1, %s) g
+            cross join lateral (select * from juego.sortea(g * 0)) s join juego.cartas c on c.id = s.carta group by 1""", n)
+        seen = {r: c for r, c, _ in rows}
+        for r in RARITIES:
+            self.assertAlmostEqual(seen.get(r["id"], 0) / n, r["odds"], delta=0.009)
+        self.assertAlmostEqual(sum(h for *_, h in rows) / n, reglas.HOLO_ODDS, delta=0.006)
+        self.assertGreater(ENV.sql("select count(distinct s.carta) from generate_series(1, 20000) g "
+                                   "cross join lateral (select * from juego.sortea(g * 0)) s")[0][0], 550)
+
+    def test_puntuacion(self):
+        for n, h, score in ((1, 0, 10), (2, 0, 15), (3, 0, 18), (1, 1, 35)):
+            ENV.sql("delete from juego.owned")
+            self.grant(self.ana, COMMON[0], n, h)
+            self.assertEqual(self.ok(self.ana, "gm_me")["score"], score)
+
+    def test_misiones(self):
+        self.assertEqual(self.status(self.ana, "gm_claim", p_id="d-open"), 409)
+        for _ in range(5):
+            self.ok(self.ana, "gm_open")
+        self.assertEqual(self.ok(self.ana, "gm_claim", p_id="d-open"), {"reward": 3})
+        self.assertEqual(self.packs()["packs"], 8)
+        self.assertEqual(self.status(self.ana, "gm_claim", p_id="d-open"), 409)
+        ENV.sql("update juego.progreso set dia = dia - 1")
+        ENV.sql("update juego.recogidas set dia = dia - 1")
+        quest = next(q for q in self.ok(self.ana, "gm_quests")["quests"] if q["id"] == "d-open")
+        self.assertEqual((quest["n"], quest["claimed"]), (0, False))
+        for q in [q["id"] for q in self.ok(self.blas, "gm_quests")["quests"]] + ["x", None, "m-50' or 1=1"]:
+            self.assertIn(self.status(self.blas, "gm_claim", p_id=q), (404, 409))
+
+    def test_premios_pueden_pasar_del_maximo(self):
+        self.back(10**6)
+        ENV.sql("update juego.jugadores set opened = 100 where id = %s", self.ana)
+        self.ok(self.ana, "gm_claim", p_id="m-100p")
+        self.assertEqual((self.packs()["packs"], self.packs()["next"]), (30, None))
+
+    def test_clasificacion(self):
+        self.grant(self.blas, LEGEND[0])
+        board = self.ok(None, "gm_leaderboard")
+        self.assertEqual([(r["rank"], r["name"]) for r in board["rows"]], [(1, "blas"), (2, "Ana")])
+        found = self.ok(None, "gm_leaderboard", p_page=9, p_q="AN")
+        self.assertEqual([(r["name"], r["rank"]) for r in found["rows"]], [("Ana", 2)])
+        self.assertEqual(self.ok(None, "gm_leaderboard", p_page=1, p_q="%")["total"], 0)
+        self.assertEqual(self.ok(None, "gm_player", p_name="BLAS")["rank"], 1)
+        self.assertEqual(self.status(None, "gm_player", p_name="nadie"), 404)
+
+    def test_intercambio(self):
+        self.veterans()
+        x, y = COMMON[0], COMMON[1]
+        self.grant(self.ana, x, 1), self.grant(self.blas, y, 0, 1)
+        deal = dict(p_to="BLAS", p_give=item(x), p_want=item(y, holo=True))
+        first, second = self.ok(self.ana, "gm_trade", **deal)["id"], self.ok(self.ana, "gm_trade", **deal)["id"]
+        self.assertEqual(self.status(self.ana, "gm_answer", p_id=first, p_accept=True), 403)
+        seen = self.ok(self.blas, "gm_trades")[1]
+        self.assertEqual((seen["mine"], seen["with"], seen["give"], seen["get"]), (False, "Ana", item(y, holo=True), item(x)))
+        self.assertEqual(self.ok(self.blas, "gm_answer", p_id=first, p_accept=True), {"status": "accepted"})
+        self.assertEqual((self.have(self.ana), self.have(self.blas)), ({y: (0, 1)}, {x: (1, 0)}))
+        self.assertEqual(self.status(self.blas, "gm_answer", p_id=first, p_accept=True), 409)
+        self.assertEqual(self.status(self.blas, "gm_answer", p_id=second, p_accept=True), 409)
+        self.assertEqual(self.ok(self.ana, "gm_answer", p_id=second, p_accept=False), {"status": "cancelled"})
+        self.assertEqual(self.status(self.blas, "gm_trade", p_to="ana", p_give=item(x, x), p_want=item(y, y, holo=True)), 409)
+        self.assertEqual(self.ok(self.ana, "gm_me")["score"], 30)
+
+    def test_reinstalar_conserva_las_colecciones(self):
+        self.ok(self.ana, "gm_open")
+        before = self.have(self.ana)
+        ENV.install()
+        self.assertEqual(self.have(self.ana), before)
+        self.assertEqual(self.packs()["packs"], 9)
+
+    # ---------------------------------------------------------------- trampas
+
+    def test_nadie_toca_las_tablas(self):
+        tables = [r[0] for r in ENV.sql("select tablename from pg_tables where schemaname = 'juego'")]
+        self.assertEqual(len(tables), 10)
+        with ENV.connect() as db:
+            for role in ("anon", "authenticated"):
+                db.execute(f"set role {role}")
+                for t in tables:
+                    for q in (f"select * from juego.{t}", f"delete from juego.{t}"):
+                        with self.assertRaises(psycopg.errors.InsufficientPrivilege):
+                            db.execute(q)
+                for q in ("update juego.jugadores set packs = 999", "select juego.da_carta(null, 'x', true, 1)",
+                          "select * from juego.sortea(5)"):
+                    with self.assertRaises(psycopg.errors.InsufficientPrivilege):
+                        db.execute(q)
+                db.execute("reset role")
+
+    def test_lo_que_se_puede_llamar(self):
+        rows = ENV.sql("""select p.proname, has_function_privilege('anon', p.oid, 'execute'),
+            has_function_privilege('authenticated', p.oid, 'execute'), p.prosecdef, p.proconfig
+            from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public'""")
+        self.assertEqual({r[0] for r in rows if r[1]}, {"gm_player", "gm_leaderboard"})
+        self.assertEqual({r[0] for r in rows if r[2]}, {"gm_me", "gm_player", "gm_leaderboard", "gm_open", "gm_quests",
+                                                        "gm_claim", "gm_trade", "gm_answer", "gm_trades"})
+        self.assertTrue(all(r[3] and r[4] == ['search_path=""'] for r in rows))
+        self.assertFalse(any(a or b for a, b in ENV.sql("""select has_function_privilege('anon', p.oid, 'execute'),
+            has_function_privilege('authenticated', p.oid, 'execute') from pg_proc p where pronamespace = 'juego'::regnamespace""")))
+
+    def test_sin_sesion(self):
+        for fn, args in (("gm_open", {}), ("gm_me", {}), ("gm_claim", {"p_id": "d-open"}), ("gm_trades", {})):
+            self.assertEqual(ENV.call(None, fn, args)[0], 401)
+        self.assertEqual(self.status("00000000-0000-0000-0000-000000000000", "gm_open"), 401)
+
+    def test_el_cliente_no_decide_nada(self):
+        for args in ({"packs": 99}, {"p_ahora": 9**12}, {"p_minimo": 5}):
+            self.assertEqual(self.status(self.ana, "gm_open", **args), 404)
+
+    def test_peticiones_simultaneas(self):
+        out = at_once(40, lambda i: self.status(self.ana, "gm_open"))
+        self.assertEqual((out.count(200), out.count(409)), (10, 30))
+        out = at_once(20, lambda i: self.status(self.ana, "gm_claim", p_id="d-open"))
+        self.assertEqual((out.count(200), out.count(409)), (1, 19))
+        self.assertEqual(self.packs()["packs"], 3)
+
+    def test_intercambios_simultaneos_no_duplican_cartas(self):
+        self.veterans()
+        eva = ENV.signup("eva")
+        self.veterans()
+        x, y = COMMON[0], COMMON[1]
+        self.grant(self.ana, x), self.grant(self.blas, y, 3), self.grant(eva, y, 3)
+        ids = [(u, self.ok(self.ana, "gm_trade", p_to=n, p_give=item(x), p_want=item(y))["id"])
+               for u, n in ((self.blas, "blas"), (eva, "eva"), (self.blas, "blas"), (eva, "eva"))]
+        out = at_once(12, lambda i: self.status(ids[i % 4][0], "gm_answer", p_id=ids[i % 4][1], p_accept=True))
+        self.assertEqual((out.count(200), out.count(409)), (1, 11))
+        total = Counter()
+        for uid in (self.ana, self.blas, eva):
+            for card, (n, h) in self.have(uid).items():
+                total[card] += n + h
+        self.assertEqual(total, {x: 1, y: 6})
+
+    def test_cambios_cruzados_no_se_bloquean(self):
+        self.veterans()
+        x, y = COMMON[0], COMMON[1]
+        self.grant(self.ana, x, 9), self.grant(self.blas, y, 9)
+        a = self.ok(self.ana, "gm_trade", p_to="blas", p_give=item(x), p_want=item(y))["id"]
+        b = self.ok(self.blas, "gm_trade", p_to="ana", p_give=item(y), p_want=item(x))["id"]
+        jobs = [lambda: self.status(self.blas, "gm_answer", p_id=a, p_accept=True),
+                lambda: self.status(self.ana, "gm_answer", p_id=b, p_accept=True),
+                lambda: self.status(self.ana, "gm_open"), lambda: self.status(self.blas, "gm_open"),
+                lambda: self.status(self.ana, "gm_trade", p_to="blas", p_give=item(x), p_want=item(y)),
+                lambda: self.status(self.blas, "gm_trade", p_to="ana", p_give=item(y), p_want=item(x))]
+        self.assertEqual(at_once(6, lambda i: jobs[i]()), [200] * 6)
+
+    def test_granjas_de_cuentas(self):
+        self.grant(self.ana, COMMON[0], 9), self.grant(self.blas, COMMON[1], 9), self.grant(self.ana, LEGEND[0])
+        deal = dict(p_to="blas", p_give=item(COMMON[0]), p_want=item(COMMON[1]))
+        self.assertEqual(self.status(self.ana, "gm_trade", **deal), 403)
+        ENV.sql("update juego.jugadores set creado = 0, opened = 500 where id = %s", self.ana)
+        self.assertEqual(self.status(self.ana, "gm_trade", **deal), 403)  # los dos han de cumplir
+        self.veterans()
+        self.assertEqual(self.status(self.ana, "gm_trade", p_to="blas", p_give=item(LEGEND[0]), p_want=item(COMMON[1])), 400)
+        for expected in [200] * 5 + [409]:
+            status, out = ENV.call(self.ana, "gm_trade", deal)
+            self.assertEqual(status, expected)
+            if status == 200:
+                self.ok(self.blas, "gm_answer", p_id=out["id"], p_accept=True)
+
+    def test_una_legendary_recibida_no_da_premio(self):
+        self.grant(self.ana, LEGEND[0])
+        self.assertEqual(self.status(self.ana, "gm_claim", p_id="m-legend"), 409)
+
+    def test_tercero_no_responde(self):
+        eva = ENV.signup("eva")
+        self.veterans()
+        self.grant(self.ana, COMMON[0]), self.grant(self.blas, COMMON[1])
+        tid = self.ok(self.ana, "gm_trade", p_to="blas", p_give=item(COMMON[0]), p_want=item(COMMON[1]))["id"]
+        self.assertEqual(self.status(eva, "gm_answer", p_id=tid, p_accept=True), 404)
+        self.assertEqual(self.ok(eva, "gm_trades"), [])
+
+    def test_entradas_raras(self):
+        self.veterans()
+        self.grant(self.ana, COMMON[0]), self.grant(self.blas, COMMON[1])
+        good = item(COMMON[1])
+        for bad in ([], {}, [1], ["x"], [None], [[]], [{"id": [1]}], [{"id": "no-existe"}], item(*[COMMON[0]] * 7), [{}]):
+            self.assertEqual(self.status(self.ana, "gm_trade", p_to="blas", p_give=bad, p_want=good), 400, bad)
+        self.assertEqual(self.status(self.ana, "gm_trade", p_to="blas", p_give=None, p_want=good), 400)
+        self.assertEqual(self.status(self.ana, "gm_trade", p_to=None, p_give=good, p_want=good), 404)
+        self.assertEqual(self.status(self.ana, "gm_trade", p_to="ana", p_give=item(COMMON[0]), p_want=item(COMMON[0])), 400)
+        self.assertEqual(self.status(self.ana, "gm_answer", p_id=-1, p_accept=True), 404)
+
+    def test_altas(self):
+        for email in ("ana@gmail.com", "a@gachamath.internal", "Ana2@gachamath.internal", "ana.b@gachamath.internal",
+                      "ana3@gachamath.internal.com", "ana4@gachamathxinternal"):
+            with self.assertRaises(psycopg.Error, msg=email):
+                ENV.signup("x", email=email)
+        with self.assertRaises(psycopg.Error):
+            ENV.sql("insert into auth.users(id) values (gen_random_uuid())")
+        with self.assertRaises(psycopg.errors.UniqueViolation):
+            ENV.signup("ANA")
+        with self.assertRaises(psycopg.Error):
+            ENV.sql("update auth.users set email = 'otro@gachamath.internal' where id = %s", self.ana)
+        # No se puede uno llamar como quiera inventándose los datos del registro.
+        uid = ENV.signup("eva", meta={"username": "<b>Ana", "packs": 999})
+        me = self.ok(uid, "gm_me")
+        self.assertEqual((me["name"], me["pack"]["packs"]), ("eva", 10))
+
+
+if __name__ == "__main__":
+    try:
+        unittest.main(exit=False)
+    finally:
+        ENV.close()

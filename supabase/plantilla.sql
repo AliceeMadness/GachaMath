@@ -1,0 +1,491 @@
+-- GachaMath: tablas y reglas del juego para Supabase.
+--
+-- Se pega entero en Supabase > SQL Editor y se pulsa Run. Se puede ejecutar todas las
+-- veces que haga falta: actualiza las cartas y las reglas sin tocar las colecciones.
+--
+-- El navegador no puede leer ni escribir ninguna tabla. Solo puede llamar a las
+-- funciones gm_*, que deciden los sorteos, el reloj y los intercambios.
+
+create schema if not exists juego;
+revoke all on schema juego from public, anon, authenticated;
+
+-- ---------------------------------------------------------------- tablas
+
+create table if not exists juego.rarezas(
+  id text primary key, orden int not null, puntos int not null, prob double precision not null);
+create table if not exists juego.cartas(
+  id text primary key, rareza text not null references juego.rarezas(id), activa boolean not null default true);
+create table if not exists juego.misiones(
+  id text primary key, orden int not null, texto text not null, clave text not null,
+  meta int not null, premio int not null, diaria boolean not null);
+
+create table if not exists juego.jugadores(
+  id uuid primary key references auth.users(id) on delete cascade,
+  nombre text not null, creado bigint not null, packs int not null check (packs >= 0), tick bigint not null,
+  opened int not null default 0, score bigint not null default 0, uniq int not null default 0,
+  holos int not null default 0, total int not null default 0);
+create unique index if not exists jugadores_nombre on juego.jugadores(lower(nombre));
+create index if not exists jugadores_score on juego.jugadores(score desc, creado, id);
+
+create table if not exists juego.owned(
+  jugador uuid not null references juego.jugadores(id) on delete cascade, carta text not null,
+  n int not null default 0 check (n >= 0), h int not null default 0 check (h >= 0), last bigint not null,
+  primary key (jugador, carta));
+-- Cartas que han salido en los sobres de cada jugador. Los logros cuentan estas y no las recibidas.
+create table if not exists juego.pulled(
+  jugador uuid not null references juego.jugadores(id) on delete cascade, carta text not null,
+  primary key (jugador, carta));
+create table if not exists juego.trades(
+  id bigint generated always as identity primary key,
+  src uuid not null references juego.jugadores(id) on delete cascade,
+  dst uuid not null references juego.jugadores(id) on delete cascade,
+  status text not null default 'pending', creado bigint not null, cerrado bigint);
+create index if not exists trades_src on juego.trades(src, status);
+create index if not exists trades_dst on juego.trades(dst, status);
+create table if not exists juego.trade_items(
+  trade bigint not null references juego.trades(id) on delete cascade,
+  lado text not null, carta text not null, holo boolean not null);
+create index if not exists trade_items_trade on juego.trade_items(trade);
+create table if not exists juego.progreso(
+  jugador uuid not null references juego.jugadores(id) on delete cascade, dia int not null, clave text not null,
+  n int not null, primary key (jugador, dia, clave));
+create table if not exists juego.recogidas(
+  jugador uuid not null references juego.jugadores(id) on delete cascade, mision text not null, dia int not null,
+  primary key (jugador, mision, dia));
+
+-- Segunda barrera: aunque alguien diera permisos por error, sin políticas no se lee nada.
+alter table juego.rarezas enable row level security;
+alter table juego.cartas enable row level security;
+alter table juego.misiones enable row level security;
+alter table juego.jugadores enable row level security;
+alter table juego.owned enable row level security;
+alter table juego.pulled enable row level security;
+alter table juego.trades enable row level security;
+alter table juego.trade_items enable row level security;
+alter table juego.progreso enable row level security;
+alter table juego.recogidas enable row level security;
+
+-- ---------------------------------------------------------------- catálogo
+
+insert into juego.rarezas(id, orden, puntos, prob) values
+{{RAREZAS}}
+on conflict (id) do update set orden = excluded.orden, puntos = excluded.puntos, prob = excluded.prob;
+
+update juego.cartas set activa = false;
+insert into juego.cartas(id, rareza) values
+{{CARTAS}}
+on conflict (id) do update set rareza = excluded.rareza, activa = true;
+
+delete from juego.misiones;
+insert into juego.misiones(id, orden, texto, clave, meta, premio, diaria) values
+{{MISIONES}};
+
+-- ---------------------------------------------------------------- piezas internas
+
+create or replace function juego.ahora() returns bigint language sql volatile set search_path = '' as
+$$ select floor(extract(epoch from clock_timestamp()))::bigint $$;
+
+-- Número al azar entre 0 y 1. random() de Postgres se puede llegar a predecir; esto no.
+create or replace function juego.azar() returns double precision language sql volatile set search_path = '' as
+$$ select ('x' || substr(replace(gen_random_uuid()::text, '-', ''), 1, 12))::bit(48)::bigint / 281474976710656::double precision $$;
+
+-- PTxyz hace que Supabase responda con el código HTTP xyz.
+create or replace function juego.fallo(p_status int, p_texto text) returns void language plpgsql set search_path = '' as $$
+begin
+  raise exception using errcode = 'PT' || p_status, message = p_texto;
+end $$;
+
+-- Identidad de quien llama, sacada de su sesión firmada por Supabase. Con p_bloquea, sus
+-- peticiones simultáneas esperan turno: dos a la vez no pueden gastar el mismo sobre.
+create or replace function juego.yo(p_bloquea boolean default false) returns juego.jugadores
+language plpgsql set search_path = '' as $$
+declare v juego.jugadores;
+begin
+  if p_bloquea then
+    select * into v from juego.jugadores where id = auth.uid() for no key update;
+  else
+    select * into v from juego.jugadores where id = auth.uid();
+  end if;
+  if v.id is null then perform juego.fallo(401, 'Inicia sesión para continuar.'); end if;
+  return v;
+end $$;
+
+-- Sobres acumulados hasta ahora. Los de premio pueden pasar del máximo; mientras tanto el contador se detiene.
+create or replace function juego.acumula(inout packs int, inout tick bigint, p_ahora bigint)
+language plpgsql immutable set search_path = '' as $$
+declare v_nuevos bigint := greatest(0, (p_ahora - tick) / {{PACK_SECONDS}});
+begin
+  if packs >= {{PACK_MAX}} then
+    tick := p_ahora;
+  elsif packs + v_nuevos >= {{PACK_MAX}} then
+    packs := {{PACK_MAX}};
+    tick := p_ahora;
+  else
+    packs := packs + v_nuevos;
+    tick := tick + v_nuevos * {{PACK_SECONDS}};
+  end if;
+end $$;
+
+create or replace function juego.estado_sobres(p_packs int, p_tick bigint, p_ahora bigint) returns jsonb
+language sql immutable set search_path = '' as $$
+  select jsonb_build_object('packs', p_packs, 'max', {{PACK_MAX}}, 'every', {{PACK_SECONDS}},
+    'next', case when p_packs >= {{PACK_MAX}} then null else p_tick + {{PACK_SECONDS}} - p_ahora end)
+$$;
+
+create or replace function juego.suma(p_jugador uuid, p_ahora bigint, p_clave text, p_n bigint default 1) returns void
+language sql set search_path = '' as $$
+  insert into juego.progreso as p select p_jugador, (p_ahora / 86400)::int, p_clave, p_n::int where p_n > 0
+  on conflict (jugador, dia, clave) do update set n = p.n + excluded.n
+$$;
+
+create or replace function juego.hoy(p_jugador uuid, p_ahora bigint, p_clave text) returns int
+language sql stable set search_path = '' as $$
+  select coalesce((select n from juego.progreso where jugador = p_jugador and dia = p_ahora / 86400 and clave = p_clave), 0)
+$$;
+
+create or replace function juego.da_carta(p_jugador uuid, p_carta text, p_holo boolean, p_ahora bigint) returns void
+language sql set search_path = '' as $$
+  insert into juego.owned as o values (p_jugador, p_carta, (not p_holo)::int, p_holo::int, p_ahora)
+  on conflict (jugador, carta) do update set n = o.n + excluded.n, h = o.h + excluded.h, last = excluded.last
+$$;
+
+-- La copia k vale 1/k; las holo cuentan primero y valen más.
+create or replace function juego.recalcula(p_jugador uuid) returns void language sql set search_path = '' as $$
+  update juego.jugadores j set score = t.score, uniq = t.uniq, holos = t.holos, total = t.total
+  from (
+    select coalesce(floor(round(sum(r.puntos * v.suma), 6)), 0)::bigint as score, count(*)::int as uniq,
+           (count(*) filter (where o.h > 0))::int as holos, coalesce(sum(o.n + o.h), 0)::int as total
+    from juego.owned o join juego.cartas c on c.id = o.carta and c.activa join juego.rarezas r on r.id = c.rareza
+    cross join lateral (select sum(case when k <= o.h then {{HOLO_MULT}} else 1 end / k::numeric) as suma
+                        from generate_series(1, o.n + o.h) k) v
+    where o.jugador = p_jugador) t
+  where j.id = p_jugador
+$$;
+
+create or replace function juego.sortea(p_minimo int, out carta text, out holo boolean)
+language plpgsql volatile set search_path = '' as $$
+declare v_r record; v_x double precision; v_rareza text; v_n int;
+begin
+  v_x := juego.azar() * (select sum(prob) from juego.rarezas where orden >= p_minimo);
+  for v_r in select * from juego.rarezas where orden >= p_minimo order by orden loop
+    v_rareza := v_r.id;
+    exit when v_x < v_r.prob;
+    v_x := v_x - v_r.prob;
+  end loop;
+  select count(*) into v_n from juego.cartas where rareza = v_rareza and activa;
+  v_n := floor(juego.azar() * v_n);
+  select id into carta from juego.cartas where rareza = v_rareza and activa order by id offset v_n limit 1;
+  holo := juego.azar() < {{HOLO_ODDS}};
+end $$;
+
+create or replace function juego.coleccion(p_jugador uuid) returns jsonb language sql stable set search_path = '' as $$
+  select coalesce(jsonb_agg(jsonb_build_object('id', o.carta, 'n', o.n, 'h', o.h, 'last', o.last) order by o.last desc, o.carta), '[]')
+  from juego.owned o join juego.cartas c on c.id = o.carta and c.activa where o.jugador = p_jugador
+$$;
+
+create or replace function juego.publico(p juego.jugadores) returns jsonb language sql stable set search_path = '' as $$
+  select jsonb_build_object('name', p.nombre, 'score', p.score, 'unique', p.uniq, 'holos', p.holos, 'total', p.total,
+    'opened', p.opened, 'created', p.creado, 'rank',
+    (select 1 + count(*) from juego.jugadores x where x.score > p.score or (x.score = p.score and (x.creado, x.id) < (p.creado, p.id))))
+$$;
+
+create or replace function juego.busca(p_nombre text) returns juego.jugadores language plpgsql stable set search_path = '' as $$
+declare v juego.jugadores;
+begin
+  select * into v from juego.jugadores where lower(nombre) = lower(p_nombre);
+  if v.id is null then perform juego.fallo(404, 'No existe ningún jugador con ese nombre.'); end if;
+  return v;
+end $$;
+
+create or replace function juego.lista_misiones(p juego.jugadores, p_ahora bigint)
+returns table(id text, orden int, texto text, n int, meta int, premio int, diaria boolean, hecha boolean, recogida boolean)
+language sql stable set search_path = '' as $$
+  with sacadas as (
+    select c.rareza from juego.pulled x join juego.cartas c on c.id = x.carta and c.activa where x.jugador = p.id
+  ), q as (
+    select m.*, case m.clave
+        when 'unique' then (select count(*) from sacadas)
+        when 'mythic' then (select count(*) from sacadas where rareza = 'mythic')
+        when 'legendary' then (select count(*) from sacadas where rareza = 'legendary')
+        when 'opened' then p.opened
+        else juego.hoy(p.id, p_ahora, m.clave) end::int as va,
+      exists(select 1 from juego.recogidas r where r.jugador = p.id and r.mision = m.id
+             and r.dia = case when m.diaria then p_ahora / 86400 else 0 end) as ya
+    from juego.misiones m)
+  select q.id, q.orden, q.texto, case when ya then q.meta else least(va, q.meta) end, q.meta, q.premio, q.diaria,
+         ya or va >= q.meta, ya from q
+$$;
+
+-- ---------------------------------------------------------------- lo que puede llamar la web
+
+create or replace function public.gm_me() returns jsonb language plpgsql security definer set search_path = '' as $$
+declare v juego.jugadores := juego.yo(); v_ahora bigint := juego.ahora(); v_packs int; v_tick bigint;
+begin
+  select a.packs, a.tick into v_packs, v_tick from juego.acumula(v.packs, v.tick, v_ahora) a;
+  return juego.publico(v) || jsonb_build_object(
+    'pack', juego.estado_sobres(v_packs, v_tick, v_ahora),
+    'incoming', (select count(*) from juego.trades where dst = v.id and status = 'pending'),
+    'claimable', (select count(*) from juego.lista_misiones(v, v_ahora) m where m.hecha and not m.recogida),
+    'owned', juego.coleccion(v.id));
+end $$;
+
+create or replace function public.gm_player(p_name text) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare v juego.jugadores := juego.busca(p_name);
+begin
+  return juego.publico(v) || jsonb_build_object('owned', juego.coleccion(v.id));
+end $$;
+
+create or replace function public.gm_leaderboard(p_page int default 1, p_q text default '') returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare v_busca text := lower(left(coalesce(p_q, ''), 20)); v_total int; v_pages int; v_page int;
+begin
+  select count(*) into v_total from juego.jugadores where strpos(lower(nombre), v_busca) > 0 or v_busca = '';
+  v_pages := greatest(1, ceil(v_total / {{PAGE_SIZE}}.0));
+  v_page := least(greatest(1, coalesce(p_page, 1)), v_pages);
+  return jsonb_build_object('page', v_page, 'pages', v_pages, 'total', v_total,
+    'players', (select count(*) from juego.jugadores),
+    'rows', (select coalesce(jsonb_agg(jsonb_build_object('rank', t.rank, 'name', t.nombre, 'score', t.score,
+                                                          'unique', t.uniq, 'holos', t.holos) order by t.rank), '[]')
+             from (select * from (select nombre, score, uniq, holos, row_number() over (order by score desc, creado, id) as rank
+                                  from juego.jugadores) x
+                   where strpos(lower(x.nombre), v_busca) > 0 or v_busca = ''
+                   order by x.rank limit {{PAGE_SIZE}} offset (v_page - 1) * {{PAGE_SIZE}}) t));
+end $$;
+
+create or replace function public.gm_open() returns jsonb language plpgsql security definer set search_path = '' as $$
+declare
+  v juego.jugadores := juego.yo(true); v_ahora bigint := juego.ahora(); v_packs int; v_tick bigint;
+  v_s record; v_orden int; v_nueva boolean; v_out jsonb := '[]'; v_nuevas int := 0; v_ultras int := 0; v_holos int := 0;
+begin
+  select a.packs, a.tick into v_packs, v_tick from juego.acumula(v.packs, v.tick, v_ahora) a;
+  if v_packs < 1 then perform juego.fallo(409, 'No te quedan sobres. Espera al siguiente.'); end if;
+  for i in 1..{{PACK_SIZE}} loop
+    -- La última carta es siempre Rare o mejor.
+    select * into v_s from juego.sortea(case when i = {{PACK_SIZE}} then 1 else 0 end);
+    select r.orden into v_orden from juego.cartas c join juego.rarezas r on r.id = c.rareza where c.id = v_s.carta;
+    v_nueva := not exists(select 1 from juego.owned where jugador = v.id and carta = v_s.carta);
+    perform juego.da_carta(v.id, v_s.carta, v_s.holo, v_ahora);
+    insert into juego.pulled values (v.id, v_s.carta) on conflict do nothing;
+    v_out := v_out || jsonb_build_object('id', v_s.carta, 'holo', v_s.holo, 'new', v_nueva, 'o', v_orden);
+    v_nuevas := v_nuevas + v_nueva::int;
+    v_ultras := v_ultras + (v_orden >= 2)::int;
+    v_holos := v_holos + v_s.holo::int;
+  end loop;
+  update juego.jugadores set packs = v_packs - 1, tick = v_tick, opened = opened + 1 where id = v.id;
+  perform juego.recalcula(v.id);
+  perform juego.suma(v.id, v_ahora, 'open');
+  perform juego.suma(v.id, v_ahora, 'new', v_nuevas);
+  perform juego.suma(v.id, v_ahora, 'ultra', v_ultras);
+  perform juego.suma(v.id, v_ahora, 'holo', v_holos);
+  return jsonb_build_object(
+    'cards', (select jsonb_agg(e - 'o' order by (e->>'o')::int, (e->>'holo')::boolean) from jsonb_array_elements(v_out) e),
+    'pack', juego.estado_sobres(v_packs - 1, v_tick, v_ahora));
+end $$;
+
+create or replace function public.gm_quests() returns jsonb language plpgsql security definer set search_path = '' as $$
+declare v juego.jugadores := juego.yo(); v_ahora bigint := juego.ahora();
+begin
+  return jsonb_build_object('reset', 86400 - v_ahora % 86400, 'quests',
+    (select jsonb_agg(jsonb_build_object('id', m.id, 'text', m.texto, 'n', m.n, 'goal', m.meta, 'reward', m.premio,
+                                         'daily', m.diaria, 'done', m.hecha, 'claimed', m.recogida) order by m.orden)
+     from juego.lista_misiones(v, v_ahora) m));
+end $$;
+
+create or replace function public.gm_claim(p_id text) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare v juego.jugadores := juego.yo(true); v_ahora bigint := juego.ahora(); v_m record; v_packs int; v_tick bigint;
+begin
+  select * into v_m from juego.lista_misiones(v, v_ahora) m where m.id = p_id;
+  if v_m.id is null then perform juego.fallo(404, 'Esa misión no existe.'); end if;
+  if v_m.recogida then perform juego.fallo(409, 'Ya has recogido esta recompensa.'); end if;
+  if not v_m.hecha then perform juego.fallo(409, 'Todavía no has terminado esta misión.'); end if;
+  insert into juego.recogidas values (v.id, p_id, case when v_m.diaria then v_ahora / 86400 else 0 end);
+  select a.packs, a.tick into v_packs, v_tick from juego.acumula(v.packs, v.tick, v_ahora) a;
+  update juego.jugadores set packs = v_packs + v_m.premio, tick = v_tick where id = v.id;
+  return jsonb_build_object('reward', v_m.premio);
+end $$;
+
+-- ---------------------------------------------------------------- intercambios
+
+-- Comprueba la lista que llega de la web y la devuelve limpia: [{"id", "holo"}].
+create or replace function juego.lista_cartas(p jsonb) returns jsonb language plpgsql stable set search_path = '' as $$
+declare v jsonb;
+begin
+  if p is null or jsonb_typeof(p) <> 'array' then perform juego.fallo(400, 'Elige al menos una carta de cada lado.'); end if;
+  if jsonb_array_length(p) = 0 then perform juego.fallo(400, 'Elige al menos una carta de cada lado.'); end if;
+  if jsonb_array_length(p) > {{TRADE_MAX_CARDS}} then
+    perform juego.fallo(400, 'Puedes poner como máximo {{TRADE_MAX_CARDS}} cartas por lado.');
+  end if;
+  select jsonb_agg(jsonb_build_object('id', c.id, 'holo', coalesce(e->'holo' = 'true'::jsonb, false))) into v
+  from jsonb_array_elements(p) e
+  join juego.cartas c on jsonb_typeof(e) = 'object' and c.id = e->>'id' and c.activa;
+  if coalesce(jsonb_array_length(v), 0) <> jsonb_array_length(p) then
+    perform juego.fallo(400, 'Alguna de las cartas no existe.');
+  end if;
+  return v;
+end $$;
+
+create or replace function juego.tiene(p_jugador uuid, p_cartas jsonb) returns boolean language sql stable set search_path = '' as $$
+  select not exists(
+    select 1 from (select e->>'id' as id, (e->>'holo')::boolean as holo, count(*) as c
+                   from jsonb_array_elements(p_cartas) e group by 1, 2) x
+    left join juego.owned o on o.jugador = p_jugador and o.carta = x.id
+    where coalesce(case when x.holo then o.h else o.n end, 0) < x.c)
+$$;
+
+create or replace function juego.valor(p_cartas jsonb) returns bigint language sql stable set search_path = '' as $$
+  select sum(r.puntos * case when (e->>'holo')::boolean then {{HOLO_MULT}} else 1 end)
+  from jsonb_array_elements(p_cartas) e join juego.cartas c on c.id = e->>'id' join juego.rarezas r on r.id = c.rareza
+$$;
+
+-- Frenan las granjas de cuentas: crear muchas, abrir sus sobres y pasar lo bueno a una sola.
+create or replace function juego.revisa_cambio(p_a uuid, p_b uuid, p_da jsonb, p_pide jsonb, p_ahora bigint) returns void
+language plpgsql stable set search_path = '' as $$
+declare v_da bigint := juego.valor(p_da); v_pide bigint := juego.valor(p_pide); v juego.jugadores;
+begin
+  if greatest(v_da, v_pide) > least(v_da, v_pide) * {{TRADE_MAX_RATIO}} then
+    perform juego.fallo(400, 'El cambio está muy descompensado: un lado no puede valer más de {{TRADE_MAX_RATIO}} veces lo que el otro.');
+  end if;
+  for v in select * from juego.jugadores where id in (p_a, p_b) loop
+    if p_ahora - v.creado < {{TRADE_MIN_AGE}} or v.opened < {{TRADE_MIN_OPENED}} then
+      perform juego.fallo(403, v.nombre || ' aún no puede intercambiar. Hacen falta {{TRADE_MIN_DAYS}} días de antigüedad y {{TRADE_MIN_OPENED}} sobres abiertos.');
+    end if;
+    if juego.hoy(v.id, p_ahora, 'trade') >= {{TRADE_MAX_DAILY}} then
+      perform juego.fallo(409, v.nombre || ' ya ha hecho {{TRADE_MAX_DAILY}} intercambios hoy.');
+    end if;
+  end loop;
+end $$;
+
+create or replace function public.gm_trade(p_to text, p_give jsonb, p_want jsonb) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare
+  v juego.jugadores := juego.yo(true); v_otro juego.jugadores := juego.busca(p_to); v_ahora bigint := juego.ahora();
+  v_da jsonb := juego.lista_cartas(p_give); v_pide jsonb := juego.lista_cartas(p_want); v_id bigint;
+begin
+  if v_otro.id = v.id then perform juego.fallo(400, 'No puedes intercambiar contigo.'); end if;
+  perform juego.revisa_cambio(v.id, v_otro.id, v_da, v_pide, v_ahora);
+  if (select count(*) from juego.trades where src = v.id and status = 'pending') >= {{TRADE_MAX_PENDING}} then
+    perform juego.fallo(409, 'Tienes demasiadas propuestas pendientes. Cancela alguna.');
+  end if;
+  if juego.hoy(v.id, v_ahora, 'propose') >= {{TRADE_MAX_PROPOSALS}} then
+    perform juego.fallo(429, 'Has enviado demasiadas propuestas hoy. Vuelve mañana.');
+  end if;
+  if not juego.tiene(v.id, v_da) then perform juego.fallo(409, 'Ya no tienes alguna de las cartas que ofreces.'); end if;
+  if not juego.tiene(v_otro.id, v_pide) then
+    perform juego.fallo(409, 'El otro jugador ya no tiene alguna de esas cartas.');
+  end if;
+  perform juego.suma(v.id, v_ahora, 'propose');
+  delete from juego.trades where src = v.id and status <> 'pending' and cerrado < v_ahora - 30 * 86400;
+  insert into juego.trades(src, dst, creado) values (v.id, v_otro.id, v_ahora) returning id into v_id;
+  insert into juego.trade_items
+    select v_id, 'give', e->>'id', (e->>'holo')::boolean from jsonb_array_elements(v_da) e
+    union all select v_id, 'want', e->>'id', (e->>'holo')::boolean from jsonb_array_elements(v_pide) e;
+  return jsonb_build_object('id', v_id);
+end $$;
+
+create or replace function public.gm_answer(p_id bigint, p_accept boolean) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare
+  v juego.jugadores := juego.yo(); v_ahora bigint := juego.ahora(); v_t juego.trades; v_i record; v_de uuid; v_a uuid;
+  v_da jsonb; v_pide jsonb; v_status text;
+begin
+  select * into v_t from juego.trades where id = p_id and v.id in (src, dst) for update;
+  if v_t.id is null then perform juego.fallo(404, 'Esa propuesta no existe.'); end if;
+  if v_t.status <> 'pending' then perform juego.fallo(409, 'Esa propuesta ya está cerrada.'); end if;
+  if p_accept is true then
+    if v_t.dst <> v.id then perform juego.fallo(403, 'Solo puede aceptarla quien la recibe.'); end if;
+    -- Se bloquean siempre en el mismo orden para que dos cambios cruzados no se queden esperándose.
+    perform 1 from juego.jugadores where id in (v_t.src, v_t.dst) order by id for no key update;
+    select jsonb_agg(jsonb_build_object('id', carta, 'holo', holo)) filter (where lado = 'give'),
+           jsonb_agg(jsonb_build_object('id', carta, 'holo', holo)) filter (where lado = 'want')
+      into v_da, v_pide from juego.trade_items where trade = v_t.id;
+    v_da := juego.lista_cartas(v_da);
+    v_pide := juego.lista_cartas(v_pide);
+    perform juego.revisa_cambio(v_t.src, v_t.dst, v_da, v_pide, v_ahora);
+    if not juego.tiene(v_t.src, v_da) or not juego.tiene(v_t.dst, v_pide) then
+      perform juego.fallo(409, 'Uno de los dos ya no tiene alguna de las cartas.');
+    end if;
+    for v_i in select * from juego.trade_items where trade = v_t.id loop
+      v_de := case when v_i.lado = 'give' then v_t.src else v_t.dst end;
+      v_a := case when v_i.lado = 'give' then v_t.dst else v_t.src end;
+      update juego.owned set n = n - (not v_i.holo)::int, h = h - v_i.holo::int where jugador = v_de and carta = v_i.carta;
+      perform juego.da_carta(v_a, v_i.carta, v_i.holo, v_ahora);
+    end loop;
+    delete from juego.owned where jugador in (v_t.src, v_t.dst) and n = 0 and h = 0;
+    perform juego.recalcula(v_t.src);
+    perform juego.recalcula(v_t.dst);
+    perform juego.suma(v_t.src, v_ahora, 'trade');
+    perform juego.suma(v_t.dst, v_ahora, 'trade');
+    v_status := 'accepted';
+  else
+    v_status := case when v_t.src = v.id then 'cancelled' else 'declined' end;
+  end if;
+  update juego.trades set status = v_status, cerrado = v_ahora where id = v_t.id;
+  return jsonb_build_object('status', v_status);
+end $$;
+
+create or replace function public.gm_trades() returns jsonb language plpgsql security definer set search_path = '' as $$
+declare v juego.jugadores := juego.yo();
+begin
+  return (
+    select coalesce(jsonb_agg(jsonb_build_object('id', t.id, 'status', t.status, 'mine', t.mio, 'created', t.creado,
+             'with', t.con, 'give', coalesce(i.mias, '[]'), 'get', coalesce(i.suyas, '[]'))
+             order by t.status = 'pending' desc, coalesce(t.cerrado, t.creado) desc, t.id desc), '[]')
+    from (select x.*, x.src = v.id as mio, j.nombre as con
+          from juego.trades x join juego.jugadores j on j.id = case when x.src = v.id then x.dst else x.src end
+          where v.id in (x.src, x.dst)
+          order by x.status = 'pending' desc, coalesce(x.cerrado, x.creado) desc, x.id desc limit 80) t
+    left join lateral (
+      select jsonb_agg(jsonb_build_object('id', ti.carta, 'holo', ti.holo)) filter (where (ti.lado = 'give') = t.mio) as mias,
+             jsonb_agg(jsonb_build_object('id', ti.carta, 'holo', ti.holo)) filter (where (ti.lado = 'give') <> t.mio) as suyas
+      from juego.trade_items ti join juego.cartas c on c.id = ti.carta and c.activa where ti.trade = t.id) i on true);
+end $$;
+
+-- ---------------------------------------------------------------- altas
+
+-- Cada cuenta nueva de Supabase recibe su jugador. Solo se admiten las que crea la web,
+-- usuario@{{EMAIL_DOMAIN}}, así que nadie puede registrarse con correos sueltos.
+create or replace function juego.alta() returns trigger language plpgsql security definer set search_path = '' as $$
+declare v_local text := split_part(new.email, '@', 1); v_nombre text; v_ahora bigint := juego.ahora();
+begin
+  if new.email is null or new.email !~ '^[a-z0-9_]{3,20}@{{EMAIL_DOMAIN_RE}}$' then
+    raise exception 'GachaMath: correo no permitido';
+  end if;
+  v_nombre := coalesce(new.raw_user_meta_data->>'username', new.raw_app_meta_data->>'username', v_local);
+  if lower(v_nombre) <> v_local then v_nombre := v_local; end if;
+  insert into juego.jugadores(id, nombre, creado, packs, tick) values (new.id, v_nombre, v_ahora, {{PACK_START}}, v_ahora)
+  on conflict (id) do nothing;
+  return new;
+end $$;
+
+create or replace function juego.correo_fijo() returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  raise exception 'GachaMath: el correo de la cuenta no se puede cambiar';
+end $$;
+
+create or replace trigger gachamath_alta after insert on auth.users for each row execute function juego.alta();
+create or replace trigger gachamath_correo after update of email on auth.users for each row
+  when (old.email is distinct from new.email) execute function juego.correo_fijo();
+
+-- Cuentas creadas antes de instalar esto.
+insert into juego.jugadores(id, nombre, creado, packs, tick)
+  select u.id, case when lower(u.raw_app_meta_data->>'username') = split_part(u.email, '@', 1)
+                    then u.raw_app_meta_data->>'username' else split_part(u.email, '@', 1) end,
+         juego.ahora(), {{PACK_START}}, juego.ahora()
+  from auth.users u where u.email ~ '^[a-z0-9_]{3,20}@{{EMAIL_DOMAIN_RE}}$'
+  on conflict do nothing;
+
+-- ---------------------------------------------------------------- permisos
+
+revoke all on all tables in schema juego from public, anon, authenticated;
+revoke all on all functions in schema juego from public, anon, authenticated;
+revoke all on function public.gm_me(), public.gm_player(text), public.gm_leaderboard(int, text), public.gm_open(),
+  public.gm_quests(), public.gm_claim(text), public.gm_trade(text, jsonb, jsonb), public.gm_answer(bigint, boolean),
+  public.gm_trades() from public, anon, authenticated;
+grant execute on function public.gm_player(text), public.gm_leaderboard(int, text) to anon, authenticated;
+grant execute on function public.gm_me(), public.gm_open(), public.gm_quests(), public.gm_claim(text),
+  public.gm_trade(text, jsonb, jsonb), public.gm_answer(bigint, boolean), public.gm_trades() to authenticated;
+
+notify pgrst, 'reload schema';
+
+select 'GachaMath instalado' as resultado, (select count(*) from juego.cartas where activa) as cartas,
+       (select count(*) from juego.jugadores) as jugadores;
