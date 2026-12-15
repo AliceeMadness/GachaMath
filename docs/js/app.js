@@ -242,7 +242,13 @@ const packSvg = (cls) => `<svg class="${cls}" viewBox="0 0 200 290" aria-hidden=
 const clock = () => `${cat.rules.every / 60} minutos (${cat.rules.everyWeekend / 60} los sábados y domingos)`;
 
 // Racha diaria: un fueguito con los días seguidos y una ventana con siete huecos, uno por día.
-const FLAME = '<svg viewBox="0 0 24 32" aria-hidden="true"><path class="outer" d="M12 1c1 5 7 8 8 15 1 7-3 14-8 15C6 30 2 26 3 19c1-5 4-7 4-11 2 2 3 4 3 6 2-4 3-8 2-13Z"/><path class="inner" d="M12 15c1 3 4 5 4 9 0 3-2 5-4 5s-4-2-4-5c0-2 1-3 2-5 1 1 1 2 1 3 1-2 2-4 1-7Z"/></svg>';
+const FLAME = `<svg viewBox="0 0 32 40" aria-hidden="true"><defs>
+  <linearGradient id="fl-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#e2401c"/></linearGradient>
+  <linearGradient id="fl-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#ff8a1a"/></linearGradient>
+  <linearGradient id="fl-c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7cf"/><stop offset="1" stop-color="#ffd34d"/></linearGradient></defs>
+  <path class="outer" fill="url(#fl-a)" d="M16 1C17 9 27 14 27 26c0 7.5-5 13-11 13S5 33.5 5 26c0-6 3-9.5 5.5-12.5C11 17 12.5 19 14 20 13 13 14 6 16 1Z"/>
+  <path fill="url(#fl-b)" d="M16 13c1 5 7 8.5 7 15 0 5-3.2 8.5-7 8.5S9 33 9 28c0-3.5 2-5.5 3.5-7.5.3 2.2 1.3 3.6 2.6 4.3C15 21 15 17 16 13Z"/>
+  <path fill="url(#fl-c)" d="M16 24c.8 3 4 4.6 4 8 0 2.6-1.8 4.5-4 4.5s-4-1.9-4-4.5c0-2.5 2-3.6 2.8-5.6.3 1.2.8 2 1.6 2.3.2-1.5 0-3.1-.4-4.7Z"/></svg>`;
 let streakSeen = false; // la ventana sale sola una vez por visita
 
 const flameHtml = () => {
