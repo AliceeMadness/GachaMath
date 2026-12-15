@@ -71,7 +71,8 @@ def load():
                 if card["id"] in credits:
                     card["credit"] = credits[card["id"]]
             else:
-                card["tex"] = extra
+                if extra:  # sin fórmula, la carta lleva la imagen alta
+                    card["tex"] = extra
                 if card["id"] in logos:
                     card["credit"] = logos[card["id"]]
             cards.append(card)

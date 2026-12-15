@@ -655,7 +655,7 @@ def _():
 
 @d("lean")
 def _():
-    cam(1); logo("lean", .95, 2, grueso=7)
+    cam(1); logo("lean", .8, 2, grueso=7)
 
 @d("problema-np-completo")
 def _():
