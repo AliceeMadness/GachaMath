@@ -1858,7 +1858,7 @@ insert into juego.misiones(id, orden, texto, clave, meta, premio, diaria) values
   ('m-1500', 11, 'Saca 1500 cartas distintas en tus sobres', 'unique', 1500, 10, false),
   ('m-all', 12, 'Saca todas las cartas de la colección', 'unique', 1746, 20, false),
   ('m-mythic', 13, 'Saca tu primera Mythic', 'mythic', 1, 2, false),
-  ('m-legend', 14, 'Saca tu primer problema del milenio', 'legendary', 1, 5, false),
+  ('m-legend', 14, 'Saca tu primera Legendary', 'legendary', 1, 5, false),
   ('m-legends', 15, 'Saca todas las Legendary', 'legendary', 10, 20, false),
   ('m-holo', 16, 'Saca tu primera carta holo', 'holos', 1, 1, false),
   ('m-holo-10', 17, 'Saca 10 cartas holo', 'holos', 10, 3, false),

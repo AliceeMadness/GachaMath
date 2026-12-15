@@ -50,7 +50,7 @@ MILESTONES = [
     ("m-1500", "Saca 1500 cartas distintas en tus sobres", "unique", 1500, 10),
     ("m-all", "Saca todas las cartas de la colección", "unique", None, 20),
     ("m-mythic", "Saca tu primera Mythic", "mythic", 1, 2),
-    ("m-legend", "Saca tu primer problema del milenio", "legendary", 1, 5),
+    ("m-legend", "Saca tu primera Legendary", "legendary", 1, 5),
     ("m-legends", "Saca todas las Legendary", "legendary", None, 20),
     ("m-holo", "Saca tu primera carta holo", "holos", 1, 1),
     ("m-holo-10", "Saca 10 cartas holo", "holos", 10, 3),

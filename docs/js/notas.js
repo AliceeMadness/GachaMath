@@ -7,7 +7,7 @@ export const NOTES = [
     title: "Tres Legendary nuevas, rachas y sobres que se abren como de verdad",
     sections: [
       ["Novedades", [
-        "<b>Tres Legendary nuevas: Claude, ChatGPT y Lean.</b> Se unen a los siete problemas del milenio en la nueva categoría «Máquinas que demuestran», y ahora hay 10 Legendary. El logro de las Legendary pasa a llamarse «Saca todas las Legendary» y pide las 10. Si ya lo habías recogido, lo conservas.",
+        "<b>Tres Legendary nuevas: Claude, ChatGPT y Lean.</b> Se unen a los siete problemas del milenio en la nueva categoría «Máquinas que demuestran», y ahora hay 10 Legendary. Los logros de las Legendary pasan a llamarse «Saca tu primera Legendary» y «Saca todas las Legendary», que ahora pide las 10. Si ya los habías recogido, los conservas.",
         "<b>Racha diaria.</b> Entra cada día y recoge sobres: 1 el primer día, 2 el segundo, y así hasta 7 a partir del séptimo. El fueguito de arriba a la izquierda de los sobres marca tus días seguidos; tócalo para ver la racha. Si un día no los recoges, vuelve a empezar.",
         "<b>Fines de semana más rápidos.</b> Los sábados y domingos recibes un sobre cada 4 minutos en vez de cada 5.",
         "<b>Mythic asegurada.</b> Si pasan 20 sobres seguidos sin Mythic ni Legendary, el siguiente trae una seguro: Legendary el 5 % de las veces y Mythic el resto. En el inicio ves cuántos sobres te faltan como mucho, y la carta sale marcada como «Asegurada».",
