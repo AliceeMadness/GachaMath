@@ -2,6 +2,17 @@
 // así vuelve a salir el punto rojo a quien ya había leído las anteriores.
 export const NOTES = [
   {
+    id: "2026-12-15b",
+    date: "15 de diciembre de 2026",
+    title: "Tres Legendary nuevas: Claude, ChatGPT y Lean",
+    sections: [
+      ["Novedades", [
+        "<b>Claude, ChatGPT y Lean</b> se unen a los siete problemas del milenio como cartas Legendary, en la nueva categoría «Máquinas que demuestran». Ahora hay 10 Legendary.",
+        "El logro de las Legendary pasa a llamarse «Saca todas las Legendary» y pide las 10. Si ya lo habías recogido, lo conservas.",
+      ]],
+    ],
+  },
+  {
     id: "2026-12-15",
     date: "15 de diciembre de 2026",
     title: "Rachas, fines de semana más rápidos y sobres que se abren como de verdad",

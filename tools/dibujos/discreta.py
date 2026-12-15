@@ -1,6 +1,7 @@
 """Combinatoria, grafos, lógica y conjuntos."""
 from itertools import combinations, permutations, product
 from math import comb, factorial
+from pathlib import Path
 
 from escenas import *
 from algebra import CG, flecha, perm
@@ -626,6 +627,35 @@ def _():
 def _():
     cam(1.02); conj(-.1, .0, 1.32, .88, 3, .3, 6); conj(-.62, -.18, .58, .5, 0, .65, 5); conj(.62, .1, .42, .46, 1, .6, 5); tx(-.62, -.18, "P", 70, 7, b=True); tx(.62, .1, "NPC", 32, 7, b=True); tx(-.1, .62, "NP", 44, 3, b=True); tx(1.38, -.55, "?", 80, 2)
 
+
+
+# Legendary: máquinas que demuestran. Su dibujo es su logo (data/logos, de Wikimedia Commons).
+
+def logo(nombre, alto, color=None, cy=0.0, grueso=0):
+    from PIL import Image, ImageFilter
+    im = Image.open(Path(__file__).resolve().parent.parent.parent / "data" / "logos" / f"{nombre}.png").convert("RGBA")
+    if grueso:  # trazos finos: se engordan para que se vean en la carta pequeña
+        im.putalpha(im.getchannel("A").filter(ImageFilter.MaxFilter(grueso)))
+    a = np.asarray(im).astype(float) / 255
+    if color is not None:
+        a[..., :3] = rgb(color)
+    ancho = alto * im.width / im.height
+    img(a, (-ancho / 2, ancho / 2, cy - alto / 2, cy + alto / 2), z=4)
+
+
+@d("claude")
+def _():
+    cam(1); logo("claude", 1.45)
+
+
+@d("chatgpt")
+def _():
+    cam(1); logo("chatgpt", 1.4, 2)
+
+
+@d("lean")
+def _():
+    cam(1); logo("lean", .95, 2, grueso=7)
 
 @d("problema-np-completo")
 def _():

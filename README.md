@@ -1,6 +1,6 @@
 # GachaMath
 
-Gacha de matemáticas: abre sobres y colecciona matemáticos, teoremas, definiciones, conjeturas y los siete problemas del milenio.
+Gacha de matemáticas: abre sobres y colecciona matemáticos, teoremas, definiciones, conjeturas, los siete problemas del milenio y tres legendarias más: Claude, ChatGPT y Lean.
 
 **Juega en <https://aliceemadness.github.io/GachaMath/>**
 

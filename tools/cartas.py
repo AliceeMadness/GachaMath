@@ -27,6 +27,7 @@ FIELDS = {
 TYPES = {
     "problemas": "Problema del milenio", "matematicos": "Matemáticos",
     "teoremas": "Teoremas", "definiciones": "Definiciones", "conjeturas": "Conjeturas",
+    "maquinas": "Máquinas que demuestran",
 }
 GREEK = {"π": "pi", "φ": "phi", "γ": "gamma", "σ": "sigma", "χ": "chi", "℘": "p"}
 
@@ -46,6 +47,8 @@ def slug(name):
 def load():
     credits_file = DATA / "creditos.json"
     credits = json.loads(credits_file.read_text("utf8")) if credits_file.exists() else {}
+    # Las cartas que llevan un logo como dibujo: su autor y licencia.
+    logos = json.loads((DATA / "logos" / "creditos.json").read_text("utf8"))
     cards = []
     for kind in TYPES:
         rarity = None
@@ -69,6 +72,8 @@ def load():
                     card["credit"] = credits[card["id"]]
             else:
                 card["tex"] = extra
+                if card["id"] in logos:
+                    card["credit"] = logos[card["id"]]
             cards.append(card)
     if len({c["id"] for c in cards}) != len(cards):
         ids = [c["id"] for c in cards]

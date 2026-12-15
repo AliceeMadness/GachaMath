@@ -58,7 +58,7 @@ const SHORT = { geo: "Geometría", ana: "Análisis", alg: "Álgebra", num: "Núm
 
 function cardHtml(card, { holo = false, count = 0, missing = false, tag = "button" } = {}) {
   const rarity = cat.rarities.find((r) => r.id === card.rarity).name;
-  const art = card.credit
+  const art = card.credit && !card.tex // retrato; las demás cartas, su dibujo
     ? `<span class="art tall photo"><img src="img/retratos/${card.id}.webp" alt="" loading="lazy"></span>`
     : `<span class="art ${card.tex ? "" : "tall"}"><img src="img/dibujos/${card.id}.webp" alt="" loading="lazy"></span>`;
   const attrs = tag === "button" ? `type="button" data-card="${card.id}" ${holo ? "data-holo" : ""}` : "";
@@ -169,7 +169,7 @@ function openDetail(id, holo) {
         <dt>Puntos</dt><dd>${fmt(rarity.points)} la primera copia</dd>
         ${me ? `<dt>Tus copias</dt><dd>${copies}</dd>` : ""}
       </dl>
-      ${card.credit ? `<p class="credit">Imagen: ${esc(card.credit.autor)}, <a href="${esc(card.credit.fuente)}" target="_blank" rel="noopener">${esc(card.credit.licencia)}, Wikimedia Commons</a>. Recortada.</p>` : ""}
+      ${card.credit ? `<p class="credit">Imagen: ${esc(card.credit.autor)}, <a href="${esc(card.credit.fuente)}" target="_blank" rel="noopener">${esc(card.credit.licencia)}, Wikimedia Commons</a>.${card.tex ? "" : " Recortada."}</p>` : ""}
     </div>
     <div class="story"><h3>${card.type === "matematicos" ? "Su historia" : "En detalle"}</h3><div class="text"><p class="mute">Cargando la explicación…</p></div>
       <button class="btn" data-close>Cerrar</button></div></div>`;
@@ -553,7 +553,7 @@ function welcome() {
   const fan = ["leonhard-euler", "hipotesis-de-riemann", "conjunto-de-mandelbrot"].map((id) => byId.get(id));
   show(`<section class="welcome">
     <div><h1>Colecciona las matemáticas, carta a carta</h1>
-      <p class="lead">${cat.cards.length} cartas de matemáticos, teoremas, definiciones y conjeturas. Las siete Legendary son los problemas del milenio. Recibes un sobre cada ${clock()} y empiezas con 10.</p>
+      <p class="lead">${cat.cards.length} cartas de matemáticos, teoremas, definiciones y conjeturas. Las Legendary son los siete problemas del milenio y tres máquinas que demuestran: Claude, ChatGPT y Lean. Recibes un sobre cada ${clock()} y empiezas con 10.</p>
       ${accountForm("register")}</div>
     <div class="fan">${fan.map((c, i) => cardHtml(c, { holo: i === 1 })).join("")}</div></section>`);
   wireAuth();

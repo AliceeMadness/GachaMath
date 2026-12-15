@@ -1,0 +1,5 @@
+# Formato: nombre :: campo :: estado :: fórmula LaTeX :: descripción
+= Legendary
+Claude :: apl :: Anthropic, 2023 :: \operatorname{softmax}\!\Big(\frac{QK^{\top}}{\sqrt{d}}\Big)V :: El modelo de inteligencia artificial de Anthropic. Con su ayuda se encontró en 2026 una demostración de la hipótesis de Riemann, comprobada paso a paso en Lean.
+ChatGPT :: apl :: OpenAI, 2022 :: P(x_{t+1}\mid x_1,\dots,x_t) :: El asistente de inteligencia artificial de OpenAI. Escribe eligiendo cada vez la palabra siguiente según su probabilidad. En 2025, un modelo experimental suyo sacó nivel de oro en la Olimpiada Internacional de Matemáticas.
+Lean :: log :: Leonardo de Moura, 2013 :: \vdash\ 2+2=4 :: Un lenguaje en el que el ordenador comprueba cada paso de una demostración. Su biblioteca Mathlib reúne cientos de miles de teoremas, y en 2026 certificó la prueba de la hipótesis de Riemann.

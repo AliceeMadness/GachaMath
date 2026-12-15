@@ -921,3 +921,21 @@ Hermann Minkowski mostró a finales del siglo XIX lo útiles que son, incluso en
 Es la regla de la cadena leída al revés. Si en una integral aparece una función dentro de otra y también la derivada de la de dentro, se puede llamar \(x\) a la de dentro y trabajar con una integral más simple: \(\int f(g(t))\,g'(t)\,dt=\int f(x)\,dx\), con \(x=g(t)\).
 En \(\int2t\cos(t^2)\,dt\) se toma \(x=t^2\), con \(dx=2t\,dt\), y queda \(\int\cos x\,dx=\sin x+C\), es decir, \(\sin(t^2)+C\). En una integral definida hay que cambiar también los límites.
 A veces se usa en sentido contrario, introduciendo una función para que se simplifique una raíz: en \(\int\sqrt{1-x^2}\,dx\) se pone \(x=\sin t\). En varias variables, la derivada se sustituye por el valor absoluto del jacobiano, que dice cuánto se estiran las áreas. Al pasar a coordenadas polares aparece así el factor \(r\), y gracias a él se calcula la integral de Gauss, \(\int_{-\infty}^\infty e^{-x^2}dx=\sqrt\pi\).
+
+= claude
+Claude es una familia de modelos de inteligencia artificial creada por Anthropic, una empresa fundada en 2021 en San Francisco. La primera versión se presentó en marzo de 2023.
+Como otros modelos de lenguaje, es una red neuronal de tipo transformer entrenada con enormes cantidades de texto. Su pieza central es la atención: cada palabra mira a todas las anteriores y decide cuánto le importa cada una, con la fórmula \(\operatorname{softmax}\big(QK^{\top}/\sqrt{d}\big)\,V\).
+Anthropic lo entrena para que sea útil, honesto e inofensivo, siguiendo un conjunto de principios escritos que llama su constitución.
+El 20 de noviembre de 2026, Levent Alpöge publicó una demostración de la hipótesis de Riemann hallada con ayuda de Claude y escrita en Lean. Un día después, los equipos de Lean y de Mathlib certificaron que es correcta.
+
+= chatgpt
+ChatGPT es el asistente conversacional de OpenAI, presentado el 30 de noviembre de 2022. OpenAI se fundó en 2015 en San Francisco. GPT son las siglas en inglés de «transformador generativo preentrenado».
+Funciona prediciendo el siguiente trozo de texto: dada la conversación hasta ese momento, calcula la probabilidad \(P(x_{t+1}\mid x_1,\dots,x_t)\) de cada posible continuación, elige una y repite. Para que responda bien se ajusta además con las valoraciones de personas, lo que se llama aprendizaje por refuerzo con retroalimentación humana.
+Fue la aplicación de consumo que más rápido había crecido hasta entonces: se calcula que llegó a cien millones de usuarios en unos dos meses.
+En julio de 2025, un modelo experimental de razonamiento de OpenAI resolvió cinco de los seis problemas de la Olimpiada Internacional de Matemáticas, una puntuación de medalla de oro.
+
+= lean
+Lean es un asistente de demostraciones y a la vez un lenguaje de programación. Lo creó Leonardo de Moura en Microsoft Research en 2013. La versión actual, Lean 4, la desarrolla desde 2023 la Lean FRO, una organización sin ánimo de lucro.
+En Lean se escribe un enunciado y su demostración, y el programa comprueba cada paso hasta llegar a los axiomas. Si un paso no encaja, no la acepta. Se basa en la teoría de tipos dependientes: demostrar una proposición es construir un objeto cuyo tipo es esa proposición.
+Mathlib es la biblioteca de matemáticas que mantiene la comunidad de Lean, con cientos de miles de definiciones y teoremas. En 2022 el Liquid Tensor Experiment comprobó en ella un teorema difícil de Peter Scholze, y en 2023 Terence Tao coordinó la formalización de la conjetura polinomial de Freiman-Ruzsa en solo tres semanas.
+En noviembre de 2026, los equipos de Lean y de Mathlib certificaron la demostración de la hipótesis de Riemann, hallada con ayuda de Claude.
