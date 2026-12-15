@@ -78,7 +78,9 @@ class Reglas(unittest.TestCase):
 
     def test_sobres_cada_cinco_minutos_hasta_veinte(self):
         self.assertEqual(self.packs()["packs"], 10)
-        self.back(295)
+        every = self.packs()["every"]  # 300, o 240 en fin de semana
+        self.assertIn(every, (reglas.PACK_SECONDS, reglas.PACK_SECONDS_WEEKEND))
+        self.back(every - 5)
         self.assertEqual(self.packs()["packs"], 10)
         self.assertLessEqual(self.packs()["next"], 5)
         self.back(5)
@@ -86,8 +88,47 @@ class Reglas(unittest.TestCase):
         self.back(10**6)
         self.assertEqual((self.packs()["packs"], self.packs()["next"]), (20, None))
         out = self.ok(self.ana, "gm_open")
-        self.assertEqual(out["pack"], {"packs": 19, "max": 20, "every": 300, "next": 300})
-        self.assertEqual(self.packs()["packs"], 19)
+        every = out["pack"]["every"]
+        self.assertEqual(out["pack"], {"packs": 19, "max": 20, "every": every, "next": every})
+
+    def test_fin_de_semana(self):
+        # 2026-12-12 fue sábado y 2026-12-14 lunes; a las 12:00 en España.
+        sat, mon = 1797073200, 1797246000
+        self.assertEqual(ENV.sql("select juego.intervalo(%s), juego.intervalo(%s)", sat, mon)[0],
+                         (reglas.PACK_SECONDS_WEEKEND, reglas.PACK_SECONDS))
+        # Cada sobre tarda lo que marque su comienzo: dos de sábado y uno de lunes.
+        w, d = reglas.PACK_SECONDS_WEEKEND, reglas.PACK_SECONDS
+        self.assertEqual(ENV.sql("select * from juego.acumula(0, %s, %s)", sat, sat + 2 * w + 1)[0], (2, sat + 2 * w))
+        self.assertEqual(ENV.sql("select * from juego.acumula(0, %s, %s)", mon, mon + 2 * d - 1)[0], (1, mon + d))
+        self.assertEqual(ENV.sql("select * from juego.acumula(15, %s, %s)", mon, mon + 10**6)[0], (20, mon + 10**6))
+
+    def test_racha_diaria(self):
+        def daily(expected):
+            out = self.ok(self.ana, "gm_daily")
+            self.assertEqual(out["reward"], expected)
+            return out
+        def yesterday(racha):
+            ENV.sql("update juego.jugadores set racha = %s, racha_dia = juego.ahora() / 86400 - 1", racha)
+        streak = lambda: self.ok(self.ana, "gm_me")["streak"]
+        self.assertEqual(streak(), {"day": 0, "claimed": False, "reward": 1})
+        daily(1)
+        self.assertEqual(streak(), {"day": 1, "claimed": True, "reward": 2})
+        self.assertEqual(self.status(self.ana, "gm_daily"), 409)
+        self.assertEqual(self.packs()["packs"], 11)
+        yesterday(1)
+        self.assertEqual(streak(), {"day": 1, "claimed": False, "reward": 2})
+        daily(2)
+        yesterday(6)
+        daily(7)
+        yesterday(12)
+        self.assertEqual(daily(reglas.STREAK_MAX)["day"], 13)
+        ENV.sql("update juego.jugadores set racha = 5, racha_dia = juego.ahora() / 86400 - 2")
+        self.assertEqual(streak(), {"day": 0, "claimed": False, "reward": 1})
+        daily(1)
+        ENV.sql("update juego.jugadores set racha_dia = -1")
+        before = self.packs()["packs"]
+        self.assertEqual(at_once(10, lambda i: self.status(self.ana, "gm_daily")).count(200), 1)
+        self.assertEqual(self.packs()["packs"], before + 1)
 
     def test_abrir(self):
         have = Counter()
@@ -156,6 +197,16 @@ class Reglas(unittest.TestCase):
         self.assertEqual(self.ok(None, "gm_player", p_name="BLAS")["rank"], 1)
         self.assertEqual(self.status(None, "gm_player", p_name="nadie"), 404)
 
+    def test_sugerencias_de_nombres(self):
+        carla, anabel = ENV.signup("Carla"), ENV.signup("anabel")
+        self.grant(anabel, LEGEND[0])
+        names = lambda q, uid=None: self.ok(uid or self.blas, "gm_names", p_q=q)
+        self.assertEqual(names("a"), ["anabel", "Ana", "Carla"])  # primero los que empiezan por "a"
+        self.assertEqual(names(" AN "), ["anabel", "Ana"])
+        self.assertEqual(names("a", self.ana), ["anabel", "blas", "Carla"])  # tú no sales
+        self.assertEqual((names(""), names("%"), names("_")), ([], [], []))
+        self.assertEqual(self.status(None, "gm_names", p_q="a"), 401)
+
     def test_intercambio(self):
         self.veterans()
         x, y = BY_RARITY["ultrarare"][0], COMMON[1]  # valen parecido: la holo multiplica
@@ -210,8 +261,8 @@ class Reglas(unittest.TestCase):
             has_function_privilege('authenticated', p.oid, 'execute'), p.prosecdef, p.proconfig
             from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public'""")
         self.assertEqual({r[0] for r in rows if r[1]}, {"gm_player", "gm_leaderboard"})
-        self.assertEqual({r[0] for r in rows if r[2]}, {"gm_me", "gm_player", "gm_leaderboard", "gm_open", "gm_quests",
-                                                        "gm_claim", "gm_trade", "gm_answer", "gm_trades"})
+        self.assertEqual({r[0] for r in rows if r[2]}, {"gm_me", "gm_player", "gm_leaderboard", "gm_names", "gm_open", "gm_quests",
+                                                        "gm_claim", "gm_daily", "gm_trade", "gm_answer", "gm_trades"})
         self.assertTrue(all(r[3] and r[4] == ['search_path=""'] for r in rows))
         self.assertFalse(any(a or b for a, b in ENV.sql("""select has_function_privilege('anon', p.oid, 'execute'),
             has_function_privilege('authenticated', p.oid, 'execute') from pg_proc p where pronamespace = 'juego'::regnamespace""")))

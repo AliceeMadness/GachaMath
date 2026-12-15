@@ -55,7 +55,8 @@ def main():
     write(ROOT / "docs/data/cartas.json", dump({
         "cards": [{k: v for k, v in c.items() if k != "wiki"} for c in CARDS],
         "rarities": RARITIES, "fields": FIELDS, "types": TYPES, "renamed": RENAMED,
-        "rules": {"size": reglas.PACK_SIZE, "every": reglas.PACK_SECONDS, "max": reglas.PACK_MAX, "holo": reglas.HOLO_ODDS,
+        "rules": {"size": reglas.PACK_SIZE, "every": reglas.PACK_SECONDS, "everyWeekend": reglas.PACK_SECONDS_WEEKEND,
+                  "streakMax": reglas.STREAK_MAX, "max": reglas.PACK_MAX, "holo": reglas.HOLO_ODDS,
                   "holoMult": reglas.HOLO_MULT, "tradeMax": reglas.TRADE_MAX_CARDS, "tradeHours": reglas.TRADE_MIN_HOURS,
                   "nameMax": reglas.NAME_MAX,
                   "tradeOpened": reglas.TRADE_MIN_OPENED, "tradeRatio": reglas.TRADE_MAX_RATIO,

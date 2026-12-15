@@ -1,4 +1,5 @@
 import { api } from "./api.js";
+import { NOTES } from "./notas.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -145,7 +146,7 @@ $$("dialog").forEach((d) => d.addEventListener("close", () => {
 }));
 function onBack() {
   if (skipPop) { skipPop = false; return true; }
-  const open = ["detail", "reveal"].map((id) => $("#" + id)).find((d) => d.open);
+  const open = ["detail", "reveal", "streak"].map((id) => $("#" + id)).find((d) => d.open);
   open?.close();
   return !!open;
 }
@@ -186,12 +187,12 @@ const euclid = '<svg aria-hidden="true"><use href="#euclides"/></svg>';
 
 function drawHeader() {
   const links = [["/", "Inicio"], ...(me ? [["/coleccion", "Colección"]] : []), ["/cartas", "Cartas"], ["/clasificacion", "Clasificación"],
-    ...(me ? [["/intercambios", "Intercambios", me.incoming], ["/misiones", "Misiones", me.claimable]] : [])];
+    ...(me ? [["/intercambios", "Intercambios", me.incoming], ["/misiones", "Misiones", me.claimable]] : []), ["/notas", "Notas", unread()]];
   const path = where().pathname, here = (href) => (href === "/" ? path === "/" : path.startsWith(href));
   $("#top").innerHTML = `<div class="bar">
     <a class="logo" href="#/">${euclid}GachaMath</a>
     <nav aria-label="Principal">${links.map(([href, text, n]) =>
-      `<a href="#${href}" ${here(href) ? 'aria-current="page"' : ""}>${text}${n ? `<span class="dot">${n}</span>` : ""}</a>`).join("")}</nav>
+      `<a href="#${href}" ${here(href) ? 'aria-current="page"' : ""}>${text}${n === true ? '<span class="dot ping"><span class="sr">, hay notas nuevas</span></span>' : n ? `<span class="dot">${n}</span>` : ""}</a>`).join("")}</nav>
     <div class="who">${me
       ? `<a class="packs num" href="#/" title="Sobres disponibles"><span id="nav-packs">${me.pack.packs}</span> / ${me.pack.max} sobres</a><a href="#/cuenta">${esc(me.name)}</a>`
       : '<a class="btn main small" href="#/entrar">Entrar</a>'}</div></div>`;
@@ -237,6 +238,44 @@ const packSvg = (cls) => `<svg class="${cls}" viewBox="0 0 200 290" aria-hidden=
     <path class="sheen" fill="url(#pk-sheen)" d="M-30 0H30L-40 290H-100Z"/>
   </g></svg>`;
 
+// Minutos entre sobres, con los del fin de semana: «5 minutos (4 los sábados y domingos)».
+const clock = () => `${cat.rules.every / 60} minutos (${cat.rules.everyWeekend / 60} los sábados y domingos)`;
+
+// Racha diaria: un fueguito con los días seguidos y una ventana con siete huecos, uno por día.
+const FLAME = '<svg viewBox="0 0 24 32" aria-hidden="true"><path class="outer" d="M12 1c1 5 7 8 8 15 1 7-3 14-8 15C6 30 2 26 3 19c1-5 4-7 4-11 2 2 3 4 3 6 2-4 3-8 2-13Z"/><path class="inner" d="M12 15c1 3 4 5 4 9 0 3-2 5-4 5s-4-2-4-5c0-2 1-3 2-5 1 1 1 2 1 3 1-2 2-4 1-7Z"/></svg>';
+let streakSeen = false; // la ventana sale sola una vez por visita
+
+const flameHtml = () => {
+  const s = me.streak;
+  if (!s) return "";
+  return `<button class="flame ${s.day ? "" : "off"} ${s.claimed ? "" : "ready"}" id="flame" type="button"
+    aria-label="Racha de ${plural(s.day, "día", "días")}${s.claimed ? "" : ". Tienes sobres por recoger"}">${FLAME}<b class="num">${s.day}</b></button>`;
+};
+
+function openStreak() {
+  const s = me.streak, box = $("#streak"), max = cat.rules.streakMax;
+  const today = s.claimed ? 0 : Math.min(s.day + 1, max), done = Math.min(s.day, max);
+  const slots = Array.from({ length: max }, (_, k) => {
+    const n = k + 1, state = n === today ? "today" : n <= done ? "done" : "";
+    return `<li class="${state}"><span>Día ${n}${n === max ? "+" : ""}</span><b class="num">${n}</b><small>${n === 1 ? "sobre" : "sobres"}</small></li>`;
+  }).join("");
+  box.innerHTML = `${closeBar}<div class="streakview">
+    <div class="flame big ${s.day || !s.claimed ? "" : "off"}">${FLAME}</div>
+    <h2>${s.day ? `Racha de ${plural(s.day, "día", "días")}` : "Empieza tu racha"}</h2>
+    <ol class="days">${slots}</ol>
+    ${s.claimed ? `<p>Ya has recogido los sobres de hoy. Mañana te esperan ${plural(s.reward, "sobre", "sobres")}.</p><button class="btn" data-close>Cerrar</button>`
+      : `<button class="btn main" id="daily">Recoger ${plural(s.reward, "sobre", "sobres")}</button>`}
+    <p class="mute">Entra cada día: el primero recoges 1 sobre, el segundo 2, y así hasta ${max}. Si te saltas un día, la racha vuelve a empezar.</p></div>`;
+  openModal(box);
+  $("#daily")?.addEventListener("click", (e) => busy(e.currentTarget, async () => {
+    const { reward } = await api("daily");
+    toast(reward === 1 ? "Has recogido 1 sobre." : `Has recogido ${reward} sobres.`);
+    await refreshMe();
+    if (box.open) openStreak();
+    if (where().pathname === "/") route();
+  }));
+}
+
 function home() {
   if (!me) return welcome();
   const total = cat.cards.length;
@@ -247,9 +286,9 @@ function home() {
     return n ? `<i style="--c:var(--${r.id});width:${(100 * n) / total}%" title="${r.name}: ${n}"></i>` : "";
   }).join("");
   show(`
-    <section class="hero" aria-label="Sobres">
+    <section class="hero" aria-label="Sobres">${flameHtml()}
       <div class="side"><div class="big num"><span id="packs"></span><small>/ ${me.pack.max}</small></div>
-        <p class="mute">Recibes un sobre cada 5 minutos, aunque no estés conectado. Puedes acumular hasta ${me.pack.max}.</p>
+        <p class="mute">Recibes un sobre cada ${clock()}, aunque no estés conectado. Puedes acumular hasta ${me.pack.max}.</p>
         ${me.pity ? `<p class="pity">${me.pity === 1 ? "Tu próximo sobre trae seguro una Mythic o Legendary." : `Mythic o Legendary asegurada en ${me.pity} sobres como mucho.`}</p>` : ""}</div>
       <div class="mid"><button class="pack" id="pack" aria-label="Abrir sobre"><span class="spares">${packSvg("spare")}${packSvg("spare")}</span><span class="foil">${packSvg("body")}${packSvg("lid")}</span></button>
         <div class="actions"><button class="btn main" id="open">Abrir sobre</button><button class="btn" id="open-many" hidden></button></div></div>
@@ -271,6 +310,11 @@ function home() {
     <footer>Retratos de Wikimedia Commons. Cada carta indica su autor y licencia.</footer>`);
   $("#open").onclick = $("#pack").onclick = () => tearPack();
   $("#open-many").onclick = () => tearPack(batch());
+  $("#flame")?.addEventListener("click", openStreak);
+  if (me.streak && !me.streak.claimed && !streakSeen) {
+    streakSeen = true;
+    openStreak();
+  }
   tick();
 }
 
@@ -509,7 +553,7 @@ function welcome() {
   const fan = ["leonhard-euler", "hipotesis-de-riemann", "conjunto-de-mandelbrot"].map((id) => byId.get(id));
   show(`<section class="welcome">
     <div><h1>Colecciona las matemáticas, carta a carta</h1>
-      <p class="lead">${cat.cards.length} cartas de matemáticos, teoremas, definiciones y conjeturas. Las siete Legendary son los problemas del milenio. Recibes un sobre cada 5 minutos y empiezas con 10.</p>
+      <p class="lead">${cat.cards.length} cartas de matemáticos, teoremas, definiciones y conjeturas. Las siete Legendary son los problemas del milenio. Recibes un sobre cada ${clock()} y empiezas con 10.</p>
       ${accountForm("register")}</div>
     <div class="fan">${fan.map((c, i) => cardHtml(c, { holo: i === 1 })).join("")}</div></section>`);
   wireAuth();
@@ -642,7 +686,7 @@ async function questsPage() {
     <span class="num">${fmt(q.n)} de ${fmt(q.goal)}</span>
     ${q.claimed ? '<span class="btn small none">Recogida</span>' : `<button class="btn small ${q.done ? "main" : ""}" data-claim="${q.id}" ${q.done ? "" : "disabled"}>${plural(q.reward, "sobre", "sobres")}</button>`}</div>`;
   return () => {
-    show(`<section><h1>Misiones</h1><p class="lead">Los sobres de las misiones pueden superar el máximo de ${cat.rules.max}. Mientras lo superes, el contador de 5 minutos se detiene.</p>
+    show(`<section><h1>Misiones</h1><p class="lead">Los sobres de las misiones pueden superar el máximo de ${cat.rules.max}. Mientras lo superes, el contador de sobres se detiene.</p>
       <div class="head"><h2>Diarias</h2><span class="mute">Se renuevan en ${h} h ${m} min</span></div><div class="quests">${data.quests.filter((q) => q.daily).map(item).join("")}</div></section>
       <section><div class="head"><h2>Logros</h2></div><div class="quests">${data.quests.filter((q) => !q.daily).map(item).join("")}</div></section>`, "Misiones");
     $$("[data-claim]").forEach((b) => (b.onclick = () => busy(b, async () => {
@@ -652,6 +696,21 @@ async function questsPage() {
       route();
     })));
   };
+}
+
+// ------------------------------------------------------------------ notas
+
+const SEEN = "gachamath.notas";
+function unread() {
+  try { return localStorage.getItem(SEEN) !== NOTES[0].id; } catch { return false; }
+}
+
+function notesPage() {
+  show(`<section class="notes"><h1>Notas</h1><p class="lead">Lo que ha cambiado en GachaMath, de lo más nuevo a lo más antiguo.</p>
+    ${NOTES.map((n) => `<article class="note"><p class="mute">${n.date}</p><h2>${n.title}</h2>
+      ${n.sections.map(([head, items]) => `<h3>${head}</h3><ul>${items.map((i) => `<li>${i}</li>`).join("")}</ul>`).join("")}</article>`).join("")}</section>`, "Notas");
+  try { localStorage.setItem(SEEN, NOTES[0].id); } catch {}
+  drawHeader();
 }
 
 // ------------------------------------------------------------------ intercambios
@@ -673,12 +732,14 @@ async function tradesPage() {
       ${t.status === "pending" ? `<div class="actions">${t.mine ? "" : `<button class="btn main small" data-answer="${t.id}" data-yes>Aceptar</button>`}<button class="btn small" data-answer="${t.id}">${t.mine ? "Cancelar" : "Rechazar"}</button></div>` : ""}</article>`;
   };
   return () => {
-    show(`<section><h1>Intercambios</h1><p class="lead">Escribe el nombre de otro jugador para ver sus cartas y proponerle un cambio. Las cartas solo se mueven si la otra persona acepta.</p>
+    show(`<section><h1>Intercambios</h1><p class="lead">Escribe el nombre de otro jugador, o solo las primeras letras, para ver sus cartas y proponerle un cambio. Las cartas solo se mueven si la otra persona acepta.</p>
       <p class="mute">Para intercambiar, los dos necesitáis ${cat.rules.tradeHours} horas de antigüedad y ${cat.rules.tradeOpened} sobres abiertos. Un lado no puede valer más de ${cat.rules.tradeRatio} veces lo que el otro, y hay un máximo de ${cat.rules.tradeDaily} intercambios al día.</p><br>
-      <form class="inline" id="who"><input name="name" placeholder="Nombre del jugador" aria-label="Nombre del jugador" required maxlength="${cat.rules.nameMax}" autocapitalize="none"><button class="btn main">Ver sus cartas</button></form></section>
+      <form class="inline" id="who"><div class="combo"><input name="name" placeholder="Nombre del jugador" aria-label="Nombre del jugador" required maxlength="${cat.rules.nameMax}" autocapitalize="none" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="who-list"><ul class="suggest" id="who-list" role="listbox" aria-label="Jugadores" hidden></ul></div><button class="btn main">Ver sus cartas</button></form></section>
       <section><h2>Pendientes</h2><br>${pending.map(box).join("") || '<p class="mute">No tienes propuestas pendientes.</p>'}</section>
       ${closed.length ? `<section><h2>Anteriores</h2><br>${closed.map(box).join("")}</section>` : ""}`, "Intercambios");
-    $("#who").onsubmit = (e) => { e.preventDefault(); go("/intercambios/" + encodeURIComponent(e.target.name.value.trim())); };
+    const visit = (name) => go("/intercambios/" + encodeURIComponent(name));
+    $("#who").onsubmit = (e) => { e.preventDefault(); visit(e.target.name.value.trim()); };
+    suggestNames($("#who"), visit);
     $$("[data-answer]").forEach((b) => (b.onclick = () => busy(b, async () => {
       const { status } = await api("trade/answer", { id: +b.dataset.answer, accept: "yes" in b.dataset });
       toast({ accepted: "Intercambio completado.", declined: "Propuesta rechazada.", cancelled: "Propuesta cancelada." }[status]);
@@ -686,6 +747,57 @@ async function tradesPage() {
       route();
     })));
   };
+}
+
+// Sugiere nombres de jugadores mientras escribes: con las flechas o el ratón eliges uno.
+function suggestNames(form, pick) {
+  const input = form.name, list = $(".suggest", form);
+  let timer, asked = 0, active = -1, names = [];
+  const close = () => { list.hidden = true; input.setAttribute("aria-expanded", "false"); mark(-1); };
+  const mark = (i) => {
+    active = i;
+    $$("li[data-name]", list).forEach((li, j) => li.setAttribute("aria-selected", j === i));
+    if (i < 0) return input.removeAttribute("aria-activedescendant");
+    input.setAttribute("aria-activedescendant", "who-" + i);
+    list.children[i].scrollIntoView({ block: "nearest" });
+  };
+  const bold = (name, q) => {
+    const at = fold(name).indexOf(fold(q));
+    return at < 0 ? esc(name) : esc(name.slice(0, at)) + "<b>" + esc(name.slice(at, at + q.length)) + "</b>" + esc(name.slice(at + q.length));
+  };
+  const draw = (q) => {
+    list.innerHTML = names.length
+      ? names.map((n, i) => `<li id="who-${i}" role="option" aria-selected="false" data-name="${esc(n)}">${bold(n, q)}</li>`).join("")
+      : '<li class="none" aria-disabled="true">Ningún jugador se llama así</li>';
+    list.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+    mark(-1);
+  };
+  input.oninput = () => {
+    clearTimeout(timer);
+    const q = input.value.trim();
+    names = [];
+    if (!q) return close();
+    timer = setTimeout(async () => {
+      const mine = ++asked;
+      try {
+        const found = await api("names", { q });
+        if (mine === asked && input.value.trim() === q) (names = found), draw(q);
+      } catch { close(); }
+    }, 150);
+  };
+  input.onkeydown = (e) => {
+    if (list.hidden || !names.length) return;
+    const n = names.length;
+    if (e.key === "ArrowDown") e.preventDefault(), mark((active + 1) % n);
+    else if (e.key === "ArrowUp") e.preventDefault(), mark(active <= 0 ? n - 1 : active - 1);
+    else if (e.key === "Enter" && active >= 0) e.preventDefault(), pick(names[active]);
+    else if (e.key === "Escape") e.preventDefault(), close();
+  };
+  input.onblur = close;
+  input.onfocus = () => input.value.trim() && input.oninput();
+  list.onpointerdown = (e) => e.preventDefault(); // que el campo no pierda el foco al pulsar
+  list.onclick = (e) => { const li = e.target.closest("li[data-name]"); if (li) pick(li.dataset.name); };
 }
 
 async function newTradePage(name) {
@@ -758,7 +870,7 @@ async function newTradePage(name) {
 const ROUTES = [
   [/^\/$/, home], [/^\/entrar$/, loginPage], [/^\/cartas$/, cardsPage], [/^\/clasificacion$/, leaderboardPage],
   [/^\/jugador\/([^/]+)$/, playerPage], [/^\/coleccion$/, collectionPage, true], [/^\/cuenta$/, account, true],
-  [/^\/misiones$/, questsPage, true], [/^\/intercambios$/, tradesPage, true], [/^\/intercambios\/([^/]+)$/, newTradePage, true],
+  [/^\/misiones$/, questsPage, true], [/^\/notas$/, notesPage], [/^\/intercambios$/, tradesPage, true], [/^\/intercambios\/([^/]+)$/, newTradePage, true],
 ];
 let visit = 0;
 

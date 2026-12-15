@@ -29,7 +29,8 @@ Supabase exige un correo, así que cada cuenta usa uno interno, `usuario@gachama
 
 ## Reglas
 
-- Un sobre cada 5 minutos, hasta 20 acumulados. Las cuentas nuevas empiezan con 10.
+- Un sobre cada 5 minutos (4 los sábados y domingos, en hora de España), hasta 20 acumulados. Las cuentas nuevas empiezan con 10.
+- Racha diaria: el día n seguido se recogen n sobres, hasta 7. Saltarse un día la reinicia.
 - Cada sobre trae 5 cartas, y la quinta es siempre Rare o mejor.
 - Rarezas, de mayor a menor: Legendary, Mythic, Epic, Ultrarare, Rare y Common. Las Legendary son los problemas del milenio.
 - Si pasan 20 sobres seguidos sin Mythic ni Legendary, el siguiente trae una seguro: Legendary el 5 % de las veces y Mythic el resto.

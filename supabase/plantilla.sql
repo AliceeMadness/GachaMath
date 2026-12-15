@@ -26,6 +26,9 @@ create table if not exists juego.jugadores(
   holos int not null default 0, total int not null default 0);
 -- Sobres seguidos sin Mythic ni Legendary, para el sistema de pena.
 alter table juego.jugadores add column if not exists sequia int not null default 0;
+-- Racha diaria: días seguidos recogiendo sobres y último día (desde 1970) en que se recogieron.
+alter table juego.jugadores add column if not exists racha int not null default 0;
+alter table juego.jugadores add column if not exists racha_dia int not null default -1;
 create unique index if not exists jugadores_nombre on juego.jugadores(lower(nombre));
 create index if not exists jugadores_score on juego.jugadores(score desc, creado, id);
 
@@ -120,26 +123,43 @@ begin
   return v;
 end $$;
 
+-- Segundos que tarda el sobre que empieza a contar en p_t: menos los sábados y domingos, en hora de España.
+create or replace function juego.intervalo(p_t bigint) returns int language sql stable set search_path = '' as $$
+  select case when extract(isodow from to_timestamp(p_t) at time zone '{{WEEKEND_ZONE}}') >= 6
+              then {{PACK_SECONDS_WEEKEND}} else {{PACK_SECONDS}} end
+$$;
+
 -- Sobres acumulados hasta ahora. Los de premio pueden pasar del máximo; mientras tanto el contador se detiene.
+-- Cada sobre tarda lo que marque el momento en que empieza a contar; como mucho son {{PACK_MAX}} vueltas.
 create or replace function juego.acumula(inout packs int, inout tick bigint, p_ahora bigint)
-language plpgsql immutable set search_path = '' as $$
-declare v_nuevos bigint := greatest(0, (p_ahora - tick) / {{PACK_SECONDS}});
+language plpgsql stable set search_path = '' as $$
+declare v_paso int;
 begin
-  if packs >= {{PACK_MAX}} then
-    tick := p_ahora;
-  elsif packs + v_nuevos >= {{PACK_MAX}} then
-    packs := {{PACK_MAX}};
-    tick := p_ahora;
-  else
-    packs := packs + v_nuevos;
-    tick := tick + v_nuevos * {{PACK_SECONDS}};
-  end if;
+  loop
+    if packs >= {{PACK_MAX}} then
+      tick := p_ahora;
+      return;
+    end if;
+    v_paso := juego.intervalo(tick);
+    exit when tick + v_paso > p_ahora;
+    packs := packs + 1;
+    tick := tick + v_paso;
+  end loop;
 end $$;
 
 create or replace function juego.estado_sobres(p_packs int, p_tick bigint, p_ahora bigint) returns jsonb
-language sql immutable set search_path = '' as $$
-  select jsonb_build_object('packs', p_packs, 'max', {{PACK_MAX}}, 'every', {{PACK_SECONDS}},
-    'next', case when p_packs >= {{PACK_MAX}} then null else p_tick + {{PACK_SECONDS}} - p_ahora end)
+language sql stable set search_path = '' as $$
+  select jsonb_build_object('packs', p_packs, 'max', {{PACK_MAX}}, 'every', juego.intervalo(p_tick),
+    'next', case when p_packs >= {{PACK_MAX}} then null else p_tick + juego.intervalo(p_tick) - p_ahora end)
+$$;
+
+-- Estado de la racha: días seguidos (0 si se ha roto), si hoy ya se ha recogido y cuántos sobres
+-- da la próxima recogida (hoy si aún no se ha hecho; si no, mañana).
+create or replace function juego.racha(p juego.jugadores, p_ahora bigint) returns jsonb
+language sql stable set search_path = '' as $$
+  select jsonb_build_object('day', d, 'claimed', hoy, 'reward', least(d + 1, {{STREAK_MAX}}))
+  from (select case when p.racha_dia >= p_ahora / 86400 - 1 then p.racha else 0 end as d,
+               p.racha_dia = p_ahora / 86400 as hoy) x
 $$;
 
 create or replace function juego.suma(p_jugador uuid, p_ahora bigint, p_clave text, p_n bigint default 1) returns void
@@ -240,6 +260,7 @@ begin
   return juego.publico(v) || jsonb_build_object(
     'pack', juego.estado_sobres(v_packs, v_tick, v_ahora),
     'pity', greatest(1, {{PITY_PACKS}} + 1 - v.sequia),
+    'streak', juego.racha(v, v_ahora),
     'incoming', (select count(*) from juego.trades where dst = v.id and status = 'pending'),
     'claimable', (select count(*) from juego.lista_misiones(v, v_ahora) m where m.hecha and not m.recogida),
     'owned', juego.coleccion(v.id));
@@ -267,6 +288,16 @@ begin
                    where strpos(lower(x.nombre), v_busca) > 0 or v_busca = ''
                    order by x.rank limit {{PAGE_SIZE}} offset (v_page - 1) * {{PAGE_SIZE}}) t));
 end $$;
+
+-- Sugerencias para el buscador: primero los nombres que empiezan por el texto, luego los que lo contienen.
+create or replace function public.gm_names(p_q text) returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select coalesce(jsonb_agg(x.nombre order by x.pos > 1, x.score desc, lower(x.nombre)), '[]')
+  from (select nombre, score, strpos(lower(nombre), b) as pos
+        from juego.jugadores, (select lower(left(btrim(coalesce(p_q, '')), {{NAME_MAX}})) as b) q
+        where b <> '' and strpos(lower(nombre), b) > 0 and id is distinct from auth.uid()
+        order by strpos(lower(nombre), b) > 1, score desc, lower(nombre) limit {{NAMES_MAX}}) x
+$$;
 
 create or replace function public.gm_open() returns jsonb language plpgsql security definer set search_path = '' as $$
 declare
@@ -329,6 +360,20 @@ begin
   select a.packs, a.tick into v_packs, v_tick from juego.acumula(v.packs, v.tick, v_ahora) a;
   update juego.jugadores set packs = v_packs + v_m.premio, tick = v_tick where id = v.id;
   return jsonb_build_object('reward', v_m.premio);
+end $$;
+
+-- Sobres de la racha diaria, una vez al día. Como los de las misiones, pueden pasar del máximo.
+create or replace function public.gm_daily() returns jsonb language plpgsql security definer set search_path = '' as $$
+declare
+  v juego.jugadores := juego.yo(true); v_ahora bigint := juego.ahora(); v_dia int := v_ahora / 86400;
+  v_racha int; v_premio int; v_packs int; v_tick bigint;
+begin
+  if v.racha_dia = v_dia then perform juego.fallo(409, 'Ya has recogido los sobres de hoy. Vuelve mañana.'); end if;
+  v_racha := case when v.racha_dia = v_dia - 1 then v.racha + 1 else 1 end;
+  v_premio := least(v_racha, {{STREAK_MAX}});
+  select a.packs, a.tick into v_packs, v_tick from juego.acumula(v.packs, v.tick, v_ahora) a;
+  update juego.jugadores set packs = v_packs + v_premio, tick = v_tick, racha = v_racha, racha_dia = v_dia where id = v.id;
+  return jsonb_build_object('reward', v_premio, 'day', v_racha, 'pack', juego.estado_sobres(v_packs + v_premio, v_tick, v_ahora));
 end $$;
 
 -- ---------------------------------------------------------------- intercambios
@@ -508,11 +553,12 @@ do $$ begin perform juego.recalcula(id) from juego.jugadores; end $$;
 
 revoke all on all tables in schema juego from public, anon, authenticated;
 revoke all on all functions in schema juego from public, anon, authenticated;
-revoke all on function public.gm_me(), public.gm_player(text), public.gm_leaderboard(int, text), public.gm_open(),
-  public.gm_quests(), public.gm_claim(text), public.gm_trade(text, jsonb, jsonb), public.gm_answer(bigint, boolean),
-  public.gm_trades() from public, anon, authenticated;
+revoke all on function public.gm_me(), public.gm_player(text), public.gm_leaderboard(int, text), public.gm_names(text), public.gm_open(),
+  public.gm_quests(), public.gm_claim(text), public.gm_daily(), public.gm_trade(text, jsonb, jsonb),
+  public.gm_answer(bigint, boolean), public.gm_trades() from public, anon, authenticated;
 grant execute on function public.gm_player(text), public.gm_leaderboard(int, text) to anon, authenticated;
-grant execute on function public.gm_me(), public.gm_open(), public.gm_quests(), public.gm_claim(text),
+grant execute on function public.gm_names(text) to authenticated;
+grant execute on function public.gm_me(), public.gm_open(), public.gm_quests(), public.gm_claim(text), public.gm_daily(),
   public.gm_trade(text, jsonb, jsonb), public.gm_answer(bigint, boolean), public.gm_trades() to authenticated;
 
 notify pgrst, 'reload schema';

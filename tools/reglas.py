@@ -2,6 +2,10 @@
 pegar supabase/instalar.sql en el SQL Editor de Supabase."""
 
 PACK_SECONDS = 5 * 60
+PACK_SECONDS_WEEKEND = 4 * 60  # sábados y domingos, en hora de España
+WEEKEND_ZONE = "Europe/Madrid"
+# Racha diaria: el día n seguido se recogen n sobres, hasta este máximo. Saltarse un día la reinicia.
+STREAK_MAX = 7
 PACK_MAX = 20
 PACK_START = 10
 PACK_SIZE = 5
@@ -12,6 +16,7 @@ HOLO_MULT = 10
 PITY_PACKS = 20
 PITY_LEGENDARY = 0.05
 PAGE_SIZE = 50
+NAMES_MAX = 8  # sugerencias del buscador de jugadores
 NAME_MAX = 25  # letras del nombre de usuario
 
 # Frenan las granjas de cuentas: crear muchas, abrir sus sobres y pasar lo bueno a una sola.
