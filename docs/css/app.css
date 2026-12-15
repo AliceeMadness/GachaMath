@@ -300,6 +300,7 @@ dialog { border-radius: 18px; }
 .note h3 { font-size: 1.1rem; margin: 1.25rem 0 .4rem; color: var(--yellow); }
 .note ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .45rem; }
 .note b { color: #fff; }
+.note + .note { margin-top: 1.5rem; }
 
 /* ---------- clasificación */
 .board { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
