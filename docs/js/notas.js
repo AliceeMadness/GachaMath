@@ -2,6 +2,17 @@
 // así vuelve a salir el punto rojo a quien ya había leído las anteriores.
 export const NOTES = [
   {
+    id: "2026-12-22c",
+    date: "22 de diciembre de 2026",
+    title: "Chat y mensajes en los intercambios",
+    sections: [
+      ["Novedades", [
+        "<b>Chat.</b> Una pestaña nueva arriba para hablar con todos los jugadores: buscar cartas, cerrar cambios o saludar. Se ven los últimos 100 mensajes y se borran a la semana. Cuando hay mensajes nuevos, sale un punto en «Chat».",
+        "<b>Mensajes en las propuestas.</b> Al proponer un intercambio puedes escribir un mensaje de hasta 300 letras para la otra persona. Lo verá junto a la propuesta en Intercambios.",
+      ]],
+    ],
+  },
+  {
     id: "2026-12-22b",
     date: "22 de diciembre de 2026",
     title: "520 cartas nuevas, el Mercado, mejoras a holo, minicolecciones y la Ultralegendaria",

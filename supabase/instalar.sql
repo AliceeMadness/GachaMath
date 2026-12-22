@@ -67,6 +67,14 @@ create table if not exists juego.pedidos(
   carta text not null, holo boolean not null, creado bigint not null,
   unique (jugador, carta, holo));
 create index if not exists pedidos_creado on juego.pedidos(creado desc, id desc);
+-- Mensaje opcional de quien propone un intercambio.
+alter table juego.trades add column if not exists mensaje text;
+-- Chat global. Los mensajes de más de 7 días se borran.
+create table if not exists juego.chat(
+  id bigint generated always as identity primary key,
+  jugador uuid not null references juego.jugadores(id) on delete cascade,
+  texto text not null, creado bigint not null);
+create index if not exists chat_jugador on juego.chat(jugador, id desc);
 
 -- Segunda barrera: aunque alguien diera permisos por error, sin políticas no se lee nada.
 alter table juego.rarezas enable row level security;
@@ -80,6 +88,7 @@ alter table juego.trade_items enable row level security;
 alter table juego.progreso enable row level security;
 alter table juego.recogidas enable row level security;
 alter table juego.pedidos enable row level security;
+alter table juego.chat enable row level security;
 
 -- ---------------------------------------------------------------- catálogo
 
@@ -2609,6 +2618,7 @@ begin
     'streak', juego.racha(v, v_ahora),
     'ultra', juego.completa(v.id),
     'incoming', (select count(*) from juego.trades where dst = v.id and status = 'pending'),
+    'chat', (select coalesce(max(id), 0) from juego.chat),
     'claimable', (select count(*) from juego.lista_misiones(v, v_ahora) m where m.hecha and not m.recogida),
     'owned', juego.coleccion(v.id));
 end $$;
@@ -2818,6 +2828,42 @@ begin
   return '{}'::jsonb;
 end $$;
 
+-- ---------------------------------------------------------------- mensajes
+
+-- Limpia un texto escrito por un jugador: sin caracteres de control ni espacios de sobra.
+create or replace function juego.texto(p text, p_max int) returns text language sql immutable set search_path = '' as $$
+  select nullif(left(btrim(regexp_replace(coalesce(p, ''), '[[:space:][:cntrl:]]+', ' ', 'g')), p_max), '')
+$$;
+
+-- Mensajes del chat posteriores a p_after (los últimos 100 como mucho), del más viejo al más nuevo.
+create or replace function public.gm_chat(p_after bigint default 0) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare v juego.jugadores := juego.yo();
+begin
+  return (select coalesce(jsonb_agg(jsonb_build_object('id', t.id, 'name', t.nombre, 'text', t.texto, 'created', t.creado,
+                                                      'mine', t.jugador = v.id) order by t.id), '[]')
+          from (select c.*, j.nombre from juego.chat c join juego.jugadores j on j.id = c.jugador
+                where c.id > coalesce(p_after, 0) order by c.id desc limit 100) t);
+end $$;
+
+create or replace function public.gm_say(p_text text) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare v juego.jugadores := juego.yo(true); v_ahora bigint := juego.ahora(); v_texto text := juego.texto(p_text, 300 + 1);
+begin
+  if v_texto is null then perform juego.fallo(400, 'Escribe algo antes de enviar.'); end if;
+  if length(v_texto) > 300 then perform juego.fallo(400, 'El mensaje puede tener como máximo 300 letras.'); end if;
+  if exists(select 1 from juego.chat where jugador = v.id and creado > v_ahora - 3) then
+    perform juego.fallo(429, 'Espera un momento antes de enviar otro mensaje.');
+  end if;
+  if juego.hoy(v.id, v_ahora, 'chat') >= 300 then
+    perform juego.fallo(429, 'Has enviado demasiados mensajes hoy. Vuelve mañana.');
+  end if;
+  perform juego.suma(v.id, v_ahora, 'chat');
+  delete from juego.chat where creado < v_ahora - 7 * 86400;
+  insert into juego.chat(jugador, texto, creado) values (v.id, v_texto, v_ahora);
+  return '{}'::jsonb;
+end $$;
+
 -- ---------------------------------------------------------------- intercambios
 
 -- Comprueba la lista que llega de la web y la devuelve limpia: [{"id", "holo"}].
@@ -2872,7 +2918,8 @@ begin
   end loop;
 end $$;
 
-create or replace function public.gm_trade(p_to text, p_give jsonb, p_want jsonb) returns jsonb
+drop function if exists public.gm_trade(text, jsonb, jsonb);
+create or replace function public.gm_trade(p_to text, p_give jsonb, p_want jsonb, p_note text default null) returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare
   v juego.jugadores := juego.yo(true); v_otro juego.jugadores := juego.busca(p_to); v_ahora bigint := juego.ahora();
@@ -2892,7 +2939,11 @@ begin
   end if;
   perform juego.suma(v.id, v_ahora, 'propose');
   delete from juego.trades where src = v.id and status <> 'pending' and cerrado < v_ahora - 30 * 86400;
-  insert into juego.trades(src, dst, creado) values (v.id, v_otro.id, v_ahora) returning id into v_id;
+  if length(juego.texto(p_note, 300 + 1)) > 300 then
+    perform juego.fallo(400, 'El mensaje puede tener como máximo 300 letras.');
+  end if;
+  insert into juego.trades(src, dst, creado, mensaje) values (v.id, v_otro.id, v_ahora, juego.texto(p_note, 300))
+    returning id into v_id;
   insert into juego.trade_items
     select v_id, 'give', e->>'id', (e->>'holo')::boolean from jsonb_array_elements(v_da) e
     union all select v_id, 'want', e->>'id', (e->>'holo')::boolean from jsonb_array_elements(v_pide) e;
@@ -2946,7 +2997,7 @@ declare v juego.jugadores := juego.yo();
 begin
   return (
     select coalesce(jsonb_agg(jsonb_build_object('id', t.id, 'status', t.status, 'mine', t.mio, 'created', t.creado,
-             'with', t.con, 'give', coalesce(i.mias, '[]'), 'get', coalesce(i.suyas, '[]'))
+             'with', t.con, 'note', t.mensaje, 'give', coalesce(i.mias, '[]'), 'get', coalesce(i.suyas, '[]'))
              order by t.status = 'pending' desc, coalesce(t.cerrado, t.creado) desc, t.id desc), '[]')
     from (select x.*, x.src = v.id as mio, j.nombre as con
           from juego.trades x join juego.jugadores j on j.id = case when x.src = v.id then x.dst else x.src end
@@ -3001,13 +3052,14 @@ revoke all on all tables in schema juego from public, anon, authenticated;
 revoke all on all functions in schema juego from public, anon, authenticated;
 revoke all on function public.gm_me(), public.gm_player(text), public.gm_leaderboard(int, text), public.gm_names(text), public.gm_open(),
   public.gm_quests(), public.gm_claim(text), public.gm_daily(), public.gm_upgrade(text), public.gm_upgrade_all(), public.gm_market(), public.gm_request(text, boolean), public.gm_unrequest(bigint),
-  public.gm_trade(text, jsonb, jsonb),
+  public.gm_trade(text, jsonb, jsonb, text), public.gm_chat(bigint), public.gm_say(text),
   public.gm_answer(bigint, boolean), public.gm_trades() from public, anon, authenticated;
 grant execute on function public.gm_player(text), public.gm_leaderboard(int, text) to anon, authenticated;
 grant execute on function public.gm_names(text) to authenticated;
 grant execute on function public.gm_me(), public.gm_open(), public.gm_quests(), public.gm_claim(text), public.gm_daily(), public.gm_upgrade(text),
   public.gm_upgrade_all(), public.gm_market(), public.gm_request(text, boolean), public.gm_unrequest(bigint),
-  public.gm_trade(text, jsonb, jsonb), public.gm_answer(bigint, boolean), public.gm_trades() to authenticated;
+  public.gm_trade(text, jsonb, jsonb, text), public.gm_chat(bigint), public.gm_say(text),
+  public.gm_answer(bigint, boolean), public.gm_trades() to authenticated;
 
 notify pgrst, 'reload schema';
 

@@ -148,7 +148,9 @@ const ROUTES = {
   market: () => rpc("market"),
   request: (b) => rpc("request", { p_id: b.id, p_holo: !!b.holo }),
   unrequest: (b) => rpc("unrequest", { p_id: b.id }),
-  trade: (b) => rpc("trade", { p_to: b.to, p_give: b.give, p_want: b.want }),
+  trade: (b) => rpc("trade", { p_to: b.to, p_give: b.give, p_want: b.want, p_note: b.note || null }),
+  chat: (q) => rpc("chat", { p_after: q.after || 0 }),
+  say: (b) => rpc("say", { p_text: b.text }),
   "trade/answer": (b) => rpc("answer", { p_id: b.id, p_accept: b.accept }),
   register, login, logout, password: changePassword,
 };

@@ -37,6 +37,14 @@ MARKET_MAX = 5  # peticiones abiertas por jugador
 MARKET_DAILY = 30  # peticiones nuevas al día
 MARKET_LIST = 200  # peticiones de otros que se muestran
 
+# Mensajes: el de una propuesta de intercambio y el chat global.
+NOTE_MAX = 300  # letras del mensaje de una propuesta
+CHAT_MAX = 300  # letras de un mensaje del chat
+CHAT_GAP = 3  # segundos entre dos mensajes del mismo jugador
+CHAT_DAILY = 300  # mensajes al día por jugador
+CHAT_LIST = 100  # mensajes que se muestran
+CHAT_KEEP_DAYS = 7  # los más antiguos se borran
+
 # Supabase identifica las cuentas por correo. Este dominio está reservado para uso interno:
 # no existe ningún buzón y nunca se envía nada. Debe coincidir con docs/js/config.js.
 EMAIL_DOMAIN = "gachamath.internal"

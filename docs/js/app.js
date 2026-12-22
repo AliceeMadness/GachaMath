@@ -207,12 +207,12 @@ const euclid = '<svg aria-hidden="true"><use href="#euclides"/></svg>';
 
 function drawHeader() {
   const links = [["/", "Inicio"], ...(me ? [["/coleccion", "Colección"]] : []), ["/cartas", "Cartas"], ["/clasificacion", "Clasificación"],
-    ...(me ? [["/intercambios", "Intercambios", me.incoming], ["/mercado", "Mercado"], ["/misiones", "Misiones", me.claimable]] : []), ["/notas", "Notas", unread()]];
+    ...(me ? [["/intercambios", "Intercambios", me.incoming], ["/mercado", "Mercado"], ["/chat", "Chat", chatUnread()], ["/misiones", "Misiones", me.claimable]] : []), ["/notas", "Notas", unread()]];
   const path = where().pathname, here = (href) => (href === "/" ? path === "/" : path.startsWith(href));
   $("#top").innerHTML = `<div class="bar">
     <a class="logo" href="#/">${euclid}GachaMath</a>
     <nav aria-label="Principal">${links.map(([href, text, n]) =>
-      `<a href="#${href}" ${here(href) ? 'aria-current="page"' : ""}>${text}${n === true ? '<span class="dot ping"><span class="sr">, hay notas nuevas</span></span>' : n ? `<span class="dot">${n}</span>` : ""}</a>`).join("")}</nav>
+      `<a href="#${href}" ${here(href) ? 'aria-current="page"' : ""}>${text}${n === true ? `<span class="dot ping"><span class="sr">, hay ${href === "/chat" ? "mensajes" : "notas"} nuevos</span></span>` : n ? `<span class="dot">${n}</span>` : ""}</a>`).join("")}</nav>
     <div class="who">${me
       ? `<a class="packs num" href="#/" title="Sobres disponibles"><span id="nav-packs">${me.pack.packs}</span> / ${me.pack.max} sobres</a><a href="#/cuenta">${esc(me.name)}</a>`
       : '<a class="btn main small" href="#/entrar">Entrar</a>'}</div></div>`;
@@ -880,7 +880,8 @@ async function tradesPage() {
   const pending = list.filter((t) => t.status === "pending"), closed = list.filter((t) => t.status !== "pending");
   const box = (t) => {
     const title = t.status !== "pending" ? `Con ${t.with}, ${STATES[t.status]}` : t.mine ? `Propuesta enviada a ${t.with}` : `${t.with} te propone un intercambio`;
-    return `<article class="trade"><h3>${esc(title)}</h3><div>Das<div class="chips">${t.give.map((i) => chip(i)).join("")}</div></div>
+    const note = t.note ? `<blockquote class="note"><span class="mute">${t.mine ? "Tu mensaje" : `Mensaje de ${esc(t.with)}`}</span>${esc(t.note)}</blockquote>` : "";
+    return `<article class="trade"><h3>${esc(title)}</h3>${note}<div>Das<div class="chips">${t.give.map((i) => chip(i)).join("")}</div></div>
       <div>Recibes<div class="chips">${t.get.map((i) => chip(i, "", me && !owned.has(i.id) ? "No la tienes" : "")).join("")}</div></div>
       ${t.status === "pending" ? `<div class="actions">${t.mine ? "" : `<button class="btn main small" data-answer="${t.id}" data-yes>Aceptar</button>`}<button class="btn small" data-answer="${t.id}">${t.mine ? "Cancelar" : "Rechazar"}</button></div>` : ""}</article>`;
   };
@@ -976,6 +977,8 @@ async function newTradePage(name, query) {
         <div class="filters"><input type="search" placeholder="Buscar carta" aria-label="Buscar carta"><label class="check"><input type="checkbox" name="miss">${esc(s.label)}</label><label class="check"><input type="checkbox" name="dup">Solo repetidas</label></div>
         <div class="pool"></div></div>`).join("")}</div><br>
       <p class="mute" id="worth"></p>
+      <label class="message">Mensaje para ${esc(other.name)} <span class="mute">(opcional)</span>
+        <textarea id="note" rows="2" maxlength="${cat.rules.noteMax}" placeholder="Por ejemplo: te cambio esta por la que pediste en el mercado"></textarea></label>
       <button class="btn main" id="send" disabled>Enviar propuesta</button></section>`, "Nuevo intercambio");
 
     for (const [k, s] of Object.entries(sides)) {
@@ -1018,10 +1021,62 @@ async function newTradePage(name, query) {
     }
     $("#send").onclick = (e) => busy(e.target, async () => {
       const strip = (s) => s.picks.map(({ id, holo }) => ({ id, holo }));
-      await api("trade", { to: other.name, give: strip(sides.give), want: strip(sides.get) });
+      await api("trade", { to: other.name, give: strip(sides.give), want: strip(sides.get), note: $("#note").value.trim() });
       toast(`Propuesta enviada a ${other.name}.`);
       go("/intercambios");
     });
+  };
+}
+
+// ------------------------------------------------------------------ chat
+
+// El último mensaje que has visto se guarda en el navegador: si hay otros más nuevos, sale un punto en «Chat».
+const CHAT_SEEN = "gachamath.chat";
+const chatUnread = () => !!me?.chat && me.chat > +(localStorage.getItem(CHAT_SEEN) || 0) && where().pathname !== "/chat";
+let chatTimer;
+
+async function chatPage() {
+  let msgs = await api("chat");
+  return () => {
+    show(`<section class="chat"><h1>Chat</h1><p class="lead">Un chat para todos los jugadores. Se ven los últimos mensajes y se borran a la semana. Sé amable.</p>
+      <ol class="msgs" id="msgs" aria-live="polite"></ol>
+      <form class="say" id="say"><input name="text" maxlength="${cat.rules.chatMax}" placeholder="Escribe un mensaje" aria-label="Mensaje" autocomplete="off" required>
+        <button class="btn main">Enviar</button></form></section>`, "Chat");
+    const box = $("#msgs"), form = $("#say"), mine = visit;
+    const time = (t) => new Date(t * 1000).toLocaleString("es-ES", { weekday: "short", hour: "2-digit", minute: "2-digit" });
+    const line = (m) => `<li class="${m.mine ? "mine" : ""}"><a href="#/jugador/${encodeURIComponent(m.name)}">${esc(m.name)}</a> <span class="mute">${time(m.created)}</span><p>${esc(m.text)}</p></li>`;
+    const draw = (add) => {
+      const near = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+      if (add) box.insertAdjacentHTML("beforeend", add.map(line).join(""));
+      else box.innerHTML = msgs.map(line).join("") || '<li class="mute empty-chat">Todavía no ha escrito nadie. Empieza tú.</li>';
+      if (!add || near) box.scrollTop = box.scrollHeight;
+      const last = msgs.at(-1)?.id || 0;
+      if (last) localStorage.setItem(CHAT_SEEN, Math.max(last, +(localStorage.getItem(CHAT_SEEN) || 0)));
+    };
+    const fetchNew = async () => {
+      if (mine !== visit || document.hidden) return;
+      const add = await api("chat", { after: msgs.at(-1)?.id || 0 }).catch(() => []);
+      if (mine !== visit || !add.length) return;
+      if (!msgs.length) box.innerHTML = "";
+      msgs = msgs.concat(add).slice(-cat.rules.chatList);
+      draw(add);
+    };
+    draw();
+    clearInterval(chatTimer);
+    chatTimer = setInterval(() => (mine === visit ? fetchNew() : clearInterval(chatTimer)), 4000);
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const text = form.text.value.trim();
+      if (!text) return;
+      busy(form.querySelector("button"), async () => {
+        await api("say", { text });
+        form.text.value = "";
+        await fetchNew();
+        box.scrollTop = box.scrollHeight;
+        form.text.focus();
+      });
+    };
+    form.text.focus();
   };
 }
 
@@ -1032,7 +1087,7 @@ async function newTradePage(name, query) {
 const ROUTES = [
   [/^\/$/, home], [/^\/entrar$/, loginPage], [/^\/cartas$/, cardsPage], [/^\/clasificacion$/, leaderboardPage],
   [/^\/jugador\/([^/]+)$/, playerPage], [/^\/coleccion$/, collectionPage, true], [/^\/cuenta$/, account, true],
-  [/^\/misiones$/, questsPage, true], [/^\/notas$/, notesPage], [/^\/intercambios$/, tradesPage, true], [/^\/mercado$/, marketPage, true], [/^\/intercambios\/([^/]+)$/, newTradePage, true],
+  [/^\/misiones$/, questsPage, true], [/^\/notas$/, notesPage], [/^\/intercambios$/, tradesPage, true], [/^\/mercado$/, marketPage, true], [/^\/chat$/, chatPage, true], [/^\/intercambios\/([^/]+)$/, newTradePage, true],
 ];
 let visit = 0;
 

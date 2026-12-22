@@ -41,6 +41,8 @@ Supabase exige un correo, así que cada cuenta usa uno interno, `usuario@gachama
 - Para intercambiar, los dos jugadores necesitan 12 horas de antigüedad y 30 sobres abiertos; un lado no puede valer más de 20 veces lo que el otro, y hay un máximo de 5 intercambios al día. Así no compensa crear cuentas falsas para pasarse cartas.
 - Los logros cuentan las cartas que salen en tus sobres, no las que recibes.
 - En el Mercado cada jugador puede tener 5 peticiones abiertas de cartas que le faltan. Los demás se las ofrecen con un intercambio normal, y la petición se cierra al recibir la carta.
+- Al proponer un intercambio se puede añadir un mensaje de hasta 300 letras.
+- Hay un chat global para los jugadores con sesión: un mensaje cada 3 segundos como mucho, 300 al día, y los mensajes se borran a los 7 días. Para borrar un mensaje a mano: `delete from juego.chat where id = …;` en el SQL Editor de Supabase.
 
 Los tiempos, los límites y las misiones están en `tools/reglas.py`. Las probabilidades y los puntos, en `tools/cartas.py`.
 

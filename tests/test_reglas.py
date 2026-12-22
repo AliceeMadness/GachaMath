@@ -242,7 +242,7 @@ class Reglas(unittest.TestCase):
 
     def test_nadie_toca_las_tablas(self):
         tables = [r[0] for r in ENV.sql("select tablename from pg_tables where schemaname = 'juego'")]
-        self.assertEqual(len(tables), 11)
+        self.assertEqual(len(tables), 12)
         with ENV.connect() as db:
             for role in ("anon", "authenticated"):
                 db.execute(f"set role {role}")
@@ -256,6 +256,40 @@ class Reglas(unittest.TestCase):
                         db.execute(q)
                 db.execute("reset role")
 
+    def test_mensaje_en_la_propuesta(self):
+        self.veterans()
+        x, y = COMMON[0], COMMON[1]
+        self.grant(self.ana, x), self.grant(self.blas, y)
+        self.ok(self.ana, "gm_trade", p_to="blas", p_give=item(x), p_want=item(y), p_note="  Hola,\n\tte la cambio  ")
+        self.ok(self.ana, "gm_trade", p_to="blas", p_give=item(x), p_want=item(y), p_note="   ")
+        self.ok(self.ana, "gm_trade", p_to="blas", p_give=item(x), p_want=item(y))
+        self.assertEqual(self.status(self.ana, "gm_trade", p_to="blas", p_give=item(x), p_want=item(y),
+                                     p_note="a" * (reglas.NOTE_MAX + 1)), 400)
+        notes = [t["note"] for t in self.ok(self.blas, "gm_trades")]
+        self.assertEqual(sorted(notes, key=str), sorted(["Hola, te la cambio", None, None], key=str))
+
+    def test_chat(self):
+        self.assertEqual(self.ok(self.ana, "gm_chat"), [])
+        self.assertEqual(self.ok(self.ana, "gm_me")["chat"], 0)
+        self.ok(self.ana, "gm_say", p_text="  Hola <b>a todos</b>\n ")
+        self.assertEqual(self.status(self.ana, "gm_say", p_text="otra"), 429)  # demasiado seguido
+        self.ok(self.blas, "gm_say", p_text="¡Hola!")
+        for bad in ("", "   ", "x" * (reglas.CHAT_MAX + 1)):
+            self.assertEqual(self.status(self.blas, "gm_say", p_text=bad), 400)
+        seen = self.ok(self.blas, "gm_chat")
+        self.assertEqual([(m["name"], m["text"], m["mine"]) for m in seen], [("Ana", "Hola <b>a todos</b>", False), ("blas", "¡Hola!", True)])
+        self.assertEqual(self.ok(self.ana, "gm_chat", p_after=seen[0]["id"]), [dict(seen[1], mine=False)])
+        self.assertEqual(self.ok(self.ana, "gm_me")["chat"], seen[1]["id"])
+        # Los viejos se borran al escribir y solo se ven los últimos.
+        ENV.sql("update juego.chat set creado = creado - %s", reglas.CHAT_KEEP_DAYS * 86400 + 10)
+        self.ok(self.ana, "gm_say", p_text="nuevo")
+        self.assertEqual([m["text"] for m in self.ok(self.ana, "gm_chat")], ["nuevo"])
+        ENV.sql("insert into juego.chat(jugador, texto, creado) select %s, 'm' || g, juego.ahora() from generate_series(1, %s) g",
+                self.blas, reglas.CHAT_LIST + 5)
+        last = self.ok(self.ana, "gm_chat")
+        self.assertEqual((len(last), last[-1]["text"]), (reglas.CHAT_LIST, f"m{reglas.CHAT_LIST + 5}"))
+        self.assertEqual((self.status(None, "gm_chat"), self.status(None, "gm_say", p_text="hola")), (401, 401))
+
     def test_lo_que_se_puede_llamar(self):
         rows = ENV.sql("""select p.proname, has_function_privilege('anon', p.oid, 'execute'),
             has_function_privilege('authenticated', p.oid, 'execute'), p.prosecdef, p.proconfig
@@ -263,7 +297,7 @@ class Reglas(unittest.TestCase):
         self.assertEqual({r[0] for r in rows if r[1]}, {"gm_player", "gm_leaderboard"})
         self.assertEqual({r[0] for r in rows if r[2]}, {"gm_me", "gm_player", "gm_leaderboard", "gm_names", "gm_open", "gm_quests",
                                                         "gm_claim", "gm_daily", "gm_upgrade", "gm_upgrade_all", "gm_market", "gm_request",
-                                                        "gm_unrequest", "gm_trade", "gm_answer", "gm_trades"})
+                                                        "gm_unrequest", "gm_trade", "gm_answer", "gm_trades", "gm_chat", "gm_say"})
         self.assertTrue(all(r[3] and r[4] == ['search_path=""'] for r in rows))
         self.assertFalse(any(a or b for a, b in ENV.sql("""select has_function_privilege('anon', p.oid, 'execute'),
             has_function_privilege('authenticated', p.oid, 'execute') from pg_proc p where pronamespace = 'juego'::regnamespace""")))
