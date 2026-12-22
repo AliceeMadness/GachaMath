@@ -327,6 +327,8 @@ dialog { border-radius: 18px; }
 .quest { display: grid; grid-template-columns: 1fr 12rem 6.5rem 8.5rem; gap: .5rem 1.5rem; align-items: center; border-radius: 12px; background: linear-gradient(#20406f, #172f55); box-shadow: var(--lift); padding: .9rem 1.25rem; }
 .quest.claimed { opacity: .6; }
 
+.upgrade-all { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 0 0 1.5rem; }
+
 /* ---------- mercado */
 .asks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); gap: 8px; margin: .75rem 0 1.25rem; }
 .ask { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 1rem; align-items: center; border-radius: 12px; background: linear-gradient(#20406f, #172f55); box-shadow: var(--lift); padding: .75rem 1rem; }

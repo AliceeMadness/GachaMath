@@ -652,12 +652,24 @@ function wireGrid(have) {
 
 // Los enlaces de las minicolecciones llegan con filtros: #/coleccion?type=libros&status=miss
 function collectionPage(_, query) {
+  // Cuántas holo saldrían mejorando todo lo posible: de cada carta, una por cada grupo de repetidas.
+  const cost = cat.rules.upgrade, ups = [...owned.values()].map((o) => (o.n > cost ? Math.floor((o.n - 1) / cost) : 0)).filter(Boolean);
+  const holos = ups.reduce((a, b) => a + b, 0);
   show(`<section><div class="head"><h1>Tu colección</h1><span class="num mute">${fmt(me.unique)} de ${cat.cards.length}, ${pct(me.unique, cat.cards.length)}</span></div>
-    <p class="lead">Con ${cat.rules.upgrade + 1} copias normales de una carta puedes mejorar una a holo: ábrela y pulsa «Mejorar a holo».</p>
+    <p class="lead">Con ${cost + 1} copias normales de una carta puedes mejorar una a holo: ábrela y pulsa «Mejorar a holo».</p>
+    ${holos ? `<p class="upgrade-all"><button class="btn main" id="upgrade-all">Mejorar a holo todas las posibles</button>
+      <span class="mute">${plural(holos, "holo nueva", "holos nuevas")} en ${plural(ups.length, "carta", "cartas")}, a cambio de ${fmt(holos * cost)} copias repetidas.</span></p>` : ""}
     ${filterBar([["all", "Todas"], ["have", "Las que tengo"], ["miss", "Las que me faltan"], ["dup", "Repetidas"], ["holo", "Holo"], ["up", "Se pueden mejorar a holo"]])}</section>`, "Colección");
   const form = $(".filters");
   for (const k of ["type", "field", "status", "rarity"]) if (query?.get(k) && form[k]) form[k].value = query.get(k);
   wireGrid(owned);
+  $("#upgrade-all")?.addEventListener("click", (e) => busy(e.currentTarget, async () => {
+    if (!confirm(`Se cambiarán ${fmt(holos * cost)} copias repetidas por ${plural(holos, "holo", "holos")}. De cada carta te quedas al menos con una normal. ¿Seguimos?`)) return;
+    const r = await api("upgrade/all");
+    await refreshMe();
+    toast(`Tienes ${plural(r.holos, "holo nueva", "holos nuevas")} en ${plural(r.cards, "carta", "cartas")}.`);
+    route();
+  }));
 }
 
 function cardsPage() {

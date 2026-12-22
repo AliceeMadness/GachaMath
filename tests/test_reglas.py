@@ -262,7 +262,7 @@ class Reglas(unittest.TestCase):
             from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public'""")
         self.assertEqual({r[0] for r in rows if r[1]}, {"gm_player", "gm_leaderboard"})
         self.assertEqual({r[0] for r in rows if r[2]}, {"gm_me", "gm_player", "gm_leaderboard", "gm_names", "gm_open", "gm_quests",
-                                                        "gm_claim", "gm_daily", "gm_upgrade", "gm_market", "gm_request",
+                                                        "gm_claim", "gm_daily", "gm_upgrade", "gm_upgrade_all", "gm_market", "gm_request",
                                                         "gm_unrequest", "gm_trade", "gm_answer", "gm_trades"})
         self.assertTrue(all(r[3] and r[4] == ['search_path=""'] for r in rows))
         self.assertFalse(any(a or b for a, b in ENV.sql("""select has_function_privilege('anon', p.oid, 'execute'),
@@ -412,6 +412,23 @@ class Reglas(unittest.TestCase):
         self.ok(self.ana, "gm_upgrade", p_id=want)
         self.assertEqual(self.ok(self.ana, "gm_market")["mine"], [])
         self.assertEqual(self.status(None, "gm_market"), 401)
+
+    def test_mejorar_todas(self):
+        cost = reglas.UPGRADE_COST
+        a, b, c = COMMON[0], COMMON[1], COMMON[2]
+        self.grant(self.ana, a, 2 * cost + 3, 1)  # dos holo más, quedan 3 normales
+        self.grant(self.ana, b, cost + 1)         # una holo, queda 1 normal
+        self.grant(self.ana, c, cost)             # no llega
+        self.grant(self.blas, a, 20)
+        self.ok(self.ana, "gm_request", p_id=b, p_holo=True)
+        before = self.ok(self.ana, "gm_me")["score"]
+        self.assertEqual(self.ok(self.ana, "gm_upgrade_all"), {"cards": 2, "holos": 3})
+        self.assertEqual({k: v for k, v in self.have(self.ana).items()}, {a: (3, 3), b: (1, 1), c: (cost, 0)})
+        self.assertEqual(self.have(self.blas), {a: (20, 0)})
+        self.assertEqual(self.ok(self.ana, "gm_market")["mine"], [])
+        self.assertGreater(self.ok(self.ana, "gm_me")["score"], before)
+        self.assertEqual(self.status(self.ana, "gm_upgrade_all"), 409)
+        self.assertEqual(self.status(None, "gm_upgrade_all"), 401)
 
     def test_ultralegendaria(self):
         ultra = BY_RARITY[ULTRA][0]

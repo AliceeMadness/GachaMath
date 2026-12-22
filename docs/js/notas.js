@@ -15,7 +15,7 @@ export const NOTES = [
       ]],
       ["Nuevas formas de jugar", [
         "<b>Mercado.</b> Una pestaña nueva donde pides las cartas que te faltan, hasta 5 a la vez. Los demás ven tus peticiones y, si tienen la carta, pulsan «Ofrecérsela»: se abre un intercambio con esa carta ya puesta, y eligen qué quieren a cambio. Cuando consigues la carta, la petición se cierra sola.",
-        "<b>Mejorar a holo.</b> Con 6 copias normales de una carta, ábrela y pulsa «Mejorar a holo»: cambias 5 repetidas por una holo y te quedas con la otra normal.",
+        "<b>Mejorar a holo.</b> Con 6 copias normales de una carta, ábrela y pulsa «Mejorar a holo»: cambias 5 repetidas por una holo y te quedas con la otra normal. En Colección, «Mejorar a holo todas las posibles» lo hace de una vez con todas tus cartas.",
         "<b>Minicolecciones.</b> En Misiones hay un apartado nuevo: completa todas las cartas de una categoría o de un campo, como todo el software o toda la topología, y recoge sobres. Cuentan las cartas que tengas, también las de los intercambios. Cuanto más grande es la minicolección, más sobres da, y cada premio se recoge una vez.",
         "<b>La Ultralegendaria: Matemáticas.</b> Cuando tengas todas las demás cartas, la última carta de un sobre puede ser «Matemáticas», 1 de cada 500 veces. Vale 25.000 puntos, tiene su propio diseño y no se puede intercambiar.",
       ]],

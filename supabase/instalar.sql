@@ -2735,6 +2735,26 @@ begin
   return jsonb_build_object('id', p_id, 'n', v_o.n - 5, 'h', v_o.h + 1);
 end $$;
 
+-- Mejora a holo todas las cartas que se pueda de una vez: de cada una, tantas holo como
+-- grupos de 5 repetidas haya, y siempre queda al menos una normal.
+create or replace function public.gm_upgrade_all() returns jsonb language plpgsql security definer set search_path = '' as $$
+declare v juego.jugadores := juego.yo(true); v_cartas int; v_holos int;
+begin
+  with m as (
+    update juego.owned o set n = o.n - 5 * x.k, h = o.h + x.k, last = juego.ahora()
+    from (select w.carta, (w.n - 1) / 5 as k from juego.owned w
+          join juego.cartas c on c.id = w.carta and c.activa
+          where w.jugador = v.id and w.n > 5) x
+    where o.jugador = v.id and o.carta = x.carta
+    returning o.carta, x.k),
+  -- Una holo cumple las peticiones del mercado de esa carta, la normal y la holo.
+  d as (delete from juego.pedidos p using m where p.jugador = v.id and p.carta = m.carta)
+  select count(*), coalesce(sum(k), 0) into v_cartas, v_holos from m;
+  if v_cartas = 0 then perform juego.fallo(409, 'No tienes ninguna carta con 5 copias normales repetidas.'); end if;
+  perform juego.recalcula(v.id);
+  return jsonb_build_object('cards', v_cartas, 'holos', v_holos);
+end $$;
+
 -- Sobres de la racha diaria, una vez al día. Como los de las misiones, pueden pasar del máximo.
 create or replace function public.gm_daily() returns jsonb language plpgsql security definer set search_path = '' as $$
 declare
@@ -2980,13 +3000,13 @@ do $$ begin perform juego.recalcula(id) from juego.jugadores; end $$;
 revoke all on all tables in schema juego from public, anon, authenticated;
 revoke all on all functions in schema juego from public, anon, authenticated;
 revoke all on function public.gm_me(), public.gm_player(text), public.gm_leaderboard(int, text), public.gm_names(text), public.gm_open(),
-  public.gm_quests(), public.gm_claim(text), public.gm_daily(), public.gm_upgrade(text), public.gm_market(), public.gm_request(text, boolean), public.gm_unrequest(bigint),
+  public.gm_quests(), public.gm_claim(text), public.gm_daily(), public.gm_upgrade(text), public.gm_upgrade_all(), public.gm_market(), public.gm_request(text, boolean), public.gm_unrequest(bigint),
   public.gm_trade(text, jsonb, jsonb),
   public.gm_answer(bigint, boolean), public.gm_trades() from public, anon, authenticated;
 grant execute on function public.gm_player(text), public.gm_leaderboard(int, text) to anon, authenticated;
 grant execute on function public.gm_names(text) to authenticated;
 grant execute on function public.gm_me(), public.gm_open(), public.gm_quests(), public.gm_claim(text), public.gm_daily(), public.gm_upgrade(text),
-  public.gm_market(), public.gm_request(text, boolean), public.gm_unrequest(bigint),
+  public.gm_upgrade_all(), public.gm_market(), public.gm_request(text, boolean), public.gm_unrequest(bigint),
   public.gm_trade(text, jsonb, jsonb), public.gm_answer(bigint, boolean), public.gm_trades() to authenticated;
 
 notify pgrst, 'reload schema';

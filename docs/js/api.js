@@ -144,6 +144,7 @@ const ROUTES = {
   claim: (b) => rpc("claim", { p_id: b.id }),
   daily: () => rpc("daily"),
   upgrade: (b) => rpc("upgrade", { p_id: b.id }),
+  "upgrade/all": () => rpc("upgrade_all"),
   market: () => rpc("market"),
   request: (b) => rpc("request", { p_id: b.id, p_holo: !!b.holo }),
   unrequest: (b) => rpc("unrequest", { p_id: b.id }),
