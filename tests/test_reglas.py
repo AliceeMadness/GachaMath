@@ -242,7 +242,7 @@ class Reglas(unittest.TestCase):
 
     def test_nadie_toca_las_tablas(self):
         tables = [r[0] for r in ENV.sql("select tablename from pg_tables where schemaname = 'juego'")]
-        self.assertEqual(len(tables), 10)
+        self.assertEqual(len(tables), 11)
         with ENV.connect() as db:
             for role in ("anon", "authenticated"):
                 db.execute(f"set role {role}")
@@ -262,7 +262,8 @@ class Reglas(unittest.TestCase):
             from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public'""")
         self.assertEqual({r[0] for r in rows if r[1]}, {"gm_player", "gm_leaderboard"})
         self.assertEqual({r[0] for r in rows if r[2]}, {"gm_me", "gm_player", "gm_leaderboard", "gm_names", "gm_open", "gm_quests",
-                                                        "gm_claim", "gm_daily", "gm_upgrade", "gm_trade", "gm_answer", "gm_trades"})
+                                                        "gm_claim", "gm_daily", "gm_upgrade", "gm_market", "gm_request",
+                                                        "gm_unrequest", "gm_trade", "gm_answer", "gm_trades"})
         self.assertTrue(all(r[3] and r[4] == ['search_path=""'] for r in rows))
         self.assertFalse(any(a or b for a, b in ENV.sql("""select has_function_privilege('anon', p.oid, 'execute'),
             has_function_privilege('authenticated', p.oid, 'execute') from pg_proc p where pronamespace = 'juego'::regnamespace""")))
@@ -373,6 +374,44 @@ class Reglas(unittest.TestCase):
         for bad in (COMMON[1], "no-existe", None):
             self.assertIn(self.status(self.ana, "gm_upgrade", p_id=bad), (404, 409))
         self.assertEqual(self.status(None, "gm_upgrade", p_id=card), 401)
+
+    def test_mercado(self):
+        self.veterans()
+        want, other = COMMON[0], COMMON[1]
+        self.assertEqual(self.ok(self.ana, "gm_market"), {"mine": [], "others": []})
+        first = self.ok(self.ana, "gm_request", p_id=want, p_holo=False)["id"]
+        self.assertEqual(self.status(self.ana, "gm_request", p_id=want, p_holo=False), 409)  # repetida
+        self.ok(self.ana, "gm_request", p_id=want, p_holo=True)
+        seen = self.ok(self.blas, "gm_market")["others"]
+        self.assertEqual({(r["name"], r["card"], r["holo"]) for r in seen}, {("Ana", want, False), ("Ana", want, True)})
+        self.assertEqual(self.ok(self.blas, "gm_market")["mine"], [])
+        # No se pide lo que ya se tiene, ni la Ultralegendaria, ni cartas que no existen.
+        self.grant(self.ana, other)
+        self.assertEqual(self.status(self.ana, "gm_request", p_id=other, p_holo=False), 409)
+        self.assertEqual(self.status(self.ana, "gm_request", p_id=BY_RARITY[ULTRA][0], p_holo=False), 400)
+        for bad in ("no-existe", None):
+            self.assertEqual(self.status(self.ana, "gm_request", p_id=bad, p_holo=False), 404)
+        # Al recibir la carta en un intercambio, la petición normal se cierra y la holo sigue.
+        self.grant(self.blas, want)
+        tid = self.ok(self.blas, "gm_trade", p_to="ana", p_give=item(want), p_want=item(other))["id"]
+        self.ok(self.ana, "gm_answer", p_id=tid, p_accept=True)
+        self.assertEqual([(r["card"], r["holo"]) for r in self.ok(self.ana, "gm_market")["mine"]], [(want, True)])
+        # Solo quien la hizo puede retirarla.
+        holo = self.ok(self.ana, "gm_market")["mine"][0]["id"]
+        self.assertEqual(self.status(self.blas, "gm_unrequest", p_id=holo), 404)
+        self.assertEqual(self.ok(self.ana, "gm_unrequest", p_id=holo), {})
+        self.assertEqual(self.status(self.ana, "gm_unrequest", p_id=first), 404)
+        # Máximo de peticiones abiertas.
+        for c in COMMON[2:2 + reglas.MARKET_MAX]:
+            self.ok(self.ana, "gm_request", p_id=c, p_holo=False)
+        self.assertEqual(self.status(self.ana, "gm_request", p_id=COMMON[10], p_holo=False), 409)
+        # Una holo que sale en un sobre o con una mejora también cumple la petición.
+        ENV.sql("delete from juego.pedidos")
+        self.ok(self.ana, "gm_request", p_id=want, p_holo=True)
+        self.grant(self.ana, want, 5)
+        self.ok(self.ana, "gm_upgrade", p_id=want)
+        self.assertEqual(self.ok(self.ana, "gm_market")["mine"], [])
+        self.assertEqual(self.status(None, "gm_market"), 401)
 
     def test_ultralegendaria(self):
         ultra = BY_RARITY[ULTRA][0]

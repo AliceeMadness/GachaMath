@@ -75,7 +75,7 @@ def main():
                   "tradeOpened": reglas.TRADE_MIN_OPENED, "tradeRatio": reglas.TRADE_MAX_RATIO,
                   "tradeDaily": reglas.TRADE_MAX_DAILY, "pity": reglas.PITY_PACKS,
                   "pityLegendary": reglas.PITY_LEGENDARY, "upgrade": reglas.UPGRADE_COST,
-                  "ultra": reglas.ULTRA_ODDS},
+                  "ultra": reglas.ULTRA_ODDS, "marketMax": reglas.MARKET_MAX},
     }))
     for card in CARDS:
         write(ROOT / f"docs/data/explicaciones/{card['id']}.json", dump(DETAILS[card["id"]]))

@@ -327,6 +327,19 @@ dialog { border-radius: 18px; }
 .quest { display: grid; grid-template-columns: 1fr 12rem 6.5rem 8.5rem; gap: .5rem 1.5rem; align-items: center; border-radius: 12px; background: linear-gradient(#20406f, #172f55); box-shadow: var(--lift); padding: .9rem 1.25rem; }
 .quest.claimed { opacity: .6; }
 
+/* ---------- mercado */
+.asks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); gap: 8px; margin: .75rem 0 1.25rem; }
+.ask { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 1rem; align-items: center; border-radius: 12px; background: linear-gradient(#20406f, #172f55); box-shadow: var(--lift); padding: .75rem 1rem; }
+.ask p { margin: 0; font-size: .95rem; text-align: right; }
+.wish { align-items: center; margin-bottom: .75rem; }
+.wish input[type=search] { flex: 1 1 18rem; }
+.wishes { display: grid; gap: 4px; max-height: 24rem; overflow-y: auto; align-content: start; }
+#news { width: min(760px, calc(100vw - 1rem)); max-height: calc(100dvh - 1rem); overflow-y: auto; border: 4px solid transparent; background: linear-gradient(#1c3965, #12254a) padding-box, var(--steel) border-box; }
+.newsview { padding: 1.5rem 1.75rem 1.75rem; }
+.newsview .kicker { margin: 0 0 .75rem; color: var(--yellow); font-weight: 600; }
+.newsview .note { max-width: none; padding: 0; background: none; box-shadow: none; }
+.newsview .actions { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+
 /* ---------- intercambios */
 .trade { border-radius: 14px; background: linear-gradient(#20406f, #172f55); box-shadow: var(--lift); padding: 1.25rem 1.5rem; margin-bottom: 8px; display: grid; grid-template-columns: 1fr 1fr auto; gap: 1rem 2rem; align-items: start; }
 .trade h3 { grid-column: 1 / -1; font-size: 1.1rem; }
@@ -337,6 +350,7 @@ dialog { border-radius: 18px; }
 button.chip:hover { background: #26497b; }
 .chip .is-holo { color: #ffe08a; }
 .desk { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+.banner + .desk { margin-top: 1.75rem; }
 .desk .tray { min-height: 8.5rem; border-radius: 12px; box-shadow: var(--sunk); background: #0f2140; padding: 1rem; margin: .75rem 0 1rem; }
 .desk .pool { max-height: 26rem; overflow-y: auto; display: grid; gap: 4px; align-content: start; }
 .desk .filters { margin-bottom: .75rem; align-items: center; }
@@ -381,6 +395,9 @@ footer { margin-top: 4rem; color: var(--mute); font-size: .95rem; }
   .trade .actions { justify-content: start; }
 }
 @media (max-width: 560px) {
+  .ask { grid-template-columns: 1fr auto; }
+  .ask p { grid-column: 1; text-align: left; }
+  .newsview { padding: 1.25rem .9rem; }
   .odds th, .odds td { padding: .4rem .35rem; }
   .spread { gap: .75rem .75rem; }
   .flip { width: 28vw; margin-bottom: 1.5rem; }

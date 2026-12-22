@@ -148,7 +148,7 @@ $$("dialog").forEach((d) => d.addEventListener("close", () => {
 }));
 function onBack() {
   if (skipPop) { skipPop = false; return true; }
-  const open = ["detail", "reveal", "streak"].map((id) => $("#" + id)).find((d) => d.open);
+  const open = ["detail", "reveal", "streak", "news"].map((id) => $("#" + id)).find((d) => d.open);
   open?.close();
   return !!open;
 }
@@ -207,7 +207,7 @@ const euclid = '<svg aria-hidden="true"><use href="#euclides"/></svg>';
 
 function drawHeader() {
   const links = [["/", "Inicio"], ...(me ? [["/coleccion", "Colección"]] : []), ["/cartas", "Cartas"], ["/clasificacion", "Clasificación"],
-    ...(me ? [["/intercambios", "Intercambios", me.incoming], ["/misiones", "Misiones", me.claimable]] : []), ["/notas", "Notas", unread()]];
+    ...(me ? [["/intercambios", "Intercambios", me.incoming], ["/mercado", "Mercado"], ["/misiones", "Misiones", me.claimable]] : []), ["/notas", "Notas", unread()]];
   const path = where().pathname, here = (href) => (href === "/" ? path === "/" : path.startsWith(href));
   $("#top").innerHTML = `<div class="bar">
     <a class="logo" href="#/">${euclid}GachaMath</a>
@@ -338,7 +338,7 @@ function home() {
   $("#open").onclick = $("#pack").onclick = () => tearPack();
   $("#open-many").onclick = () => tearPack(batch());
   $("#flame")?.addEventListener("click", openStreak);
-  if (me.streak && !me.streak.claimed && !streakSeen) {
+  if (me.streak && !me.streak.claimed && !streakSeen && !unread()) {
     streakSeen = true;
     openStreak();
   }
@@ -744,12 +744,114 @@ function unread() {
   try { return localStorage.getItem(SEEN) !== NOTES[0].id; } catch { return false; }
 }
 
-function notesPage() {
-  show(`<section class="notes"><h1>Notas</h1><p class="lead">Lo que ha cambiado en GachaMath, de lo más nuevo a lo más antiguo.</p>
-    ${NOTES.map((n) => `<article class="note"><p class="mute">${n.date}</p><h2>${n.title}</h2>
-      ${n.sections.map(([head, items]) => `<h3>${head}</h3><ul>${items.map((i) => `<li>${i}</li>`).join("")}</ul>`).join("")}</article>`).join("")}</section>`, "Notas");
+// Ventana de novedades: sale sola una vez a quien aún no ha leído la última nota.
+const noteHtml = (n) => `<article class="note"><p class="mute">${n.date}</p><h2>${n.title}</h2>
+  ${n.sections.map(([head, items]) => `<h3>${head}</h3><ul>${items.map((i) => `<li>${i}</li>`).join("")}</ul>`).join("")}</article>`;
+let newsShown = false;
+function openNews() {
+  newsShown = true;
+  const box = $("#news");
+  box.innerHTML = `${closeBar}<div class="newsview"><p class="kicker">Novedades</p>${noteHtml(NOTES[0])}
+    <div class="actions"><button class="btn main" data-close>Entendido</button><button class="btn" id="all-notes">Ver todas las notas</button></div></div>`;
+  openModal(box);
+  box.scrollTop = 0;
   try { localStorage.setItem(SEEN, NOTES[0].id); } catch {}
   drawHeader();
+}
+$("#news").addEventListener("close", () => {
+  // Después de las novedades, la racha si toca.
+  if (where().pathname === "/" && me?.streak && !me.streak.claimed && !streakSeen) {
+    streakSeen = true;
+    openStreak();
+  }
+});
+$("#news").addEventListener("click", (e) => {
+  if (!e.target.closest("#all-notes")) return;
+  $("#news").close();
+  setTimeout(() => go("/notas"), 150); // después de que el cierre deshaga su paso en el historial
+});
+
+function notesPage() {
+  show(`<section class="notes"><h1>Notas</h1><p class="lead">Lo que ha cambiado en GachaMath, de lo más nuevo a lo más antiguo.</p>
+    ${NOTES.map(noteHtml).join("")}</section>`, "Notas");
+  try { localStorage.setItem(SEEN, NOTES[0].id); } catch {}
+  drawHeader();
+}
+
+// ------------------------------------------------------------------ mercado
+
+const ago = (t) => {
+  const s = Math.max(0, Date.now() / 1000 - t);
+  return s < 3600 ? `hace ${plural(Math.max(1, Math.floor(s / 60)), "minuto", "minutos")}`
+    : s < 86400 ? `hace ${plural(Math.floor(s / 3600), "hora", "horas")}` : `hace ${plural(Math.floor(s / 86400), "día", "días")}`;
+};
+// Copia que puedes dar para una petición: la misma versión; para una normal también vale una holo.
+const canGive = (r) => {
+  const o = owned.get(r.card);
+  return o ? (r.holo ? o.h > 0 : o.n > 0 || o.h > 0) : false;
+};
+
+async function marketPage(_, query) {
+  const [m] = await Promise.all([api("market"), refreshMe()]);
+  const max = cat.rules.marketMax, full = m.mine.length >= max;
+  const tradable = (c) => c.rarity !== "ultralegendary";
+  return () => {
+    const ask = (r) => `<article class="ask">${chip({ id: r.card, holo: r.holo })}
+      <p><a href="#/jugador/${encodeURIComponent(r.name)}">${esc(r.name)}</a> la pide<br><span class="mute">${ago(r.created)}</span></p>
+      ${canGive(r) ? `<a class="btn main small" href="#/intercambios/${encodeURIComponent(r.name)}?da=${encodeURIComponent(r.card)}${r.holo ? "&holo" : ""}">Ofrecérsela</a>`
+        : '<span class="mute">No la tienes</span>'}</article>`;
+    show(`<section><h1>Mercado</h1><p class="lead">Pide las cartas que te faltan. Los demás jugadores ven tus peticiones y pueden ofrecértelas a cambio de alguna carta tuya. La petición se cierra sola cuando consigues la carta.</p></section>
+      <section><div class="head"><h2>Tus peticiones</h2><span class="mute num">${m.mine.length} de ${max}</span></div>
+        <div class="asks">${m.mine.map((r) => `<article class="ask">${chip({ id: r.card, holo: r.holo })}<p class="mute">${ago(r.created)}</p>
+          <button class="btn small" data-drop="${r.id}">Retirar</button></article>`).join("") || '<p class="mute">Aún no has pedido ninguna carta.</p>'}</div>
+        ${full ? `<p class="mute">Tienes ${max} peticiones abiertas. Retira alguna para pedir otra.</p>` : `
+        <form class="filters wish"><input type="search" name="q" placeholder="Busca la carta que quieres" aria-label="Busca la carta que quieres" autocomplete="off">
+          <label class="check"><input type="checkbox" name="holo">En holo</label></form>
+        <div class="pool wishes" aria-live="polite"></div>`}</section>
+      <section><div class="head"><h2>Lo que piden los demás</h2><label class="check"><input type="checkbox" id="giveable" ${query.has("todas") ? "" : "checked"}>Solo las que puedo dar</label></div>
+        <div class="asks" id="others"></div></section>`, "Mercado");
+
+    const others = () => {
+      const only = $("#giveable").checked, list = m.others.filter((r) => !only || canGive(r));
+      $("#others").innerHTML = list.map(ask).join("")
+        || `<p class="mute">${m.others.length ? "Nadie pide ahora mismo cartas que tú tengas." : "Todavía nadie ha pedido ninguna carta."}</p>`;
+    };
+    $("#giveable").onchange = others;
+    others();
+
+    $$("[data-drop]").forEach((b) => (b.onclick = () => busy(b, async () => {
+      await api("unrequest", { id: +b.dataset.drop });
+      toast("Petición retirada.");
+      route();
+    })));
+
+    const form = $(".wish");
+    if (!form) return;
+    const wishes = $(".wishes");
+    const draw = () => {
+      const q = fold(form.q.value.trim()), holo = form.holo.checked;
+      if (!q) return (wishes.innerHTML = `<p class="mute">Escribe el nombre de una carta que ${holo ? "no tengas en holo" : "te falte"}.</p>`);
+      const asked = new Set(m.mine.map((r) => r.card + (r.holo ? "*" : "")));
+      const hits = cat.cards.filter((c) => {
+        const o = owned.get(c.id);
+        return tradable(c) && fold(c.name).includes(q) && !(o && (o.h || (!holo && o.n))) && !asked.has(c.id + (holo ? "*" : ""));
+      });
+      wishes.innerHTML = hits.slice(0, 30).map((c) => chip({ id: c.id, holo }, `data-wish="${c.id}"`, "Pedir")).join("")
+        + (hits.length > 30 ? `<p class="mute">Y ${hits.length - 30} más. Escribe algo más concreto.</p>` : "")
+        || '<p class="mute">No hay ninguna carta con ese nombre que puedas pedir.</p>';
+    };
+    form.oninput = draw;
+    form.onsubmit = (e) => e.preventDefault();
+    wishes.onclick = (e) => {
+      const b = e.target.closest("[data-wish]");
+      if (b) busy(b, async () => {
+        await api("request", { id: b.dataset.wish, holo: form.holo.checked });
+        toast(`Has pedido ${byId.get(b.dataset.wish).name}${form.holo.checked ? " en holo" : ""}.`);
+        route();
+      });
+    };
+    draw();
+  };
 }
 
 // ------------------------------------------------------------------ intercambios
@@ -839,7 +941,7 @@ function suggestNames(form, pick) {
   list.onclick = (e) => { const li = e.target.closest("li[data-name]"); if (li) pick(li.dataset.name); };
 }
 
-async function newTradePage(name) {
+async function newTradePage(name, query) {
   const other = await api("player", { name });
   if (other.name === me.name) throw new Error("No puedes intercambiar contigo.");
   const theirs = new Map(other.owned.map((o) => [o.id, o]));
@@ -848,9 +950,16 @@ async function newTradePage(name) {
     get: { title: `Recibes de ${other.name}`, from: theirs, to: owned, label: "Solo las que me faltan", picks: [] },
     give: { title: "Das", from: owned, to: theirs, label: `Solo las que le faltan a ${other.name}`, picks: [] },
   };
+  // Desde el mercado: la carta que pide ya va en tu lado.
+  const asked = query?.get("da"), mine = asked && owned.get(asked);
+  if (mine && tradable(asked)) {
+    const holo = query.has("holo") || !mine.n;
+    if (holo ? mine.h : mine.n) sides.give.picks.push({ id: asked, holo, max: holo ? mine.h : mine.n });
+  }
   return () => {
     viewing = { name: other.name, owned: theirs };
     show(`<section><h1>Intercambio con ${esc(other.name)}</h1><p class="lead">Pulsa una carta para añadirla y vuelve a pulsarla en la lista de arriba para quitarla. Máximo ${cat.rules.tradeMax} por lado.</p>
+      ${sides.give.picks.length ? `<p class="banner"><span>${esc(other.name)} ha pedido ${esc(byId.get(asked).name)} en el mercado y ya está en tu lado. Elige qué quieres a cambio.</span></p>` : ""}
       <div class="desk">${Object.entries(sides).map(([k, s]) => `<div data-side="${k}"><h2>${esc(s.title)}</h2><div class="tray"></div>
         <div class="filters"><input type="search" placeholder="Buscar carta" aria-label="Buscar carta"><label class="check"><input type="checkbox" name="miss">${esc(s.label)}</label><label class="check"><input type="checkbox" name="dup">Solo repetidas</label></div>
         <div class="pool"></div></div>`).join("")}</div><br>
@@ -911,7 +1020,7 @@ async function newTradePage(name) {
 const ROUTES = [
   [/^\/$/, home], [/^\/entrar$/, loginPage], [/^\/cartas$/, cardsPage], [/^\/clasificacion$/, leaderboardPage],
   [/^\/jugador\/([^/]+)$/, playerPage], [/^\/coleccion$/, collectionPage, true], [/^\/cuenta$/, account, true],
-  [/^\/misiones$/, questsPage, true], [/^\/notas$/, notesPage], [/^\/intercambios$/, tradesPage, true], [/^\/intercambios\/([^/]+)$/, newTradePage, true],
+  [/^\/misiones$/, questsPage, true], [/^\/notas$/, notesPage], [/^\/intercambios$/, tradesPage, true], [/^\/mercado$/, marketPage, true], [/^\/intercambios\/([^/]+)$/, newTradePage, true],
 ];
 let visit = 0;
 
@@ -931,6 +1040,7 @@ async function route() {
     try {
       const draw = await page(match[1] && decodeURIComponent(match[1]), url.searchParams);
       if (id === visit && typeof draw === "function") draw();
+      if (id === visit && !newsShown && unread() && url.pathname !== "/notas" && !$$("dialog").some((d) => d.open)) openNews();
     } catch (e) {
       if (id !== visit) return;
       if (e.status === 401) return loginPage();

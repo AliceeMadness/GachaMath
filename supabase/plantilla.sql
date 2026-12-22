@@ -60,6 +60,13 @@ create table if not exists juego.progreso(
 create table if not exists juego.recogidas(
   jugador uuid not null references juego.jugadores(id) on delete cascade, mision text not null, dia int not null,
   primary key (jugador, mision, dia));
+-- Mercado: cartas que un jugador pide. Los demás se las ofrecen con un intercambio normal.
+create table if not exists juego.pedidos(
+  id bigint generated always as identity primary key,
+  jugador uuid not null references juego.jugadores(id) on delete cascade,
+  carta text not null, holo boolean not null, creado bigint not null,
+  unique (jugador, carta, holo));
+create index if not exists pedidos_creado on juego.pedidos(creado desc, id desc);
 
 -- Segunda barrera: aunque alguien diera permisos por error, sin políticas no se lee nada.
 alter table juego.rarezas enable row level security;
@@ -72,6 +79,7 @@ alter table juego.trades enable row level security;
 alter table juego.trade_items enable row level security;
 alter table juego.progreso enable row level security;
 alter table juego.recogidas enable row level security;
+alter table juego.pedidos enable row level security;
 
 -- ---------------------------------------------------------------- catálogo
 
@@ -180,6 +188,12 @@ create or replace function juego.da_carta(p_jugador uuid, p_carta text, p_holo b
 language sql set search_path = '' as $$
   insert into juego.owned as o values (p_jugador, p_carta, (not p_holo)::int, p_holo::int, p_ahora)
   on conflict (jugador, carta) do update set n = o.n + excluded.n, h = o.h + excluded.h, last = excluded.last
+$$;
+
+-- Al recibir una carta se borran las peticiones del mercado que cumple. Una holo cumple también la normal.
+create or replace function juego.cumple(p_jugador uuid, p_carta text, p_holo boolean) returns void
+language sql set search_path = '' as $$
+  delete from juego.pedidos where jugador = p_jugador and carta = p_carta and (holo = p_holo or not holo)
 $$;
 
 -- La copia k vale 1/k; las holo cuentan primero y valen más.
@@ -344,6 +358,7 @@ begin
     v_alta := v_alta or v_rareza in ('mythic', 'legendary', 'ultralegendary');
     v_nueva := not exists(select 1 from juego.owned where jugador = v.id and carta = v_s.carta);
     perform juego.da_carta(v.id, v_s.carta, v_s.holo, v_ahora);
+    perform juego.cumple(v.id, v_s.carta, v_s.holo);
     insert into juego.pulled values (v.id, v_s.carta) on conflict do nothing;
     -- Entre paréntesis: sin ellos, el {} se añadiría a la lista como otra carta.
     v_out := v_out || (jsonb_build_object('id', v_s.carta, 'holo', v_s.holo, 'new', v_nueva, 'o', v_orden)
@@ -399,6 +414,7 @@ begin
     perform juego.fallo(409, 'Hacen falta {{UPGRADE_COST}} copias normales repetidas, además de la tuya.');
   end if;
   update juego.owned set n = n - {{UPGRADE_COST}}, h = h + 1, last = juego.ahora() where jugador = v.id and carta = p_id;
+  perform juego.cumple(v.id, p_id, true);
   perform juego.recalcula(v.id);
   return jsonb_build_object('id', p_id, 'n', v_o.n - {{UPGRADE_COST}}, 'h', v_o.h + 1);
 end $$;
@@ -415,6 +431,55 @@ begin
   select a.packs, a.tick into v_packs, v_tick from juego.acumula(v.packs, v.tick, v_ahora) a;
   update juego.jugadores set packs = v_packs + v_premio, tick = v_tick, racha = v_racha, racha_dia = v_dia where id = v.id;
   return jsonb_build_object('reward', v_premio, 'day', v_racha, 'pack', juego.estado_sobres(v_packs + v_premio, v_tick, v_ahora));
+end $$;
+
+-- ---------------------------------------------------------------- mercado
+
+-- Tus peticiones y las últimas de los demás.
+create or replace function public.gm_market() returns jsonb language plpgsql security definer set search_path = '' as $$
+declare v juego.jugadores := juego.yo();
+begin
+  return jsonb_build_object(
+    'mine', (select coalesce(jsonb_agg(jsonb_build_object('id', p.id, 'name', v.nombre, 'card', p.carta, 'holo', p.holo, 'created', p.creado) order by p.creado desc, p.id desc), '[]')
+             from juego.pedidos p join juego.cartas c on c.id = p.carta and c.activa where p.jugador = v.id),
+    'others', (select coalesce(jsonb_agg(jsonb_build_object('id', t.id, 'name', t.nombre, 'card', t.carta, 'holo', t.holo, 'created', t.creado) order by t.creado desc, t.id desc), '[]')
+               from (select p.*, j.nombre from juego.pedidos p join juego.cartas c on c.id = p.carta and c.activa
+                     join juego.jugadores j on j.id = p.jugador
+                     where p.jugador <> v.id order by p.creado desc, p.id desc limit {{MARKET_LIST}}) t));
+end $$;
+
+-- Pedir una carta que te falta: la normal si no tienes ninguna copia, la holo si no la tienes en holo.
+create or replace function public.gm_request(p_id text, p_holo boolean) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare v juego.jugadores := juego.yo(true); v_ahora bigint := juego.ahora(); v_c juego.cartas; v_o juego.owned; v_id bigint;
+begin
+  select * into v_c from juego.cartas where id = p_id and activa;
+  if v_c.id is null or p_holo is null then perform juego.fallo(404, 'Esa carta no existe.'); end if;
+  if v_c.rareza = 'ultralegendary' then perform juego.fallo(400, 'La carta Ultralegendaria no se puede intercambiar.'); end if;
+  select * into v_o from juego.owned where jugador = v.id and carta = p_id;
+  if coalesce(v_o.h, 0) > 0 or (not p_holo and coalesce(v_o.n, 0) > 0) then
+    perform juego.fallo(409, 'Ya tienes esa carta.');
+  end if;
+  if (select count(*) from juego.pedidos where jugador = v.id) >= {{MARKET_MAX}} then
+    perform juego.fallo(409, 'Puedes tener como máximo {{MARKET_MAX}} peticiones. Retira alguna.');
+  end if;
+  if juego.hoy(v.id, v_ahora, 'request') >= {{MARKET_DAILY}} then
+    perform juego.fallo(429, 'Has hecho demasiadas peticiones hoy. Vuelve mañana.');
+  end if;
+  insert into juego.pedidos(jugador, carta, holo, creado) values (v.id, p_id, p_holo, v_ahora)
+    on conflict do nothing returning id into v_id;
+  if v_id is null then perform juego.fallo(409, 'Ya has pedido esa carta.'); end if;
+  perform juego.suma(v.id, v_ahora, 'request');
+  return jsonb_build_object('id', v_id);
+end $$;
+
+create or replace function public.gm_unrequest(p_id bigint) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare v juego.jugadores := juego.yo();
+begin
+  delete from juego.pedidos where id = p_id and jugador = v.id;
+  if not found then perform juego.fallo(404, 'Esa petición no existe.'); end if;
+  return '{}'::jsonb;
 end $$;
 
 -- ---------------------------------------------------------------- intercambios
@@ -525,6 +590,7 @@ begin
       v_a := case when v_i.lado = 'give' then v_t.dst else v_t.src end;
       update juego.owned set n = n - (not v_i.holo)::int, h = h - v_i.holo::int where jugador = v_de and carta = v_i.carta;
       perform juego.da_carta(v_a, v_i.carta, v_i.holo, v_ahora);
+      perform juego.cumple(v_a, v_i.carta, v_i.holo);
     end loop;
     delete from juego.owned where jugador in (v_t.src, v_t.dst) and n = 0 and h = 0;
     perform juego.recalcula(v_t.src);
@@ -598,11 +664,13 @@ do $$ begin perform juego.recalcula(id) from juego.jugadores; end $$;
 revoke all on all tables in schema juego from public, anon, authenticated;
 revoke all on all functions in schema juego from public, anon, authenticated;
 revoke all on function public.gm_me(), public.gm_player(text), public.gm_leaderboard(int, text), public.gm_names(text), public.gm_open(),
-  public.gm_quests(), public.gm_claim(text), public.gm_daily(), public.gm_upgrade(text), public.gm_trade(text, jsonb, jsonb),
+  public.gm_quests(), public.gm_claim(text), public.gm_daily(), public.gm_upgrade(text), public.gm_market(), public.gm_request(text, boolean), public.gm_unrequest(bigint),
+  public.gm_trade(text, jsonb, jsonb),
   public.gm_answer(bigint, boolean), public.gm_trades() from public, anon, authenticated;
 grant execute on function public.gm_player(text), public.gm_leaderboard(int, text) to anon, authenticated;
 grant execute on function public.gm_names(text) to authenticated;
 grant execute on function public.gm_me(), public.gm_open(), public.gm_quests(), public.gm_claim(text), public.gm_daily(), public.gm_upgrade(text),
+  public.gm_market(), public.gm_request(text, boolean), public.gm_unrequest(bigint),
   public.gm_trade(text, jsonb, jsonb), public.gm_answer(bigint, boolean), public.gm_trades() to authenticated;
 
 notify pgrst, 'reload schema';

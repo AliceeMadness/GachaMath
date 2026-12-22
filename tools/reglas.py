@@ -32,6 +32,11 @@ TRADE_MIN_OPENED = 30
 TRADE_MAX_RATIO = 20
 TRADE_MAX_DAILY = 5
 
+# Mercado
+MARKET_MAX = 5  # peticiones abiertas por jugador
+MARKET_DAILY = 30  # peticiones nuevas al día
+MARKET_LIST = 200  # peticiones de otros que se muestran
+
 # Supabase identifica las cuentas por correo. Este dominio está reservado para uso interno:
 # no existe ningún buzón y nunca se envía nada. Debe coincidir con docs/js/config.js.
 EMAIL_DOMAIN = "gachamath.internal"

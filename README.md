@@ -40,6 +40,7 @@ Supabase exige un correo, así que cada cuenta usa uno interno, `usuario@gachama
 - La Ultralegendaria, «Matemáticas», solo puede salir a quien tiene todas las demás cartas: en la quinta carta de 1 de cada 500 sobres. Vale 25.000 puntos y no se puede intercambiar.
 - Para intercambiar, los dos jugadores necesitan 12 horas de antigüedad y 30 sobres abiertos; un lado no puede valer más de 20 veces lo que el otro, y hay un máximo de 5 intercambios al día. Así no compensa crear cuentas falsas para pasarse cartas.
 - Los logros cuentan las cartas que salen en tus sobres, no las que recibes.
+- En el Mercado cada jugador puede tener 5 peticiones abiertas de cartas que le faltan. Los demás se las ofrecen con un intercambio normal, y la petición se cierra al recibir la carta.
 
 Los tiempos, los límites y las misiones están en `tools/reglas.py`. Las probabilidades y los puntos, en `tools/cartas.py`.
 
