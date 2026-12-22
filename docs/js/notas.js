@@ -4,18 +4,7 @@ export const NOTES = [
   {
     id: "2026-12-22c",
     date: "22 de diciembre de 2026",
-    title: "Chat y mensajes en los intercambios",
-    sections: [
-      ["Novedades", [
-        "<b>Chat.</b> Una pestaña nueva arriba para hablar con todos los jugadores: buscar cartas, cerrar cambios o saludar. Se ven los últimos 100 mensajes y se borran a la semana. Cuando hay mensajes nuevos, sale un punto en «Chat».",
-        "<b>Mensajes en las propuestas.</b> Al proponer un intercambio puedes escribir un mensaje de hasta 300 letras para la otra persona. Lo verá junto a la propuesta en Intercambios.",
-      ]],
-    ],
-  },
-  {
-    id: "2026-12-22b",
-    date: "22 de diciembre de 2026",
-    title: "520 cartas nuevas, el Mercado, mejoras a holo, minicolecciones y la Ultralegendaria",
+    title: "520 cartas nuevas, el Mercado, el chat, mejoras a holo, minicolecciones y la Ultralegendaria",
     sections: [
       ["Cartas nuevas", [
         "<b>520 cartas más: ya hay 2266.</b> Llegan seis categorías nuevas: Paradojas, Problemas y acertijos, Software, Máquinas e instrumentos, Libros y Artículos y cartas. También hay 61 matemáticos, 73 definiciones y 21 teoremas nuevos.",
@@ -26,6 +15,8 @@ export const NOTES = [
       ]],
       ["Nuevas formas de jugar", [
         "<b>Mercado.</b> Una pestaña nueva donde pides las cartas que te faltan, hasta 5 a la vez. Los demás ven tus peticiones y, si tienen la carta, pulsan «Ofrecérsela»: se abre un intercambio con esa carta ya puesta, y eligen qué quieren a cambio. Cuando consigues la carta, la petición se cierra sola.",
+        "<b>Chat.</b> Otra pestaña nueva arriba para hablar con todos los jugadores: buscar cartas, cerrar cambios o saludar. Se ven los últimos 100 mensajes y se borran a la semana. Cuando hay mensajes nuevos, sale un punto en «Chat».",
+        "<b>Mensajes en las propuestas.</b> Al proponer un intercambio puedes escribir un mensaje de hasta 300 letras para la otra persona. Lo verá junto a la propuesta en Intercambios.",
         "<b>Mejorar a holo.</b> Con 6 copias normales de una carta, ábrela y pulsa «Mejorar a holo»: cambias 5 repetidas por una holo y te quedas con la otra normal. En Colección, «Mejorar a holo todas las posibles» lo hace de una vez con todas tus cartas.",
         "<b>Minicolecciones.</b> En Misiones hay un apartado nuevo: completa todas las cartas de una categoría o de un campo, como todo el software o toda la topología, y recoge sobres. Cuentan las cartas que tengas, también las de los intercambios. Cuanto más grande es la minicolección, más sobres da, y cada premio se recoge una vez.",
         "<b>La Ultralegendaria: Matemáticas.</b> Cuando tengas todas las demás cartas, la última carta de un sobre puede ser «Matemáticas», 1 de cada 500 veces. Vale 25.000 puntos, tiene su propio diseño y no se puede intercambiar.",
