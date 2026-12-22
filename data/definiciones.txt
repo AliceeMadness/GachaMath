@@ -843,3 +843,78 @@ Método de las potencias :: apl :: Von Mises, 1929 :: v_{k+1}=\frac{Av_k}{\|Av_k
 Error absoluto y relativo :: apl :: Siglo XIX :: \varepsilon_r=\frac{|x-\tilde x|}{|x|} :: Equivocarse en un metro es mucho al medir una mesa y nada al medir la Luna.
 Análisis dimensional :: apl :: Fourier, 1822 :: T\propto\sqrt{\ell/g} :: No se pueden sumar metros y segundos. Solo con eso ya se adivinan fórmulas.
 Función hash :: apl :: Luhn, 1953 :: h:\{0,1\}^*\to\{0,1\}^{256} :: Resume cualquier archivo en una huella corta. Si cambias una letra, cambia entera.
+= Ultrarare
+Atractor de Rössler :: din :: Rössler, 1976 :: \dot x=-y-z,\ \dot y=x+ay,\ \dot z=b+z(x-c) :: Un caos más sencillo que el de Lorenz: una sola cinta que se estira, se dobla y vuelve a empezar.
+Mapa de Hénon :: din :: Hénon, 1976 :: (x,y)\mapsto(1-ax^2+y,\ bx) :: Dos líneas de fórmula que dibujan un atractor extraño con estructura de hojaldre: cada capa, al ampliarla, son más capas.
+Hormiga de Langton :: din :: Langton, 1986 ::  :: En casilla blanca gira a la derecha, en negra a la izquierda, y cambia el color. Tras unos diez mil pasos de caos empieza a construir una autopista.
+Regla 30 :: din :: Wolfram, 1983 ::  :: Un autómata de una sola fila con una regla de ocho casos. De una casilla negra sale un triángulo tan desordenado que sirvió como generador de azar.
+Algoritmo de Shor :: num :: Shor, 1994 :: O\big((\log N)^3\big) :: Un ordenador cuántico podría factorizar números enormes en poco tiempo, y con eso romper el RSA.
+Curva del dragón :: geo :: Heighway, Banks y Harter, 1966 ::  :: Dobla una tira de papel por la mitad muchas veces, despliégala con ángulos rectos y sale un dragón fractal que tesela el plano.
+Esponja de Menger :: top :: Menger, 1926 ::  :: Quita el cubo central y los seis de las caras, y repite en los veinte que quedan. Al final no tiene volumen pero sí una superficie infinita.
+Gömböc :: geo :: Domokos y Várkonyi, 2006 ::  :: Un cuerpo convexo y homogéneo con un solo punto de equilibrio estable y uno inestable: siempre se levanta solo, como un tentetieso sin pesas.
+Poliedro de Szilassi :: top :: Szilassi, 1977 ::  :: Siete caras hexagonales, y cada una toca a las otras seis. Por eso un mapa en el toro puede necesitar siete colores.
+Poliedros de Kepler-Poinsot :: geo :: Kepler, 1619; Poinsot, 1809 ::  :: Los cuatro poliedros regulares estrellados: caras iguales y vértices iguales, pero las caras se atraviesan unas a otras.
+Constante de Chaitin :: log :: Chaitin, 1975 :: \Omega=\sum_{p\ \text{para}}2^{-|p|} :: La probabilidad de que un programa al azar termine. Está bien definida, pero casi ninguna de sus cifras se puede calcular.
+= Rare
+Mapa de la tienda :: din :: Siglo XX :: x\mapsto1-|1-2x| :: Doblar el intervalo por la mitad como una tienda de campaña, una y otra vez. Así de simple ya es caótico.
+Billar matemático :: din :: Birkhoff, 1927 ::  :: Una bola rebota sin rozamiento dentro de una mesa. Según la forma de la mesa, su camino es ordenado o completamente caótico.
+Modelo de la pila de arena :: din :: Bak, Tang y Wiesenfeld, 1987 ::  :: Caen granos uno a uno; una casilla con cuatro los reparte a sus vecinas. Salen avalanchas de todos los tamaños y dibujos fractales.
+Ordenamiento rápido :: com :: Hoare, 1959 :: O(n\log n) :: Elige un pivote, pon los menores a un lado y los mayores al otro, y repite en cada lado. El método de ordenar más usado.
+Búsqueda binaria :: com :: Mauchly, 1946 :: \lceil\log_2 n\rceil :: Para buscar una palabra en el diccionario, abre por la mitad y descarta la mitad donde no puede estar. Con veinte pasos basta para un millón.
+Algoritmo de Kruskal :: com :: Kruskal, 1956 ::  :: Para unir ciudades con el menor cable posible, ve eligiendo las conexiones más cortas que no cierren un ciclo.
+Algoritmo de Prim :: com :: Jarník, 1930; Prim, 1957 ::  :: Otro árbol mínimo: crece desde una ciudad y siempre añade el cable más corto que sale de lo ya conectado.
+Algoritmo A* :: com :: Hart, Nilsson y Raphael, 1968 :: f(n)=g(n)+h(n) :: Busca el camino más corto guiándose por una estimación de lo que falta. Lo usan los videojuegos y los navegadores.
+Algoritmo de Grover :: com :: Grover, 1996 :: O(\sqrt N) :: Un ordenador cuántico encuentra un dato en una lista desordenada con muchas menos consultas: la raíz cuadrada de las que haría falta.
+Algoritmo de Karatsuba :: num :: Karatsuba, 1960 :: O(n^{\log_2 3}) :: Multiplica números grandes con tres productos de mitades en vez de cuatro. Kolmogórov creía que no se podía bajar del método del colegio.
+Codificación de Huffman :: apl :: Huffman, 1952 ::  :: Comprime un texto dando códigos cortos a las letras frecuentes y largos a las raras. La ideó un estudiante para librarse de un examen final.
+Algoritmo de Gale-Shapley :: com :: Gale y Shapley, 1962 ::  :: Empareja dos grupos de modo que ninguna pareja prefiera fugarse junta. Se usa para asignar plazas de médicos residentes y de colegios.
+Algoritmo de Strassen :: alg :: Strassen, 1969 :: O(n^{2{,}807}) :: Multiplica matrices con siete productos de bloques en vez de ocho. Demostró que el método de siempre no es el mejor.
+Deltoide :: geo :: Euler, 1745 ::  :: La curva que traza un punto de una rueda que gira dentro de otra tres veces mayor. Tiene tres puntas y aparece en el problema de la aguja de Kakeya.
+Nefroide :: geo :: Huygens, siglo XVII ::  :: La curva con forma de riñón que la luz dibuja en el fondo de una taza. La traza una rueda que gira por fuera de otra el doble de grande.
+Espiral de Teodoro :: geo :: Teodoro de Cirene, siglo V a. C. :: \sqrt1,\ \sqrt2,\ \sqrt3,\ \dots :: Triángulos rectángulos pegados uno tras otro, con un cateto de 1: sus hipotenusas son las raíces de todos los números.
+Curva de Peano :: top :: Peano, 1890 ::  :: La primera curva que pasa por todos los puntos de un cuadrado. Una línea puede llenar una superficie entera.
+Alfombra de Sierpinski :: top :: Sierpinski, 1916 ::  :: Parte un cuadrado en nueve, quita el del centro, y repite en los ocho que quedan. Dentro caben todas las curvas planas.
+Árbol de Pitágoras :: geo :: Bosman, 1942 ::  :: Sobre un cuadrado, un triángulo rectángulo; sobre sus catetos, dos cuadrados; y así sin fin. Sale un árbol fractal.
+Curva de Gosper :: geo :: Gosper, 1973 ::  :: Un copo de nieve que fluye: una curva que llena una isla hexagonal con borde fractal.
+Sólido de Steinmetz :: geo :: Arquímedes y Zu Chongzhi :: V=\tfrac{16}3r^3 :: La pieza común a dos cilindros que se cruzan en ángulo recto. Su volumen no necesita el número π.
+Superficie de Boy :: top :: Boy, 1901 ::  :: Una forma de meter el plano proyectivo en el espacio, atravesándose a sí mismo pero sin picos. Hilbert creía que no se podía.
+Cuerpos de Meissner :: geo :: Meissner, 1911 ::  :: Cuerpos de anchura constante parecidos a un tetraedro inflado. Ruedan entre dos planos como una bola, sin ser una bola.
+Oloide :: geo :: Schatz, 1929 ::  :: El cuerpo que forman dos círculos perpendiculares, cada uno por el centro del otro. Al rodar, toda su superficie toca el suelo.
+Esfericón :: geo :: Roberts, 1969 ::  :: Dos conos pegados por la base y girados un cuarto de vuelta. Rueda en zigzag tocando el suelo con toda su superficie.
+Poliedro de Császár :: top :: Császár, 1949 ::  :: Siete vértices y cada uno unido con todos los demás. Es, junto con el tetraedro, el único poliedro conocido sin diagonales.
+Politopo de 120 celdas :: geo :: Schläfli, 1852 ::  :: Un poliedro de cuatro dimensiones hecho de 120 dodecaedros. Tiene 600 vértices.
+Constante de Kaprekar :: num :: Kaprekar, 1949 :: 7641-1467=6174 :: Ordena las cifras de un número de cuatro cifras de mayor a menor y de menor a mayor, y resta. En siete pasos como mucho llegas a 6174.
+Constante de Khinchin :: num :: Khinchin, 1934 :: K\approx2{,}685 :: La media geométrica de los términos de la fracción continua de casi cualquier número real es siempre la misma.
+Constante de Champernowne :: num :: Champernowne, 1933 :: 0{,}123456789101112\ldots :: Escribe todos los números seguidos detrás de la coma. Cada bloque de cifras aparece con la frecuencia justa.
+Sucesión mirar y decir :: com :: Conway, 1986 :: 1,\ 11,\ 21,\ 1211,\ 111221 :: Cada término lee el anterior en voz alta: «un uno», «dos unos», «un dos, un uno». Su longitud crece con una constante de Conway.
+Sucesión de Recamán :: num :: Recamán, 1991 :: 0,1,3,6,2,7,13,20,12 :: Resta n si el resultado es positivo y nuevo; si no, suma n. Dibujada con arcos, parece una partitura.
+Números felices :: num :: Siglo XX :: 7\to49\to97\to130\to10\to1 :: Suma los cuadrados de las cifras una y otra vez. Si llegas a 1, el número es feliz; si no, te quedas dando vueltas en un ciclo.
+Números narcisistas :: num :: Hardy, 1940 :: 153=1^3+5^3+3^3 :: Números iguales a la suma de sus cifras elevadas al número de cifras. En base diez solo hay 88.
+Número plástico :: num :: Van der Laan, 1928 :: \rho^3=\rho+1,\ \rho\approx1{,}3247 :: El primo cúbico del número áureo. Un monje arquitecto lo usó para proporcionar sus edificios.
+Número de plata :: num :: Antigüedad :: \delta_S=1+\sqrt2 :: Quita dos cuadrados de un rectángulo y queda otro con la misma forma. Aparece en el octógono regular.
+Números vampiro :: num :: Pickover, 1994 :: 1260=21\times60 :: Números que son el producto de dos colmillos hechos con sus mismas cifras.
+Números de Smith :: num :: Wilansky, 1982 :: 4937775 :: Números cuyas cifras suman lo mismo que las de sus factores primos. El nombre viene del teléfono del cuñado de Wilansky.
+Primo de Wieferich :: num :: Wieferich, 1909 :: 2^{p-1}\equiv1\pmod{p^2} :: Primos con una propiedad rarísima ligada al último teorema de Fermat. Solo se conocen dos: 1093 y 3511.
+Sucesión de Thue-Morse :: com :: Prouhet, 1851; Thue, 1906 :: 0110100110010110 :: Copia la sucesión y cambia ceros por unos, una y otra vez. No repite ningún bloque tres veces seguidas y sirve para repartir de forma justa.
+Sucesión de Kolakoski :: com :: Kolakoski, 1965 :: 1221121221221121122 :: Una sucesión de unos y doses que se describe a sí misma: las longitudes de sus bloques son la propia sucesión.
+Sucesión de Golomb :: num :: Golomb, 1966 :: 1,2,2,3,3,4,4,4,5,5,5 :: Cada número n aparece exactamente tantas veces como dice el término n-ésimo de la sucesión.
+Sucesión de Sylvester :: num :: Sylvester, 1880 :: 2,\ 3,\ 7,\ 43,\ 1807 :: Cada término es el producto de los anteriores más uno. Sus inversos suman 1 tan deprisa como se puede.
+Sucesión de Padovan :: num :: Van der Laan; Padovan, 1994 :: P_n=P_{n-2}+P_{n-3} :: Como Fibonacci, pero saltando un término. Construye una espiral de triángulos equiláteros y crece con el número plástico.
+Transformada de Radon :: apl :: Radon, 1917 ::  :: Saber cuánto se absorbe a lo largo de cada recta permite reconstruir el interior. Es la base de los escáneres de TAC.
+Transformada Z :: apl :: Ragazzini y Zadeh, 1952 :: X(z)=\sum_{n\ge0}x_nz^{-n} :: La transformada de Laplace de las señales digitales, muestra a muestra. Con ella se diseñan los filtros de audio.
+Sedeniones :: alg :: Cayley-Dickson :: \mathbb S\cong\mathbb R^{16} :: Doblar los octoniones da números de dieciséis dimensiones, pero ya se pierde todo: hay números no nulos cuyo producto es cero.
+Pendientes hawaianos :: top :: Siglo XX ::  :: Circunferencias cada vez más pequeñas tocándose en un punto. Su grupo fundamental es un monstruo que no se deja describir con palabras finitas.
+Recta larga :: top :: Alexandroff, 1924 ::  :: Una recta tan larga que no se puede recorrer contando: localmente es como la de siempre, pero no cabe en ninguna métrica.
+Combinador Y :: log :: Curry, siglo XX :: Y=\lambda f.(\lambda x.f(xx))(\lambda x.f(xx)) :: Una fórmula del cálculo lambda que permite a una función llamarse a sí misma sin tener nombre.
+Problema SAT :: log :: Cook, 1971 :: (x\lor\lnot y)\land(y\lor z) :: ¿Hay valores verdadero o falso que hagan cierta una fórmula? Fue el primer problema NP-completo.
+Lógica difusa :: log :: Zadeh, 1965 :: \mu(x)\in[0,1] :: Una lógica en la que algo puede ser un poco verdadero. La usan lavadoras, cámaras y frenos.
+Correspondencia de Curry-Howard :: log :: Curry, 1934; Howard, 1969 :: \text{proposición}=\text{tipo} :: Una demostración es un programa y lo que demuestra es su tipo. Lean y Rocq funcionan así.
+Bootstrap :: pro :: Efron, 1979 ::  :: Para saber cuánto se fía de un resultado, repite el cálculo con remuestras de tus propios datos. Levantarse tirando de los cordones.
+Ley de Zipf :: apl :: Zipf, 1935 :: f_k\propto1/k :: La palabra más común de un idioma sale el doble que la segunda y el triple que la tercera. Pasa también con ciudades y webs.
+Cuarteto de Anscombe :: pro :: Anscombe, 1973 ::  :: Cuatro conjuntos de datos con la misma media, varianza y recta de regresión, y dibujos completamente distintos. Siempre hay que mirar los datos.
+Filtro de Kalman :: apl :: Kalman, 1960 ::  :: Mezcla una predicción con medidas ruidosas para estimar dónde está algo. Llevó el Apolo a la Luna y hoy está en cada móvil.
+Código de Reed-Solomon :: apl :: Reed y Solomon, 1960 ::  :: Añade redundancia con polinomios sobre un cuerpo finito para corregir errores. Por eso un CD rayado o un QR roto se siguen leyendo.
+Teoría de colas :: apl :: Erlang, 1909 :: L=\lambda W :: Matemáticas de la espera: cuántos cajeros hacen falta y cuánto dura la cola. Empezó con las centralitas de teléfono de Copenhague.
+Tautócrona :: ana :: Huygens, 1659 ::  :: Una rampa en la que una bola tarda lo mismo en llegar abajo la sueltes donde la sueltes. Es una cicloide.
+Problema de los tres cuerpos :: din :: Newton, 1687; Poincaré, 1890 ::  :: Dos cuerpos que se atraen giran en elipses. Con tres, el movimiento puede ser caótico y no hay fórmula general.
+Puntos de Lagrange :: apl :: Lagrange, 1772 ::  :: Cinco lugares donde un satélite queda quieto respecto de la Tierra y el Sol. El telescopio James Webb está en el segundo.

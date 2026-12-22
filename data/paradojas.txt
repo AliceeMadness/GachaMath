@@ -1,0 +1,53 @@
+# Formato: nombre :: campo :: origen :: fórmula LaTeX (vacía: sin fórmula y con la imagen alta) :: descripción
+= Ultrarare
+Paradoja de Berry :: log :: Russell, 1908 ::  :: «El menor número que no se puede describir con menos de quince palabras» acaba de describirse con catorce.
+Paradoja de Curry :: log :: Curry, 1942 :: C\equiv(C\to P)\ \vdash\ P :: La frase «si esta frase es verdad, entonces la Luna es de queso» permite demostrar cualquier cosa.
+Paradoja de Burali-Forti :: log :: Burali-Forti, 1897 :: \Omega=\{\alpha:\alpha\ \text{ordinal}\} :: El conjunto de todos los ordinales sería un ordinal mayor que todos ellos, incluido él mismo.
+Paradoja de Skolem :: log :: Skolem, 1922 :: |M|=\aleph_0\models\exists\,X\ \text{no numerable} :: La teoría de conjuntos tiene un modelo numerable en el que hay conjuntos «no numerables».
+Paradoja de Braess :: apl :: Braess, 1968 :: T_{\text{con atajo}}>T_{\text{sin atajo}} :: Abrir una carretera nueva puede hacer que todos tarden más, si cada conductor elige solo su camino más rápido.
+Paradoja de Newcomb :: apl :: Newcomb, 1960 ::  :: Un adivino casi infalible ha llenado o no una caja según lo que predijo que harías. ¿Te llevas una caja o las dos?
+Trompeta de Gabriel :: ana :: Torricelli, 1643 :: V=\pi,\quad A=\infty :: La superficie de girar y = 1/x desde x = 1 tiene área infinita pero volumen π: se llena de pintura pero no se puede pintar.
+Paradoja de la línea de costa :: geo :: Richardson y Mandelbrot, 1967 :: L(\varepsilon)\sim\varepsilon^{1-D} :: Cuanto más corta es la regla con que se mide una costa, más larga sale. Su longitud no está bien definida.
+Problema de la bella durmiente :: pro :: Elga, 2000 :: P(\text{cara})\overset{?}{=}\tfrac12\ \text{o}\ \tfrac13 :: La despiertan una vez si sale cara y dos si sale cruz, sin recordar nada. Al despertar, ¿qué probabilidad le da a la cara?
+Paradoja de Olbers :: ana :: Olbers, 1823 ::  :: Si el universo fuera infinito, eterno y lleno de estrellas, el cielo nocturno brillaría como el Sol en todas direcciones.
+= Rare
+Paradoja de Richard :: log :: Richard, 1905 ::  :: Se numeran los reales definibles con palabras y se construye, por la diagonal, uno definible que no está en la lista.
+Paradoja de Grelling-Nelson :: log :: Grelling y Nelson, 1908 ::  :: «Corto» es corto y se describe a sí mismo; «largo» no. ¿Se describe a sí misma la palabra «heterológica»?
+Paradoja del examen sorpresa :: log :: Hacia 1940 ::  :: El profesor anuncia un examen sorpresa la semana que viene. Los alumnos razonan que no puede ser ningún día, y el miércoles les sorprende.
+Paradoja del barbero :: log :: Russell, 1918 ::  :: El barbero afeita a todos los que no se afeitan a sí mismos. ¿Quién afeita al barbero?
+Paradoja de Galileo :: log :: Galileo, 1638 :: n\longleftrightarrow n^2 :: Hay tantos cuadrados perfectos como números naturales, aunque casi todos los números no sean cuadrados.
+Paradoja de Condorcet :: apl :: Condorcet, 1785 :: A\succ B,\ B\succ C,\ C\succ A :: Tres votantes pueden preferir por mayoría A a B, B a C y C a A: la preferencia de un grupo puede ir en círculo.
+Paradoja de Allais :: apl :: Allais, 1953 ::  :: Casi todo el mundo elige en dos apuestas de forma incompatible con maximizar su utilidad esperada.
+Paradoja de Ellsberg :: pro :: Ellsberg, 1961 ::  :: Preferimos apostar a una urna de composición conocida antes que a una desconocida, aunque no haya ninguna razón para ello.
+Paradoja sorites :: log :: Eubúlides, s. IV a. C. ::  :: Un grano no es un montón; añadir un grano a algo que no es un montón no lo convierte en montón. Y sin embargo los montones existen.
+Paradoja del cuervo :: log :: Hempel, 1945 :: \forall x\,(C(x)\to N(x))\equiv\forall x\,(\neg N(x)\to\neg C(x)) :: «Todos los cuervos son negros» equivale a «lo que no es negro no es cuervo», así que una manzana verde confirmaría la primera.
+Paradoja de Yablo :: log :: Yablo, 1993 :: S_n:\ \forall k>n,\ S_k\ \text{es falsa} :: Una lista infinita de frases, cada una diciendo que todas las siguientes son falsas, es contradictoria sin que ninguna hable de sí misma.
+Paradoja de Ross-Littlewood :: ana :: Littlewood, 1953 :: \#\text{bolas}=9n\to\infty,\quad\text{urna}=\varnothing :: A cada paso se meten diez bolas en una urna y se saca una. Tras infinitos pasos la urna puede estar vacía.
+Lámpara de Thomson :: ana :: Thomson, 1954 :: \tfrac12+\tfrac14+\tfrac18+\cdots=1 :: Se enciende y apaga una lámpara en 1/2 minuto, 1/4, 1/8... Al acabar el minuto, ¿está encendida o apagada?
+Paradoja de los dos sobres :: pro :: Kraitchik, 1953 :: \tfrac12\cdot2x+\tfrac12\cdot\tfrac x2=\tfrac54x :: Un sobre tiene el doble que el otro. Un cálculo erróneo dice que siempre conviene cambiar de sobre.
+Paradoja de Parrondo :: pro :: Parrondo, 1996 ::  :: Dos juegos que hacen perder dinero por separado pueden hacer ganar si se van alternando.
+Paradoja de Fermi :: pro :: Fermi, 1950 ::  :: Con miles de millones de estrellas parecidas al Sol, ¿dónde está todo el mundo? No hemos visto ninguna civilización.
+Paradoja de d'Alembert :: apl :: D'Alembert, 1752 :: F_{\text{arrastre}}=0 :: Un fluido ideal, sin viscosidad, no ejercería ninguna resistencia sobre un cuerpo que se mueve en él.
+Paradoja de Stein :: pro :: Stein, 1956 :: d\ge3 :: Para estimar tres o más medias a la vez, conviene acercarlas todas entre sí aunque no tengan nada que ver.
+Paradoja de Borel-Kolmogórov :: pro :: Borel, 1909 ::  :: La probabilidad condicionada a un suceso de probabilidad cero depende de cómo se describa ese suceso.
+Dados no transitivos :: pro :: Efron, década de 1970 :: A\succ B\succ C\succ D\succ A :: Cuatro dados en los que cada uno gana al siguiente dos de cada tres veces, y el último gana al primero.
+Juego de Penney :: pro :: Penney, 1969 :: P(\text{CCX}\prec\text{XCC})=\tfrac14 :: Contra cualquier secuencia de tres caras y cruces hay otra que sale antes con más probabilidad.
+Paradoja de Alabama :: apl :: Estados Unidos, 1880 ::  :: Al repartir escaños con el método de Hamilton, aumentar el total de escaños puede quitarle uno a un estado.
+Rueda de Aristóteles :: geo :: Mecánica, s. IV a. C. ::  :: Dos ruedas pegadas giran juntas una vuelta y recorren la misma distancia, aunque una tenga un perímetro mucho menor.
+= Common
+Paradoja del niño o la niña :: pro :: Gardner, 1959 :: P=\tfrac13\ \text{o}\ \tfrac12 :: Una familia tiene dos hijos y al menos uno es niño. La probabilidad de que los dos lo sean depende de cómo se sepa eso.
+Falacia del jugador :: pro :: Laplace, 1814 :: P(X_{n+1}\mid X_1,\dots,X_n)=P(X_{n+1}) :: Tras muchas rojas seguidas en la ruleta, parece que «toca» negra. Las tiradas no recuerdan nada.
+Paradoja de la amistad :: com :: Feld, 1991 :: \frac{\sum d_i^2}{\sum d_i}\ge\frac{\sum d_i}{n} :: De media, tus amigos tienen más amigos que tú, porque los muy sociables aparecen en muchas listas.
+Paradoja de Lindley :: pro :: Lindley, 1957 ::  :: Con muchos datos, un contraste clásico puede rechazar una hipótesis que el análisis bayesiano considera muy probable.
+Paradoja del cocodrilo :: log :: Grecia antigua ::  :: Un cocodrilo devolverá al niño si su madre adivina lo que va a hacer. Ella responde: «No me lo devolverás».
+Paradoja del abogado :: log :: Protágoras, s. V a. C. ::  :: Protágoras enseña a un alumno que pagará al ganar su primer juicio. El alumno no ejerce, y Protágoras lo demanda.
+Paradoja del prefacio :: log :: Makinson, 1965 ::  :: El autor cree cada frase de su libro, y aun así escribe en el prólogo que seguro que alguna es errónea.
+Paradoja de la lotería :: pro :: Kyburg, 1961 ::  :: Es razonable creer de cada billete que no ganará, pero no que no ganará ninguno.
+Fenómeno de Will Rogers :: pro :: Will Rogers, s. XX ::  :: Pasar a una persona de un grupo a otro puede subir la media de los dos grupos a la vez.
+Paradoja de la inspección :: pro :: Feller, 1966 :: \mathbb E[L]=\frac{\mathbb E[X^2]}{\mathbb E[X]} :: Al llegar a la parada a una hora al azar se espera más de lo que dice el intervalo medio entre autobuses.
+Paradoja de Hausdorff :: geo :: Hausdorff, 1914 :: S^2\setminus D=A\sqcup B\sqcup C,\ A\cong B\cong C\cong B\sqcup C :: Una esfera, quitando un conjunto numerable, se parte en tres trozos tales que uno es igual a otro y también a los dos juntos.
+Paradoja de Pasadena :: pro :: Nover y Hájek, 2004 :: \sum_{n\ge1}\frac{(-1)^{n-1}2^n}{n}\cdot\frac1{2^n} :: Un juego cuya ganancia esperada puede salir cualquier número según el orden en que se sumen los premios.
+Tarea de selección de Wason :: log :: Wason, 1966 ::  :: Cuatro cartas y una regla «si hay vocal, detrás hay un par». Casi nadie da la vuelta a las cartas correctas.
+Caja de Bertrand :: pro :: Bertrand, 1889 :: P=\tfrac23 :: De tres cajas, con dos monedas de oro, dos de plata y una de cada, sacas oro. La otra moneda es de oro con probabilidad 2/3.
+Paradoja de la tarjeta de Jourdain :: log :: Jourdain, 1913 ::  :: En una cara de una tarjeta dice «lo de detrás es verdad»; en la otra, «lo de detrás es falso».
+Paradoja de Tristram Shandy :: log :: Russell, 1903 ::  :: Un escritor tarda un año en contar cada día de su vida. Con tiempo infinito, acabaría contándolos todos.

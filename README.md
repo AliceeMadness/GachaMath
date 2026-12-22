@@ -31,10 +31,13 @@ Supabase exige un correo, así que cada cuenta usa uno interno, `usuario@gachama
 
 - Un sobre cada 5 minutos (4 los sábados y domingos, en hora de España), hasta 20 acumulados. Las cuentas nuevas empiezan con 10.
 - Racha diaria: el día n seguido se recogen n sobres, hasta 7. Saltarse un día la reinicia.
-- Cada sobre trae 5 cartas, y la quinta es siempre Rare o mejor.
-- Rarezas, de mayor a menor: Legendary, Mythic, Epic, Ultrarare, Rare y Common. Las Legendary son los problemas del milenio.
-- Si pasan 20 sobres seguidos sin Mythic ni Legendary, el siguiente trae una seguro: Legendary el 5 % de las veces y Mythic el resto.
+- Cada sobre trae 5 cartas, y la quinta es siempre Rara o mejor.
+- Rarezas, de mayor a menor: Legendaria, Mítica, Épica, Ultrarara, Rara y Común. Las Legendarias son los siete problemas del milenio y cuatro máquinas que demuestran: Claude, ChatGPT, Gemini y Lean.
+- Si pasan 20 sobres seguidos sin Mítica ni Legendaria, el siguiente trae una seguro: Legendaria el 5 % de las veces y Mítica el resto.
 - Cualquier carta puede salir en versión holo, 1 de cada 20 veces. Vale 10 veces más.
+- Con 6 copias normales de una carta, 5 se cambian por una holo.
+- Las minicolecciones (todas las cartas de una categoría o de un campo) dan sobres una vez, según su tamaño.
+- La Ultralegendaria, «Matemáticas», solo puede salir a quien tiene todas las demás cartas: en la quinta carta de 1 de cada 500 sobres. Vale 25.000 puntos y no se puede intercambiar.
 - Para intercambiar, los dos jugadores necesitan 12 horas de antigüedad y 30 sobres abiertos; un lado no puede valer más de 20 veces lo que el otro, y hay un máximo de 5 intercambios al día. Así no compensa crear cuentas falsas para pasarse cartas.
 - Los logros cuentan las cartas que salen en tus sobres, no las que recibes.
 

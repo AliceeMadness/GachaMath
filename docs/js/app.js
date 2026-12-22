@@ -14,6 +14,8 @@ let cat;            // catálogo: cards, rarities, fields, types, rules
 let byId;           // id -> carta
 let me = null;      // jugador con sesión iniciada, o null
 let owned = new Map();
+let viewing = null; // colección de otro jugador que se está mirando: { name, owned }
+let dirty = false;  // la ficha ha cambiado la colección: al cerrarla se repinta la página
 
 // ------------------------------------------------------------------ servidor
 
@@ -65,7 +67,7 @@ function cardHtml(card, { holo = false, count = 0, missing = false, tag = "butto
   const size = card.name.length > 44 ? "longer" : card.name.length > 30 ? "long" : "";
   return `<${tag} class="card r-${card.rarity} ${holo ? "holo" : ""} ${missing ? "missing" : ""}" ${attrs}>
     <span class="face">
-      <span class="strip"><span class="field">${holo ? "Holo" : SHORT[card.field]}</span><span class="pill">${rarity}</span></span>
+      <span class="strip"><span class="field">${holo ? "Holo" : SHORT[card.field] ?? "Todo"}</span><span class="pill">${rarity}</span></span>
       ${art}
       <span class="sheet"><span class="name ${size}">${esc(card.name)}</span><span class="meta">${esc(card.meta)}</span></span>
       ${card.tex ? `<span class="tex" data-tex="${card.id}"></span>` : ""}
@@ -151,10 +153,14 @@ function onBack() {
   return !!open;
 }
 
+const copies = (o) => (o ? [o.n && plural(o.n, "normal", "normales"), o.h && `${o.h} holo`].filter(Boolean).join(" y ") : "Ninguna");
+
 function openDetail(id, holo) {
   const card = byId.get(id), mine = owned.get(id), box = $("#detail");
   const rarity = cat.rarities.find((r) => r.id === card.rarity);
-  const copies = mine ? [mine.n && plural(mine.n, "normal", "normales"), mine.h && `${mine.h} holo`].filter(Boolean).join(" y ") : "Ninguna";
+  // En el perfil de otro jugador se ven sus copias, y además las tuyas.
+  const other = viewing && viewing.name !== me?.name ? viewing : null;
+  const cost = cat.rules.upgrade, canUpgrade = me && mine?.n > cost;
   box.innerHTML = `${closeBar}<div class="sheetview">
     ${cardHtml(card, { holo, tag: "div" })}
     <div>
@@ -164,11 +170,14 @@ function openDetail(id, holo) {
       <dl class="facts">
         <dt>Rareza</dt><dd class="r-${card.rarity}"><span class="sw"></span>${rarity.name}</dd>
         <dt>Categoría</dt><dd>${cat.types[card.type]}</dd>
-        <dt>Campo</dt><dd>${cat.fields[card.field]}</dd>
+        <dt>Campo</dt><dd>${cat.fields[card.field] ?? "Todos"}</dd>
         <dt>Origen</dt><dd>${esc(card.meta)}</dd>
         <dt>Puntos</dt><dd>${fmt(rarity.points)} la primera copia</dd>
-        ${me ? `<dt>Tus copias</dt><dd>${copies}</dd>` : ""}
+        ${other ? `<dt>Copias de ${esc(other.name)}</dt><dd>${copies(other.owned.get(id))}</dd>` : ""}
+        ${me ? `<dt>Tus copias</dt><dd>${copies(mine)}</dd>` : ""}
       </dl>
+      ${canUpgrade ? `<p class="upgrade"><button class="btn main small" id="upgrade">Mejorar a holo</button>
+        <span class="mute">Cambia ${cost} de tus ${mine.n - 1} copias normales repetidas por una holo.</span></p>` : ""}
       ${card.credit ? `<p class="credit">Imagen: ${esc(card.credit.autor)}, <a href="${esc(card.credit.fuente)}" target="_blank" rel="noopener">${esc(card.credit.licencia)}, Wikimedia Commons</a>.${card.type === "matematicos" ? " Recortada." : ""}</p>` : ""}
     </div>
     <div class="story"><h3>${card.type === "matematicos" ? "Su historia" : "En detalle"}</h3><div class="text"><p class="mute">Cargando la explicación…</p></div>
@@ -179,7 +188,18 @@ function openDetail(id, holo) {
   api("card", { id }).then((d) => drawStory(story, d), (e) => { story.innerHTML = `<p class="mute">${esc(e.message)}</p>`; });
   if (card.tex) katex.render(card.tex, $(".formula", box), { throwOnError: false, displayMode: true });
   activate(box);
+  $("#upgrade", box)?.addEventListener("click", (e) => busy(e.currentTarget, async () => {
+    const o = await api("upgrade", { id });
+    owned.set(id, { ...owned.get(id), n: o.n, h: o.h });
+    dirty = true;
+    toast(`${card.name} ya es holo.`);
+    openDetail(id, true);
+    refreshMe().catch(() => {});
+  }));
 }
+$("#detail").addEventListener("close", () => {
+  if (dirty) (dirty = false), route();
+});
 
 // ------------------------------------------------------------------ cabecera
 
@@ -295,12 +315,13 @@ function home() {
     <section class="hero" aria-label="Sobres">${flameHtml()}
       <div class="side"><div class="big num"><span id="packs"></span><small>/ ${me.pack.max}</small></div>
         <p class="mute">Recibes un sobre cada ${clock()}, aunque no estés conectado. Puedes acumular hasta ${me.pack.max}.</p>
-        ${me.pity ? `<p class="pity">${me.pity === 1 ? "Tu próximo sobre trae seguro una Mythic o Legendary." : `Mythic o Legendary asegurada en ${me.pity} sobres como mucho.`}</p>` : ""}</div>
+        ${me.pity ? `<p class="pity">${me.pity === 1 ? "Tu próximo sobre trae seguro una Mítica o Legendaria." : `Mítica o Legendaria asegurada en ${me.pity} sobres como mucho.`}</p>` : ""}</div>
       <div class="mid"><button class="pack" id="pack" aria-label="Abrir sobre"><span class="spares">${packSvg("spare")}${packSvg("spare")}</span><span class="foil">${packSvg("body")}${packSvg("lid")}</span></button>
         <div class="actions"><button class="btn main" id="open">Abrir sobre</button><button class="btn" id="open-many" hidden></button></div></div>
       <div class="clock"><div class="ring"><svg viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="84"/><circle class="arc" cx="95" cy="95" r="84" stroke-dasharray="${RING}"/></svg>
         <span class="mute" id="clock-label"></span><b class="num" id="clock"></b></div></div>
     </section>
+    ${me.ultra ? `<section class="banner ultra"><span>Tienes todas las cartas. Ahora la Ultralegendaria «Matemáticas» puede salirte en la última carta de un sobre: 1 de cada ${fmt(Math.round(1 / cat.rules.ultra))} sobres.</span></section>` : ""}
     ${me.claimable ? `<section class="banner"><span>Tienes ${plural(me.claimable, "misión completada", "misiones completadas")} con sobres por recoger.</span><a class="btn small" href="#/misiones">Ver misiones</a></section>` : ""}
     <section><div class="head"><h2>Tu colección</h2><a href="#/coleccion">Ver colección completa</a></div>
       <div class="progress" role="img" aria-label="Completado ${pct(me.unique, total)}">${bars}</div>
@@ -430,7 +451,7 @@ function reveal(out) {
   const turn = (f) => {
     const card = byId.get(out.cards[f.dataset.i].id);
     f.classList.add("on");
-    f.setAttribute("aria-label", `${card.name}, ${card.rarity}${out.cards[f.dataset.i].holo ? ", holo" : ""}`);
+    f.setAttribute("aria-label", `${card.name}, ${cat.rarities.find((r) => r.id === card.rarity).name}${out.cards[f.dataset.i].holo ? ", holo" : ""}`);
   };
   flips.forEach((f) => (f.onclick = () => {
     if (f.classList.contains("on")) return openDetail(out.cards[f.dataset.i].id, out.cards[f.dataset.i].holo);
@@ -559,7 +580,7 @@ function welcome() {
   const fan = ["leonhard-euler", "hipotesis-de-riemann", "conjunto-de-mandelbrot"].map((id) => byId.get(id));
   show(`<section class="welcome">
     <div><h1>Colecciona las matemáticas, carta a carta</h1>
-      <p class="lead">${cat.cards.length} cartas de matemáticos, teoremas, definiciones y conjeturas. Las Legendary son los siete problemas del milenio y tres máquinas que demuestran: Claude, ChatGPT y Lean. Recibes un sobre cada ${clock()} y empiezas con 10.</p>
+      <p class="lead">${cat.cards.length} cartas de matemáticos, teoremas, definiciones y conjeturas. Las Legendarias son los siete problemas del milenio y cuatro máquinas que demuestran: Claude, ChatGPT, Gemini y Lean. Recibes un sobre cada ${clock()} y empiezas con 10.</p>
       ${accountForm("register")}</div>
     <div class="fan">${fan.map((c, i) => cardHtml(c, { holo: i === 1 })).join("")}</div></section>`);
   wireAuth();
@@ -606,6 +627,7 @@ function filterBar(status) {
 
 const STATUS = {
   all: () => true, have: (o) => o, miss: (o) => !o, dup: (o) => o && o.n + o.h > 1, holo: (o) => o?.h,
+  up: (o) => o?.n > cat.rules.upgrade,
 };
 
 // have: Map de cartas del jugador cuya colección se muestra, o null en el catálogo.
@@ -628,20 +650,25 @@ function wireGrid(have) {
   draw();
 }
 
-function collectionPage() {
+// Los enlaces de las minicolecciones llegan con filtros: #/coleccion?type=libros&status=miss
+function collectionPage(_, query) {
   show(`<section><div class="head"><h1>Tu colección</h1><span class="num mute">${fmt(me.unique)} de ${cat.cards.length}, ${pct(me.unique, cat.cards.length)}</span></div>
-    ${filterBar([["all", "Todas"], ["have", "Las que tengo"], ["miss", "Las que me faltan"], ["dup", "Repetidas"], ["holo", "Holo"]])}</section>`, "Colección");
+    <p class="lead">Con ${cat.rules.upgrade + 1} copias normales de una carta puedes mejorar una a holo: ábrela y pulsa «Mejorar a holo».</p>
+    ${filterBar([["all", "Todas"], ["have", "Las que tengo"], ["miss", "Las que me faltan"], ["dup", "Repetidas"], ["holo", "Holo"], ["up", "Se pueden mejorar a holo"]])}</section>`, "Colección");
+  const form = $(".filters");
+  for (const k of ["type", "field", "status", "rarity"]) if (query?.get(k) && form[k]) form[k].value = query.get(k);
   wireGrid(owned);
 }
 
 function cardsPage() {
   const rows = [...cat.rarities].reverse().map((r) => {
     const n = cat.cards.filter((c) => c.rarity === r.id).length;
-    return `<tr class="r-${r.id}"><th scope="row"><span class="sw"></span>${r.name}</th><td>${n}</td><td>${pct(r.odds, 1)}</td><td>${fmt(r.points)}</td></tr>`;
+    return `<tr class="r-${r.id}"><th scope="row"><span class="sw"></span>${r.name}</th><td>${n}</td><td>${r.odds ? pct(r.odds, 1) : "Al completar"}</td><td>${fmt(r.points)}</td></tr>`;
   }).join("");
   show(`<section><h1>Todas las cartas</h1>
-    <p class="lead">Cada sobre trae ${cat.rules.size} cartas. Cuatro siguen estas probabilidades y la quinta es siempre Rare o mejor. Cualquiera puede salir en versión holo, y ocurre 1 de cada ${fmt(Math.round(1 / cat.rules.holo))} veces.
-      Si pasan ${cat.rules.pity} sobres seguidos sin Mythic ni Legendary, el siguiente trae una seguro: Legendary el ${pct(cat.rules.pityLegendary, 1)} de las veces y Mythic el resto.</p>
+    <p class="lead">Cada sobre trae ${cat.rules.size} cartas. Cuatro siguen estas probabilidades y la quinta es siempre Rara o mejor. Cualquiera puede salir en versión holo, y ocurre 1 de cada ${fmt(Math.round(1 / cat.rules.holo))} veces.
+      Si pasan ${cat.rules.pity} sobres seguidos sin Mítica ni Legendaria, el siguiente trae una seguro: Legendaria el ${pct(cat.rules.pityLegendary, 1)} de las veces y Mítica el resto.</p>
+    <p class="lead">La Ultralegendaria, «Matemáticas», solo puede salirle a quien ya tiene todas las demás cartas: en la última carta de 1 de cada ${fmt(Math.round(1 / cat.rules.ultra))} sobres. No se puede intercambiar.</p>
     <table class="odds num"><thead><tr><th scope="col">Rareza</th><th scope="col">Cartas</th><th scope="col">Probabilidad</th><th scope="col">Puntos</th></tr></thead><tbody>${rows}</tbody></table>
     ${filterBar()}</section>`, "Cartas");
   wireGrid(null);
@@ -656,7 +683,9 @@ async function playerPage(name) {
         <div><dt>${p.unique} de ${total} cartas</dt><dd>${pct(p.unique, total)}</dd></div><div><dt>${p.holos} de ${total} holo</dt><dd>${pct(p.holos, total)}</dd></div>
         <div><dt>sobres abiertos</dt><dd>${fmt(p.opened)}</dd></div></dl></section>
       <section>${filterBar([["have", "Las que tiene"], ["dup", "Repetidas"], ["holo", "Holo"], ["miss", "Las que le faltan"]])}</section>`, p.name);
-    wireGrid(new Map(p.owned.map((o) => [o.id, o])));
+    const theirs = new Map(p.owned.map((o) => [o.id, o]));
+    viewing = { name: p.name, owned: theirs };
+    wireGrid(theirs);
   };
 }
 
@@ -687,14 +716,18 @@ async function leaderboardPage(_, query) {
 async function questsPage() {
   const data = await api("quests");
   const h = Math.floor(data.reset / 3600), m = Math.floor((data.reset % 3600) / 60);
-  const item = (q) => `<div class="quest ${q.claimed ? "claimed" : ""}"><span>${q.text}</span>
+  // Las minicolecciones llevan a la colección filtrada en las cartas que faltan.
+  const filter = (q) => { const k = q.id.slice(2); return `#/coleccion?${k in cat.fields ? "field" : "type"}=${k}&status=miss`; };
+  const item = (q) => `<div class="quest ${q.claimed ? "claimed" : ""}"><span>${q.text}${q.id.startsWith("c-") && !q.done ? ` <a class="small" href="${filter(q)}">Ver las que faltan</a>` : ""}</span>
     <div class="progress" role="img" aria-label="${q.n} de ${q.goal}"><i style="width:${(100 * q.n) / q.goal}%"></i></div>
     <span class="num">${fmt(q.n)} de ${fmt(q.goal)}</span>
     ${q.claimed ? '<span class="btn small none">Recogida</span>' : `<button class="btn small ${q.done ? "main" : ""}" data-claim="${q.id}" ${q.done ? "" : "disabled"}>${plural(q.reward, "sobre", "sobres")}</button>`}</div>`;
   return () => {
     show(`<section><h1>Misiones</h1><p class="lead">Los sobres de las misiones pueden superar el máximo de ${cat.rules.max}. Mientras lo superes, el contador de sobres se detiene.</p>
       <div class="head"><h2>Diarias</h2><span class="mute">Se renuevan en ${h} h ${m} min</span></div><div class="quests">${data.quests.filter((q) => q.daily).map(item).join("")}</div></section>
-      <section><div class="head"><h2>Logros</h2></div><div class="quests">${data.quests.filter((q) => !q.daily).map(item).join("")}</div></section>`, "Misiones");
+      <section><div class="head"><h2>Logros</h2></div><div class="quests">${data.quests.filter((q) => !q.daily && !q.id.startsWith("c-")).map(item).join("")}</div></section>
+      <section><div class="head"><h2>Minicolecciones</h2></div><p class="lead">Consigue a la vez todas las cartas de un campo o de una categoría. Cuentan todas las que tienes, también las de los intercambios, y cada premio se recoge una vez.</p>
+        <div class="quests">${data.quests.filter((q) => q.id.startsWith("c-")).map(item).join("")}</div></section>`, "Misiones");
     $$("[data-claim]").forEach((b) => (b.onclick = () => busy(b, async () => {
       const { reward } = await api("claim", { id: b.dataset.claim });
       toast(reward === 1 ? "Has recogido 1 sobre." : `Has recogido ${reward} sobres.`);
@@ -810,11 +843,13 @@ async function newTradePage(name) {
   const other = await api("player", { name });
   if (other.name === me.name) throw new Error("No puedes intercambiar contigo.");
   const theirs = new Map(other.owned.map((o) => [o.id, o]));
+  const tradable = (id) => byId.get(id).rarity !== "ultralegendary";
   const sides = {
     get: { title: `Recibes de ${other.name}`, from: theirs, to: owned, label: "Solo las que me faltan", picks: [] },
     give: { title: "Das", from: owned, to: theirs, label: `Solo las que le faltan a ${other.name}`, picks: [] },
   };
   return () => {
+    viewing = { name: other.name, owned: theirs };
     show(`<section><h1>Intercambio con ${esc(other.name)}</h1><p class="lead">Pulsa una carta para añadirla y vuelve a pulsarla en la lista de arriba para quitarla. Máximo ${cat.rules.tradeMax} por lado.</p>
       <div class="desk">${Object.entries(sides).map(([k, s]) => `<div data-side="${k}"><h2>${esc(s.title)}</h2><div class="tray"></div>
         <div class="filters"><input type="search" placeholder="Buscar carta" aria-label="Buscar carta"><label class="check"><input type="checkbox" name="miss">${esc(s.label)}</label><label class="check"><input type="checkbox" name="dup">Solo repetidas</label></div>
@@ -826,7 +861,7 @@ async function newTradePage(name) {
       const root = $(`[data-side=${k}]`), pool = $(".pool", root);
       const items = cat.cards.flatMap((c) => {
         const o = s.from.get(c.id);
-        return o ? [...(o.h ? [{ id: c.id, holo: true, max: o.h }] : []), ...(o.n ? [{ id: c.id, holo: false, max: o.n }] : [])] : [];
+        return o && tradable(c.id) ? [...(o.h ? [{ id: c.id, holo: true, max: o.h }] : []), ...(o.n ? [{ id: c.id, holo: false, max: o.n }] : [])] : [];
       });
       const same = (a) => (b) => a.id === b.id && a.holo === b.holo;
       const drawTray = () => {
@@ -887,6 +922,7 @@ function where() {
 
 async function route() {
   const id = ++visit, url = where();
+  viewing = null;
   drawHeader();
   for (const [re, page, needsLogin] of ROUTES) {
     const match = url.pathname.match(re);

@@ -1,0 +1,97 @@
+# Formato: nombre :: campo :: autor y fecha :: fórmula LaTeX (vacía: sin fórmula y con la imagen alta) :: descripción
+= Mythic
+Elementos de Euclides :: geo :: Euclides, hacia 300 a. C. ::  :: Trece libros que deducen la geometría y la aritmética de cinco postulados. Se usaron como manual durante más de dos mil años.
+Principia de Newton :: ana :: Newton, 1687 :: F=G\frac{m_1m_2}{r^2} :: Philosophiæ Naturalis Principia Mathematica: las leyes del movimiento y la gravitación universal, deducidas con geometría.
+= Epic
+Disquisitiones arithmeticae :: num :: Gauss, 1801 :: a\equiv b\pmod n :: Gauss lo escribió con 24 años. Fundó la teoría de números moderna: congruencias, reciprocidad cuadrática y formas cuadráticas.
+Al-jabr de Al-Juarismi :: alg :: Al-Juarismi, hacia 820 :: x^2+10x=39 :: El Compendio de cálculo por compleción y comparación. De su título viene la palabra «álgebra», y del nombre del autor, «algoritmo».
+Los nueve capítulos sobre el arte matemático :: alg :: China, hacia el s. I :: \begin{pmatrix}3&2&1\\2&3&1\\1&2&3\end{pmatrix} :: Doscientos cuarenta y seis problemas resueltos, con números negativos y eliminación de incógnitas casi dos mil años antes que Gauss.
+Principia Mathematica :: log :: Whitehead y Russell, 1910-1913 :: 1+1=2 :: Tres tomos para derivar las matemáticas de la lógica. La prueba de que 1 + 1 = 2 se termina en el segundo.
+La Géométrie :: geo :: Descartes, 1637 :: (x,y) :: Apéndice del Discurso del método que unió el álgebra y la geometría: cada curva, una ecuación.
+Ars magna :: alg :: Cardano, 1545 :: x^3+px=q :: El gran arte: las fórmulas de las ecuaciones de tercer y cuarto grado, y los primeros pasos con raíces de números negativos.
+= Ultrarare
+Almagesto :: geo :: Ptolomeo, hacia 150 :: \operatorname{crd}\theta=2R\sin\tfrac\theta2 :: El tratado de astronomía que se usó durante catorce siglos. Incluye una tabla de cuerdas que es una tabla de senos.
+Papiro de Rhind :: num :: Ahmes, hacia 1550 a. C. :: \tfrac25=\tfrac13+\tfrac1{15} :: Ochenta y cuatro problemas egipcios de aritmética y geometría, copiados por el escriba Ahmes. Empieza con una tabla de fracciones.
+Tablilla Plimpton 322 :: num :: Babilonia, hacia 1800 a. C. :: 119^2+120^2=169^2 :: Tablilla de arcilla con quince ternas pitagóricas, más de mil años antes de Pitágoras.
+Tablilla YBC 7289 :: num :: Babilonia, hacia 1800 a. C. :: \sqrt2\approx1{;}24{,}51{,}10 :: Un cuadrado con sus diagonales y la raíz de dos escrita en base 60 con seis cifras decimales exactas.
+Liber abaci :: num :: Fibonacci, 1202 :: 1,1,2,3,5,8,13,\dots :: Llevó a Europa las cifras indoarábigas. En él aparece el problema de los conejos que da la sucesión de Fibonacci.
+Brahmasphutasiddhanta :: num :: Brahmagupta, 628 :: a-a=0 :: El primer libro que trata el cero como un número, con reglas para sumar, restar y multiplicar con él y con los negativos.
+Ars conjectandi :: pro :: Jakob Bernoulli, 1713 :: \bar X_n\to p :: El arte de conjeturar: combinatoria, probabilidad y la primera ley de los grandes números.
+Fundamentos de la geometría :: geo :: Hilbert, 1899 ::  :: Rehízo los axiomas de Euclides con todo el rigor. Los términos «punto» o «recta» podrían ser «mesas» o «sillas».
+Begriffsschrift :: log :: Frege, 1879 :: \forall x\,(F(x)\to G(x)) :: La conceptografía: la primera lógica de predicados con cuantificadores, la base de la lógica moderna.
+Elementos de matemática de Bourbaki :: alg :: Bourbaki, desde 1939 ::  :: Un grupo de matemáticos franceses firmó como Nicolas Bourbaki una reconstrucción de las matemáticas basada en estructuras.
+The Art of Computer Programming :: com :: Knuth, desde 1968 :: O(n\log n) :: La obra de Knuth sobre algoritmos, aún sin terminar. Para escribirla bien creó TeX.
+Éléments de géométrie algébrique :: geo :: Grothendieck y Dieudonné, 1960-1967 :: \operatorname{Spec}A :: Los volúmenes en que Grothendieck refundó la geometría algebraica sobre los esquemas.
+Teoría de juegos y comportamiento económico :: apl :: Von Neumann y Morgenstern, 1944 :: \max_x\min_y x^TAy :: El libro que fundó la teoría de juegos y la aplicó a la economía.
+Cómo plantear y resolver problemas :: log :: Pólya, 1945 ::  :: Cuatro pasos para resolver problemas: entender, trazar un plan, ejecutarlo y mirar atrás.
+Gödel, Escher, Bach :: log :: Hofstadter, 1979 ::  :: Un eterno y grácil bucle: la autorreferencia en la lógica, el arte y la música. Ganó el Pulitzer.
+Teoría analítica del calor :: ana :: Fourier, 1822 :: \partial_tu=\alpha\,\partial_x^2u :: Donde Fourier escribió la ecuación del calor y la resolvió descomponiendo funciones en senos y cosenos.
+= Rare
+Papiro de Moscú :: geo :: Egipto, hacia 1850 a. C. :: V=\tfrac h3(a^2+ab+b^2) :: Veinticinco problemas egipcios. Calcula bien el volumen de una pirámide truncada.
+Sulba Sutras :: geo :: India, hacia 800 a. C. :: \sqrt2\approx1+\tfrac13+\tfrac1{3\cdot4}-\tfrac1{3\cdot4\cdot34} :: Instrucciones para construir altares con cuerdas. Usan el teorema de Pitágoras y una raíz de dos muy precisa.
+El arenario :: num :: Arquímedes, s. III a. C. :: 10^{63} :: Arquímedes inventó una forma de escribir números enormes para contar los granos de arena que llenarían el universo.
+Palimpsesto de Arquímedes :: ana :: Copia del s. X :: \tfrac{V_{\text{esfera}}}{V_{\text{cilindro}}}=\tfrac23 :: Un libro de oraciones escrito sobre textos de Arquímedes borrados. Ocultaba El método, su forma de descubrir teoremas.
+Lilavati :: num :: Bhaskara II, 1150 ::  :: Un libro de aritmética escrito en verso, con problemas sobre abejas, pavos reales y collares rotos.
+Analyse des infiniment petits :: ana :: L'Hôpital, 1696 :: \lim\frac fg=\lim\frac{f'}{g'} :: El primer libro de texto de cálculo diferencial. Contiene la regla de L'Hôpital, que era de Johann Bernoulli.
+The Doctrine of Chances :: pro :: De Moivre, 1718 :: \binom nk p^kq^{n-k}\approx\mathcal N :: El primer manual de probabilidad en inglés. En una edición posterior aparece por primera vez la curva normal.
+Mécanique analytique :: apl :: Lagrange, 1788 :: \frac{d}{dt}\frac{\partial L}{\partial\dot q}=\frac{\partial L}{\partial q} :: La mecánica escrita solo con análisis. Lagrange presumía de que no tenía ni una figura.
+Cours d'analyse :: ana :: Cauchy, 1821 :: \lim_{n\to\infty}a_n :: Llevó el rigor al cálculo con definiciones de límite, continuidad y convergencia.
+Las leyes del pensamiento :: log :: Boole, 1854 :: x^2=x :: El álgebra de la lógica: los razonamientos se convierten en cálculos con 0 y 1.
+Was sind und was sollen die Zahlen? :: log :: Dedekind, 1888 :: n\mapsto n+1 :: ¿Qué son y para qué sirven los números? Define los naturales a partir de conjuntos y funciones.
+Arithmetices principia :: log :: Peano, 1889 :: S(n)\ne0 :: Los axiomas de los números naturales, escritos en latín con una notación que aún usamos.
+Fundamentos de la teoría de la probabilidad :: pro :: Kolmogórov, 1933 :: P(\Omega)=1 :: Convirtió la probabilidad en una parte de la teoría de la medida con tres axiomas.
+Apología de un matemático :: num :: Hardy, 1940 ::  :: Hardy defiende las matemáticas puras por su belleza. Presumía de que las suyas nunca servirían para nada.
+¿Qué son las matemáticas? :: geo :: Courant y Robbins, 1941 ::  :: Un recorrido por las ideas de las matemáticas para cualquier lector con curiosidad.
+Matemáticas concretas :: com :: Graham, Knuth y Patashnik, 1989 :: \sum_k\binom nk=2^n :: Sumas, recurrencias y números especiales: las matemáticas que hacen falta para analizar algoritmos.
+Planilandia :: geo :: Abbott, 1884 ::  :: Una novela narrada por un cuadrado que vive en un mundo de dos dimensiones y descubre la tercera.
+Alicia en el país de las maravillas :: log :: Lewis Carroll, 1865 ::  :: El matemático Charles Dodgson llenó el libro de juegos de lógica y de palabras.
+El hombre que calculaba :: num :: Malba Tahan, 1938 ::  :: Las aventuras de Beremiz Samir, que resuelve problemas en la Bagdad de las mil y una noches, como el de los 35 camellos.
+El diablo de los números :: num :: Enzensberger, 1997 ::  :: Un diablo visita en sueños a un niño que odia las matemáticas y le enseña sus secretos.
+Summa de arithmetica :: num :: Pacioli, 1494 ::  :: Resumen de las matemáticas de su época. Incluye la primera descripción impresa de la contabilidad por partida doble.
+De divina proportione :: geo :: Pacioli, 1509 :: \varphi=\frac{1+\sqrt5}2 :: Un libro sobre la proporción áurea y los poliedros, ilustrado por Leonardo da Vinci.
+Mirifici logarithmorum canonis descriptio :: ana :: Napier, 1614 :: \log(ab)=\log a+\log b :: La primera tabla de logaritmos, que convirtió las multiplicaciones de los astrónomos en sumas.
+Diálogos sobre dos nuevas ciencias :: apl :: Galileo, 1638 :: s=\tfrac12gt^2 :: La resistencia de los materiales y el movimiento uniformemente acelerado, escrito como una conversación.
+Horologium oscillatorium :: ana :: Huygens, 1673 ::  :: El tratado del reloj de péndulo, donde Huygens prueba que la cicloide es la curva de igual tiempo.
+Tratado del triángulo aritmético :: com :: Pascal, 1654 :: \binom{n}{k}=\binom{n-1}{k-1}+\binom{n-1}k :: Las propiedades del triángulo de Pascal, con una de las primeras pruebas por inducción.
+Cartas a una princesa de Alemania :: apl :: Euler, 1768 ::  :: Doscientas treinta y cuatro cartas en las que Euler explicaba ciencia a una princesa de quince años.
+Teoría analítica de las probabilidades :: pro :: Laplace, 1812 :: P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B)} :: La gran obra de Laplace sobre probabilidad, con la inferencia bayesiana y el teorema central del límite.
+Moderne Algebra :: alg :: Van der Waerden, 1930 ::  :: El manual que difundió el álgebra abstracta de Emmy Noether y Emil Artin por todo el mundo.
+Cibernética :: apl :: Wiener, 1948 ::  :: El control y la comunicación en el animal y la máquina: la realimentación como idea común.
+Principles of Mathematical Analysis :: ana :: Rudin, 1953 :: \forall\varepsilon>0\ \exists\delta>0 :: El «baby Rudin», el manual de análisis más famoso, conciso y exigente.
+Calculus de Spivak :: ana :: Spivak, 1967 ::  :: Un libro de cálculo que enseña a demostrar, famoso por sus problemas.
+Algebraic Topology de Hatcher :: top :: Hatcher, 2002 :: H_n(X) :: El manual de topología algebraica más usado, gratis en internet.
+Algebraic Geometry de Hartshorne :: geo :: Hartshorne, 1977 ::  :: El manual de geometría algebraica moderna con esquemas, temido por sus ejercicios.
+Categories for the Working Mathematician :: alg :: Mac Lane, 1971 :: F\dashv G :: El libro de referencia de la teoría de categorías, escrito por uno de sus fundadores.
+Introduction to Algorithms :: com :: Cormen, Leiserson, Rivest y Stein, 1990 ::  :: El manual de algoritmos más usado en las universidades.
+Pruebas y refutaciones :: geo :: Lakatos, 1976 :: V-A+C=2 :: Un diálogo en clase sobre la fórmula de Euler de los poliedros que muestra cómo se descubre en matemáticas.
+La geometría fractal de la naturaleza :: geo :: Mandelbrot, 1982 ::  :: «Las nubes no son esferas, las montañas no son conos». El libro que dio a conocer los fractales.
+= Common
+Introducción a la teoría de números de Hardy y Wright :: num :: Hardy y Wright, 1938 ::  :: Un clásico de la teoría de números elemental que sigue reeditándose.
+Curso de matemática pura :: ana :: Hardy, 1908 ::  :: Llevó el rigor del análisis a la enseñanza universitaria británica.
+Caos: la creación de una ciencia :: din :: Gleick, 1987 ::  :: El libro que contó al gran público la historia de la teoría del caos y del efecto mariposa.
+El enigma de Fermat :: num :: Singh, 1997 ::  :: La historia del último teorema de Fermat hasta la demostración de Wiles.
+Los códigos secretos :: com :: Singh, 1999 ::  :: La historia de la criptografía, de la escítala espartana a la criptografía cuántica.
+La música de los números primos :: num :: Du Sautoy, 2003 ::  :: La historia de la hipótesis de Riemann y de quienes intentaron resolverla.
+El hombre que solo amaba los números :: com :: Hoffman, 1998 ::  :: La biografía de Paul Erdős, que vivía con una maleta y publicó con más de quinientos coautores.
+Una mente maravillosa :: apl :: Nasar, 1998 ::  :: La biografía de John Nash, que inspiró la película del mismo nombre.
+El hombre que conocía el infinito :: num :: Kanigel, 1991 ::  :: La biografía de Ramanujan y de su amistad con Hardy.
+Logicomix :: log :: Doxiadis y Papadimitriou, 2009 ::  :: Novela gráfica sobre Bertrand Russell y la búsqueda de los fundamentos de las matemáticas.
+Humble Pi :: apl :: Matt Parker, 2019 ::  :: Errores matemáticos de la vida real: puentes que se balancean, cohetes que explotan y hojas de cálculo que fallan.
+Uno, dos, tres... infinito :: num :: Gamow, 1947 ::  :: Un viaje divulgativo por los números grandes, el infinito y la forma del espacio.
+El tío Petros y la conjetura de Goldbach :: num :: Doxiadis, 1992 ::  :: Novela sobre un matemático que dedica su vida a intentar demostrar la conjetura de Goldbach.
+La soledad de los números primos :: num :: Giordano, 2008 ::  :: Novela sobre dos personas que, como los primos gemelos, están cerca pero nunca juntas.
+El curioso incidente del perro a medianoche :: num :: Haddon, 2003 ::  :: Novela narrada por un chico al que le encantan las matemáticas. Sus capítulos se numeran con números primos.
+La fórmula preferida del profesor :: num :: Ogawa, 2003 :: e^{i\pi}+1=0 :: Un profesor que solo recuerda los últimos ochenta minutos comparte su amor por los números con su asistenta.
+El teorema del loro :: num :: Guedj, 1998 ::  :: Novela que recorre la historia de las matemáticas a través de una familia parisina y un loro.
+Crímenes imperceptibles :: log :: Guillermo Martínez, 2003 ::  :: Novela de misterio en Oxford en la que un lógico descifra una serie de símbolos. En el cine, Los crímenes de Oxford.
+Arcadia :: din :: Stoppard, 1993 ::  :: Obra de teatro en la que una joven de 1809 intuye la teoría del caos y los fractales.
+Mathematical Recreations and Essays :: com :: Rouse Ball, 1892 ::  :: Uno de los primeros libros de matemáticas recreativas, reeditado durante más de un siglo.
+The Canterbury Puzzles :: com :: Dudeney, 1907 ::  :: Acertijos protagonizados por los peregrinos de los Cuentos de Canterbury de Chaucer.
+Cyclopedia of Puzzles :: com :: Sam Loyd, 1914 ::  :: La gran colección de acertijos de Sam Loyd, el rey de los pasatiempos estadounidense.
+Winning Ways for Your Mathematical Plays :: com :: Berlekamp, Conway y Guy, 1982 ::  :: La biblia de la teoría de juegos combinatorios, llena de juegos de dos jugadores.
+On Numbers and Games :: log :: Conway, 1976 :: \{\,L\mid R\,\} :: El libro donde Conway construyó los números surreales a partir de juegos.
+Indra's Pearls :: geo :: Mumford, Series y Wright, 2002 ::  :: Un libro con fractales de grupos de Klein generados por ordenador.
+Juegos matemáticos de Martin Gardner :: com :: Gardner, 1956-1981 ::  :: La columna de Scientific American que durante veinticinco años despertó vocaciones matemáticas.
+Euclides y sus rivales modernos :: geo :: Lewis Carroll, 1879 ::  :: Una obra de teatro en la que Carroll defiende los Elementos frente a los manuales de su época.
+Gravitation :: geo :: Misner, Thorne y Wheeler, 1973 :: G_{\mu\nu}=8\pi T_{\mu\nu} :: Las más de mil páginas sobre la relatividad general que estudiaron generaciones de físicos.
+Structure and Interpretation of Computer Programs :: log :: Abelson y Sussman, 1985 :: (\lambda\,(x)\ (*\ x\ x)) :: El libro del MIT que enseñaba a programar con Scheme y cálculo lambda.

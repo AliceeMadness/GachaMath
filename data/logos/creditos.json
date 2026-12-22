@@ -1,5 +1,6 @@
 {
  "claude": {"autor": "Anthropic", "licencia": "CC0", "fuente": "https://commons.wikimedia.org/wiki/File:Claude_AI_symbol.svg"},
  "chatgpt": {"autor": "OpenAI", "licencia": "Public domain", "fuente": "https://commons.wikimedia.org/wiki/File:OpenAI_logo_2025_(symbol).svg"},
- "lean": {"autor": "Lean", "licencia": "Public domain", "fuente": "https://commons.wikimedia.org/wiki/File:Lean_logo2.svg"}
+ "lean": {"autor": "Lean", "licencia": "Public domain", "fuente": "https://commons.wikimedia.org/wiki/File:Lean_logo2.svg"},
+ "gemini": {"autor": "Google LLC", "licencia": "Public domain", "fuente": "https://commons.wikimedia.org/wiki/File:Google_Gemini_icon_2025.svg"}
 }

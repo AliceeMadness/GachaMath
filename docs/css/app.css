@@ -2,7 +2,7 @@
   --ground: #132a4a; --deep: #0d1e37; --surface: #1b3760; --line: #37588a;
   --paper: #f4efe0; --ink: #101b2d; --mute: #b3c3db;
   --red: #de4a32; --yellow: #f5b92e; --blue: #3d8fd1;
-  --common: #66707d; --rare: #2874b5; --ultrarare: #1f8463; --epic: #7546c4; --mythic: #cf3c26; --legendary: #f5b92e;
+  --common: #66707d; --rare: #2874b5; --ultrarare: #1f8463; --epic: #7546c4; --mythic: #cf3c26; --legendary: #f5b92e; --ultralegendary: #c9b6ff;
   --sans: "Jost", "Century Gothic", sans-serif;
   --serif: "Libre Caslon Text", "Book Antiqua", serif;
   color-scheme: dark;
@@ -171,6 +171,7 @@ label.check { display: flex; align-items: center; gap: .5rem; }
 .r-common { --r: var(--common); --rt: #fff; } .r-rare { --r: var(--rare); --rt: #fff; }
 .r-ultrarare { --r: var(--ultrarare); --rt: #fff; } .r-epic { --r: var(--epic); --rt: #fff; }
 .r-mythic { --r: var(--mythic); --rt: #fff; } .r-legendary { --r: var(--legendary); --rt: var(--ink); }
+.r-ultralegendary { --r: var(--ultralegendary); --rt: var(--ink); }
 .card, .back { --hi: color-mix(in oklab, var(--r), #fff 48%); --lo: color-mix(in oklab, var(--r), #050a18 52%); }
 /* Marco metálico y, encima, un panel oscuro teñido con el color de la rareza. */
 .face {
@@ -205,6 +206,12 @@ label.check { display: flex; align-items: center; gap: .5rem; }
 .tex > span { white-space: nowrap; }
 .tex .katex { font-size: 1em; }
 .face > .count { position: absolute; z-index: 1; right: 5cqw; top: 18cqw; background: linear-gradient(#ffd566, var(--yellow)); color: var(--ink); font-size: 7.6cqw; font-weight: 600; line-height: 1; padding: 1.6cqw 2.6cqw; border-radius: 10cqw; box-shadow: 0 1cqw 2cqw rgb(0 0 10 / .5); }
+/* Ultralegendaria: marco de nácar y oro que gira despacio. */
+.r-ultralegendary .face { background: conic-gradient(from var(--spin, 0deg) at 50% 50%, #fff6d2, #f5b92e, #fff, #c9b6ff, #7fd8ff, #fff6d2); box-shadow: 0 10px 22px -4px rgb(4 10 24 / .6), 0 0 34px -2px #ffeeb0; animation: spin 9s linear infinite; }
+.r-ultralegendary .strip .pill { background: linear-gradient(90deg, #fff1bd, #f5c94e, #fff, #d9caff); }
+@property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes spin { to { --spin: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .r-ultralegendary .face { animation: none; } }
 button.card .face { transition: translate .18s; }
 button.card:hover .face { translate: 0 -4px; }
 .card.missing .face { filter: grayscale(1) brightness(.5); }
@@ -435,3 +442,8 @@ footer { margin-top: 4rem; color: var(--mute); font-size: .95rem; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
 }
+
+/* Mejora a holo, aviso de la Ultralegendaria y enlaces de las minicolecciones. */
+.upgrade { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: 1rem; }
+.banner.ultra { background: linear-gradient(110deg, #fff1bd, #f5c94e 40%, #d9caff); color: var(--ink); }
+.quest a.small { font-size: .9em; margin-left: .5rem; white-space: nowrap; }

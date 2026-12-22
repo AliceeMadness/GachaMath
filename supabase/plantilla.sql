@@ -15,6 +15,9 @@ create table if not exists juego.rarezas(
   id text primary key, orden int not null, puntos int not null, prob double precision not null);
 create table if not exists juego.cartas(
   id text primary key, rareza text not null references juego.rarezas(id), activa boolean not null default true);
+-- Categoría y campo, para las minicolecciones.
+alter table juego.cartas add column if not exists tipo text not null default '';
+alter table juego.cartas add column if not exists campo text not null default '';
 create table if not exists juego.misiones(
   id text primary key, orden int not null, texto text not null, clave text not null,
   meta int not null, premio int not null, diaria boolean not null);
@@ -77,9 +80,9 @@ insert into juego.rarezas(id, orden, puntos, prob) values
 on conflict (id) do update set orden = excluded.orden, puntos = excluded.puntos, prob = excluded.prob;
 
 update juego.cartas set activa = false;
-insert into juego.cartas(id, rareza) values
+insert into juego.cartas(id, rareza, tipo, campo) values
 {{CARTAS}}
-on conflict (id) do update set rareza = excluded.rareza, activa = true;
+on conflict (id) do update set rareza = excluded.rareza, tipo = excluded.tipo, campo = excluded.campo, activa = true;
 
 -- Cartas que han cambiado de nombre: quien las tenía las conserva.
 update juego.owned x set carta = r.ahora from (values
@@ -199,8 +202,9 @@ language plpgsql volatile set search_path = '' as $$
 declare v_r record; v_x double precision; v_rareza text := p_rareza; v_n int;
 begin
   if v_rareza is null then
-    v_x := juego.azar() * (select sum(prob) from juego.rarezas where orden >= p_minimo);
-    for v_r in select * from juego.rarezas where orden >= p_minimo order by orden loop
+    -- Las rarezas con probabilidad 0 (la Ultralegendaria) no salen nunca en el sorteo normal.
+    v_x := juego.azar() * (select sum(prob) from juego.rarezas where orden >= p_minimo and prob > 0);
+    for v_r in select * from juego.rarezas where orden >= p_minimo and prob > 0 order by orden loop
       v_rareza := v_r.id;
       exit when v_x < v_r.prob;
       v_x := v_x - v_r.prob;
@@ -231,6 +235,13 @@ begin
   return v;
 end $$;
 
+-- Tiene todas las cartas activas menos la Ultralegendaria: entonces puede salirle esta.
+create or replace function juego.completa(p_jugador uuid) returns boolean language sql stable set search_path = '' as $$
+  select (select count(*) from juego.owned o join juego.cartas c on c.id = o.carta and c.activa and c.rareza <> 'ultralegendary'
+          where o.jugador = p_jugador)
+      >= (select count(*) from juego.cartas where activa and rareza <> 'ultralegendary')
+$$;
+
 create or replace function juego.lista_misiones(p juego.jugadores, p_ahora bigint)
 returns table(id text, orden int, texto text, n int, meta int, premio int, diaria boolean, hecha boolean, recogida boolean)
 language sql stable set search_path = '' as $$
@@ -243,7 +254,12 @@ language sql stable set search_path = '' as $$
         when 'legendary' then (select count(*) from sacadas where rareza = 'legendary')
         when 'opened' then p.opened
         when 'holos' then (select coalesce(sum(n), 0) from juego.progreso where jugador = p.id and clave = 'holo')
-        else juego.hoy(p.id, p_ahora, m.clave) end::int as va,
+        else case
+          -- Minicolecciones: cartas de esa categoría o campo que tiene ahora, también las recibidas.
+          when m.clave like 'tipo:%' or m.clave like 'campo:%' then
+            (select count(*) from juego.owned o join juego.cartas c on c.id = o.carta and c.activa
+             where o.jugador = p.id and split_part(m.clave, ':', 2) = case when m.clave like 'tipo:%' then c.tipo else c.campo end)
+          else juego.hoy(p.id, p_ahora, m.clave) end end::int as va,
       exists(select 1 from juego.recogidas r where r.jugador = p.id and r.mision = m.id
              and r.dia = case when m.diaria then p_ahora / 86400 else 0 end) as ya
     from juego.misiones m)
@@ -261,6 +277,7 @@ begin
     'pack', juego.estado_sobres(v_packs, v_tick, v_ahora),
     'pity', greatest(1, {{PITY_PACKS}} + 1 - v.sequia),
     'streak', juego.racha(v, v_ahora),
+    'ultra', juego.completa(v.id),
     'incoming', (select count(*) from juego.trades where dst = v.id and status = 'pending'),
     'claimable', (select count(*) from juego.lista_misiones(v, v_ahora) m where m.hecha and not m.recogida),
     'owned', juego.coleccion(v.id));
@@ -305,24 +322,32 @@ declare
   v_s record; v_orden int; v_rareza text; v_nueva boolean; v_out jsonb := '[]'; v_nuevas int := 0; v_ultras int := 0; v_holos int := 0;
   -- Sistema de pena: tras {{PITY_PACKS}} sobres sin Mythic ni Legendary, la última carta es una de ellas.
   v_pena boolean := v.sequia >= {{PITY_PACKS}}; v_alta boolean := false;
+  -- Ultralegendaria: solo para quien ya tiene todas las demás, en la última carta.
+  v_ultra boolean := juego.completa(v.id) and juego.azar() < {{ULTRA_ODDS}};
 begin
   select a.packs, a.tick into v_packs, v_tick from juego.acumula(v.packs, v.tick, v_ahora) a;
   if v_packs < 1 then perform juego.fallo(409, 'No te quedan sobres. Espera al siguiente.'); end if;
   for i in 1..{{PACK_SIZE}} loop
     -- La última carta es siempre Rare o mejor.
-    if i = {{PACK_SIZE}} and v_pena then
+    if i = {{PACK_SIZE}} and v_ultra then
+      select c.id as carta, juego.azar() < {{HOLO_ODDS}} as holo into v_s from juego.cartas c where c.rareza = 'ultralegendary' and c.activa
+        order by c.id limit 1;
+      if v_s.carta is null then
+        select * into v_s from juego.sortea(1);
+      end if;
+    elsif i = {{PACK_SIZE}} and v_pena then
       select * into v_s from juego.sortea(0, case when juego.azar() < {{PITY_LEGENDARY}} then 'legendary' else 'mythic' end);
     else
       select * into v_s from juego.sortea(case when i = {{PACK_SIZE}} then 1 else 0 end);
     end if;
     select r.orden, r.id into v_orden, v_rareza from juego.cartas c join juego.rarezas r on r.id = c.rareza where c.id = v_s.carta;
-    v_alta := v_alta or v_rareza in ('mythic', 'legendary');
+    v_alta := v_alta or v_rareza in ('mythic', 'legendary', 'ultralegendary');
     v_nueva := not exists(select 1 from juego.owned where jugador = v.id and carta = v_s.carta);
     perform juego.da_carta(v.id, v_s.carta, v_s.holo, v_ahora);
     insert into juego.pulled values (v.id, v_s.carta) on conflict do nothing;
     -- Entre paréntesis: sin ellos, el {} se añadiría a la lista como otra carta.
     v_out := v_out || (jsonb_build_object('id', v_s.carta, 'holo', v_s.holo, 'new', v_nueva, 'o', v_orden)
-      || case when i = {{PACK_SIZE}} and v_pena then '{"pity": true}'::jsonb else '{}' end);
+      || case when i = {{PACK_SIZE}} and v_pena and not v_ultra then '{"pity": true}'::jsonb else '{}' end);
     v_nuevas := v_nuevas + v_nueva::int;
     v_ultras := v_ultras + (v_orden >= 2)::int;
     v_holos := v_holos + v_s.holo::int;
@@ -362,6 +387,22 @@ begin
   return jsonb_build_object('reward', v_m.premio);
 end $$;
 
+-- Mejora a holo: {{UPGRADE_COST}} copias normales repetidas de una carta se cambian por una holo de esa carta.
+-- Siempre queda al menos una normal.
+create or replace function public.gm_upgrade(p_id text) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare v juego.jugadores := juego.yo(true); v_o juego.owned;
+begin
+  select o.* into v_o from juego.owned o join juego.cartas c on c.id = o.carta and c.activa
+    where o.jugador = v.id and o.carta = p_id for update of o;
+  if v_o.carta is null then perform juego.fallo(404, 'No tienes esa carta.'); end if;
+  if v_o.n < {{UPGRADE_COST}} + 1 then
+    perform juego.fallo(409, 'Hacen falta {{UPGRADE_COST}} copias normales repetidas, además de la tuya.');
+  end if;
+  update juego.owned set n = n - {{UPGRADE_COST}}, h = h + 1, last = juego.ahora() where jugador = v.id and carta = p_id;
+  perform juego.recalcula(v.id);
+  return jsonb_build_object('id', p_id, 'n', v_o.n - {{UPGRADE_COST}}, 'h', v_o.h + 1);
+end $$;
+
 -- Sobres de la racha diaria, una vez al día. Como los de las misiones, pueden pasar del máximo.
 create or replace function public.gm_daily() returns jsonb language plpgsql security definer set search_path = '' as $$
 declare
@@ -392,6 +433,9 @@ begin
   join juego.cartas c on jsonb_typeof(e) = 'object' and c.id = e->>'id' and c.activa;
   if coalesce(jsonb_array_length(v), 0) <> jsonb_array_length(p) then
     perform juego.fallo(400, 'Alguna de las cartas no existe.');
+  end if;
+  if exists(select 1 from jsonb_array_elements(v) e join juego.cartas c on c.id = e->>'id' where c.rareza = 'ultralegendary') then
+    perform juego.fallo(400, 'La carta Ultralegendaria no se puede intercambiar.');
   end if;
   return v;
 end $$;
@@ -554,11 +598,11 @@ do $$ begin perform juego.recalcula(id) from juego.jugadores; end $$;
 revoke all on all tables in schema juego from public, anon, authenticated;
 revoke all on all functions in schema juego from public, anon, authenticated;
 revoke all on function public.gm_me(), public.gm_player(text), public.gm_leaderboard(int, text), public.gm_names(text), public.gm_open(),
-  public.gm_quests(), public.gm_claim(text), public.gm_daily(), public.gm_trade(text, jsonb, jsonb),
+  public.gm_quests(), public.gm_claim(text), public.gm_daily(), public.gm_upgrade(text), public.gm_trade(text, jsonb, jsonb),
   public.gm_answer(bigint, boolean), public.gm_trades() from public, anon, authenticated;
 grant execute on function public.gm_player(text), public.gm_leaderboard(int, text) to anon, authenticated;
 grant execute on function public.gm_names(text) to authenticated;
-grant execute on function public.gm_me(), public.gm_open(), public.gm_quests(), public.gm_claim(text), public.gm_daily(),
+grant execute on function public.gm_me(), public.gm_open(), public.gm_quests(), public.gm_claim(text), public.gm_daily(), public.gm_upgrade(text),
   public.gm_trade(text, jsonb, jsonb), public.gm_answer(bigint, boolean), public.gm_trades() to authenticated;
 
 notify pgrst, 'reload schema';

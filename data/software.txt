@@ -1,0 +1,57 @@
+# Formato: nombre :: campo :: origen :: fórmula LaTeX (vacía: sin fórmula y con la imagen alta) :: descripción
+= Epic
+TeX :: apl :: Knuth, 1978 ::  :: El sistema de composición que Knuth creó porque no le gustaba cómo quedaban sus libros. Casi todos los artículos de matemáticas se escriben con él.
+OEIS :: com :: Sloane, 1964 ::  :: La Enciclopedia en línea de sucesiones de enteros, con más de 380 000. Si le das 1, 1, 2, 5, 14, 42, te dice que son los números de Catalan.
+= Ultrarare
+Mathematica :: apl :: Wolfram, 1988 ::  :: Programa de cálculo simbólico: integra, resuelve ecuaciones y dibuja en 3D. Hizo el álgebra por ordenador algo cotidiano.
+MATLAB :: apl :: Moler, 1984 ::  :: «Laboratorio de matrices»: el programa de cálculo numérico de ingenieros y científicos. Nació para que los estudiantes usaran LINPACK sin escribir Fortran.
+Fortran :: apl :: Backus, IBM, 1957 ::  :: El primer lenguaje de alto nivel de uso general. Se creó para el cálculo científico y aún corre en las supercomputadoras.
+LaTeX :: apl :: Lamport, 1984 ::  :: La forma cómoda de usar TeX: se escribe la estructura del texto y él se encarga del aspecto. Las fórmulas de estas cartas usan su notación.
+GeoGebra :: geo :: Hohenwarter, 2001 ::  :: Geometría dinámica, álgebra y cálculo en un solo programa gratuito. Se usa en las clases de medio mundo.
+arXiv :: apl :: Ginsparg, 1991 ::  :: El archivo abierto donde se publican casi todos los artículos de matemáticas y física antes de pasar por una revista. Perelmán subió ahí su prueba.
+Python :: apl :: Van Rossum, 1991 ::  :: Lenguaje de programación fácil de leer. Con sus bibliotecas es hoy la herramienta más usada en ciencia de datos y aprendizaje automático.
+GIMPS :: num :: Woltman, 1996 :: 2^{136\,279\,841}-1 :: Proyecto en el que miles de ordenadores voluntarios buscan primos de Mersenne. Ha encontrado los 18 últimos récords.
+AlphaGo :: apl :: DeepMind, 2016 ::  :: Programa de go que ganó a Lee Sedol, uno de los mejores jugadores del mundo, combinando redes neuronales con búsqueda de Montecarlo.
+= Rare
+Maple :: apl :: Universidad de Waterloo, 1982 ::  :: Uno de los primeros grandes programas de cálculo simbólico, nacido en una universidad canadiense.
+Macsyma :: apl :: MIT, 1968 ::  :: Uno de los primeros sistemas de álgebra por ordenador. Su versión libre, Maxima, se sigue usando.
+SageMath :: alg :: William Stein, 2005 ::  :: Programa libre que reúne en Python muchas herramientas de álgebra, teoría de números y geometría.
+GAP :: alg :: Neubüser, 1986 ::  :: Sistema para calcular con grupos: sus órdenes, sus subgrupos y sus representaciones. Nació en Aquisgrán.
+PARI/GP :: num :: Henri Cohen, 1985 ::  :: Calculadora especializada en teoría de números: factoriza y trabaja con curvas elípticas y cuerpos de números a toda velocidad.
+R :: pro :: Ihaka y Gentleman, 1993 ::  :: Lenguaje para estadística y gráficos, libre y con miles de paquetes. Nació en la Universidad de Auckland.
+NumPy :: apl :: Oliphant, 2006 ::  :: Biblioteca de Python para calcular con matrices enormes a la velocidad de C. Casi toda la ciencia con Python se apoya en ella.
+Lisp :: log :: McCarthy, 1958 ::  :: El segundo lenguaje de alto nivel más antiguo que sigue en uso. Nació del cálculo lambda y fue el lenguaje de la inteligencia artificial clásica.
+Logo :: geo :: Papert, Feurzeig y Solomon, 1967 ::  :: Lenguaje educativo en el que una tortuga dibuja: «avanza 100, gira 90». Así aprendieron geometría generaciones de niños.
+VisiCalc :: apl :: Bricklin y Frankston, 1979 ::  :: La primera hoja de cálculo para ordenadores personales. Muchas empresas compraron su primer ordenador solo para usarla.
+Desmos :: ana :: Eli Luberoff, 2011 ::  :: Calculadora gráfica en el navegador: se escribe una fórmula y aparece la curva al instante.
+Wolfram Alpha :: apl :: Wolfram Research, 2009 ::  :: Un buscador que no busca páginas, sino que calcula la respuesta: derivadas, ecuaciones, datos y unidades.
+MathOverflow :: apl :: Geraschenko, Zureick-Brown y Morrison, 2009 ::  :: Web de preguntas y respuestas de matemáticas de nivel de investigación, donde responden matemáticos de primera fila.
+y-cruncher :: num :: Alexander Yee, 2009 :: \pi=3{,}14159\ldots :: Programa con el que se han batido casi todos los récords de cifras de π de los últimos años.
+Polymath :: com :: Gowers, 2009 ::  :: Proyectos en los que muchos matemáticos colaboran en abierto en un blog. El primero encontró una prueba nueva del teorema de Hales-Jewett.
+Chinook :: com :: Schaeffer, 1989 ::  :: Programa de damas que en 2007 resolvió el juego: si los dos juegan perfecto, la partida acaba en tablas.
+= Common
+Magma :: alg :: Cannon, 1993 ::  :: Sistema de álgebra computacional de la Universidad de Sídney, muy usado en teoría de números y teoría de grupos.
+Macaulay2 :: alg :: Grayson y Stillman, 1993 ::  :: Programa para geometría algebraica y álgebra conmutativa: calcula bases de Gröbner y resoluciones.
+Maxima :: apl :: Schelter, 1982 ::  :: La versión libre de Macsyma: integra, deriva y simplifica expresiones.
+Octave :: apl :: Eaton, 1988 ::  :: Programa libre de cálculo numérico, casi compatible con MATLAB.
+Julia :: apl :: Bezanson, Edelman, Karpinski y Shah, 2012 ::  :: Lenguaje para cálculo científico que se escribe casi como Python y corre casi como C.
+SymPy :: alg :: Čertík, 2006 ::  :: Biblioteca de Python para cálculo simbólico: simplifica, deriva, integra y resuelve ecuaciones.
+Jupyter :: apl :: Pérez y Granger, 2014 ::  :: Cuadernos en el navegador que mezclan código, resultados, gráficos y texto. Nació de IPython, creado por el colombiano Fernando Pérez.
+Derive :: apl :: Soft Warehouse, 1988 ::  :: Programa de cálculo simbólico para ordenadores personales, muy usado en los institutos de los años noventa.
+Cabri Géomètre :: geo :: Laborde, Grenoble, 1988 ::  :: Uno de los primeros programas de geometría dinámica: se arrastra un punto y toda la figura se mueve con él.
+Scratch :: log :: MIT Media Lab, 2007 ::  :: Lenguaje de bloques de colores para aprender a programar encajando piezas.
+Excel :: apl :: Microsoft, 1985 ::  :: La hoja de cálculo más usada del mundo. Con sus fórmulas se puede programar casi cualquier cosa.
+Manim :: ana :: Grant Sanderson, 2015 ::  :: Biblioteca de Python para animar matemáticas, creada para los vídeos de 3Blue1Brown.
+KaTeX :: apl :: Khan Academy, 2014 ::  :: Dibuja en el navegador fórmulas escritas en LaTeX a toda velocidad. Las fórmulas de estas cartas están hechas con KaTeX.
+MathJax :: apl :: AMS, SIAM y Design Science, 2009 ::  :: Muestra fórmulas de LaTeX en cualquier página web. Lo usan MathOverflow y Math Stack Exchange.
+Overleaf :: apl :: Hammersley y Lees-Miller, 2012 ::  :: Editor de LaTeX en el navegador para escribir artículos entre varias personas a la vez.
+TikZ :: geo :: Tantau, 2005 ::  :: Lenguaje para dibujar figuras dentro de documentos de LaTeX: diagramas, grafos y gráficas.
+LMFDB :: num :: Varios autores, 2016 ::  :: Base de datos de funciones L, formas modulares y curvas elípticas, con millones de objetos y sus propiedades.
+Project Euler :: num :: Colin Hughes, 2001 ::  :: Cientos de problemas de matemáticas que se resuelven programando. El primero: sumar los múltiplos de 3 o 5 menores que 1000.
+Art of Problem Solving :: com :: Richard Rusczyk, 1993 ::  :: Libros, cursos y foros para preparar olimpiadas matemáticas. Su foro reúne los problemas de casi todas las competiciones.
+MacTutor :: apl :: O'Connor y Robertson, 1994 ::  :: Archivo de la Universidad de St Andrews con la biografía de más de tres mil matemáticos.
+Mathematics Genealogy Project :: apl :: Harry Coonce, 1996 ::  :: Base de datos que une a cada doctor en matemáticas con su director de tesis. Casi todos descienden de unos pocos maestros.
+zbMATH :: apl :: Springer, 1931 ::  :: La base de datos de reseñas de artículos de matemáticas más antigua. Empezó en 1931 como la revista Zentralblatt.
+PrimeGrid :: num :: Rytis Slatkevičius, 2005 ::  :: Proyecto de computación voluntaria que busca primos de formas especiales y ha encontrado muchos récords.
+AlphaZero :: com :: DeepMind, 2017 ::  :: Aprendió ajedrez, shogi y go jugando solo contra sí mismo, sin partidas humanas, y venció a los mejores programas.
+Stockfish :: com :: Romstad, Costalba y Kiiski, 2008 ::  :: Motor de ajedrez libre, el más fuerte del mundo desde hace años.

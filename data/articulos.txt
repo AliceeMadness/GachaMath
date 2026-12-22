@@ -1,0 +1,53 @@
+# Formato: nombre :: campo :: autor y fecha :: fórmula LaTeX (vacía: sin fórmula y con la imagen alta) :: descripción
+= Epic
+Sobre los números computables :: log :: Turing, 1936 ::  :: El artículo en que Turing imaginó su máquina, definió qué es calcular y probó que el problema de la decisión de Hilbert no tiene solución.
+Sobre proposiciones formalmente indecidibles :: log :: Gödel, 1931 :: G\leftrightarrow\neg\operatorname{Dem}(\ulcorner G\urcorner) :: Los teoremas de incompletitud: Gödel numeró las fórmulas para que la aritmética hablara de sí misma.
+Una teoría matemática de la comunicación :: apl :: Shannon, 1948 :: H=-\sum_i p_i\log_2p_i :: Fundó la teoría de la información: el bit, la entropía y el límite de lo que cabe por un canal con ruido.
+Sobre el número de primos menores que una cantidad dada :: num :: Riemann, 1859 :: \zeta(s)=\prod_p\frac1{1-p^{-s}} :: Ocho páginas que unieron los primos con la función zeta y plantearon la hipótesis de Riemann.
+= Ultrarare
+Nova methodus pro maximis et minimis :: ana :: Leibniz, 1684 :: d(xy)=x\,dy+y\,dx :: La primera publicación del cálculo diferencial, con la notación dx que aún usamos.
+Solutio problematis ad geometriam situs pertinentis :: com :: Euler, 1736 :: \#\{v:\deg v\ \text{impar}\}\in\{0,2\} :: La solución de los puentes de Königsberg y el primer artículo de teoría de grafos.
+Memoria de Galois :: alg :: Galois, 1831 ::  :: El escrito que Galois envió a la Academia de Ciencias y que fue rechazado. Contenía la teoría que lleva su nombre.
+Sobre las hipótesis en que se funda la geometría :: geo :: Riemann, 1854 :: ds^2=\sum g_{ij}\,dx^i\,dx^j :: La lección con que Riemann se habilitó como profesor. Gauss, ya mayor, salió entusiasmado.
+Programa de Erlangen :: geo :: Klein, 1872 ::  :: Cada geometría es el estudio de lo que no cambia bajo un grupo de transformaciones.
+Analysis Situs :: top :: Poincaré, 1895 :: \pi_1(X) :: El artículo que fundó la topología algebraica, con el grupo fundamental y los primeros pasos de la homología.
+Computing Machinery and Intelligence :: log :: Turing, 1950 ::  :: «¿Pueden pensar las máquinas?» Turing propone el juego de la imitación, hoy llamado test de Turing.
+Puntos de equilibrio en juegos de n personas :: apl :: Nash, 1950 ::  :: Una página en las actas de la Academia de Ciencias de Estados Unidos con la que Nash ganaría el Nobel de Economía.
+Deterministic Nonperiodic Flow :: din :: Lorenz, 1963 :: \dot x=\sigma(y-x) :: El artículo en que Lorenz encontró el caos en un modelo del tiempo atmosférico y su atractor de mariposa.
+The Complexity of Theorem-Proving Procedures :: log :: Cook, 1971 :: \mathrm{SAT}\in\mathrm{NPC} :: Definió los problemas NP-completos y planteó P frente a NP.
+New Directions in Cryptography :: num :: Diffie y Hellman, 1976 :: g^{ab}\bmod p :: Dos personas pueden acordar una clave secreta hablando en público. Nacía la criptografía de clave pública.
+Modular Elliptic Curves and Fermat's Last Theorem :: num :: Wiles, 1995 ::  :: Más de cien páginas en los Annals of Mathematics que demostraron el último teorema de Fermat.
+The Entropy Formula for the Ricci Flow :: top :: Perelmán, 2002 :: \mathcal W(g,f,\tau) :: El primero de tres artículos subidos a arXiv con los que Perelmán probó la conjetura de Poincaré.
+PRIMES is in P :: num :: Agrawal, Kayal y Saxena, 2002 :: (x+a)^n\equiv x^n+a\pmod n :: Un profesor y dos estudiantes de la India probaron que saber si un número es primo es un problema fácil.
+Carta de Gödel a von Neumann :: log :: Gödel, 1956 ::  :: Una carta en la que Gödel planteó, quince años antes que Cook, la pregunta de P frente a NP.
+Nota al margen de Fermat :: num :: Fermat, hacia 1637 :: x^n+y^n=z^n :: «He descubierto una demostración maravillosa, pero este margen es demasiado estrecho para contenerla.»
+Cartas de Ramanujan a Hardy :: num :: Ramanujan, 1913 :: 1+2+3+\cdots=-\tfrac1{12} :: Cartas de un oficinista desconocido de Madrás llenas de fórmulas asombrosas. Hardy reconoció a un genio y lo llevó a Cambridge.
+= Rare
+Carta de Galois a Chevalier :: alg :: Galois, 1832 ::  :: La carta que Galois escribió la noche antes del duelo, resumiendo sus descubrimientos.
+Invariante Variationsprobleme :: apl :: Noether, 1918 ::  :: El artículo del teorema de Noether: cada simetría de las leyes físicas da una cantidad que se conserva.
+Sobre grafos aleatorios :: com :: Erdős y Rényi, 1959 :: p=\frac{\ln n}{n} :: Fundó la teoría de grafos aleatorios: al añadir aristas al azar, la conexión aparece de golpe.
+A Symbolic Analysis of Relay and Switching Circuits :: log :: Shannon, 1937 ::  :: La tesis de máster de Shannon: los circuitos de interruptores calculan con el álgebra de Boole.
+First Draft of a Report on the EDVAC :: log :: Von Neumann, 1945 ::  :: Describe un ordenador que guarda el programa en la misma memoria que los datos, como casi todos los de hoy.
+Equation of State Calculations by Fast Computing Machines :: pro :: Metropolis y otros, 1953 :: \min\!\left(1,e^{-\Delta E/kT}\right) :: El algoritmo de Metropolis, un método de Montecarlo para simular sistemas físicos.
+An Algorithm for the Machine Calculation of Complex Fourier Series :: ana :: Cooley y Tukey, 1965 :: O(n\log n) :: La transformada rápida de Fourier, uno de los algoritmos más importantes del siglo XX.
+How Long Is the Coast of Britain? :: geo :: Mandelbrot, 1967 :: D\approx1{,}25 :: Mandelbrot muestra que la costa británica tiene una dimensión fraccionaria.
+Simple Mathematical Models with Very Complicated Dynamics :: din :: Robert May, 1976 :: x_{n+1}=rx_n(1-x_n) :: El artículo de Nature que mostró que la sencilla ecuación logística esconde el caos.
+Reducibility Among Combinatorial Problems :: log :: Karp, 1972 ::  :: Karp mostró que 21 problemas famosos, como el del viajante, son NP-completos.
+Artículo del RSA :: num :: Rivest, Shamir y Adleman, 1978 :: c=m^e\bmod n :: El método de firmas y cifrado de clave pública basado en lo difícil que es factorizar.
+Artículo de Google :: apl :: Brin y Page, 1998 :: PR(p)=\tfrac{1-d}N+d\sum\frac{PR(q)}{L(q)} :: La anatomía de un buscador de internet a gran escala: así funcionaba el primer Google.
+Artículo de la retropropagación :: apl :: Rumelhart, Hinton y Williams, 1986 :: \frac{\partial E}{\partial w_{ij}} :: Explicó cómo entrenar redes neuronales de varias capas corrigiendo los pesos hacia atrás.
+Every Planar Map is Four Colorable :: com :: Appel y Haken, 1977 ::  :: La prueba del teorema de los cuatro colores, con casi dos mil casos comprobados por ordenador.
+Carta de Russell a Frege :: log :: Russell, 1902 :: R=\{x:x\notin x\} :: Russell avisó a Frege de una paradoja en su sistema justo cuando iba a imprimir su segundo tomo.
+Ensayo de Bayes :: pro :: Bayes, 1763 :: P(A\mid B)\propto P(B\mid A)P(A) :: Ensayo para resolver un problema de la doctrina del azar, publicado por Price tras la muerte de Bayes.
+Diario de Gauss :: num :: Gauss, 1796-1814 :: n=\Delta+\Delta+\Delta :: Diecinueve páginas con 146 descubrimientos. El 10 de julio de 1796 escribió «¡Eureka!»: todo número es suma de tres triangulares.
+Carta de Goldbach a Euler :: num :: Goldbach, 1742 :: 2n=p+q :: La carta en que Goldbach planteó su famosa conjetura.
+Go To Statement Considered Harmful :: log :: Dijkstra, 1968 ::  :: Una carta de una página contra la instrucción «go to» que cambió la forma de programar.
+The Chemical Basis of Morphogenesis :: apl :: Turing, 1952 :: \partial_tu=f(u,v)+D_u\nabla^2u :: Turing explica las manchas y rayas de los animales con dos sustancias que reaccionan y se difunden.
+Artículo de McCulloch y Pitts :: log :: McCulloch y Pitts, 1943 :: y=\mathbb 1\!\left[\sum w_ix_i\ge\theta\right] :: Un cálculo lógico de las ideas inmanentes en la actividad nerviosa: la primera neurona artificial.
+La irrazonable eficacia de las matemáticas :: apl :: Wigner, 1960 ::  :: Un físico se pregunta por qué ideas inventadas por los matemáticos describen tan bien el universo.
+Artículo de Bitcoin :: apl :: Satoshi Nakamoto, 2008 ::  :: Nueve páginas que describen dinero electrónico sin bancos, protegido por criptografía y cadenas de bloques.
+Attention Is All You Need :: apl :: Vaswani y otros, 2017 :: \operatorname{softmax}\!\left(\frac{QK^T}{\sqrt d}\right)V :: El artículo del transformador, la arquitectura en la que se basan los grandes modelos de lenguaje.
+Artículo de Tôhoku :: alg :: Grothendieck, 1957 ::  :: Sobre algunos puntos de álgebra homológica: el artículo que reorganizó el álgebra homológica con las categorías abelianas.
+A Proof of the Kepler Conjecture :: geo :: Hales, 2005 :: \frac{\pi}{\sqrt{18}}\approx0{,}7405 :: La prueba de que apilar naranjas como en el mercado es lo más compacto, con ayuda masiva del ordenador.
+Formal Proof: The Four-Color Theorem :: com :: Gonthier, 2008 ::  :: La demostración completa del teorema de los cuatro colores comprobada en el asistente Coq.
+Artículo de Cohen sobre el continuo :: log :: Cohen, 1963 ::  :: Cohen inventó el forcing para probar que la hipótesis del continuo no se puede demostrar con los axiomas usuales.

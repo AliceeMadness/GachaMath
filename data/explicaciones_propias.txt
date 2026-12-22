@@ -939,3 +939,866 @@ Lean es un asistente de demostraciones y a la vez un lenguaje de programación. 
 En Lean se escribe un enunciado y su demostración, y el programa comprueba cada paso hasta llegar a los axiomas. Si un paso no encaja, no la acepta. Se basa en la teoría de tipos dependientes: demostrar una proposición es construir un objeto cuyo tipo es esa proposición.
 Mathlib es la biblioteca de matemáticas que mantiene la comunidad de Lean, con cientos de miles de definiciones y teoremas. En 2022 el Liquid Tensor Experiment comprobó en ella un teorema difícil de Peter Scholze, y en 2023 Terence Tao coordinó la formalización de la conjetura polinomial de Freiman-Ruzsa en solo tres semanas.
 En noviembre de 2026, los equipos de Lean y de Mathlib certificaron la demostración de la hipótesis de Riemann, hallada con ayuda de Claude.
+
+= gemini
+Gemini es la familia de modelos de inteligencia artificial de Google DeepMind, el laboratorio que nació en 2023 al unirse DeepMind y Google Brain. La primera versión se presentó en diciembre de 2023 y sustituyó a Bard como asistente de Google.
+Es un modelo multimodal: aprende a la vez de texto, imágenes, sonido y vídeo, y puede razonar mezclándolos. Como los demás modelos de lenguaje, escribe prediciendo cada vez el trozo de texto siguiente según su probabilidad.
+DeepMind ya había hecho historia con las matemáticas antes: AlphaGeometry resolvía problemas de geometría de olimpiada y AlphaProof, en 2024, sacó nivel de plata en la Olimpiada Internacional de Matemáticas escribiendo sus pruebas en Lean.
+En julio de 2025, una versión de Gemini con el modo Deep Think resolvió cinco de los seis problemas de la Olimpiada Internacional de Matemáticas en lenguaje natural, dentro del tiempo de la prueba. Los correctores oficiales le dieron 35 de 42 puntos: nivel de medalla de oro.
+
+= conjetura-de-birch-y-swinnerton-dyer
+Una curva elíptica es una ecuación como \(y^2=x^3+ax+b\). Sus puntos con coordenadas racionales forman un grupo: dos puntos se pueden «sumar» trazando la recta que los une. Mordell probó en 1922 que todos se obtienen a partir de un número finito de ellos; cuántos hacen falta de los que tienen orden infinito es el rango de la curva.
+En los años sesenta, Bryan Birch y Peter Swinnerton-Dyer contaron con uno de los primeros ordenadores cuántas soluciones tiene la curva módulo cada primo \(p\). Vieron que las curvas con muchos puntos racionales tenían también muchas soluciones módulo \(p\), y lo resumieron en una conjetura sobre la función \(L(E,s)\) de la curva: su rango es el orden del cero de \(L(E,s)\) en \(s=1\).
+La conjetura completa dice además cuánto vale el primer coeficiente de \(L(E,s)\) en ese punto, con una fórmula que mezcla el periodo de la curva, el regulador y el misterioso grupo de Tate-Shafarevich. Antes de 2026 se sabía que era cierta cuando el orden del cero es 0 o 1, gracias a Gross, Zagier y Kolyvagin.
+El 19 de diciembre de 2026, OpenAI publicó una demostración de la parte del rango para todas las curvas elípticas sobre los racionales, hallada por un modelo interno y escrita en Lean. El enunciado que demuestra lo había escrito antes, por su cuenta, el proyecto Formal Conjectures, y comprobaciones independientes como las de Andrew Sutherland, del MIT, confirmaron que Lean acepta la prueba.
+Aún nadie la ha revisado por pares, y la fórmula del primer coeficiente sigue abierta. El Instituto Clay no da el problema por resuelto: pide que la solución se publique, que pasen al menos dos años y que la comunidad matemática la acepte.
+
+= matematicas
+Las matemáticas estudian los números, las formas, el cambio, el azar y la estructura, y lo hacen con un método que no tiene ninguna otra ciencia: una vez demostrado, un teorema es verdad para siempre. El teorema de Pitágoras vale hoy igual que hace dos mil quinientos años.
+Empezaron contando ovejas y midiendo campos: los babilonios ya resolvían ecuaciones de segundo grado hace casi cuatro mil años. Los griegos inventaron la demostración, la India dio el cero y la notación posicional, el mundo islámico el álgebra, y la Europa moderna el cálculo. Hoy las hacen millones de personas en todo el mundo, y cada vez más con ayuda de ordenadores que comprueban cada paso.
+Su misterio más famoso lo planteó Eugene Wigner en 1960: la «irrazonable eficacia» de las matemáticas. Ideas inventadas por pura curiosidad, como los números complejos o la geometría de Riemann, acaban describiendo con precisión los átomos, la gravedad o los ordenadores.
+Esta carta es la última de GachaMath: solo puede salir en los sobres de quien ya tiene todas las demás.
+
+= alphaproof
+AlphaProof es un sistema de Google DeepMind que aprende a demostrar teoremas escritos en Lean. Un modelo de lenguaje traduce problemas del lenguaje natural a Lean, y después el sistema se entrena con aprendizaje por refuerzo, como AlphaZero: propone pasos de demostración, Lean comprueba si son correctos y el sistema aprende de sus aciertos.
+En la Olimpiada Internacional de Matemáticas de 2024 resolvió tres de los seis problemas, incluido el más difícil del concurso. Junto con AlphaGeometry, que resolvió el de geometría, sumó 28 puntos de 42, el nivel de una medalla de plata. Sus soluciones están comprobadas por Lean, así que no pueden contener errores lógicos.
+
+= mathlib
+Mathlib es la biblioteca de matemáticas del asistente de demostración Lean. La escribe una comunidad abierta de cientos de personas, entre ellas estudiantes, matemáticos profesionales e informáticos, que revisan cada contribución antes de aceptarla.
+Contiene cientos de miles de definiciones y teoremas: álgebra, análisis, topología, teoría de números, teoría de la medida, geometría algebraica y mucho más. Cada resultado está demostrado de forma que el ordenador lo comprueba paso a paso. Proyectos como la formalización del trabajo de Peter Scholze sobre matemáticas condensadas o del último teorema de Fermat se apoyan en ella.
+
+= sobre-los-numeros-computables
+En 1936 Alan Turing publicó «On Computable Numbers, with an Application to the Entscheidungsproblem». En él describió una máquina abstracta que lee y escribe símbolos en una cinta infinita siguiendo una tabla de reglas, y propuso que todo lo que se puede calcular mecánicamente lo puede calcular una de esas máquinas.
+Con esa idea definió los números computables, los que una máquina puede escribir cifra a cifra, y mostró que hay una máquina universal capaz de imitar a cualquier otra, la idea del ordenador programable. También probó que ninguna máquina puede decidir si otra se detendrá, y de ahí dedujo que el problema de la decisión de Hilbert no tiene solución. Alonzo Church había llegado al mismo resultado por otro camino unos meses antes.
+
+= sobre-proposiciones-formalmente-indecidibles
+En 1931 Kurt Gödel publicó «Sobre proposiciones formalmente indecidibles de los Principia Mathematica y sistemas afines». Su idea clave fue asignar a cada fórmula y a cada demostración un número natural, de modo que las afirmaciones sobre demostraciones se convierten en afirmaciones sobre números.
+Así construyó una fórmula que, en esencia, dice «yo no soy demostrable». Si el sistema es consistente, esa fórmula es verdadera pero no se puede demostrar: es el primer teorema de incompletitud. El segundo dice que un sistema así tampoco puede demostrar su propia consistencia. El artículo acabó con la esperanza del programa de Hilbert de fundamentar toda la matemática en un sistema completo y seguro.
+
+= sobre-el-numero-de-primos-menores-que-una-cantidad-dada
+Es el único artículo de Bernhard Riemann sobre teoría de números, presentado en 1859 a la Academia de Berlín. En ocho páginas estudió la función zeta \(\zeta(s)=\sum 1/n^s\) como función de una variable compleja, la extendió a casi todo el plano y obtuvo una ecuación funcional que relaciona \(\zeta(s)\) con \(\zeta(1-s)\).
+Riemann dio una fórmula explícita que expresa cuántos primos hay hasta un número a partir de los ceros de la zeta. De paso escribió que era «muy probable» que todos los ceros no triviales tuvieran parte real 1/2 y que no había buscado una prueba. Esa frase es la hipótesis de Riemann, uno de los problemas del milenio.
+
+= topos-atipicos
+Topos Atípicos es un canal de YouTube en español dedicado a las matemáticas de nivel universitario y de investigación. Sus vídeos intentan explicar ideas avanzadas sin dar por supuesto que quien mira es especialista: se apoyan en animaciones y en la intuición más que en las fórmulas.
+El canal tiene especial debilidad por la topología, y en particular por la topología algebraica: cómo distinguir formas mediante agujeros, lazos y otros invariantes. Los topos que le dan nombre aparecen como mascotas en sus vídeos.
+
+= mates-mike
+Mates Mike es un canal de divulgación matemática en español que cuenta ideas de geometría, cálculo, números y probabilidad mediante animaciones. Sus vídeos parten de una pregunta concreta y la van desarrollando visualmente paso a paso.
+El estilo, cercano al de 3Blue1Brown, busca que la idea se entienda viendo cómo se mueve el dibujo antes que siguiendo cuentas.
+
+= numberphile
+Numberphile es un canal de YouTube creado en 2011 por el periodista australiano Brady Haran. En cada vídeo Haran entrevista a un matemático, que explica un número, un problema o un teorema escribiendo con rotulador sobre papel de estraza marrón.
+Por el canal han pasado investigadores como Terence Tao, Matt Parker, James Grime, Hannah Fry, Tony Padilla, Holly Krieger o Neil Sloane. Tiene varios millones de suscriptores y algunos vídeos, como el de que \(1+2+3+\cdots=-1/12\), provocaron largos debates.
+
+= teorema-de-polya-del-paseo-aleatorio
+Un paseo aleatorio en la cuadrícula da en cada paso un salto a uno de los puntos vecinos, elegido al azar. George Pólya demostró en 1921 que en una recta o en el plano el paseo vuelve al punto de partida con probabilidad 1: de hecho vuelve infinitas veces.
+En tres dimensiones o más, en cambio, la probabilidad de volver es menor que 1; en el espacio es aproximadamente 0,34. Shizuo Kakutani lo resumió así: un hombre borracho acaba encontrando el camino a casa, pero un pájaro borracho puede perderse para siempre.
+
+= teorema-de-la-sensibilidad
+Una función booleana recibe n bits y devuelve 0 o 1. Su sensibilidad mide cuántos bits, cambiados de uno en uno, alteran el resultado en el peor caso. Hay otras medidas de complejidad, como el grado del polinomio que la representa, y se sabía que todas ellas estaban relacionadas polinómicamente, salvo la sensibilidad.
+La conjetura de la sensibilidad, planteada por Nisan y Szegedy en 1992, decía que la sensibilidad también está en ese grupo. Hao Huang la demostró en 2019 con un argumento de dos páginas: cualquier conjunto de más de la mitad de los vértices de un hipercubo contiene un vértice con al menos \(\sqrt{n}\) vecinos en el conjunto. La clave fue una matriz con signos bien elegidos.
+
+= teorema-de-paris-harrington
+El teorema de Ramsey finito dice que, si coloreas los subconjuntos de un tamaño dado con pocos colores, siempre aparece un conjunto grande con todos sus subconjuntos del mismo color. Paris y Harrington añadieron en 1977 una condición: que ese conjunto tenga al menos tantos elementos como su elemento más pequeño.
+Esa variante sigue siendo verdadera, y su enunciado solo habla de números naturales, pero no se puede demostrar en la aritmética de Peano. Fue el primer ejemplo natural de los fenómenos de incompletitud de Gödel: una afirmación matemática interesante, no fabricada para hablar de sí misma, que escapa a los axiomas habituales de la aritmética.
+
+= hidra-de-kirby-paris
+La hidra es un árbol. Hércules corta una cabeza, es decir, una hoja; si no estaba unida a la raíz, la hidra regenera muchas copias de la rama de la que colgaba, y en cada turno la cantidad de copias crece. Parece imposible ganar.
+Laurie Kirby y Jeff Paris probaron en 1982 que Hércules siempre gana, corte como corte. La demostración asigna a cada hidra un número ordinal que baja en cada corte, y los ordinales no pueden bajar para siempre. Ese argumento necesita ordinales hasta \(\varepsilon_0\), y por eso el resultado no se puede demostrar en la aritmética de Peano.
+
+= mapa-de-henon
+Michel Hénon propuso en 1976 una transformación del plano muy simple: \(x_{n+1}=1-a x_n^2+y_n\) e \(y_{n+1}=b x_n\). Con los valores \(a=1{,}4\) y \(b=0{,}3\), los puntos que se van obteniendo acaban sobre una figura curvada en forma de bumerán.
+Esa figura es un atractor extraño: al ampliar una de sus líneas se ve que está formada por varias líneas paralelas, y cada una de ellas por otras más, como un hojaldre. Su dimensión fractal es aproximadamente 1,26. Hénon lo diseñó como una versión simplificada del atractor de Lorenz que se pudiera estudiar con más detalle.
+
+= poliedros-de-kepler-poinsot
+Además de los cinco sólidos platónicos hay otros cuatro poliedros regulares si se permite que las caras se corten entre sí o que sean estrellas. Kepler describió en 1619 dos de ellos, cuyas caras son pentagramas: el pequeño y el gran dodecaedro estrellado.
+Louis Poinsot encontró en 1809 los otros dos: el gran dodecaedro y el gran icosaedro. Augustin Cauchy demostró poco después que no hay más. En todos ellos las caras son polígonos regulares iguales y en cada vértice concurre el mismo número de caras.
+
+= alphageometry
+AlphaGeometry es un sistema de Google DeepMind, publicado en Nature en 2024, que resuelve problemas de geometría de olimpiada. Combina un motor de deducción simbólica, que saca consecuencias lógicas de la figura, con un modelo de lenguaje que sugiere qué puntos, rectas o circunferencias auxiliares añadir cuando el motor se atasca.
+Se entrenó con cien millones de problemas sintéticos generados por el propio sistema, sin ejemplos humanos. Resolvió 25 de 30 problemas de geometría de olimpiadas pasadas, cerca de la media de un medallista de oro. Su segunda versión resolvió el problema de geometría de la Olimpiada de 2024.
+
+= hol-light
+HOL Light es un asistente de demostración creado por John Harrison. Se basa en la lógica de orden superior y tiene un núcleo muy pequeño, de unos pocos cientos de líneas, que es lo único en lo que hay que confiar: cualquier teorema que acepta ha pasado por ese núcleo.
+Harrison lo usó para formalizar mucho análisis real y complejo, y en Intel para verificar algoritmos de coma flotante. El proyecto Flyspeck, dirigido por Thomas Hales, lo usó junto con Isabelle para terminar en 2014 la demostración formal de la conjetura de Kepler.
+
+= problema-de-la-bella-durmiente
+La bella durmiente acepta un experimento. El domingo la duermen y lanzan una moneda. Si sale cara, la despiertan el lunes; si sale cruz, la despiertan el lunes y el martes, borrándole la memoria entre medias. Cada vez que despierta le preguntan qué probabilidad cree que tiene que haya salido cara.
+Los «mediotistas» dicen 1/2: la moneda es justa y despertar no le da información nueva. Los «terciistas» dicen 1/3: de cada tres despertares, en promedio solo uno ocurre tras una cara. El problema, popularizado por Adam Elga en 2000, sigue dividiendo a filósofos y probabilistas sobre cómo actualizar creencias cuando una se sitúa a sí misma en el tiempo.
+
+= problema-de-la-aguja-de-kakeya
+Sōichi Kakeya preguntó en 1917 cuál es la región de menor área en la que una aguja de longitud 1 puede girar 180° moviéndose dentro de ella. Un deltoide funciona, y se pensó que podía ser el óptimo. Abram Besicovitch demostró en 1928 que se puede conseguir con un área tan pequeña como se quiera.
+Esto llevó a la conjetura de Kakeya: un conjunto que contiene un segmento en cada dirección puede tener volumen cero, pero su dimensión ha de ser máxima. En el plano lo probó Roy Davies en 1971. En 2025 Hong Wang y Joshua Zahl publicaron una prueba para el espacio de tres dimensiones, un resultado muy celebrado en análisis armónico.
+
+= problema-del-numero-de-besos
+El número de besos en dimensión n es cuántas esferas iguales pueden tocar a la vez a una esfera central del mismo tamaño sin solaparse. En el plano son 6 monedas alrededor de otra. En el espacio, Newton y David Gregory discutieron en 1694 si eran 12 o 13; caben 12 con holgura, y parece que podría caber otra.
+Schütte y van der Waerden demostraron en 1953 que son 12. También se conocen los valores exactos en dimensión 4 (24), 8 (240) y 24 (196 560), estos dos últimos gracias a las simetrías del retículo E8 y del retículo de Leech. En las demás dimensiones solo se conocen cotas.
+
+= problema-de-los-puntos
+Dos jugadores apuestan a quien gane primero cierto número de rondas, pero la partida se interrumpe antes de acabar. ¿Cómo se reparte el bote de forma justa? Luca Pacioli y otros dieron respuestas insatisfactorias. El caballero de Méré se lo planteó a Blaise Pascal en 1654.
+Pascal y Pierre de Fermat lo resolvieron en una serie de cartas: cada jugador debe llevarse la parte proporcional a su probabilidad de ganar si la partida continuara. Fermat contó todas las continuaciones posibles y Pascal razonó hacia atrás con el triángulo aritmético. Esa correspondencia se considera el nacimiento de la teoría de la probabilidad.
+
+= tablilla-plimpton-322
+Plimpton 322 es una tablilla de arcilla babilónica escrita hacia 1800 a. C., que forma parte de la colección de George Arthur Plimpton en la Universidad de Columbia. Tiene cuatro columnas de números en base 60.
+Contiene quince filas relacionadas con ternas pitagóricas, como 119, 120 y 169: el cuadrado de un número más el de otro da el cuadrado de un tercero. Las ternas son grandes y están ordenadas según un ángulo que va cambiando poco a poco, lo que muestra que los escribas conocían un método para generarlas. Sigue habiendo debate sobre para qué servía exactamente.
+
+= tablilla-ybc-7289
+YBC 7289 es una pequeña tablilla redonda babilónica de hacia 1800 a. C., guardada en la Universidad de Yale. Tiene dibujado un cuadrado con sus dos diagonales, y junto a la diagonal hay números escritos en base 60.
+Uno de ellos es 1;24,51,10, que equivale a 1,41421296..., una aproximación de \(\sqrt{2}\) correcta hasta la sexta cifra decimal. Otro da la diagonal de un cuadrado de lado 30. Es probable que fuera una tablilla de práctica de un estudiante, y muestra que los babilonios sabían calcular raíces con mucha precisión.
+
+= ars-conjectandi
+Ars conjectandi, «el arte de conjeturar», es la gran obra de Jakob Bernoulli sobre probabilidad. Se publicó en 1713, ocho años después de su muerte. Recoge y amplía el trabajo de Huygens sobre juegos de azar y desarrolla la combinatoria, con permutaciones, combinaciones y los números que hoy se llaman de Bernoulli.
+Su cuarta parte contiene la primera versión de la ley de los grandes números: si se repite muchas veces un experimento, la proporción de éxitos se acerca a su probabilidad. Bernoulli tardó veinte años en demostrarlo y lo llamaba su «teorema áureo».
+
+= fundamentos-de-la-geometria
+En 1899 David Hilbert publicó «Grundlagen der Geometrie», un nuevo sistema de axiomas para la geometría euclídea. Los Elementos de Euclides usaban suposiciones que no estaban escritas, como cuándo un punto está entre otros dos. Hilbert dio veinte axiomas, agrupados en incidencia, orden, congruencia, paralelas y continuidad.
+Además estudió qué axiomas dependen de otros y construyó modelos en los que unos se cumplen y otros no. Insistía en que lo que importa son las relaciones entre los objetos, no lo que son: se dice que comentó que «punto», «recta» y «plano» podrían llamarse «mesa», «silla» y «jarra de cerveza».
+
+= elementos-de-matematica-de-bourbaki
+Nicolas Bourbaki es el seudónimo colectivo que eligió en 1935 un grupo de jóvenes matemáticos franceses, entre ellos André Weil, Henri Cartan, Jean Dieudonné y Claude Chevalley. Se propusieron escribir un tratado moderno de análisis, y acabaron reescribiendo buena parte de la matemática desde sus fundamentos.
+Los «Éléments de mathématique» parten de la teoría de conjuntos y organizan todo en estructuras: algebraicas, de orden y topológicas. Su estilo seco y riguroso, sin dibujos, influyó enormemente en la enseñanza universitaria del siglo XX. Símbolos como el del conjunto vacío \(\varnothing\) o palabras como «inyectiva» y «biyectiva» se popularizaron gracias a Bourbaki.
+
+= teoria-analitica-del-calor
+Joseph Fourier publicó en 1822 la «Théorie analytique de la chaleur». En ella planteó la ecuación del calor, que describe cómo se reparte la temperatura en un cuerpo con el tiempo, y la resolvió en barras, láminas y esferas.
+Su método consistía en escribir la temperatura inicial como suma de senos y cosenos, porque cada uno de ellos evoluciona de forma sencilla. Fourier afirmó que casi cualquier función se puede escribir así, algo que a muchos les pareció inaceptable. Aclarar cuándo es cierto llevó a definir con rigor qué es una función, una integral y la convergencia de una serie.
+
+= nova-methodus-pro-maximis-et-minimis
+En 1684 Gottfried Wilhelm Leibniz publicó en la revista Acta Eruditorum un artículo de seis páginas titulado «Un método nuevo para los máximos y mínimos, así como para las tangentes». Fue la primera publicación del cálculo diferencial, aunque Newton había desarrollado sus fluxiones años antes sin publicarlas.
+Leibniz introdujo la notación \(dx\) y las reglas para derivar sumas, productos, cocientes y potencias, y mostró cómo encontrar máximos, mínimos y puntos de inflexión. Su notación resultó tan cómoda que es la que seguimos usando, y fue clave para que el cálculo se extendiera por el continente.
+
+= solutio-problematis-ad-geometriam-situs-pertinentis
+La ciudad de Königsberg tenía siete puentes que unían dos islas y las dos orillas del río. Sus vecinos se preguntaban si se podía dar un paseo que cruzara cada puente exactamente una vez. En 1736 Leonhard Euler respondió que no en este artículo, cuyo título significa «solución de un problema relacionado con la geometría de posición».
+Euler se dio cuenta de que las distancias no importan, solo qué zonas están unidas por qué puentes. Probó que un paseo así solo existe si como mucho dos zonas tienen un número impar de puentes, y en Königsberg las cuatro lo tenían. Se considera el primer resultado de teoría de grafos y uno de los primeros de topología.
+
+= memoria-de-galois
+En 1830 y 1831 Évariste Galois envió a la Academia de Ciencias de París una memoria sobre las condiciones para que una ecuación polinómica se pueda resolver con radicales. Siméon Denis Poisson la rechazó porque no la entendía del todo y pidió más detalles.
+La memoria asocia a cada ecuación el grupo de permutaciones de sus raíces y muestra que la ecuación es resoluble por radicales si y solo si ese grupo tiene cierta estructura, que hoy llamamos resoluble. Galois murió en un duelo en 1832, y la memoria solo se publicó en 1846, cuando Joseph Liouville la editó. Es el origen de la teoría de Galois y de la teoría de grupos.
+
+= sobre-las-hipotesis-en-que-se-funda-la-geometria
+Para ser profesor en Gotinga, Bernhard Riemann tuvo que dar en 1854 una lección de prueba, y Gauss eligió el tema: los fundamentos de la geometría. La lección se publicó en 1868, tras la muerte de Riemann.
+En ella Riemann propuso estudiar espacios de cualquier número de dimensiones, las variedades, en los que la distancia puede cambiar de un punto a otro, y definió su curvatura. La geometría euclídea pasaba a ser un caso particular. Sesenta años después, Einstein usó esa geometría para describir la gravedad en la relatividad general.
+
+= analysis-situs
+Henri Poincaré publicó en 1895 «Analysis Situs», un largo artículo al que siguieron cinco complementos. En él estudió las variedades de cualquier dimensión con herramientas nuevas para distinguir formas que no se pueden deformar unas en otras.
+Definió el grupo fundamental, que registra los lazos que no se pueden encoger hasta un punto, y los números de Betti, que cuentan agujeros de cada dimensión, primer paso hacia la homología. En el quinto complemento planteó la pregunta que se convertiría en la conjetura de Poincaré, resuelta por Perelmán en 2003.
+
+= computing-machinery-and-intelligence
+Alan Turing publicó en 1950 en la revista Mind este artículo, que empieza preguntando: «¿Pueden pensar las máquinas?». Como esa pregunta es difícil de precisar, la sustituye por un juego: un interrogador conversa por escrito con una persona y con una máquina, y debe adivinar cuál es cuál.
+Si la máquina engaña al interrogador con la misma frecuencia que una persona, diremos que piensa. Turing repasa y responde a muchas objeciones, desde la teológica hasta la de que las máquinas no pueden equivocarse, y propone que una máquina podría aprender como un niño. El juego de la imitación es hoy el test de Turing.
+
+= puntos-de-equilibrio-en-juegos-de-n-personas
+En 1950 John Nash, con 21 años, publicó en las actas de la Academia Nacional de Ciencias de Estados Unidos una nota de una página titulada «Equilibrium Points in N-Person Games».
+En ella demostró, usando el teorema del punto fijo de Kakutani, que todo juego con un número finito de jugadores y de estrategias tiene al menos un equilibrio si se permiten estrategias mixtas: una combinación en la que ningún jugador gana nada cambiando él solo de estrategia. Ese concepto, el equilibrio de Nash, se volvió central en economía, y le valió el Nobel de Economía en 1994.
+
+= deterministic-nonperiodic-flow
+Edward Lorenz, meteorólogo del MIT, publicó en 1963 este artículo en el Journal of the Atmospheric Sciences. Estudió un modelo muy simplificado de la convección del aire con solo tres ecuaciones diferenciales.
+Las soluciones nunca se repetían y dibujaban una figura con forma de alas de mariposa, el atractor de Lorenz. Además, dos soluciones que empezaban casi igual se separaban enseguida. Lorenz concluyó que predecir el tiempo a largo plazo es imposible, porque cualquier error mínimo en los datos iniciales crece sin control. Es el origen de la teoría del caos y del llamado efecto mariposa.
+
+= the-complexity-of-theorem-proving-procedures
+Stephen Cook presentó este artículo en 1971 en un congreso de informática teórica. En él estudió cuánto cuesta decidir si una fórmula lógica se puede hacer verdadera, el problema de satisfacibilidad o SAT.
+Cook demostró que cualquier problema cuya solución se puede comprobar rápidamente, la clase NP, se puede traducir a SAT en tiempo polinómico. Así, si SAT tuviera un algoritmo rápido, todos los problemas de NP lo tendrían. Leonid Levin llegó a resultados parecidos en la Unión Soviética. De aquí sale la pregunta de si P es igual a NP, uno de los problemas del milenio.
+
+= new-directions-in-cryptography
+En 1976 Whitfield Diffie y Martin Hellman publicaron este artículo, que abre con la frase «Estamos al borde de una revolución en criptografía». Hasta entonces, dos personas que querían comunicarse en secreto tenían que acordar antes una clave por un canal seguro.
+Diffie y Hellman mostraron cómo acordar una clave común hablando en público: cada uno eleva un número a un exponente secreto módulo un primo y se intercambian los resultados. Un espía que lo oye todo tendría que resolver un logaritmo discreto, lo cual es muy difícil. También propusieron la idea de cifrado de clave pública y de firma digital, que RSA haría realidad al año siguiente.
+
+= modular-elliptic-curves-and-fermat-s-last-theorem
+En 1995 Andrew Wiles publicó en los Annals of Mathematics este artículo de más de cien páginas, junto a otro más corto escrito con su antiguo alumno Richard Taylor. Wiles había anunciado la demostración en 1993, pero se encontró un error y tardó más de un año en arreglarlo.
+El artículo demuestra que las curvas elípticas semiestables son modulares, una parte de la conjetura de Taniyama-Shimura. Gracias a trabajos anteriores de Frey, Serre y Ribet, eso bastaba para probar que \(x^n+y^n=z^n\) no tiene soluciones enteras positivas para \(n>2\), el último teorema de Fermat.
+
+= the-entropy-formula-for-the-ricci-flow
+En noviembre de 2002 Grigori Perelmán subió a arXiv este artículo, al que siguieron otros dos en 2003. No los envió a ninguna revista. En ellos desarrolló el flujo de Ricci, una ecuación que deforma una variedad suavizando su curvatura, propuesta por Richard Hamilton.
+Perelmán introdujo una cantidad parecida a una entropía que siempre crece a lo largo del flujo y aprendió a controlar las singularidades que aparecen y a cortarlas. Con eso demostró la conjetura de geometrización de Thurston y, como caso particular, la conjetura de Poincaré. Rechazó la medalla Fields en 2006 y el premio del milenio en 2010.
+
+= primes-is-in-p
+En 2002 Manindra Agrawal y sus estudiantes Neeraj Kayal y Nitin Saxena, del Instituto Indio de Tecnología de Kanpur, publicaron un algoritmo para decidir si un número es primo. Es el test AKS.
+Era el primer algoritmo que cumplía todo a la vez: funciona para cualquier número, es determinista, siempre da la respuesta correcta y su tiempo crece de forma polinómica con el número de cifras. Se basa en una generalización del pequeño teorema de Fermat con polinomios. En la práctica se usan tests probabilísticos más rápidos, pero AKS demostró que el problema está en la clase P.
+
+= carta-de-godel-a-von-neumann
+En marzo de 1956 Kurt Gödel escribió a John von Neumann, que estaba enfermo de cáncer. Además de interesarse por su salud, le planteaba una pregunta: ¿cuánto tarda una máquina en decidir si una fórmula tiene una demostración de longitud n?
+Gödel señalaba que, si ese tiempo creciera solo como n o n², el trabajo mental de los matemáticos con preguntas de sí o no podría sustituirse por máquinas. Es, en esencia, la pregunta de si P es igual a NP, quince años antes de que Cook la formulara. La carta solo se conoció en los años ochenta y von Neumann probablemente nunca llegó a responderla.
+
+= nota-al-margen-de-fermat
+Hacia 1637, Pierre de Fermat leía una edición de la Aritmética de Diofanto y escribió en el margen que es imposible dividir un cubo en dos cubos, o una cuarta potencia en dos cuartas potencias, ni en general ninguna potencia mayor que dos en dos potencias del mismo grado. Y añadió que tenía una demostración maravillosa, pero que el margen era demasiado estrecho para contenerla.
+Su hijo publicó las notas en 1670. Fermat solo dejó escrita la prueba para las cuartas potencias, y casi nadie cree que tuviera una prueba general. El enunciado, el último teorema de Fermat, resistió más de 350 años hasta que Andrew Wiles lo demostró en 1995.
+
+= cartas-de-ramanujan-a-hardy
+En enero de 1913 Srinivasa Ramanujan, un oficinista sin título universitario de Madrás, escribió a G. H. Hardy en Cambridge. Adjuntaba nueve páginas con más de cien fórmulas sobre series, integrales, fracciones continuas y números primos, sin demostraciones.
+Algunas fórmulas eran conocidas, otras eran erróneas y otras eran asombrosas y nuevas. Hardy y Littlewood concluyeron que solo un genio podía haberlas escrito, porque nadie tendría la imaginación para inventarlas. Hardy invitó a Ramanujan a Cambridge, donde llegó en 1914 y colaboraron cinco años muy fructíferos.
+
+= mathologer
+Mathologer es el canal de YouTube de Burkard Polster, matemático alemán que enseña en la Universidad Monash de Melbourne, en Australia. Lo creó en 2015 y a menudo lo presenta junto con Marty Ross.
+Sus vídeos explican con animaciones cuidadas demostraciones visuales, series infinitas, problemas famosos y paradojas, a veces de nivel bastante alto. Polster suele llevar una camiseta diseñada especialmente para el tema de cada vídeo.
+
+= stand-up-maths
+Stand-up Maths es el canal de YouTube de Matt Parker, matemático australiano afincado en Reino Unido que combina la divulgación con la comedia. Parker es autor de libros como «Humble Pi» y uno de los fundadores del espectáculo Festival of the Spoken Nerd.
+En el canal calcula π a mano con docenas de voluntarios, analiza errores de redondeo en el mundo real y protagonizó el famoso «cuadrado de Parker», un intento de cuadrado mágico de cuadrados que casi funcionaba. La expresión se usa ahora para cualquier cosa que lo intenta, pero no del todo.
+
+= gabor-szego
+Gábor Szegő (1895-1985) fue un matemático húngaro que trabajó en Alemania y, desde 1934, en Estados Unidos, sobre todo en la Universidad de Stanford, cuyo departamento de matemáticas dirigió y convirtió en uno de los mejores del país.
+Su libro «Orthogonal Polynomials» de 1939 sigue siendo la obra de referencia sobre polinomios ortogonales, y varios resultados sobre matrices de Toeplitz llevan su nombre. Con George Pólya escribió «Problemas y teoremas de análisis», una colección de problemas ordenados de forma que resolverlos uno tras otro enseña la teoría.
+
+= floris-takens
+Floris Takens (1940-2010) fue un matemático neerlandés especializado en sistemas dinámicos. Con David Ruelle propuso en 1971 que la turbulencia de los fluidos aparece a través de atractores extraños, una idea que ayudó a introducir el caos en la física.
+Su teorema de inmersión, de 1981, dice que a partir de una sola serie de medidas de un sistema, tomando cada valor junto con algunos valores anteriores, se puede reconstruir una copia fiel de su atractor. Esa idea se usa para analizar datos experimentales en física, biología y economía.
+
+= james-yorke
+James Yorke (nacido en 1941) es un matemático estadounidense de la Universidad de Maryland. En 1975 publicó con Tien-Yien Li el artículo «Period Three Implies Chaos»: si una función continua de un intervalo en sí mismo tiene un punto de periodo tres, tiene puntos de todos los periodos y un comportamiento muy irregular.
+Fue la primera vez que la palabra «caos» se usó con un sentido matemático preciso. Con Celso Grebogi y Edward Ott desarrolló métodos para controlar sistemas caóticos con pequeños empujones. En 2003 recibió el premio Japón junto a Benoît Mandelbrot.
+
+= john-kelly-jr
+John Larry Kelly Jr. (1923-1965) fue un científico estadounidense de los Laboratorios Bell. En 1956 publicó un artículo que relacionaba la teoría de la información de Shannon con las apuestas.
+El criterio de Kelly dice qué fracción del capital conviene apostar en cada jugada cuando se tiene ventaja para que el dinero crezca lo más rápido posible a largo plazo: en una apuesta a cara o cruz que paga el doble, la ventaja dividida entre la cuota. Apostar más es arriesgado y apostar menos desperdicia la ventaja. Edward Thorp lo aplicó al blackjack y a la bolsa. Kelly también hizo que un ordenador cantara «Daisy Bell» en 1961.
+
+= oded-schramm
+Oded Schramm (1961-2008) fue un matemático israelí que trabajó en Microsoft Research. En 1999 introdujo la evolución estocástica de Loewner, las curvas SLE: una familia de curvas aleatorias del plano que dependen de un solo parámetro \(\kappa\).
+Schramm, Gregory Lawler y Wendelin Werner las usaron para describir los límites de muchos modelos de física estadística, como los bordes de los grupos en la percolación o los caminos aleatorios que no se cortan, y para demostrar conjeturas de los físicos. Murió en un accidente de montaña con 46 años.
+
+= harry-kesten
+Harry Kesten (1931-2019) fue un probabilista estadounidense nacido en Alemania y criado en los Países Bajos, profesor en la Universidad Cornell. Trabajó en paseos aleatorios en grupos, productos de matrices aleatorias y percolación.
+En la percolación, cada arista de la cuadrícula está abierta con probabilidad p. Kesten demostró en 1980 que hay un grupo infinito de aristas abiertas exactamente cuando p supera 1/2, como habían sospechado los físicos. Fue una pieza clave para el estudio riguroso de los fenómenos críticos.
+
+= teorema-de-los-cinco-colores
+El teorema dice que las regiones de cualquier mapa plano se pueden colorear con cinco colores sin que dos regiones vecinas tengan el mismo. Percy Heawood lo demostró en 1890 aprovechando un error que había encontrado en una supuesta prueba del teorema de los cuatro colores de Alfred Kempe.
+La prueba usa la fórmula de Euler para ver que siempre hay una región con cinco vecinos o menos, la quita, colorea el resto y la devuelve. Si sus cinco vecinos usan cinco colores distintos, se intercambian colores a lo largo de cadenas de Kempe para liberar uno. Para cuatro colores este truco no basta, y hizo falta un ordenador en 1976.
+
+= urna-de-polya
+Una urna tiene una bola roja y una azul. En cada paso se saca una bola al azar, se devuelve y se añade otra del mismo color. El color que va por delante tiene más probabilidades de seguir creciendo: los ricos se hacen más ricos.
+Sorprendentemente, la proporción de bolas rojas converge, pero a un valor aleatorio: con una bola de cada color al principio, el límite puede ser cualquier número entre 0 y 1 con la misma probabilidad. George Pólya estudió este modelo hacia 1923 como modelo de contagio. Es un ejemplo clásico de proceso con refuerzo y de martingala.
+
+= ley-del-arcoseno
+Dos jugadores juegan a cara o cruz muchas veces seguidas. Intuitivamente, cada uno debería ir ganando aproximadamente la mitad del tiempo. La ley del arcoseno, demostrada por Paul Lévy para el movimiento browniano, dice lo contrario.
+La fracción del tiempo en que un jugador va por delante sigue una distribución cuya densidad es \(1/(\pi\sqrt{x(1-x)})\), con forma de U: los valores más probables son los cercanos a 0 y a 1. Así, es mucho más probable que uno de los dos vaya ganando casi toda la partida que el empate repartido. Su función de distribución es \(\tfrac{2}{\pi}\arcsin\sqrt{x}\), y de ahí el nombre.
+
+= teorema-de-de-finetti
+Una sucesión de observaciones es intercambiable si su probabilidad no cambia al reordenarlas: solo importa cuántas veces sale cada resultado, no en qué orden. Bruno de Finetti demostró en los años treinta que una sucesión infinita intercambiable de ceros y unos es una mezcla de sucesiones independientes.
+Es decir, se comporta como si primero se eligiera al azar una probabilidad p y luego se lanzara una moneda con esa probabilidad una y otra vez. El teorema da una justificación a la estadística bayesiana: la distribución a priori sobre p surge de forma natural de una hipótesis de simetría.
+
+= teorema-de-erdos-mordell
+Sea P un punto dentro de un triángulo ABC. El teorema dice que la suma de las distancias de P a los tres vértices es al menos el doble de la suma de las distancias de P a los tres lados. La igualdad solo se da cuando el triángulo es equilátero y P es su centro.
+Paul Erdős lo propuso como problema en 1935 y Louis Mordell lo demostró poco después. Desde entonces se han encontrado muchas pruebas distintas, algunas muy breves, y el resultado se ha generalizado a polígonos y a otras dimensiones.
+
+= teorema-de-los-tres-circulos-de-monge
+Toma tres círculos de distinto tamaño en el plano, sin que ninguno esté dentro de otro. Cada par de círculos tiene dos tangentes exteriores comunes, que se cortan en un punto. El teorema de Monge dice que los tres puntos así obtenidos están alineados.
+Hay una prueba muy visual: imagina los círculos como esferas sobre una mesa. Las tangentes de cada par forman un cono que envuelve a dos esferas, y su vértice está en el plano de la mesa y en el plano tangente a las tres esferas por encima. Los tres vértices están en dos planos, así que están en su recta de intersección.
+
+= teorema-de-schoenflies
+El teorema de la curva de Jordan dice que una curva cerrada del plano que no se corta a sí misma lo divide en dos regiones, una interior y otra exterior. El teorema de Schoenflies, demostrado por Arthur Schoenflies a principios del siglo XX, va más allá: hay una deformación de todo el plano que lleva la curva a una circunferencia.
+Por tanto, el interior de la curva es esencialmente un disco, por enrevesada que sea. En el espacio el resultado análogo es falso: la esfera cornuda de Alexander es una superficie equivalente a una esfera cuyo exterior no es como el exterior de una bola. Si se exige que la esfera sea suave, el teorema vuelve a ser cierto.
+
+= problema-de-dido
+Según la Eneida de Virgilio, la reina Dido llegó a la costa del norte de África y le ofrecieron tanta tierra como pudiera abarcar con una piel de buey. Ella la cortó en tiras finísimas, las unió en una cuerda y rodeó con ella un terreno junto al mar, donde fundó Cartago.
+La pregunta matemática es qué forma da la mayor área con una cuerda de longitud fija. Sin costa, es un círculo: es el problema isoperimétrico. Con una costa recta, es un semicírculo. La solución se conocía desde la antigüedad, pero no se demostró con rigor hasta el siglo XIX, con el trabajo de Steiner y Weierstrass.
+
+= mapa-de-la-tienda
+El mapa de la tienda transforma el intervalo de 0 a 1: los puntos de la primera mitad se duplican y los de la segunda se llevan a \(2-2x\). Su gráfica tiene forma de tienda de campaña. Es como estirar el intervalo al doble y doblarlo por la mitad.
+Al repetirlo, dos puntos muy próximos se separan rápidamente, y casi todas las órbitas recorren todo el intervalo sin repetirse: es un sistema caótico. Es uno de los ejemplos más simples de caos, y se puede analizar escribiendo los números en base dos. Tiene una relación estrecha con el mapa logístico.
+
+= billar-matematico
+Un billar matemático es una región del plano por la que una bola puntual se mueve en línea recta y rebota en el borde con el ángulo de salida igual al de entrada, sin rozamiento. Todo depende de la forma de la mesa.
+En una mesa circular o elíptica el movimiento es ordenado y predecible. En el estadio de Bunimovich, un rectángulo con dos semicírculos, o en el billar de Sinái, un cuadrado con un obstáculo circular, el movimiento es caótico: trayectorias muy próximas se separan y la bola acaba recorriendo toda la mesa. Los billares sirven de modelo para gases y para la mecánica cuántica.
+
+= modelo-de-la-pila-de-arena
+Per Bak, Chao Tang y Kurt Wiesenfeld propusieron en 1987 este modelo. Cada casilla de una cuadrícula tiene cierto número de granos de arena. Se van añadiendo granos al azar, y cuando una casilla llega a cuatro, se derrumba: pierde cuatro granos y da uno a cada vecina, lo que puede provocar nuevos derrumbes en cadena.
+El sistema llega solo a un estado crítico en el que las avalanchas tienen todos los tamaños, siguiendo una ley de potencias. Es el ejemplo clásico de criticalidad autoorganizada. Si se apilan muchos granos en una sola casilla y se deja estabilizar, aparecen dibujos fractales muy bellos.
+
+= cuerpos-de-meissner
+Un cuerpo de anchura constante es uno que, colocado entre dos planos paralelos que lo tocan, mantiene siempre la misma distancia entre ellos, lo gires como lo gires. La esfera lo es, pero no es la única.
+Ernst Meissner construyó en 1911 dos cuerpos así a partir de un tetraedro regular: se toma la intersección de cuatro esferas centradas en los vértices y se suavizan tres de las aristas. Se conjetura que son los cuerpos de anchura constante de menor volumen, la versión tridimensional del triángulo de Reuleaux. Ruedan entre dos tablas sin que estas suban o bajen.
+
+= politopo-de-120-celdas
+En cuatro dimensiones hay seis politopos regulares convexos, los equivalentes de los sólidos platónicos. El mayor de ellos es el de 120 celdas, también llamado hecatonicosacoron: su frontera está formada por 120 dodecaedros regulares.
+Tiene 600 vértices, 1200 aristas y 720 caras pentagonales, y en cada arista se juntan tres dodecaedros. Fue descubierto por Ludwig Schläfli a mediados del siglo XIX. Es el dual del politopo de 600 celdas, formado por tetraedros. Solo se puede ver mediante proyecciones o secciones en tres dimensiones.
+
+= constante-de-champernowne
+La constante de Champernowne se obtiene escribiendo todos los números naturales seguidos tras la coma: 0,123456789101112131415... David Champernowne la construyó en 1933, cuando aún era estudiante.
+Es normal en base diez: cada cifra aparece con frecuencia 1/10, cada pareja de cifras con frecuencia 1/100, y así con cualquier bloque. Se cree que números como π o \(\sqrt2\) son normales, pero no se ha demostrado; la constante de Champernowne fue uno de los primeros ejemplos explícitos. Kurt Mahler demostró que es trascendente.
+
+= sucesion-mirar-y-decir
+La sucesión empieza en 1. Cada término describe en voz alta el anterior: «un uno» da 11; «dos unos» da 21; «un dos, un uno» da 1211; luego 111221, 312211, etc. Nunca aparece una cifra mayor que 3.
+John Conway la estudió en 1986 y demostró que, salvo en el caso de partida 22, el número de cifras crece en cada paso multiplicándose aproximadamente por 1,3036, la constante de Conway, que es raíz de un polinomio de grado 71. Conway descubrió que los términos se descomponen en 92 «elementos» que evolucionan por separado, a los que dio nombres de elementos químicos.
+
+= sucesion-de-recaman
+La sucesión de Recamán empieza en 0. En el paso n, se resta n al término anterior si el resultado es positivo y no ha aparecido todavía; si no, se suma n. Empieza así: 0, 1, 3, 6, 2, 7, 13, 20, 12, 21, 11, 22, 10, 23...
+La propuso el matemático colombiano Bernardo Recamán. Se conjetura que acaba pasando por todos los números naturales, pero no se sabe demostrar. Dibujada con semicírculos que van de un término al siguiente, alternando arriba y abajo, da una figura muy característica. También se ha convertido en música.
+
+= sucesion-de-kolakoski
+La sucesión de Kolakoski está formada por unos y doses: 1, 2, 2, 1, 1, 2, 1, 2, 2, 1, 2, 2... Si se agrupan los números iguales seguidos, las longitudes de los grupos son 1, 2, 2, 1, 1, 2..., es decir, la propia sucesión. Esa propiedad la determina por completo.
+William Kolakoski la propuso en 1965. Parece que tiene tantos unos como doses a la larga, pero nadie lo ha demostrado, ni siquiera que la proporción de unos tienda a algún valor. Los cálculos por ordenador hasta billones de términos indican que se acerca a 1/2.
+
+= sucesion-de-golomb
+La sucesión de Golomb es la única sucesión no decreciente de enteros positivos en la que cada número n aparece exactamente \(a(n)\) veces, donde \(a(n)\) es el n-ésimo término. Empieza 1, 2, 2, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 6...
+El 1 aparece una vez, el 2 dos veces, el 3 dos veces, el 4 tres veces, y así sucesivamente. Solomon Golomb la estudió y se sabe que su término n-ésimo crece aproximadamente como \(\varphi^{2-\varphi}\,n^{\varphi-1}\), donde \(\varphi\) es el número áureo, un resultado sorprendente para una regla tan sencilla.
+
+= pendientes-hawaianos
+Los pendientes hawaianos son una figura del plano formada por infinitas circunferencias tangentes en un mismo punto, de radios 1, 1/2, 1/3, 1/4... Se parece a un ramo de lazos, pero los lazos se van haciendo cada vez más pequeños.
+Parece un espacio inofensivo, pero su grupo fundamental es muy complicado: no es libre, no es numerable y admite lazos que recorren infinitas circunferencias. Tampoco tiene un recubrimiento universal. Es un ejemplo clásico que muestra hasta dónde fallan las herramientas usuales de la topología algebraica en espacios que no son localmente sencillos.
+
+= combinador-y
+En el cálculo lambda, las funciones no tienen nombre, así que no está claro cómo puede una función llamarse a sí misma, algo necesario para definir recursivamente el factorial. El combinador Y, descubierto por Haskell Curry, lo resuelve: \(Y=\lambda f.(\lambda x.f(x\,x))(\lambda x.f(x\,x))\).
+Para cualquier función f se cumple que \(Y f = f(Y f)\): Y encuentra un punto fijo de f. Si f describe un paso de la recursión, \(Yf\) es la función recursiva completa. Es una de las ideas centrales de la programación funcional, y la aceleradora de empresas Y Combinator tomó de él su nombre.
+
+= codigo-de-reed-solomon
+Irving Reed y Gustave Solomon propusieron en 1960 un método para proteger datos contra errores. El mensaje se interpreta como los coeficientes de un polinomio sobre un cuerpo finito y se envía el valor del polinomio en más puntos de los necesarios.
+Como un polinomio de grado k queda determinado por k+1 de sus valores, la información sobrante permite reconstruir el mensaje aunque se hayan perdido o estropeado algunos valores. Estos códigos se usan en los CD, DVD y Blu-ray, en los códigos QR, en las sondas espaciales como las Voyager y en sistemas de almacenamiento de datos.
+
+= metamath
+Metamath es un lenguaje para escribir demostraciones creado por Norman Megill en 1993. Su idea es la sencillez extrema: lo único que hace el verificador es sustituir variables por expresiones y comprobar que cada paso se obtiene de axiomas o de pasos anteriores.
+Hay verificadores independientes de pocos cientos de líneas en varios lenguajes, de modo que es muy fácil confiar en el resultado. Su base principal, set.mm, construye la matemática desde la lógica y la teoría de conjuntos ZFC, con decenas de miles de teoremas demostrados con todo detalle.
+
+= eqp
+EQP es un demostrador automático de teoremas de ecuaciones escrito por William McCune en el Laboratorio Nacional de Argonne. En 1996 resolvió la conjetura de Robbins, que llevaba abierta desde los años treinta.
+Herbert Robbins había propuesto unas ecuaciones sencillas y se preguntaba si bastaban para definir un álgebra de Boole, la estructura de la lógica clásica. Matemáticos como Tarski lo habían intentado sin éxito. EQP encontró la demostración tras unos ocho días de cálculo. Fue uno de los primeros resultados matemáticos importantes obtenidos por un ordenador sin ayuda humana en la búsqueda.
+
+= automath
+Automath fue un proyecto del matemático neerlandés Nicolaas de Bruijn, iniciado en 1967: un lenguaje en el que escribir matemáticas con todo detalle para que un ordenador comprobara cada paso. Fue el primer asistente de demostración.
+En él se introdujeron ideas que usan Coq, Lean y otros asistentes, como representar las proposiciones como tipos y las demostraciones como objetos de esos tipos, o los índices de De Bruijn para manejar variables. En 1977 Bert Jutting tradujo completo el libro «Grundlagen der Analysis» de Edmund Landau, que construye los números reales desde los naturales.
+
+= paradoja-de-d-alembert
+En 1752 Jean le Rond d'Alembert estudió un fluido ideal, sin viscosidad ni compresión, que fluye alrededor de un cuerpo. Sus cálculos mostraban que la fuerza total que el fluido ejerce en la dirección del movimiento es cero: el cuerpo no sentiría ninguna resistencia.
+Eso contradice la experiencia: el aire frena un coche y el agua frena un barco. La paradoja se resolvió en 1904, cuando Ludwig Prandtl mostró que, por pequeña que sea la viscosidad, cerca de la superficie del cuerpo se forma una capa límite fina en la que no se puede despreciar, y es ella la que crea la resistencia y la estela.
+
+= paradoja-de-stein
+Supongamos que queremos estimar varias medias a la vez a partir de una observación de cada una, con ruido normal. Lo natural es estimar cada media con su propia observación. Charles Stein demostró en 1956 que, si hay tres medias o más, ese método no es el mejor.
+El estimador de James-Stein acerca todas las observaciones hacia un punto común y, en conjunto, comete menos error cuadrático, aunque las medias no tengan nada que ver: el precio del té, la altura de un árbol y las victorias de un equipo. La paradoja es que mejora el total, no cada estimación por separado. Es la base de muchas técnicas modernas de regularización.
+
+= paradoja-de-borel-kolmogorov
+Elegimos un punto al azar sobre la superficie de una esfera. Sabiendo que el punto está en un círculo máximo concreto, ¿cómo se distribuye sobre él? Por simetría, parece que de forma uniforme. Pero si ese círculo es un meridiano y se calcula condicionando por la longitud, los puntos se acumulan cerca del ecuador.
+La razón es que el suceso «estar en un círculo máximo» tiene probabilidad cero, y condicionar por algo de probabilidad cero no tiene un significado único: depende de qué familia de sucesos se use para acercarse a él. Kolmogórov lo explicó en 1933 al fundar la probabilidad moderna.
+
+= juego-de-penney
+Dos jugadores eligen una secuencia de tres resultados de una moneda, como cara-cara-cruz. Se lanza la moneda hasta que aparece una de las dos secuencias, y gana quien la eligió. Walter Penney lo propuso en 1969.
+El juego no es transitivo, como piedra, papel o tijera: para cada secuencia que elija el primer jugador, hay otra que gana con probabilidad de al menos 2/3. La receta es tomar el segundo resultado de la secuencia rival, cambiarlo, y ponerlo delante de los dos primeros. Así, contra cara-cara-cara, la secuencia cruz-cara-cara gana siete de cada ocho veces.
+
+= rueda-de-aristoteles
+Una rueda grande y una pequeña están pegadas con el mismo centro. Cuando la grande rueda una vuelta completa sin deslizar, avanza una distancia igual a su perímetro. La pequeña, pegada a ella, también da una vuelta y recorre la misma distancia, aunque su perímetro es menor.
+El problema aparece en un texto griego atribuido a Aristóteles y lo estudió Galileo. La explicación es que la rueda pequeña no rueda sin deslizar: solo una de las dos puede hacerlo, y la otra resbala mientras gira. Si se mira la curva que describe un punto de cada rueda, son cicloides de formas distintas.
+
+= problema-de-los-numeros-congruentes
+Un entero positivo es congruente si es el área de un triángulo rectángulo con los tres lados racionales. El 6 lo es, por el triángulo de lados 3, 4 y 5, y también el 5, por el de lados 3/2, 20/3 y 41/6. Fermat demostró que el 1 no es congruente, y por tanto tampoco lo son los cuadrados.
+Decidir qué números son congruentes es un problema muy antiguo. Equivale a saber si la curva elíptica \(y^2=x^3-n^2x\) tiene infinitos puntos racionales. Jerrold Tunnell dio en 1983 un criterio sencillo, que funciona siempre si la conjetura de Birch y Swinnerton-Dyer es cierta.
+
+= problema-de-las-distancias-distintas-de-erdos
+Paul Erdős preguntó en 1946 cuál es el menor número de distancias distintas que pueden determinar n puntos del plano. Si los puntos forman una cuadrícula, las distancias son pocas, del orden de \(n/\sqrt{\log n}\), y Erdős conjeturó que no se puede hacer mucho mejor.
+Durante décadas se fueron mejorando las cotas poco a poco. En 2010 Larry Guth y Nets Katz demostraron que hay al menos del orden de \(n/\log n\) distancias distintas, casi lo que pedía Erdős. Su prueba usó geometría algebraica y una técnica nueva de partición por polinomios.
+
+= problema-de-la-doble-burbuja
+Una pompa de jabón es esférica porque la esfera es la forma que encierra un volumen con la menor superficie. Si dos pompas se juntan, forman una doble burbuja: dos casquetes esféricos separados por una pared común también esférica, que se cortan con ángulos de 120°.
+La conjetura de la doble burbuja dice que esa es la forma óptima para encerrar dos volúmenes dados. Michael Hutchings, Frank Morgan, Manuel Ritoré y Antonio Ros la demostraron en 2002 para el espacio de tres dimensiones. En 2022 Emanuel Milman y Joe Neeman probaron el caso de tres y cuatro burbujas en dimensiones mayores.
+
+= cubo-del-principe-rupert
+El príncipe Ruperto del Rin apostó en el siglo XVII que se podía hacer un agujero en un cubo por el que pasara otro cubo del mismo tamaño. Ganó la apuesta: si se mira el cubo a lo largo de su diagonal, su silueta es un hexágono en el que cabe un cuadrado algo mayor que su cara.
+Pieter Nieuwland encontró después que el cubo que pasa puede ser hasta un 6 % más grande que el original. Muchos otros poliedros tienen esta propiedad. En 2025 se encontró el primer poliedro convexo que no la tiene, al que llamaron Noperthedron.
+
+= hormiga-en-la-goma-elastica
+Una hormiga parte de un extremo de una goma elástica de un kilómetro y camina hacia el otro a un centímetro por segundo. Cada segundo, la goma se estira un kilómetro más, de forma uniforme. Parece imposible que llegue.
+Pero llega. Lo que importa es la fracción de goma recorrida: en el segundo n avanza una fracción de la goma proporcional a 1/n, porque el estiramiento también la arrastra. Como la serie armónica \(1+1/2+1/3+\cdots\) crece sin límite, la fracción acaba llegando a 1. Eso sí, tarda un tiempo astronómico, del orden de \(e^{100000}\) segundos.
+
+= puzle-del-15
+El puzle del 15 tiene quince fichas numeradas en un marco de 4 por 4 con un hueco, y el objetivo es ordenarlas deslizándolas. Se hizo enormemente popular en 1880. Sam Loyd afirmó haber ofrecido mil dólares a quien resolviera la posición con el 14 y el 15 intercambiados.
+Nadie lo consiguió porque es imposible. Cada movimiento cambia la paridad de la permutación de las fichas y la posición del hueco de forma conjunta, y esa combinación se conserva. Solo la mitad de las posiciones son alcanzables. Johnson y Story lo demostraron en 1879. Cualquier posición resoluble se resuelve en 80 movimientos o menos.
+
+= problema-de-los-ojos-azules
+En una isla viven cien personas de ojos azules y otras de ojos marrones. Nadie conoce el color de sus propios ojos ni puede hablar de ello, y quien descubra que tiene ojos azules debe irse esa misma noche. Un día, un visitante dice: «Veo al menos a una persona con ojos azules».
+Todos lo sabían ya, pero ahora es conocimiento común: todos saben que todos lo saben, y así indefinidamente. Por inducción, si solo hubiera un isleño de ojos azules, se iría la primera noche; si hubiera dos, cada uno esperaría a ver si el otro se va y, al no hacerlo, se irían la segunda noche. Con cien, se van los cien la noche número cien.
+
+= hex
+Hex es un juego de tablero inventado por Piet Hein en 1942 y, de forma independiente, por John Nash en 1948. Se juega sobre un rombo de casillas hexagonales, normalmente de 11 por 11. Cada jugador quiere unir con sus fichas los dos lados opuestos del tablero que le corresponden.
+En Hex no puede haber empates: cuando el tablero está lleno, exactamente uno de los dos ha formado su cadena, un hecho equivalente al teorema del punto fijo de Brouwer. Nash demostró con un argumento de robo de estrategia que el primer jugador tiene una estrategia ganadora, aunque no se conoce para tableros grandes.
+
+= macsyma
+Macsyma fue un sistema de álgebra computacional desarrollado en el MIT desde 1968, dentro del proyecto MAC. Era capaz de simplificar expresiones, derivar, integrar, resolver ecuaciones y trabajar con series de forma simbólica, no solo con números.
+Fue uno de los primeros programas de este tipo y sirvió de modelo a Mathematica y Maple. Estaba escrito en Lisp. William Schelter mantuvo una versión del código, que se liberó en 1998 con el nombre de Maxima, y que sigue desarrollándose como software libre.
+
+= gap
+GAP, siglas de «Groups, Algorithms, Programming», es un sistema de software libre para álgebra computacional discreta, sobre todo para teoría de grupos. Joachim Neubüser lo inició en 1986 en la Universidad Técnica de Aquisgrán, y hoy lo coordinan varias universidades, entre ellas St Andrews.
+Permite trabajar con grupos de permutaciones, grupos de matrices, grupos dados por generadores y relaciones y sus representaciones, y tiene bibliotecas con todos los grupos pequeños. Se ha usado mucho en la investigación sobre grupos finitos.
+
+= mathoverflow
+MathOverflow es un sitio web de preguntas y respuestas para matemáticos profesionales, creado en 2009 por Anton Geraschenko, David Zureick-Brown y Scott Morrison con el software de Stack Overflow. Las preguntas deben ser de nivel de investigación.
+Allí participan matemáticos muy destacados, como Terence Tao o William Thurston, y algunas respuestas han dado lugar a artículos. Para las preguntas de otros niveles existe un sitio hermano, Mathematics Stack Exchange.
+
+= y-cruncher
+y-cruncher es un programa creado por Alexander Yee que calcula constantes como π, e o la raíz de dos con muchísimas cifras. Usa algoritmos de multiplicación muy rápidos basados en la transformada de Fourier y aprovecha a la vez muchos núcleos del procesador y muchos discos.
+Desde 2010 casi todos los récords de cifras de π se han batido con él, hasta superar los cien billones de cifras. También se usa para probar la estabilidad de ordenadores, porque los mantiene trabajando a máxima carga durante horas.
+
+= polymath
+El proyecto Polymath lo propuso Timothy Gowers en su blog en 2009: resolver problemas de investigación con una colaboración masiva y abierta, en la que cualquiera puede aportar ideas en los comentarios.
+El primer proyecto encontró en pocas semanas una nueva demostración combinatoria del teorema de densidad de Hales-Jewett y se publicó con el seudónimo D. H. J. Polymath. Polymath8 mejoró rápidamente la cota de Yitang Zhang sobre los primos gemelos, bajando la distancia entre primos que se repite infinitas veces de 70 millones a 246.
+
+= chinook
+Chinook es un programa de damas inglesas desarrollado desde 1989 en la Universidad de Alberta por un equipo dirigido por Jonathan Schaeffer. En 1994 se convirtió en el primer programa que ganaba un campeonato del mundo contra humanos.
+En 2007 el equipo anunció que había resuelto el juego: tras años de cálculo con decenas de ordenadores, demostraron que, si ambos jugadores juegan perfectamente, la partida termina en tablas. Es el juego más complejo resuelto por completo hasta entonces, con unas \(5\cdot10^{20}\) posiciones posibles.
+
+= quipu
+Los quipus son conjuntos de cuerdas de algodón o de lana con nudos que usaban los incas y otros pueblos andinos para registrar información. De una cuerda principal cuelgan otras, y cada una lleva números representados con nudos.
+Los números se escriben en base diez: la posición del nudo indica unidades, decenas o centenas, y el tipo de nudo indica la cifra. Los colores y la forma de colgar servían para clasificar. Los quipucamayocs los usaban para censos, tributos y almacenes. Algunos quipus quizá contengan también relatos, pero aún no se han descifrado.
+
+= calculadora-de-leibniz
+Gottfried Wilhelm Leibniz diseñó hacia 1673 una calculadora mecánica que sumaba, restaba, multiplicaba y dividía. Su pieza clave es el cilindro escalonado, o rueda de Leibniz: un cilindro con dientes de longitudes distintas que, según su posición, hace girar un engranaje entre cero y nueve dientes.
+La multiplicación se hacía con sumas repetidas y desplazamientos. La máquina original nunca funcionó del todo bien por las limitaciones de la mecánica de su época. Aun así, el cilindro escalonado se usó en calculadoras mecánicas durante casi trescientos años, como en el aritmómetro.
+
+= el-arenario
+En «El arenario», dirigido al rey Gelón de Siracusa, Arquímedes calcula cuántos granos de arena cabrían en el universo. El sistema numérico griego no permitía nombrar números mayores que una miríada de miríadas, cien millones.
+Arquímedes inventó un sistema de órdenes y periodos que llegaba a números enormes, hasta lo que hoy escribiríamos como \(10^{8\cdot10^{16}}\). Estimó que bastarían unos \(10^{63}\) granos. De paso, el libro es la principal fuente sobre el modelo de Aristarco, en el que la Tierra gira alrededor del Sol.
+
+= lilavati
+Lilavati es la primera parte del «Siddhanta Shiromani», escrito en 1150 por el matemático indio Bhaskara II. Trata de aritmética, geometría y combinatoria, y está escrito en verso sánscrito, como era costumbre.
+Muchos problemas están dirigidos a una muchacha y hablan de abejas en flores de loto, pavos reales y serpientes o collares rotos cuyas perlas se reparten. Una leyenda dice que Lilavati era la hija de Bhaskara. El libro se usó como manual en la India durante siglos.
+
+= analyse-des-infiniment-petits
+En 1696 Guillaume de l'Hôpital publicó «Analyse des infiniment petits pour l'intelligence des lignes courbes», el primer libro de texto de cálculo diferencial. Explica la derivación y su uso para tangentes, máximos, mínimos y puntos de inflexión.
+L'Hôpital había pagado a Johann Bernoulli para que le enseñara cálculo y le enviara sus descubrimientos. Gran parte del libro procede de esas lecciones, incluida la regla para calcular límites de la forma 0/0 que hoy lleva el nombre de l'Hôpital. El libro tuvo gran éxito y se reeditó durante el siglo XVIII.
+
+= mecanique-analytique
+Joseph-Louis Lagrange publicó en 1788 la «Mécanique analytique». En ella reformuló toda la mecánica de Newton a partir del cálculo de variaciones y del principio de los trabajos virtuales.
+En lugar de fuerzas y vectores, usó coordenadas generalizadas y una única función, hoy llamada lagrangiano, de la que salen todas las ecuaciones del movimiento. En el prefacio presumía de que el libro no tenía ninguna figura: todo se hacía con operaciones algebraicas. Esa formulación es la base de la física teórica moderna.
+
+= cours-d-analyse
+Augustin-Louis Cauchy publicó en 1821 el «Cours d'analyse», sus lecciones en la Escuela Politécnica de París. Quería dar al análisis el rigor de la geometría.
+Definió con cuidado el límite, la continuidad de una función y la convergencia de una serie, y dio criterios para decidir si una serie converge. Algunos de sus resultados tenían fallos que corregirían después Weierstrass y otros, pero el libro marcó el paso de un cálculo basado en la intuición a uno basado en definiciones precisas.
+
+= las-leyes-del-pensamiento
+George Boole publicó en 1854 «An Investigation of the Laws of Thought». En él trató la lógica como un álgebra: las proposiciones o las clases se representan con letras, y razonar consiste en hacer operaciones con ellas.
+En esa álgebra, 1 representa el universo y 0 la clase vacía, y se cumple \(x\cdot x=x\). Ese sistema se convirtió en el álgebra de Boole. Casi un siglo después, Claude Shannon vio que describe los circuitos con interruptores, y desde entonces es la base de la electrónica digital.
+
+= was-sind-und-was-sollen-die-zahlen
+Richard Dedekind publicó en 1888 este pequeño libro, cuyo título significa «¿Qué son y qué deberían ser los números?». En él quiso fundamentar los números naturales usando solo conjuntos, a los que llamaba sistemas, y funciones entre ellos.
+Definió los conjuntos infinitos como los que se pueden poner en correspondencia con una parte de sí mismos, caracterizó los naturales con propiedades equivalentes a los axiomas de Peano y justificó con rigor las definiciones por recursión y las pruebas por inducción. Peano publicó sus axiomas un año después.
+
+= arithmetices-principia
+Giuseppe Peano publicó en 1889 «Arithmetices principia, nova methodo exposita», un folleto en latín que presentaba la aritmética con axiomas y con una notación lógica nueva.
+Sus axiomas caracterizan los números naturales a partir del cero, o del uno en la versión original, y de la operación de pasar al siguiente, junto con el principio de inducción. Peano introdujo símbolos que todavía usamos, como \(\in\) para la pertenencia. Hoy esos axiomas se conocen como aritmética de Peano, aunque se inspiraron en parte en el trabajo de Dedekind.
+
+= fundamentos-de-la-teoria-de-la-probabilidad
+Andréi Kolmogórov publicó en 1933 «Grundbegriffe der Wahrscheinlichkeitsrechnung», los conceptos fundamentales del cálculo de probabilidades. Hasta entonces la probabilidad se apoyaba en ideas intuitivas sobre casos favorables o frecuencias.
+Kolmogórov la construyó sobre la teoría de la medida: un espacio de resultados, una familia de sucesos y una medida que asigna a cada suceso un número entre 0 y 1, con solo tres axiomas. Las variables aleatorias son funciones medibles y la esperanza es una integral. Es la base de toda la probabilidad moderna.
+
+= que-son-las-matematicas
+Richard Courant y Herbert Robbins publicaron en 1941 «What Is Mathematics?», un libro para lectores curiosos que repasa las grandes ideas de las matemáticas: los números, las construcciones con regla y compás, la geometría proyectiva, la topología, los límites y el cálculo.
+Explica con detalle problemas como la duplicación del cubo, el teorema de los cuatro colores o las superficies mínimas, que se pueden ver con pompas de jabón. Albert Einstein lo elogió, y se sigue reeditando, con una actualización de Ian Stewart de 1996.
+
+= matematicas-concretas
+«Concrete Mathematics» es un libro de Ronald Graham, Donald Knuth y Oren Patashnik publicado en 1989, nacido de un curso de Stanford. Su título mezcla «continua» y «discreta».
+Trata sumas, recurrencias, coeficientes binomiales, números especiales como los de Stirling o los armónicos, funciones generadoras y asintótica: las herramientas para analizar algoritmos. Es famoso por sus márgenes llenos de comentarios de los estudiantes y por sus muchos ejercicios, desde calentamientos a problemas de investigación.
+
+= planilandia
+Edwin Abbott Abbott publicó en 1884 «Planilandia: una novela de muchas dimensiones». Su narrador es un cuadrado que vive en un mundo plano, en el que las mujeres son segmentos y la posición social depende del número de lados.
+Una esfera visita al cuadrado y le hace ver la tercera dimensión. Él intenta luego convencer a los demás y lo encarcelan. El libro es a la vez una sátira de la sociedad victoriana y una forma de imaginar dimensiones más altas por analogía, y se sigue usando para explicar la cuarta dimensión.
+
+= mirifici-logarithmorum-canonis-descriptio
+John Napier, señor de Merchiston en Escocia, publicó en 1614 la «Descripción del maravilloso canon de los logaritmos». Tras veinte años de cálculos, presentaba tablas que convertían multiplicaciones y divisiones en sumas y restas.
+Los logaritmos de Napier no eran exactamente los actuales: estaban pensados para senos de ángulos y se basaban en la comparación de dos movimientos. Henry Briggs lo visitó y juntos propusieron los logaritmos en base diez, mucho más cómodos. Kepler los usó para sus cálculos astronómicos, y Laplace dijo que habían duplicado la vida de los astrónomos.
+
+= horologium-oscillatorium
+Christiaan Huygens publicó en 1673 «Horologium oscillatorium», sobre el reloj de péndulo que había inventado en 1656. Un péndulo normal tarda un poco más en oscilar cuando la amplitud es grande, lo que hace que el reloj atrase.
+Huygens demostró que la cicloide es la tautócrona: una bola que cae por ella tarda lo mismo en llegar al fondo desde cualquier altura. Para que el péndulo siguiera una cicloide, puso a ambos lados del hilo unas láminas también con forma de cicloide. En el libro también estudió las evolutas de curvas y dio la fórmula del periodo del péndulo.
+
+= tratado-del-triangulo-aritmetico
+Blaise Pascal escribió en 1654 el «Traité du triangle arithmétique», publicado en 1665. Estudió la tabla de números en la que cada uno es la suma de los dos que tiene encima, conocida mucho antes en China, la India y Persia, y que hoy lleva su nombre.
+Pascal demostró muchas de sus propiedades y las aplicó a las combinaciones, a las potencias de un binomio y al problema del reparto de apuestas. Para probarlas usó de forma explícita el razonamiento por inducción matemática, una de sus primeras apariciones claras.
+
+= cartas-a-una-princesa-de-alemania
+Entre 1760 y 1762, Leonhard Euler escribió más de doscientas cartas a Friederike Charlotte de Brandeburgo-Schwedt, sobrina del rey Federico II de Prusia, de quien era profesor. En ellas explicaba física, astronomía, óptica, música, lógica y filosofía.
+Las cartas se publicaron en tres volúmenes y fueron un éxito en toda Europa, traducidas a muchos idiomas. Son uno de los primeros grandes libros de divulgación científica. En ellas aparecen los diagramas con círculos para representar razonamientos lógicos que hoy se llaman diagramas de Euler.
+
+= moderne-algebra
+Bartel Leendert van der Waerden publicó en 1930 y 1931 los dos volúmenes de «Moderne Algebra». Se basó en las clases de Emmy Noether en Gotinga y de Emil Artin en Hamburgo.
+Fue el primer libro que presentó el álgebra como el estudio de estructuras abstractas: grupos, anillos, cuerpos, ideales y módulos. Tuvo una influencia enorme en la enseñanza de las matemáticas en todo el mundo. En ediciones posteriores el título pasó a ser simplemente «Algebra».
+
+= principles-of-mathematical-analysis
+Walter Rudin publicó en 1953 «Principles of Mathematical Analysis», un manual de análisis real para estudiantes universitarios. Se le llama «baby Rudin» para distinguirlo de sus otros libros, más avanzados.
+Cubre los números reales, la topología métrica básica, las sucesiones y series, la continuidad, la derivada, la integral de Riemann-Stieltjes, las sucesiones de funciones y el análisis de varias variables. Es conocido por su estilo conciso y elegante y por la dificultad de sus ejercicios.
+
+= calculus-de-spivak
+Michael Spivak publicó en 1967 «Calculus», un libro de cálculo de una variable para estudiantes con interés por las matemáticas. A diferencia de otros manuales, construye el cálculo con rigor desde las propiedades de los números reales.
+Es famoso por sus problemas, que van desde ejercicios sencillos hasta pequeños teoremas, y por su tono cercano y a veces humorístico. Para muchos estudiantes es la primera vez que aprenden a leer y escribir demostraciones.
+
+= algebraic-topology-de-hatcher
+Allen Hatcher, de la Universidad Cornell, publicó en 2002 «Algebraic Topology». Es el manual de introducción a la topología algebraica más usado en las universidades.
+Explica el grupo fundamental, los espacios recubridores, la homología, la cohomología y una introducción a la teoría de homotopía, con muchas figuras y ejemplos. Hatcher ofrece el libro de forma gratuita en su página web.
+
+= algebraic-geometry-de-hartshorne
+Robin Hartshorne publicó en 1977 «Algebraic Geometry». Es el manual clásico de geometría algebraica moderna, basada en el lenguaje de los esquemas de Grothendieck.
+Empieza con las variedades clásicas y pasa a los esquemas, los haces y su cohomología, para terminar con curvas y superficies. Es famoso por sus ejercicios, muchos de los cuales contienen resultados importantes. Varias generaciones de geómetras algebraicos han aprendido con él.
+
+= categories-for-the-working-mathematician
+Saunders Mac Lane publicó en 1971 «Categories for the Working Mathematician», el libro de referencia de la teoría de categorías. Mac Lane había fundado esa teoría con Samuel Eilenberg en 1945.
+Explica las categorías, los funtores, las transformaciones naturales, los límites, las adjunciones y las mónadas, con ejemplos de álgebra y topología. Mac Lane afirma en el libro que inventaron las categorías para poder definir las transformaciones naturales.
+
+= carta-de-galois-a-chevalier
+La noche del 29 de mayo de 1832, víspera del duelo en el que murió, Évariste Galois escribió una carta a su amigo Auguste Chevalier. En ella resumía sus descubrimientos sobre la resolución de ecuaciones, las integrales y otros temas.
+Galois pedía que la carta se enviara a Jacobi o a Gauss para que dieran su opinión «no sobre la verdad, sino sobre la importancia» de sus teoremas. Chevalier la publicó ese mismo año. Contiene la idea de que hay que estudiar los subgrupos normales del grupo de la ecuación.
+
+= invariante-variationsprobleme
+Emmy Noether publicó en 1918 «Invariante Variationsprobleme», donde demostró dos teoremas sobre los problemas del cálculo de variaciones que tienen simetrías. Lo escribió en Gotinga, donde Hilbert y Klein la habían invitado para estudiar la conservación de la energía en la relatividad general.
+El primer teorema dice que cada simetría continua de un sistema físico da una cantidad que se conserva. Si las leyes no cambian con el tiempo, se conserva la energía; si no cambian al desplazarse, el momento lineal; si no cambian al girar, el momento angular. Es uno de los resultados más importantes de la física teórica.
+
+= sobre-grafos-aleatorios
+Paul Erdős y Alfréd Rényi publicaron en 1959 y 1960 dos artículos en los que estudiaron grafos con n vértices construidos al azar, añadiendo aristas elegidas al azar una a una.
+Descubrieron que muchas propiedades aparecen de golpe: cuando el número de aristas pasa de cierto umbral, el grafo cambia bruscamente. Por ejemplo, cuando cada vértice tiene en media más de un vecino aparece de repente un componente gigante que contiene una fracción grande de los vértices. Este fenómeno, parecido a un cambio de fase, fundó la teoría de grafos aleatorios.
+
+= a-symbolic-analysis-of-relay-and-switching-circuits
+En 1937 Claude Shannon, con 21 años, escribió su tesis de máster en el MIT sobre los circuitos de relés que usaban las centralitas telefónicas. Vio que un interruptor abierto o cerrado se comporta como un valor lógico falso o verdadero.
+Los interruptores en serie funcionan como el «y» lógico y los que están en paralelo como el «o». Así, el álgebra de Boole sirve para diseñar y simplificar circuitos, y a la inversa, los circuitos pueden hacer operaciones lógicas y aritméticas. Se ha dicho que es la tesis de máster más importante del siglo XX.
+
+= first-draft-of-a-report-on-the-edvac
+En 1945 John von Neumann escribió un informe sobre el diseño del EDVAC, un ordenador que planeaban construir en la Universidad de Pensilvania los creadores del ENIAC, John Mauchly y J. Presper Eckert.
+El informe describe un ordenador con una unidad aritmética, una unidad de control, una memoria y dispositivos de entrada y salida, en el que el programa se guarda en la misma memoria que los datos. Esa organización se llama arquitectura de von Neumann y la usan casi todos los ordenadores. El informe circuló solo con el nombre de von Neumann, lo que molestó a Mauchly y Eckert.
+
+= equation-of-state-calculations-by-fast-computing-machines
+En 1953 Nicholas Metropolis, Arianna y Marshall Rosenbluth y Augusta y Edward Teller publicaron este artículo, en el que simularon un gas de partículas con el ordenador MANIAC de Los Álamos.
+Propusieron el algoritmo de Metropolis: se mueve una partícula al azar y, si la energía baja, se acepta el cambio; si sube, se acepta solo con cierta probabilidad. Así se obtienen configuraciones con la distribución correcta sin tener que calcularlas todas. Es el primer método de Montecarlo por cadenas de Markov, usado hoy en física, estadística e inteligencia artificial.
+
+= an-algorithm-for-the-machine-calculation-of-complex-fourier-series
+James Cooley y John Tukey publicaron en 1965 un algoritmo para calcular la transformada discreta de Fourier de n datos con unas \(n\log n\) operaciones en lugar de \(n^2\). Es la transformada rápida de Fourier, o FFT.
+La idea es dividir los datos en pares e impares, calcular la transformada de cada mitad y combinarlas, una y otra vez. Gauss había usado una idea parecida en 1805 sin publicarla. La FFT hizo posible el procesamiento digital de señales, de imágenes y de sonido, y se considera uno de los algoritmos más importantes del siglo XX.
+
+= how-long-is-the-coast-of-britain
+Benoît Mandelbrot publicó en 1967 en la revista Science «How Long Is the Coast of Britain? Statistical Self-Similarity and Fractional Dimension». Partía de una observación de Lewis Fry Richardson: cuanto más corta es la regla con la que se mide una costa, más larga sale.
+Mandelbrot explicó que una costa se parece a sí misma a distintas escalas y que su longitud no está bien definida. Propuso medir lo irregular que es con una dimensión fraccionaria: la costa oeste de Gran Bretaña tiene dimensión de aproximadamente 1,25. Fue un primer paso hacia la geometría fractal.
+
+= simple-mathematical-models-with-very-complicated-dynamics
+El ecólogo Robert May publicó en 1976 en Nature este artículo de revisión sobre el mapa logístico \(x_{n+1}=r\,x_n(1-x_n)\), un modelo sencillo de cómo cambia una población de un año a otro.
+Mostró que, al aumentar r, la población pasa de estabilizarse en un valor a oscilar entre dos, luego entre cuatro, ocho... hasta volverse caótica. May insistía en que se enseñara pronto a los estudiantes que ecuaciones muy simples pueden tener comportamientos muy complicados. El artículo difundió las ideas del caos entre biólogos, economistas y otros científicos.
+
+= reducibility-among-combinatorial-problems
+En 1972 Richard Karp publicó este artículo, en el que tomó el resultado de Cook sobre la satisfacibilidad lógica y lo aplicó a muchos otros problemas.
+Mostró que 21 problemas combinatorios muy conocidos son NP-completos, como el del viajante, la coloración de grafos, el recubrimiento de vértices, la mochila o el ciclo hamiltoniano. Para ello transformó cada uno en otro con un algoritmo rápido. Eso significa que todos son igual de difíciles: si uno tuviera un algoritmo rápido, lo tendrían todos. El artículo mostró la importancia de la pregunta de P frente a NP.
+
+= articulo-del-rsa
+En 1977 Ron Rivest, Adi Shamir y Leonard Adleman, del MIT, propusieron un sistema de cifrado de clave pública, publicado en 1978 como «A Method for Obtaining Digital Signatures and Public-Key Cryptosystems».
+Cada usuario elige dos primos grandes y publica su producto n y un exponente e. Para cifrar un mensaje m se calcula \(m^e\) módulo n, y para descifrar se usa otro exponente d que solo se puede calcular conociendo los primos. Romperlo parece exigir factorizar n, algo muy difícil para números grandes. RSA se usa todavía para proteger comunicaciones y firmar documentos.
+
+= articulo-de-google
+En 1998 Sergey Brin y Larry Page, estudiantes de doctorado en Stanford, publicaron «The Anatomy of a Large-Scale Hypertextual Web Search Engine», donde describían su buscador, Google.
+Su principal novedad era PageRank: una página es importante si la enlazan páginas importantes. Esa definición circular se resuelve con el vector propio de una enorme matriz, que equivale a la probabilidad de encontrarse en cada página navegando al azar. Ese mismo año fundaron la empresa Google.
+
+= articulo-de-la-retropropagacion
+En 1986 David Rumelhart, Geoffrey Hinton y Ronald Williams publicaron en Nature «Learning representations by back-propagating errors». Mostraron cómo entrenar redes neuronales con varias capas ocultas.
+El método calcula cómo influye cada peso de la red en el error final aplicando la regla de la cadena desde la salida hacia la entrada, y corrige los pesos en la dirección que reduce el error. Otros habían propuesto ideas parecidas, pero el artículo mostró que las capas ocultas aprendían representaciones útiles. La retropropagación es la base del aprendizaje profundo.
+
+= every-planar-map-is-four-colorable
+Kenneth Appel y Wolfgang Haken, de la Universidad de Illinois, anunciaron en 1976 la demostración del teorema de los cuatro colores, y la publicaron en 1977 en dos partes, con la colaboración de John Koch.
+La prueba reducía el problema a 1936 configuraciones inevitables, y un ordenador comprobó cada una durante más de mil horas. Fue la primera gran demostración que no podía comprobar a mano ninguna persona, lo que generó un debate sobre qué es una demostración. En 1996 Robertson, Sanders, Seymour y Thomas dieron una prueba más simple, también con ordenador.
+
+= carta-de-russell-a-frege
+En junio de 1902, Bertrand Russell escribió a Gottlob Frege. Frege acababa de publicar el primer volumen de sus «Leyes fundamentales de la aritmética», en el que construía toda la aritmética a partir de la lógica, y el segundo estaba en la imprenta.
+Russell le señalaba que el sistema permitía formar el conjunto de todos los conjuntos que no se contienen a sí mismos, y que ese conjunto se contiene a sí mismo si y solo si no se contiene: una contradicción. Frege respondió que esa noticia le había dejado consternado, porque hacía temblar el fundamento de su obra. Añadió un apéndice al segundo volumen, pero su solución no funcionaba.
+
+= ensayo-de-bayes
+Thomas Bayes, un pastor presbiteriano inglés, murió en 1761 dejando un manuscrito sobre probabilidad. Su amigo Richard Price lo encontró, lo editó y lo publicó en 1763 con el título «An Essay towards solving a Problem in the Doctrine of Chances».
+El problema es el inverso del habitual: sabiendo cuántas veces ha ocurrido un suceso en varios intentos, ¿qué podemos decir de su probabilidad? Bayes lo resolvió con un ejemplo de bolas lanzadas sobre una mesa. Laplace llegó a lo mismo de forma independiente y lo generalizó. Hoy esta forma de razonar se resume en el teorema de Bayes.
+
+= carta-de-goldbach-a-euler
+El 7 de junio de 1742, Christian Goldbach escribió una carta a Leonhard Euler en la que conjeturaba que todo número mayor que 2 se puede escribir como suma de tres primos, contando el 1 como primo, como se hacía entonces.
+Euler le respondió que eso se seguiría de otra afirmación, que daba por cierta aunque no sabía demostrarla: que todo número par es suma de dos primos. Esa es la conjetura de Goldbach, uno de los problemas abiertos más famosos. La versión para números impares la demostró Harald Helfgott en 2013.
+
+= go-to-statement-considered-harmful
+En 1968 Edsger Dijkstra envió a la revista Communications of the ACM una carta titulada «A Case Against the GO TO Statement». El editor, Niklaus Wirth, le puso el título «Go To Statement Considered Harmful».
+Dijkstra argumentaba que los saltos con «go to» hacen que los programas sean difíciles de seguir, porque el texto del programa deja de reflejar lo que pasa al ejecutarlo. Defendía usar solo bloques, condiciones, bucles y llamadas a funciones: la programación estructurada. La frase «considerado perjudicial» se convirtió en una muletilla en informática.
+
+= the-chemical-basis-of-morphogenesis
+En 1952 Alan Turing publicó este artículo, en el que se preguntaba cómo un embrión que empieza siendo uniforme desarrolla formas y patrones.
+Propuso un modelo con dos sustancias químicas que reaccionan entre sí y se difunden a velocidades distintas. Turing mostró que esa combinación puede romper la uniformidad y crear manchas, rayas o espirales que se mantienen estables. Durante décadas fue una idea teórica, pero hoy se sabe que mecanismos de este tipo explican patrones en la piel de peces y otros animales, los dedos de las manos o la disposición de los folículos.
+
+= articulo-de-mcculloch-y-pitts
+En 1943 el neurofisiólogo Warren McCulloch y el joven lógico Walter Pitts publicaron «A Logical Calculus of the Ideas Immanent in Nervous Activity». Propusieron un modelo muy simplificado de neurona.
+La neurona recibe señales de otras, las suma y se activa si la suma supera un umbral. Mostraron que redes de neuronas así pueden calcular cualquier función lógica y, con memoria, hacer lo mismo que una máquina de Turing. Fue el primer modelo de red neuronal artificial e influyó en von Neumann al diseñar los ordenadores.
+
+= la-irrazonable-eficacia-de-las-matematicas
+El físico Eugene Wigner publicó en 1960 el ensayo «The Unreasonable Effectiveness of Mathematics in the Natural Sciences». Se preguntaba por qué conceptos matemáticos desarrollados por razones estéticas o internas resultan describir el mundo físico con tanta precisión.
+Ponía como ejemplos los números complejos en la mecánica cuántica o la ley de la gravitación, que se cumple con una exactitud mucho mayor que los datos con que se propuso. Wigner concluía que es un regalo maravilloso que no entendemos ni merecemos. El ensayo ha generado un debate continuo y muchos textos que imitan su título.
+
+= articulo-de-bitcoin
+En octubre de 2008, alguien con el seudónimo Satoshi Nakamoto publicó en una lista de correo «Bitcoin: A Peer-to-Peer Electronic Cash System», un artículo de nueve páginas. Su autor real sigue sin conocerse.
+Describe un sistema de dinero digital sin bancos. Las transacciones se firman con criptografía de curvas elípticas y se agrupan en bloques encadenados con funciones hash. Para añadir un bloque hay que resolver un problema de cálculo costoso, la prueba de trabajo, y así un atacante necesitaría más potencia que el resto de la red para falsificar la historia. La red empezó a funcionar en enero de 2009.
+
+= articulo-de-tohoku
+En 1957 Alexander Grothendieck publicó en la revista japonesa Tôhoku Mathematical Journal «Sur quelques points d'algèbre homologique». Por eso se le llama el artículo de Tôhoku.
+Introdujo las categorías abelianas, un marco común para los grupos abelianos, los módulos y los haces, y definió en ellas los funtores derivados. Así pudo definir la cohomología de haces en cualquier espacio topológico. Fue el punto de partida de la refundación de la geometría algebraica que Grothendieck emprendió en los años siguientes.
+
+= a-proof-of-the-kepler-conjecture
+Kepler conjeturó en 1611 que ninguna forma de apilar esferas iguales es más compacta que la de las naranjas en el mercado, que ocupa un 74 % del espacio. Thomas Hales, con ayuda de su estudiante Samuel Ferguson, anunció una demostración en 1998 y la publicó en 2005 en los Annals of Mathematics.
+La prueba reducía el problema a minimizar una función en miles de configuraciones, y usaba programas de ordenador y cálculos con intervalos. Los revisores dijeron estar seguros al 99 % de que era correcta, pero no podían comprobarlo todo. Hales inició entonces el proyecto Flyspeck, que en 2014 completó una prueba formal verificada por ordenador.
+
+= formal-proof-the-four-color-theorem
+Georges Gonthier, de Microsoft Research, publicó en 2008 en las Notices de la AMS este artículo, que describe una demostración del teorema de los cuatro colores totalmente comprobada en el asistente Coq, con Benjamin Werner.
+Las demostraciones anteriores dependían de programas de ordenador cuya corrección había que creer. Gonthier formalizó tanto la parte matemática como los cálculos, de forma que todo lo comprueba el núcleo de Coq. Para ello desarrolló la biblioteca SSReflect, que luego se usó para formalizar el teorema de Feit-Thompson.
+
+= articulo-de-cohen-sobre-el-continuo
+En 1963 Paul Cohen publicó en las actas de la Academia Nacional de Ciencias de Estados Unidos «The Independence of the Continuum Hypothesis», en dos partes. Gödel había probado en 1938 que la hipótesis del continuo no se puede refutar con los axiomas de ZFC.
+Cohen demostró que tampoco se puede demostrar. Para ello inventó el forcing, una técnica para ampliar un modelo de la teoría de conjuntos añadiendo con cuidado nuevos conjuntos, de forma que en el modelo ampliado la hipótesis del continuo es falsa. Recibió la medalla Fields en 1966, y el forcing se convirtió en la herramienta principal de la teoría de conjuntos.
+
+= gaussianos
+Gaussianos es un blog de divulgación matemática en español creado en 2006 por el matemático malagueño Miguel Ángel Morales. Es uno de los blogs de matemáticas en español más leídos.
+Publica problemas y desafíos, demostraciones curiosas, historias de matemáticos, noticias de resultados recientes y errores matemáticos en los medios. Morales también ha escrito libros de divulgación y colabora en prensa y radio.
+
+= divulgamat
+DivulgaMAT es el centro virtual de divulgación de las matemáticas de la Real Sociedad Matemática Española, creado a principios de los años 2000. Lo coordinó durante muchos años Raúl Ibáñez, de la Universidad del País Vasco.
+Reúne secciones sobre matemáticas y cine, literatura, música, arte, historia, juegos y retos, además de exposiciones virtuales, reseñas de libros y noticias. Es uno de los grandes archivos de divulgación matemática en español.
+
+= tadashi-tokieda
+Tadashi Tokieda es un matemático japonés, profesor en la Universidad Stanford. Antes de dedicarse a las matemáticas estudió pintura y filología clásica, y habla muchos idiomas.
+Es conocido por los «juguetes matemáticos»: objetos sencillos, hechos con papel, monedas, gomas elásticas o cuerdas, que muestran fenómenos sorprendentes de física y geometría. Ha presentado muchos de ellos en el canal Numberphile y en conferencias por todo el mundo.
+
+= pbs-infinite-series
+PBS Infinite Series fue un canal de YouTube de la cadena pública estadounidense PBS que publicó vídeos entre 2016 y 2018. Lo presentó primero la matemática Kelsey Houston-Edwards y después el físico Gabe Perez-Giz.
+Trataba temas de matemáticas avanzadas, como la topología, los números p-ádicos, la teoría de grafos o los infinitos, sin rebajar el contenido. Aunque dejó de publicar, sus vídeos se siguen viendo como una referencia de divulgación de alto nivel.
+
+= blackpenredpen
+Blackpenredpen es el canal de YouTube de Steve Chow, profesor de matemáticas en California. Su nombre viene de que resuelve los ejercicios con un rotulador negro y otro rojo.
+Resuelve integrales difíciles, límites, series y ecuaciones curiosas, y es conocido por sus maratones de cien integrales seguidas.
+
+= jordan-ellenberg
+Jordan Ellenberg es un matemático estadounidense, profesor en la Universidad de Wisconsin-Madison, que trabaja en teoría de números y geometría aritmética. En 2016 resolvió con Dion Gijswijt el problema del cap set con una idea del método polinómico.
+Es autor de libros de divulgación muy leídos: «El poder de pensar sin pensar» («How Not to Be Wrong»), sobre cómo las matemáticas ayudan a razonar en la vida diaria, y «Shape», sobre la geometría y sus aplicaciones. También ha escrito una novela.
+
+= alex-bellos
+Alex Bellos es un escritor y periodista británico que estudió matemáticas y filosofía en Oxford. Trabajó como corresponsal en Brasil y escribió un libro sobre el fútbol brasileño.
+Su libro «Alex en el país de los números» de 2010 se convirtió en un éxito internacional, y le siguieron otros libros de matemáticas y acertijos, así como libros para colorear con patrones geométricos. Publica cada dos semanas una columna de acertijos en el periódico The Guardian.
+
+= paradoja-del-nino-o-la-nina
+Martin Gardner planteó en 1959 dos preguntas. El señor Jones tiene dos hijos y el mayor es una niña: ¿cuál es la probabilidad de que los dos sean niñas? La respuesta es 1/2. El señor Smith tiene dos hijos y al menos uno es niño: ¿cuál es la probabilidad de que los dos sean niños? Gardner respondió 1/3.
+En la segunda pregunta hay tres familias igual de probables con al menos un niño: niño-niño, niño-niña y niña-niño. Pero el propio Gardner reconoció después que la respuesta depende de cómo se obtuvo la información: si se supo porque al azar se vio a uno de los hijos y era un niño, la probabilidad vuelve a ser 1/2. La paradoja muestra que en probabilidad importa cómo se conoce un dato.
+
+= paradoja-de-la-amistad
+El sociólogo Scott Feld observó en 1991 que, para la mayoría de las personas, sus amigos tienen de media más amigos que ellas. No es un problema de autoestima, sino una consecuencia matemática.
+Las personas con muchos amigos aparecen en muchas listas de amigos, mientras que las que tienen pocos aparecen en pocas. Así, al mirar a los amigos de alguien se está eligiendo con preferencia a los más populares. Lo mismo ocurre con muchas otras cosas: tus compañeros de clase suelen estar en clases más llenas de lo que dice la media. La idea se usa para detectar epidemias antes, vigilando a los amigos de personas elegidas al azar.
+
+= paradoja-de-lindley
+Dennis Lindley describió en 1957 una situación en la que la estadística clásica y la bayesiana llegan a conclusiones opuestas con los mismos datos.
+Con una muestra muy grande, un contraste clásico puede dar un resultado significativo, con un valor p pequeño, y rechazar una hipótesis precisa, mientras que el análisis bayesiano con una distribución a priori razonable concluye que esa misma hipótesis es muy probable. La causa es que, con muchos datos, desviaciones minúsculas resultan significativas, aunque sean más probables bajo la hipótesis que bajo la alternativa difusa.
+
+= paradoja-del-cocodrilo
+Es una paradoja de la antigua Grecia. Un cocodrilo roba a un niño y le dice a su madre: «Te lo devolveré si adivinas lo que voy a hacer». La madre responde: «No me lo vas a devolver».
+Si el cocodrilo se queda al niño, la madre ha acertado y debería devolverlo. Si lo devuelve, la madre se ha equivocado y no debería haberlo devuelto. El cocodrilo no puede cumplir su promesa haga lo que haga. Es una paradoja de autorreferencia, de la misma familia que la del mentiroso.
+
+= paradoja-del-prefacio
+David Makinson la propuso en 1965. Un autor ha comprobado con cuidado cada afirmación de su libro y cree que cada una es verdadera. Pero en el prefacio escribe, también con razón, que seguro que el libro contiene algún error, porque todos los libros los tienen.
+Así, el autor parece creer cosas incompatibles: cada frase es cierta, y no todas lo son. La paradoja plantea si las creencias racionales deben ser coherentes entre sí, y está relacionada con la de la lotería: creer mucho en cada cosa por separado no implica creer en todas a la vez.
+
+= paradoja-de-la-loteria
+Henry Kyburg la propuso en 1961. En una lotería justa de un millón de billetes, es razonable creer que el billete 1 no ganará, porque la probabilidad es de una entre un millón. Lo mismo se puede decir de cada uno de los billetes.
+Pero si se juntan todas esas creencias, se concluye que no ganará ningún billete, y se sabe que uno ganará. La paradoja muestra el problema de pasar de la probabilidad a la creencia: si se acepta algo cuando es muy probable, el conjunto de lo aceptado puede ser contradictorio.
+
+= paradoja-de-la-inspeccion
+Un autobús pasa de media cada diez minutos. Si llegas a la parada a una hora al azar, parecería que deberías esperar cinco minutos de media. Pero si los intervalos entre autobuses son irregulares, se espera más.
+La razón es que es más fácil caer en un intervalo largo que en uno corto, igual que una diana grande es más fácil de acertar. Al elegir un instante al azar, los intervalos largos están sobrerrepresentados. El mismo efecto hace que las clases parezcan más llenas a los alumnos que a la escuela, o que los presos encuestados en una cárcel tengan condenas más largas que la media.
+
+= paradoja-de-pasadena
+Alan Hájek y Mark Nover propusieron en 2004 el juego de Pasadena. Se lanza una moneda hasta que sale cara. Si sale en el lanzamiento n, el jugador gana o pierde \(2^n/n\) dólares, ganando si n es impar y perdiendo si es par.
+El valor esperado del juego es la serie \(1-\tfrac12+\tfrac13-\tfrac14+\cdots\), que converge a \(\ln 2\). Pero la serie converge solo condicionalmente, y por el teorema de reordenación de Riemann, cambiando el orden de los sumandos se puede obtener cualquier número. Entonces, ¿cuánto vale el juego? La paradoja cuestiona la teoría de la decisión basada en la esperanza.
+
+= caja-de-bertrand
+Joseph Bertrand propuso en 1889 este problema. Hay tres cajas: una con dos monedas de oro, otra con dos de plata y otra con una de cada. Se elige una caja al azar y se saca una moneda, que resulta ser de oro. ¿Qué probabilidad hay de que la otra moneda de la caja también sea de oro?
+Parece que 1/2, porque la caja es la de oro-oro o la mixta. Pero la respuesta correcta es 2/3: hay tres monedas de oro y dos de ellas están en la caja de oro-oro. Bertrand usaba el problema para advertir del peligro de contar casos que no son igual de probables, como en el problema de Monty Hall.
+
+= paradoja-de-la-tarjeta-de-jourdain
+El matemático inglés Philip Jourdain la propuso en 1913. Una tarjeta dice por un lado: «La frase del otro lado es verdadera». Por el otro dice: «La frase del otro lado es falsa».
+Si la primera frase es verdadera, la segunda también, y entonces la primera es falsa. Si la primera es falsa, la segunda es falsa, y entonces la primera es verdadera. Es una versión de la paradoja del mentiroso en la que ninguna frase habla de sí misma directamente: la contradicción aparece al juntarlas.
+
+= paradoja-de-tristram-shandy
+En la novela de Laurence Sterne, Tristram Shandy tarda dos años en escribir la historia de los dos primeros días de su vida. Bertrand Russell imaginó que, si viviera para siempre y escribiera a ese ritmo, aunque cada vez se fuera quedando más atrás, acabaría contándolo todo.
+El año n de escritura lo dedica al día n de su vida, y cualquier día acabará contándose en algún año. La paradoja muestra que en conjuntos infinitos una parte puede ser tan grande como el todo: hay tantos días como años, aunque los años sean mucho más largos. Es parecida al hotel de Hilbert.
+
+= problema-de-tammes
+El botánico neerlandés Pieter Tammes estudió en 1930 la distribución de los poros en los granos de polen. Esto llevó a la pregunta: cómo colocar n puntos en una esfera para que la menor de sus distancias sea lo mayor posible. Equivale a colocar n círculos iguales sobre una esfera sin que se solapen y con el mayor radio posible.
+Las soluciones se conocen solo para pocos valores de n. Para 12 puntos, la solución son los vértices de un icosaedro. Para 24 la demostró Robinson en 1961 y para 14 Musin y Tarasov en 2015. El problema está relacionado con el del número de besos.
+
+= problema-de-los-cuatro-cuatros
+El reto es escribir cada número natural usando exactamente cuatro veces la cifra 4 y operaciones matemáticas. Por ejemplo, \(1=\tfrac{44}{44}\), \(2=\tfrac{4}{4}+\tfrac{4}{4}\), \(3=\tfrac{4+4+4}{4}\) o \(7=4+4-\tfrac{4}{4}\).
+Apareció en libros de recreaciones matemáticas del siglo XIX. Según qué operaciones se permitan, como raíces, factoriales o decimales, se pueden obtener más números. Con logaritmos existe una fórmula que da cualquier número, lo que deja el juego sin gracia, así que se suelen restringir las operaciones.
+
+= problema-de-lucas
+Édouard Lucas planteó en 1891 el problema de los matrimonios: de cuántas formas se pueden sentar n matrimonios en una mesa redonda alternando hombres y mujeres, sin que nadie se siente al lado de su pareja.
+Si se colocan primero las mujeres, hay que contar las formas de colocar a los hombres en los huecos restantes evitando ciertas posiciones. Touchard dio en 1934 una fórmula con números combinatorios. Para tres matrimonios hay 12 formas en total, contando las de las mujeres, y el número crece muy deprisa.
+
+= problema-de-la-cabra-que-pasta
+Una cabra está atada al borde de un prado circular de radio 1 con una cuerda. ¿Qué longitud debe tener la cuerda para que la cabra pueda pastar exactamente la mitad del prado? El problema apareció en 1748 en una revista inglesa de acertijos.
+El área que alcanza la cabra es la intersección de dos círculos, y exigir que sea la mitad lleva a una ecuación con funciones trigonométricas que no se puede resolver con operaciones elementales. La longitud es aproximadamente 1,1587. En 2020 Ingo Ullisch dio una expresión exacta como cociente de dos integrales de contorno.
+
+= problema-de-langford
+El matemático escocés C. Dudley Langford observó en 1958 a su hijo jugando con bloques de colores: había colocado dos rojos con uno entre ellos, dos azules con dos entre ellos y dos amarillos con tres entre ellos. La sucesión 3, 1, 2, 1, 3, 2 cumple que entre los dos k hay exactamente k números.
+Langford se preguntó para qué n se pueden ordenar así dos copias de cada número de 1 a n. Roy Davies demostró en 1959 que solo es posible cuando n deja resto 0 o 3 al dividirlo entre 4. Contar cuántas soluciones hay es muy difícil y requiere grandes cálculos con ordenador.
+
+= problema-de-langley
+Edward Langley lo propuso en 1922 en The Mathematical Gazette. En un triángulo isósceles ABC, los ángulos de la base B y C miden 80°. Desde B se traza una recta que forma 60° con la base, y desde C otra que forma 50° con la base. ¿Qué ángulo forman en el punto donde cortan a los lados?
+La respuesta es 30°. Parece que bastaría con sumar y restar ángulos, pero no es así: hace falta añadir un trazo auxiliar ingenioso, como un triángulo equilátero o un isósceles adicional. Por eso se conoce como el problema de geometría más difícil para principiantes.
+
+= problema-de-las-cerillas-de-banach
+Hugo Steinhaus contó este problema en un homenaje a Stefan Banach, que era un gran fumador. Un fumador lleva una caja de cerillas en cada bolsillo, cada una con N cerillas. Cada vez que necesita una cerilla, elige un bolsillo al azar.
+La pregunta es cuántas cerillas quedan en una caja en el momento en que descubre que la otra está vacía. La respuesta se calcula con números combinatorios. Para N = 50, por ejemplo, el número medio de cerillas que quedan es de unas siete, sorprendentemente alto.
+
+= siete-barajadas
+La mezcla americana, o riffle, consiste en cortar la baraja en dos y dejar caer las cartas intercalándolas. Dave Bayer y Persi Diaconis estudiaron en 1992 cuántas mezclas de este tipo hacen falta para que una baraja de 52 cartas quede bien mezclada.
+Usando un modelo matemático de la mezcla, mostraron que con pocas mezclas el orden inicial se nota mucho, y que hacia la séptima la baraja pasa bruscamente de muy ordenada a casi aleatoria. Este cambio repentino se llama fenómeno de corte. Diaconis, que fue mago antes que matemático, es un experto en el tema.
+
+= barajado-perfecto
+Un barajado perfecto corta la baraja exactamente en dos mitades iguales y las intercala alternando una carta de cada mitad. Si la carta de arriba sigue arriba se llama out shuffle, y si pasa a la segunda posición, in shuffle.
+Aunque parece que mezcla, es una permutación completamente determinada. Con una baraja de 52 cartas, ocho out shuffles seguidos la devuelven a su orden original. Los magos los usan para trucos, y los matemáticos los estudian con aritmética modular: la posición de cada carta se multiplica por 2 módulo 51.
+
+= problema-del-lobo-la-cabra-y-la-col
+Un granjero tiene que cruzar un río con un lobo, una cabra y una col. Su barca solo puede llevarle a él y a una cosa más. Si deja solos al lobo y a la cabra, el lobo se come a la cabra; si deja solas a la cabra y la col, la cabra se come la col.
+La solución es cruzar con la cabra, volver, cruzar con el lobo, regresar con la cabra, cruzar con la col y volver por la cabra. El problema aparece en un libro de problemas atribuido a Alcuino de York, del siglo VIII. Es un ejemplo sencillo de búsqueda en un grafo de estados.
+
+= problema-de-los-misioneros-y-canibales
+Tres misioneros y tres caníbales tienen que cruzar un río en una barca en la que caben dos personas. Si en alguna orilla hay más caníbales que misioneros, los misioneros corren peligro.
+La solución mínima necesita once cruces. Es uno de los problemas clásicos de inteligencia artificial: se representan los estados posibles, como cuántas personas hay en cada orilla y dónde está la barca, y se busca un camino entre el estado inicial y el final. Tiene raíces en acertijos medievales.
+
+= problema-del-puente-y-la-linterna
+Cuatro personas tienen que cruzar de noche un puente estrecho. Tardan 1, 2, 5 y 10 minutos respectivamente. Solo pueden cruzar dos a la vez y necesitan la única linterna que tienen, así que alguien tiene que volver con ella. Cuando cruzan dos, van al ritmo del más lento.
+Lo natural es que el más rápido acompañe a todos, lo que lleva 19 minutos. Pero se puede en 17: cruzan 1 y 2, vuelve 1, cruzan 5 y 10 juntos, vuelve 2 y cruzan 1 y 2. La clave es que los dos más lentos crucen a la vez.
+
+= problema-de-las-jarras-de-agua
+Hay que medir exactamente cuatro litros de agua usando solo una jarra de tres litros y otra de cinco, sin marcas, y un grifo. Se puede llenar una jarra, vaciarla o pasar agua de una a otra hasta que una se vacíe o la otra se llene.
+Una solución es llenar la de cinco, pasar tres a la de tres, vaciar esta, pasar los dos litros restantes, volver a llenar la de cinco y completar la de tres: quedan cuatro litros. En general, con jarras de a y b litros se puede medir cualquier múltiplo de su máximo común divisor que quepa, por la identidad de Bézout. Aparece en la película «La jungla 3».
+
+= problema-de-los-sombreros
+Diez personas están en fila y cada una lleva un sombrero blanco o negro. Cada una ve los sombreros de todas las que tiene delante, pero no el suyo ni los de detrás. Empezando por la última, cada una dice un color, intentando acertar el de su sombrero.
+Si acuerdan una estrategia de antemano, nueve se salvan seguro. La última dice «blanco» si ve un número par de sombreros negros, y «negro» si ve un número impar. Con esa información y lo que van diciendo las demás, cada persona deduce su propio color. Hay muchas versiones de este tipo de problemas, relacionadas con los códigos correctores.
+
+= problema-de-los-piratas
+Cinco piratas con un orden de rango tienen que repartirse cien monedas de oro. El más veterano propone un reparto y todos votan. Si la mitad o más lo aceptan, se hace; si no, el que propuso es arrojado al mar y el siguiente propone. Los piratas son lógicos, codiciosos y prefieren ver a otro caer al agua.
+Razonando hacia atrás desde el caso de dos piratas, se llega a que el primero se queda 98 monedas y da una moneda al tercero y otra al quinto, que votan a favor porque de otro modo no recibirían nada. El problema muestra el razonamiento por inducción hacia atrás de la teoría de juegos.
+
+= granos-de-trigo-en-el-tablero
+Según una leyenda, el inventor del ajedrez pidió como premio un grano de trigo en la primera casilla del tablero, dos en la segunda, cuatro en la tercera, y así doblando hasta la casilla 64. El rey aceptó creyendo que era poca cosa.
+El total es \(2^{64}-1=18\,446\,744\,073\,709\,551\,615\) granos, unos 18 trillones. Pesarían más de mil veces la producción mundial anual de trigo. La leyenda se usa para mostrar lo rápido que crece una sucesión exponencial.
+
+= cuerda-alrededor-de-la-tierra
+Imagina una cuerda tensa alrededor del ecuador de la Tierra, de unos cuarenta mil kilómetros. Se le añade un metro y se separa del suelo por igual en todo su recorrido. ¿A qué altura queda? La intuición dice que un metro repartido en cuarenta mil kilómetros no se nota.
+La circunferencia es \(2\pi r\), así que alargarla un metro aumenta el radio en \(1/(2\pi)\) metros, unos 16 centímetros. Por debajo pasaría un gato. Lo sorprendente es que el resultado no depende del tamaño de la esfera: es igual para una naranja que para la Tierra.
+
+= cuadrado-magico-de-durero
+En el grabado «Melancolía I» de 1514, Alberto Durero dibujó un cuadrado mágico de 4 por 4 con los números del 1 al 16. Sus filas, columnas y diagonales suman 34.
+También suman 34 los cuatro cuadrados de las esquinas, los cuatro centrales y muchas otras combinaciones de cuatro casillas. En la fila de abajo, las dos casillas centrales forman 15 y 14: el año del grabado. Las casillas de las esquinas de esa fila contienen el 4 y el 1, que corresponden a las letras D y A, las iniciales de Albrecht Dürer.
+
+= cuadrado-magico-de-la-sagrada-familia
+En la fachada de la Pasión de la Sagrada Familia de Barcelona, el escultor Josep Maria Subirachs incluyó un cuadrado mágico de 4 por 4. Sus filas, columnas y diagonales suman 33, la edad que se atribuye a Jesús al morir.
+Para que la suma fuera 33 en vez de 34, Subirachs repitió el 10 y el 14 y quitó el 12 y el 16. Hay 310 formas de elegir cuatro casillas que sumen 33. El cuadrado está relacionado con el de Durero: se obtiene a partir de él girándolo y restando 1 a cuatro casillas.
+
+= problema-de-la-mosca-y-los-trenes
+Dos trenes separados por 200 km van uno hacia el otro a 50 km/h cada uno. Una mosca sale del primero a 75 km/h, llega al segundo, vuelve al primero, y así sucesivamente hasta que los trenes chocan. ¿Qué distancia recorre la mosca?
+Se puede calcular la longitud de cada viaje y sumar una serie geométrica infinita. Pero hay un camino más corto: los trenes chocan en dos horas, así que la mosca vuela 150 km. Se cuenta que se lo plantearon a John von Neumann, que respondió al instante. Cuando le dijeron que la mayoría intenta sumar la serie, él contestó: «Pero si es lo que he hecho».
+
+= macaulay2
+Macaulay2 es un programa libre para investigar en geometría algebraica y álgebra conmutativa, desarrollado desde 1993 por Daniel Grayson y Michael Stillman. Su nombre recuerda al matemático Francis Macaulay y al programa anterior Macaulay, de Bayer y Stillman.
+Trabaja con anillos de polinomios, ideales y módulos. Calcula bases de Gröbner, resoluciones libres, cohomología de haces y muchos otros invariantes, y tiene un lenguaje propio para escribir paquetes. Se usa mucho para explorar ejemplos y comprobar conjeturas.
+
+= jupyter
+Jupyter es un entorno de software libre para crear cuadernos en el navegador. Cada cuaderno mezcla celdas de código, sus resultados, gráficos, fórmulas y texto explicativo, de forma que un cálculo y su explicación quedan en el mismo documento.
+Nació en 2014 a partir de IPython, una consola interactiva de Python creada en 2001 por el físico colombiano Fernando Pérez. Su nombre combina Julia, Python y R, aunque admite decenas de lenguajes. Se ha convertido en una herramienta estándar en ciencia de datos, investigación y docencia.
+
+= cabri-geometre
+Cabri Géomètre es un programa de geometría dinámica creado a finales de los años ochenta en la Universidad Joseph Fourier de Grenoble por un equipo de Jean-Marie Laborde. Fue de los primeros de su tipo.
+Con él se construyen figuras con regla y compás virtuales, y al arrastrar un punto toda la construcción se mueve conservando sus relaciones. Así se pueden descubrir propiedades que se mantienen en todos los casos. Se incluyó en algunas calculadoras de Texas Instruments e inspiró programas como GeoGebra.
+
+= manim
+Manim es una biblioteca de Python para crear animaciones matemáticas. La empezó Grant Sanderson para hacer los vídeos de su canal 3Blue1Brown, en los que las fórmulas, gráficas y figuras se transforman unas en otras con suavidad.
+Desde 2020 existe una versión mantenida por la comunidad, Manim Community, que muchos otros divulgadores y profesores usan para sus vídeos. Las escenas se escriben como programas, describiendo qué objetos aparecen y cómo se mueven.
+
+= katex
+KaTeX es una biblioteca de JavaScript que muestra fórmulas matemáticas escritas en LaTeX en las páginas web. La creó Khan Academy en 2014 y es software libre.
+Su objetivo es la velocidad: genera las fórmulas de una sola vez, sin tener que recolocar la página después, a diferencia de MathJax. Admite buena parte de la notación de LaTeX. Las fórmulas de las cartas y de las explicaciones de este juego se dibujan con KaTeX.
+
+= lmfdb
+LMFDB, siglas de «L-functions and Modular Forms Database», es una base de datos en línea creada por una colaboración internacional de matemáticos y lanzada en 2016.
+Contiene funciones L, formas modulares, curvas elípticas, cuerpos de números, curvas de género 2, grupos de Galois y otros objetos de teoría de números, con sus propiedades y las relaciones entre ellos. Muchos datos se calcularon expresamente para la base. Se usa para buscar ejemplos, comprobar conjeturas y encontrar patrones, como los «murmullos» de las curvas elípticas descubiertos en 2022.
+
+= art-of-problem-solving
+Art of Problem Solving es una empresa fundada en 2003 por Richard Rusczyk, antiguo participante en olimpiadas matemáticas. Empezó con los libros «The Art of Problem Solving» que Rusczyk había escrito con Sandor Lehoczky.
+Ofrece libros, cursos en línea y una plataforma para estudiantes con talento matemático. Su foro, AoPS, reúne los problemas y soluciones de casi todas las olimpiadas del mundo, y es un punto de encuentro para estudiantes y entrenadores.
+
+= mactutor
+MacTutor History of Mathematics es un archivo web creado en 1994 por John O'Connor y Edmund Robertson en la Universidad de St Andrews, en Escocia.
+Contiene biografías de más de tres mil matemáticos de todas las épocas, con retratos, citas y artículos sobre la historia de temas concretos, como el número π o la geometría no euclídea. Es una de las fuentes más consultadas sobre historia de las matemáticas, y sus autores recibieron un premio de la Sociedad Matemática de Londres.
+
+= zbmath
+zbMATH es una base de datos de reseñas y resúmenes de publicaciones matemáticas. Empezó en 1931 como la revista Zentralblatt für Mathematik und ihre Grenzgebiete, fundada por Otto Neugebauer en Berlín.
+Recoge millones de artículos y libros desde el siglo XIX, con sus autores, temas y citas. Desde 2021 su acceso es libre con el nombre zbMATH Open. Junto con MathSciNet, de la Sociedad Matemática Estadounidense, es una de las dos grandes bases de datos bibliográficas de las matemáticas.
+
+= calculadora-hp-35
+Hewlett-Packard presentó en 1972 la HP-35, la primera calculadora científica de bolsillo. Su nombre viene de sus 35 teclas. Calculaba logaritmos, funciones trigonométricas y exponenciales con diez cifras.
+Costaba casi 400 dólares, pero vendió cientos de miles de unidades. En pocos años dejó obsoletas las reglas de cálculo, que los ingenieros llevaban usando siglos. Usaba la notación polaca inversa, en la que primero se introducen los números y luego la operación.
+
+= bastones-de-genaille-lucas
+Henri Genaille, ingeniero ferroviario francés, inventó estos bastones hacia 1891, a partir de un problema planteado por Édouard Lucas. Son una mejora de los huesos de Napier.
+Cada bastón corresponde a una cifra y tiene dibujados unos triángulos. Al colocar los bastones de las cifras de un número uno junto a otro, los triángulos guían la vista de derecha a izquierda y se lee directamente el resultado de multiplicarlo por un número de una cifra, sin tener que sumar las llevadas.
+
+= introduccion-a-la-teoria-de-numeros-de-hardy-y-wright
+G. H. Hardy y Edward Maitland Wright publicaron en 1938 «An Introduction to the Theory of Numbers». Es uno de los libros más conocidos de teoría de números elemental.
+Trata los números primos, las congruencias, las fracciones continuas, la aproximación de irracionales, las particiones, la función zeta, las formas cuadráticas y los números algebraicos. Está escrito para un lector con poca formación previa, pero llega lejos. Se sigue reeditando con apéndices sobre los avances recientes.
+
+= curso-de-matematica-pura
+G. H. Hardy publicó en 1908 «A Course of Pure Mathematics». Era el primer libro en inglés que enseñaba el análisis con rigor, en una época en la que las universidades británicas iban muy por detrás de las alemanas y francesas.
+Trata los números reales, los límites, las funciones continuas, las derivadas, las integrales y las series. Influyó en generaciones de matemáticos británicos y sigue reeditándose más de un siglo después.
+
+= el-enigma-de-fermat
+Simon Singh publicó en 1997 «Fermat's Last Theorem», traducido al español como «El enigma de Fermat». El libro nació de un documental de la BBC sobre el mismo tema que Singh había dirigido con John Lynch.
+Cuenta la historia del último teorema de Fermat, desde Pitágoras y Diofanto hasta la demostración de Andrew Wiles, con los matemáticos que lo intentaron por el camino, como Euler, Sophie Germain o Kummer. Fue un éxito internacional y uno de los primeros libros de matemáticas en llegar a la lista de los más vendidos en Reino Unido.
+
+= los-codigos-secretos
+Simon Singh publicó en 1999 «The Code Book», traducido como «Los códigos secretos». Repasa la historia de la criptografía desde la antigüedad.
+Explica la escítala espartana y el cifrado de César, el análisis de frecuencias árabe, el cifrado de María Estuardo, la máquina Enigma y el trabajo de Turing en Bletchley Park, la clave pública y RSA, y la criptografía cuántica. El libro incluía un concurso con diez mensajes cifrados cada vez más difíciles, que un equipo resolvió en el año 2000.
+
+= la-musica-de-los-numeros-primos
+Marcus du Sautoy publicó en 2003 «The Music of the Primes», traducido como «La música de los números primos». Es una historia de la hipótesis de Riemann y de la búsqueda de un patrón en los números primos.
+Cuenta la vida y las ideas de Gauss, Riemann, Hilbert, Hardy, Ramanujan, Selberg y muchos otros, y la relación entre los primos y la física cuántica. La metáfora del título compara los ceros de la función zeta con las notas de una música que esconde la distribución de los primos.
+
+= el-hombre-que-solo-amaba-los-numeros
+Paul Hoffman publicó en 1998 «The Man Who Loved Only Numbers», una biografía de Paul Erdős, uno de los matemáticos más prolíficos de la historia, que había muerto dos años antes.
+Erdős no tenía casa ni trabajo fijo: viajaba con una maleta de casa en casa de otros matemáticos, trabajando con ellos durante días. Publicó unos 1500 artículos con más de 500 coautores, lo que dio origen al número de Erdős. El libro cuenta sus anécdotas, su vocabulario propio y su idea de «El Libro», donde Dios guarda las demostraciones más bellas.
+
+= humble-pi
+Matt Parker publicó en 2019 «Humble Pi: A Comedy of Maths Errors». Es un repaso con humor de errores matemáticos en el mundo real y de sus consecuencias.
+Cuenta casos como el puente del Milenio de Londres, que se balanceaba al cruzarlo la gente, el cohete Ariane 5, que explotó por un error al convertir números, las hojas de cálculo que se equivocan con las fechas o los problemas de redondeo. Parker muestra que las matemáticas están detrás de muchas cosas cotidianas y lo fácil que es fallar.
+
+= uno-dos-tres-infinito
+George Gamow publicó en 1947 «One Two Three... Infinity: Facts and Speculations of Science». Gamow era un físico nacido en Odesa y emigrado a Estados Unidos que hizo contribuciones importantes a la teoría del Big Bang y a la física nuclear.
+El libro empieza con los números grandes y el infinito de Cantor, sigue con la topología y la geometría del espacio-tiempo, y llega a la física atómica, la genética y el universo. Está ilustrado con dibujos del propio Gamow. Inspiró a muchos científicos jóvenes, entre ellos Carl Sagan.
+
+= la-formula-preferida-del-profesor
+Yōko Ogawa publicó en 2003 «La fórmula preferida del profesor». Es una novela narrada por una asistenta doméstica que empieza a trabajar en casa de un antiguo profesor de matemáticas.
+Por un accidente de tráfico, la memoria del profesor dura solo ochenta minutos, y lleva notas prendidas a la ropa para recordar lo importante. Aun así, a través de números perfectos, primos, números amigos y la identidad de Euler, crea una amistad con ella y con su hijo, al que llama Root. La novela se llevó al cine en Japón en 2006.
+
+= mathematical-recreations-and-essays
+W. W. Rouse Ball publicó en 1892 «Mathematical Recreations and Essays», una colección de juegos, acertijos y curiosidades matemáticas.
+Incluye cuadrados mágicos, el problema de las ocho reinas, los puentes de Königsberg, laberintos, la torre de Hanói, poliedros, el problema de los cuatro colores y la criptografía. Se ha reeditado durante más de un siglo, con revisiones de H. S. M. Coxeter, y fue una de las bases de la matemática recreativa moderna.
+
+= the-canterbury-puzzles
+Henry Dudeney, uno de los grandes autores de acertijos ingleses, publicó en 1907 «The Canterbury Puzzles and Other Curious Problems». Los primeros acertijos los plantean los peregrinos de los Cuentos de Canterbury de Chaucer: el molinero, el caballero, el cocinero...
+Uno de los más famosos es el acertijo del mercero, que pide cortar un triángulo equilátero en cuatro piezas que, reordenadas, forman un cuadrado. Dudeney encontró una solución en la que las piezas están unidas con bisagras y se pliegan de una figura a la otra.
+
+= cyclopedia-of-puzzles
+«Sam Loyd's Cyclopedia of 5000 Puzzles, Tricks and Conundrums» se publicó en 1914, tres años después de la muerte de Sam Loyd, y la reunió su hijo. Loyd fue un autor estadounidense de problemas de ajedrez y acertijos muy popular.
+El libro contiene cientos de acertijos con ilustraciones, muchos de ellos publicados antes en periódicos. Loyd se atribuyó algunos que no eran suyos, como el puzle del 15, pero su capacidad para presentar problemas de forma atractiva fue enorme. Martin Gardner recuperó y comentó muchos de ellos.
+
+= indra-s-pearls
+David Mumford, Caroline Series y David Wright publicaron en 2002 «Indra's Pearls: The Vision of Felix Klein». El título hace referencia a una red budista en cuyos nudos hay perlas que reflejan todas las demás.
+El libro explica, con muchas ilustraciones generadas por ordenador, los grupos de transformaciones de Möbius y los fractales que producen sus conjuntos límite, que Felix Klein solo pudo esbozar a mano en el siglo XIX. Incluye los programas necesarios para que el lector dibuje sus propias imágenes.
+
+= juegos-matematicos-de-martin-gardner
+Martin Gardner escribió la columna «Mathematical Games» en la revista Scientific American de 1956 a 1981. Gardner no era matemático, sino periodista, pero tenía un talento especial para presentar ideas matemáticas de forma atractiva.
+En su columna dio a conocer el juego de la vida de Conway, las teselaciones de Penrose, los poliominós, los flexágonos, el criptosistema RSA y los fractales de Mandelbrot, entre muchos otros temas. Las columnas se recopilaron en quince libros, y muchos matemáticos han contado que fueron ellas las que despertaron su vocación.
+
+= structure-and-interpretation-of-computer-programs
+Harold Abelson y Gerald Jay Sussman, con Julie Sussman, publicaron en 1985 «Structure and Interpretation of Computer Programs», el libro del curso introductorio de programación del MIT durante muchos años. Se le conoce como SICP o el libro del mago, por la ilustración de su portada.
+Usa el lenguaje Scheme, un dialecto de Lisp, para enseñar abstracción con procedimientos y datos, recursión, funciones de orden superior, estado, evaluadores e intérpretes. Su idea central es que los programas se escriben para que los lean personas y solo de paso para que los ejecuten máquinas.
+
+= nim
+En el Nim hay varios montones de fichas. Por turnos, cada jugador quita las fichas que quiera, al menos una, de un solo montón. Según la versión más habitual, gana quien se lleva la última ficha. El nombre lo puso Charles Bouton, que en 1901 publicó su solución completa.
+La clave es escribir el tamaño de cada montón en binario y sumarlos sin llevar, la operación XOR. Si el resultado es cero, el jugador que mueve pierde si el rival juega bien; si no, siempre hay una jugada que lo deja en cero. El teorema de Sprague-Grundy muestra que cualquier juego imparcial equivale a un montón de Nim, así que es la base de toda la teoría de juegos combinatorios.
+
+= teoria-analitica-de-las-probabilidades
+Pierre-Simon Laplace publicó en 1812 la «Théorie analytique des probabilités», la obra que reunió y amplió todo lo que se sabía de probabilidad. Dos años después añadió como introducción un «Ensayo filosófico sobre las probabilidades» para el público general.
+Laplace usó funciones generadoras para resolver problemas de azar, desarrolló la inferencia bayesiana, que había redescubierto de forma independiente, y la aplicó a datos de nacimientos, a la astronomía y a los juicios. También dio una versión del teorema central del límite y del método de mínimos cuadrados. Para él, la probabilidad era «el sentido común reducido a cálculo».
+
+= una-mente-maravillosa
+La periodista Sylvia Nasar publicó en 1998 «A Beautiful Mind», una biografía de John Nash. Cuenta su llegada a Princeton, sus trabajos sobre el equilibrio en teoría de juegos, las variedades y las ecuaciones en derivadas parciales, y su enfermedad.
+A los treinta años Nash empezó a sufrir esquizofrenia, y durante décadas vivió alejado de la investigación, hasta que se fue recuperando poco a poco. En 1994 recibió el Nobel de Economía. El libro fue finalista del premio Pulitzer, y en 2001 se estrenó una película basada en él, protagonizada por Russell Crowe, que ganó el Óscar a la mejor película.
+
+= paradoja-del-barbero
+En un pueblo hay un barbero que afeita a todos los hombres que no se afeitan a sí mismos, y solo a ellos. ¿Quién afeita al barbero? Si se afeita él mismo, entonces no debería afeitarse; si no se afeita, entonces debería hacerlo.
+Bertrand Russell la usó en 1918 como ilustración popular de su paradoja sobre el conjunto de todos los conjuntos que no se contienen a sí mismos. A diferencia de esa paradoja, la del barbero tiene una salida sencilla: un barbero así no puede existir. En teoría de conjuntos la solución es parecida: los axiomas deben impedir que exista ese conjunto.

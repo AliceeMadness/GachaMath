@@ -1,0 +1,32 @@
+# Formato: nombre :: campo :: origen :: fórmula LaTeX (vacía: sin fórmula y con la imagen alta) :: descripción
+= Epic
+Topos Atípicos :: top :: YouTube, en español ::  :: Canal que explora matemáticas avanzadas de forma accesible, con animaciones, pocas fórmulas y una cantidad saludable de topos. Tiene especial cariño por la topología algebraica.
+Mates Mike :: geo :: YouTube, en español ::  :: Canal de animaciones matemáticas en español: ideas de geometría, cálculo y números contadas con dibujos que se mueven.
+Numberphile :: num :: Brady Haran, 2011 ::  :: Matemáticos de verdad explicando un número o una idea con rotulador y papel marrón. Uno de los canales de matemáticas más vistos del mundo.
+Khan Academy :: ana :: Salman Khan, 2008 ::  :: Clases en vídeo y ejercicios gratis para todos los niveles. Empezó con los vídeos que Sal Khan grababa para ayudar a su prima.
+= Ultrarare
+Mathologer :: ana :: Burkard Polster, YouTube ::  :: Canal del matemático Burkard Polster, de la Universidad Monash: demostraciones visuales, series infinitas y camisetas a juego con cada tema.
+Stand-up Maths :: com :: Matt Parker, YouTube ::  :: Matt Parker, matemático y humorista: cuadrados mágicos que casi lo son, cálculos de π a mano y muchas hojas de cálculo.
+Vi Hart :: geo :: YouTube, 2010 ::  :: Vídeos dibujando en el cuaderno durante la clase de matemáticas: serpientes, flexágonos y espirales de Fibonacci en las plantas.
+Clara Grima :: com :: Universidad de Sevilla ::  :: Matemática de geometría computacional que divulga grafos, polígonos y algoritmos para todas las edades, como en «Hasta el infinito y más allá».
+Adrián Paenza :: num :: Argentina ::  :: Matemático y periodista argentino, autor de «Matemática... ¿estás ahí?» y presentador de «Científicos Industria Argentina».
+Ian Stewart :: din :: Universidad de Warwick ::  :: Matemático británico de sistemas dinámicos y autor de decenas de libros de divulgación, como «¿Juega Dios a los dados?».
+Marcus du Sautoy :: num :: Universidad de Oxford ::  :: Matemático de teoría de grupos que ocupa la cátedra Simonyi para la comprensión pública de la ciencia. Autor de «La música de los números primos».
+Hannah Fry :: apl :: University College London ::  :: Matemática británica que estudia patrones del comportamiento humano y presenta documentales y podcasts de ciencia. Autora de «Hola mundo».
+Steven Strogatz :: din :: Universidad Cornell ::  :: Matemático de la sincronización (luciérnagas, metrónomos, neuronas) y de las redes de mundo pequeño. Autor de «El placer de la X».
+Unicoos :: ana :: David Calle, YouTube ::  :: Canal de clases de matemáticas, física y química del profesor madrileño David Calle, finalista del Global Teacher Prize en 2017.
+Quanta Magazine :: log :: Fundación Simons, 2012 ::  :: Revista en línea que cuenta los avances de la investigación en matemáticas, física e informática teórica.
+= Rare
+Eugenia Cheng :: alg :: Chicago ::  :: Matemática de la teoría de categorías que explica el álgebra abstracta con recetas de cocina, en libros como «How to Bake Pi».
+Simon Singh :: num :: Londres ::  :: Divulgador británico, doctor en física de partículas y autor de «El enigma de Fermat» y «Los códigos secretos».
+Julioprofe :: ana :: Julio Ríos, Colombia ::  :: Profesor colombiano que resuelve ejercicios paso a paso en una pizarra blanca. Uno de los canales de matemáticas en español con más seguidores.
+Gaussianos :: num :: Blog, España ::  :: Blog de matemáticas de Miguel Ángel Morales: problemas, curiosidades, demostraciones y noticias contadas en español.
+DivulgaMAT :: num :: Real Sociedad Matemática Española ::  :: Centro virtual de divulgación de la RSME: matemáticas en el cine, la música, la literatura y las exposiciones.
+Michael Penn :: num :: YouTube ::  :: Profesor estadounidense que resuelve problemas de olimpiada y de teoría de números en la pizarra, de principio a fin.
+Tadashi Tokieda :: geo :: Universidad de Stanford ::  :: Matemático japonés que enseña teoremas con juguetes hechos de papel, gomas, monedas y cuerdas.
+Marta Macho Stadler :: top :: Universidad del País Vasco ::  :: Topóloga que divulga las matemáticas a través de la literatura y el cine y edita el blog «Mujeres con Ciencia».
+PBS Infinite Series :: top :: YouTube, 2016–2018 ::  :: Canal de la televisión pública estadounidense sobre matemáticas avanzadas, presentado por Kelsey Houston-Edwards y después por Gabe Perez-Giz.
+Blackpenredpen :: ana :: Steve Chow, YouTube ::  :: Integrales, límites y ecuaciones resueltos con dos rotuladores, uno negro y otro rojo.
+Jordan Ellenberg :: geo :: Universidad de Wisconsin ::  :: Matemático de geometría aritmética y autor de «How Not to Be Wrong» y «Shape», sobre cómo las matemáticas ayudan a pensar.
+Keith Devlin :: log :: Universidad Stanford ::  :: Matemático británico conocido como «The Math Guy» en la radio pública estadounidense NPR.
+Alex Bellos :: num :: Londres ::  :: Autor de «Alex en el país de los números» y de la columna de acertijos de The Guardian.

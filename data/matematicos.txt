@@ -455,3 +455,66 @@ Tom Apostol :: ana :: Estados Unidos, 1923-2016 :: Tom M. Apostol :: Sus dos tom
 Gilbert Strang :: alg :: Estados Unidos, 1934 :: Gilbert Strang :: Medio mundo ha aprendido álgebra lineal con sus vídeos del MIT.
 Grant Sanderson :: com :: Estados Unidos, 1996 :: 3Blue1Brown :: Explica matemáticas con animaciones en su canal 3Blue1Brown.
 Eduardo Sáenz de Cabezón :: alg :: España, 1972 :: Eduardo Sáenz de Cabezón :: Investigador, cuentacuentos y divulgador. «Los teoremas son para siempre».
+= Ultrarare
+Timothy Gowers :: com :: Reino Unido, 1963 :: Timothy Gowers :: Medalla Fields en 1998 por unir los espacios de Banach con la combinatoria. Lanzó el proyecto Polymath de matemáticas colaborativas por internet.
+Richard Borcherds :: alg :: Sudáfrica, 1959 :: Richard Borcherds :: Demostró la conjetura del «monstruoso disparate» que une el grupo monstruo con la función j. Medalla Fields en 1998.
+Michael Freedman :: top :: Estados Unidos, 1951 :: Michael Freedman :: Demostró la conjetura de Poincaré en dimensión cuatro, la más rebelde. Medalla Fields en 1986.
+Avi Wigderson :: log :: Israel, 1956 :: Avi Wigderson :: Estudió cuánto ayuda el azar a calcular. Es el único con el premio Abel y el premio Turing a la vez.
+Tony Hoare :: log :: Sri Lanka, 1934 :: Tony Hoare :: Inventó el ordenamiento rápido y una lógica para demostrar que los programas son correctos. Llamó a su puntero nulo «mi error de mil millones».
+Hillel Furstenberg :: din :: Alemania, 1935 :: Hillel Furstenberg :: Demostró el teorema de Szemerédi con sistemas dinámicos y abrió la teoría ergódica a la combinatoria. Premio Abel en 2020.
+Wendelin Werner :: pro :: Alemania, 1968 :: Wendelin Werner :: Con Lawler y Schramm entendió las curvas aleatorias que aparecen en la física. Medalla Fields en 2006.
+= Rare
+Gábor Szegő :: ana :: Hungría, 1895 :: Gábor Szegő :: Experto en polinomios ortogonales y coautor con Pólya de una colección de problemas de análisis legendaria.
+Nilakantha Somayaji :: ana :: India, 1444 :: Nilakantha Somayaji :: Astrónomo de la escuela de Kerala que dio series para π siglos antes de que se conocieran en Europa.
+Lazare Carnot :: geo :: Francia, 1753 :: Lazare Carnot :: Geómetra y general de la Revolución francesa, llamado «el organizador de la victoria».
+Gaston Darboux :: geo :: Francia, 1842 :: Jean-Gaston Darboux :: Estudió las superficies y dio una forma de la integral con sumas por arriba y por abajo.
+Federigo Enriques :: geo :: Italia, 1871 :: Federigo Enriques :: Clasificó las superficies algebraicas junto a Castelnuovo, en la gran escuela italiana de geometría.
+René Baire :: ana :: Francia, 1874 :: René-Louis Baire :: Su teorema de categoría dice que un espacio completo no se puede hacer con una cantidad numerable de conjuntos finos.
+Jan Łukasiewicz :: log :: Polonia, 1878 :: Jan Łukasiewicz :: Inventó la notación polaca, sin paréntesis, y las lógicas con más de dos valores de verdad.
+Thoralf Skolem :: log :: Noruega, 1887 :: Thoralf Skolem :: Demostró que si una teoría tiene un modelo infinito, tiene uno numerable. De ahí sale la paradoja de Skolem.
+Jacques Herbrand :: log :: Francia, 1908 :: Jacques Herbrand :: Lógico brillante cuyo teorema está en la base de la demostración automática. Murió en la montaña con 23 años.
+Vladímir Drinfeld :: alg :: Ucrania, 1954 :: Vladimir Drinfeld :: Creó los grupos cuánticos y avanzó el programa de Langlands. Medalla Fields en 1990.
+Laurent Lafforgue :: num :: Francia, 1966 :: Laurent Lafforgue :: Demostró la correspondencia de Langlands para cuerpos de funciones. Medalla Fields en 2002.
+Stanislav Smirnov :: pro :: Rusia, 1970 :: Stanislav Smirnov :: Demostró que la percolación en el triángulo se ve igual aunque deformes el dibujo. Medalla Fields en 2010.
+Elon Lindenstrauss :: din :: Israel, 1970 :: Elon Lindenstrauss :: Usó la teoría ergódica para problemas de números y de caos cuántico. Medalla Fields en 2010.
+Curtis McMullen :: din :: Estados Unidos, 1958 :: Curtis T. McMullen :: Experto en dinámica compleja, conjuntos de Julia y superficies hiperbólicas. Medalla Fields en 1998.
+Pierre-Louis Lions :: ana :: Francia, 1956 :: Pierre-Louis Lions :: Estudió ecuaciones en derivadas parciales no lineales, de los fluidos a las finanzas. Medalla Fields en 1994.
+Jean-Christophe Yoccoz :: din :: Francia, 1957 :: Jean-Christophe Yoccoz :: Estudió cuándo los sistemas dinámicos son estables y cuándo no. Medalla Fields en 1994.
+Efim Zelmanov :: alg :: Rusia, 1955 :: Efim Zelmanov :: Resolvió el problema de Burnside restringido sobre grupos finitos. Medalla Fields en 1994.
+Raoul Bott :: top :: Hungría, 1923 :: Raoul Bott :: Descubrió que ciertos grupos de homotopía se repiten cada ocho dimensiones: la periodicidad de Bott.
+Isadore Singer :: top :: Estados Unidos, 1924 :: Isadore Singer :: Con Atiyah, demostró el teorema del índice, que une el análisis con la topología. Premio Abel en 2004.
+Louis Nirenberg :: ana :: Canadá, 1925 :: Louis Nirenberg :: Uno de los grandes de las ecuaciones en derivadas parciales. Compartió el premio Abel de 2015 con John Nash.
+William Feller :: pro :: Croacia, 1906 :: William Feller :: Su libro de introducción a la probabilidad formó a generaciones y convirtió la materia en matemáticas modernas.
+George Box :: pro :: Reino Unido, 1919 :: George E. P. Box :: Estadístico de la frase «todos los modelos son erróneos, pero algunos son útiles».
+Richard Karp :: com :: Estados Unidos, 1935 :: Richard M. Karp :: Mostró que veintiún problemas famosos son NP-completos: si se resuelve uno rápido, se resuelven todos.
+Michael Rabin :: log :: Breslavia, 1931 :: Michael O. Rabin :: Introdujo los autómatas no deterministas y un test de primalidad con azar que usan los ordenadores.
+Leslie Valiant :: log :: Hungría, 1949 :: Leslie Valiant :: Dio una definición matemática de aprender a partir de ejemplos. Premio Turing en 2010.
+Joan Birman :: top :: Estados Unidos, 1927 :: Joan Birman :: Experta en trenzas y nudos. Se doctoró a los 41 años y se convirtió en una referencia del campo.
+Doris Schattschneider :: geo :: Estados Unidos, 1939 :: Doris Schattschneider :: Estudió las teselaciones de Escher y dio a conocer los pentágonos que descubrió Marjorie Rice.
+Rudolf Kálmán :: apl :: Hungría, 1930 :: Rudolf E. Kálmán :: Inventó el filtro que estima posiciones a partir de medidas con ruido y que guió al Apolo.
+David Ruelle :: din :: Bélgica, 1935 :: David Ruelle :: Con Takens propuso en 1971 que la turbulencia nace de atractores extraños, y les puso ese nombre.
+Floris Takens :: din :: Países Bajos, 1940 :: Floris Takens :: Su teorema permite reconstruir un sistema caótico a partir de una sola serie de medidas.
+James Yorke :: din :: Estados Unidos, 1941 :: James A. Yorke :: Con Li Tien-Yien escribió «Periodo tres implica caos» y le dio a la palabra caos su sentido matemático.
+Douglas Hofstadter :: log :: Estados Unidos, 1945 :: Douglas Hofstadter :: Escribió «Gödel, Escher, Bach» y dibujó la mariposa de Hofstadter, un fractal de la física cuántica.
+Elwyn Berlekamp :: com :: Estados Unidos, 1940 :: Elwyn Berlekamp :: Coautor de «Winning Ways», la biblia de los juegos combinatorios, y experto en códigos que corrigen errores.
+Richard Guy :: com :: Reino Unido, 1916 :: Richard K. Guy :: Recopiló los problemas sin resolver de teoría de números y siguió haciendo matemáticas pasados los cien años.
+Bill Gosper :: com :: Estados Unidos, 1943 :: Bill Gosper :: Encontró en 1970 el cañón de planeadores del juego de la vida, que fabrica patrones sin fin.
+Jonathan Borwein :: num :: Escocia, 1951 :: Jonathan Borwein :: Con su hermano Peter dio algoritmos rapidísimos para π y defendió las matemáticas experimentales con ordenador.
+Daniel Shanks :: num :: Estados Unidos, 1917 :: Daniel Shanks :: En 1961 calculó con Wrench los primeros cien mil decimales de π con un ordenador.
+Fan Chung :: com :: Taiwán, 1949 :: Fan Chung :: Experta en teoría espectral de grafos y en grafos aleatorios, y colaboradora frecuente de Erdős.
+Robert Aumann :: apl :: Alemania, 1930 :: Robert Aumann :: Teórico de juegos repetidos y de la cooperación. Premio Nobel de Economía en 2005.
+John Harsanyi :: apl :: Hungría, 1920 :: John Harsanyi :: Extendió la teoría de juegos a jugadores que no saben todo de los demás. Premio Nobel de Economía en 1994.
+Oskar Morgenstern :: apl :: Alemania, 1902 :: Oskar Morgenstern :: Escribió con von Neumann «Teoría de juegos y comportamiento económico», el libro que fundó la teoría de juegos.
+Harry Markowitz :: apl :: Estados Unidos, 1927 :: Harry Markowitz :: Mostró que diversificar reduce el riesgo y fundó la teoría de carteras. Premio Nobel de Economía en 1990.
+John Kelly Jr. :: pro :: Estados Unidos, 1923 :: John Larry Kelly Jr. :: Su criterio dice qué parte del dinero conviene apostar cuando tienes ventaja.
+Edward Thorp :: pro :: Estados Unidos, 1932 :: Edward O. Thorp :: Demostró que contando cartas se gana al blackjack, y luego llevó esas ideas a la bolsa.
+Stephen Wolfram :: com :: Reino Unido, 1959 :: Stephen Wolfram :: Creó Mathematica y estudió los autómatas celulares, como la regla 30.
+W. T. Tutte :: com :: Reino Unido, 1917 :: W. T. Tutte :: En Bletchley Park descifró a mano la máquina Lorenz de los nazis. Después fue uno de los padres de la teoría de grafos.
+Alfréd Rényi :: pro :: Hungría, 1921 :: Alfréd Rényi :: Creó con Erdős la teoría de grafos aleatorios. Dijo que un matemático es una máquina de convertir café en teoremas.
+Béla Bollobás :: com :: Hungría, 1943 :: Béla Bollobás :: Alumno de Erdős y gran experto en grafos aleatorios y percolación.
+Grigori Margulis :: alg :: Rusia, 1946 :: Grigory Margulis :: Medalla Fields en 1978, aunque no le dejaron salir del país a recogerla. Premio Abel en 2020.
+Oded Schramm :: pro :: Israel, 1961 :: Oded Schramm :: Inventó las curvas SLE, que describen los bordes de muchos modelos aleatorios del plano.
+Andréi Okúnkov :: pro :: Rusia, 1969 :: Andrei Okounkov :: Unió la probabilidad, la teoría de representaciones y la geometría algebraica. Medalla Fields en 2006.
+Harry Kesten :: pro :: Alemania, 1931 :: Harry Kesten :: Demostró que en la percolación de enlaces en el plano el umbral crítico es exactamente un medio.
+S. R. Srinivasa Varadhan :: pro :: India, 1940 :: S. R. Srinivasa Varadhan :: Creó la teoría de grandes desviaciones, que mide lo improbables que son los sucesos raros. Premio Abel en 2007.
+Kenkichi Iwasawa :: num :: Japón, 1917 :: Kenkichi Iwasawa :: Estudió torres infinitas de cuerpos de números, la teoría de Iwasawa.

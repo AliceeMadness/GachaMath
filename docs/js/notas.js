@@ -2,6 +2,29 @@
 // así vuelve a salir el punto rojo a quien ya había leído las anteriores.
 export const NOTES = [
   {
+    id: "2026-12-22",
+    date: "22 de diciembre de 2026",
+    title: "520 cartas nuevas, mejoras a holo, minicolecciones y la Ultralegendaria",
+    sections: [
+      ["Cartas nuevas", [
+        "<b>520 cartas más: ya hay 2266.</b> Llegan seis categorías nuevas: Paradojas, Problemas y acertijos, Software, Máquinas e instrumentos, Libros y Artículos y cartas. También hay 61 matemáticos, 73 definiciones y 21 teoremas nuevos.",
+        "<b>Divulgación.</b> Otra categoría nueva con 28 canales, blogs y autores: Topos Atípicos, Mates Mike, Numberphile, Mathologer, Clara Grima, Adrián Paenza y muchos más. 3Blue1Brown ya estaba, como Grant Sanderson.",
+        "<b>Gemini, nueva Legendaria.</b> Se une a Claude, ChatGPT y Lean en «Máquinas que demuestran». Ya hay 11 Legendarias, y el logro «Saca todas las Legendarias» pide las 11. Con ella llegan otros demostradores, como AlphaProof, Rocq, Isabelle o Mathlib.",
+        "<b>Birch y Swinnerton-Dyer, actualizada.</b> La carta cuenta la demostración de la parte del rango que se presentó hace unos días. Está comprobada en Lean, pero todavía no se ha revisado por pares, y el Instituto Clay aún no da el problema por resuelto.",
+        "Todas las cartas nuevas tienen su explicación al abrirlas.",
+      ]],
+      ["Nuevas formas de jugar", [
+        "<b>Mejorar a holo.</b> Con 6 copias normales de una carta, ábrela y pulsa «Mejorar a holo»: cambias 5 repetidas por una holo y te quedas con la otra normal.",
+        "<b>Minicolecciones.</b> En Misiones hay un apartado nuevo: completa todas las cartas de una categoría o de un campo, como todo el software o toda la topología, y recoge sobres. Cuentan las cartas que tengas, también las de los intercambios. Cuanto más grande es la minicolección, más sobres da, y cada premio se recoge una vez.",
+        "<b>La Ultralegendaria: Matemáticas.</b> Cuando tengas todas las demás cartas, la última carta de un sobre puede ser «Matemáticas», 1 de cada 500 veces. Vale 25.000 puntos, tiene su propio diseño y no se puede intercambiar.",
+      ]],
+      ["Cambios", [
+        "Las rarezas están en español: Común, Rara, Ultrarara, Épica, Mítica, Legendaria y Ultralegendaria.",
+        "Al mirar el perfil de otro jugador y abrir una carta, ves cuántas copias tiene esa persona y también cuántas tienes tú.",
+      ]],
+    ],
+  },
+  {
     id: "2026-12-15c",
     date: "15 de diciembre de 2026",
     title: "Tres Legendary nuevas, rachas y sobres que se abren como de verdad",

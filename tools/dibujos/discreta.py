@@ -1110,3 +1110,8 @@ def _():
     cam(1.02); x0, x1 = -.85, .85; H = 1.7; y = lambda k: .85 - H * (1 - .7 ** k)
     for k in range(8): [rect(x - .32, y(k + 1), x + .32, y(k), CG[(0, 3)[(k + j) % 2] * 0 + (k % 5)], .75, 2, e=2) for j, x in enumerate((x0, x1))]
     [arr((x0 + .36, (y(k) + y(k + 1)) / 2), (x1 - .36, (y(k + 1) + y(k + 2)) / 2), 2, 3.8 - .5 * k, hs=16 - k) for k in (0, 2, 4)]; [arr((x1 - .36, (y(k) + y(k + 1)) / 2), (x0 + .36, (y(k + 1) + y(k + 2)) / 2), 2, 3.8 - .5 * k, hs=16 - k) for k in (0, 2, 4)]; tx(-1.38, .0, "$A$", 38); tx(1.38, 0, "$B$", 38)
+
+
+@d("gemini")
+def _():
+    cam(1); logo("gemini", 1.4)

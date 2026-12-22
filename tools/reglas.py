@@ -11,10 +11,14 @@ PACK_START = 10
 PACK_SIZE = 5
 HOLO_ODDS = 0.05  # una de cada 20 cartas
 HOLO_MULT = 10
-# Sistema de pena: tras tantos sobres seguidos sin Mythic ni Legendary, el siguiente
-# trae una seguro en la última carta, Legendary con esta probabilidad y si no Mythic.
+# Sistema de pena: tras tantos sobres seguidos sin Mítica ni Legendaria, el siguiente
+# trae una seguro en la última carta, Legendaria con esta probabilidad y si no Mítica.
 PITY_PACKS = 20
 PITY_LEGENDARY = 0.05
+# Mejora a holo: con esta cantidad de copias normales repetidas (además de la tuya), una pasa a holo.
+UPGRADE_COST = 5
+# Ultralegendaria: quien tiene todas las demás cartas la encuentra en la última carta de un sobre con esta probabilidad.
+ULTRA_ODDS = 1 / 500
 PAGE_SIZE = 50
 NAMES_MAX = 8  # sugerencias del buscador de jugadores
 NAME_MAX = 25  # letras del nombre de usuario
@@ -36,7 +40,7 @@ EMAIL_DOMAIN = "gachamath.internal"
 DAILY = [
     ("d-open", "Abre 5 sobres", "open", 5, 1),
     ("d-new", "Consigue 3 cartas que no tengas", "new", 3, 1),
-    ("d-ultra", "Saca una carta Ultrarare o mejor", "ultra", 1, 1),
+    ("d-ultra", "Saca una carta Ultrarara o mejor", "ultra", 1, 1),
     ("d-open-15", "Abre 15 sobres", "open", 15, 2),
     ("d-trade", "Completa un intercambio", "trade", 1, 1),
 ]
@@ -49,11 +53,45 @@ MILESTONES = [
     ("m-1000", "Saca 1000 cartas distintas en tus sobres", "unique", 1000, 8),
     ("m-1500", "Saca 1500 cartas distintas en tus sobres", "unique", 1500, 10),
     ("m-all", "Saca todas las cartas de la colección", "unique", None, 20),
-    ("m-mythic", "Saca tu primera Mythic", "mythic", 1, 2),
-    ("m-legend", "Saca tu primera Legendary", "legendary", 1, 5),
-    ("m-legends", "Saca todas las Legendary", "legendary", None, 20),
+    ("m-mythic", "Saca tu primera Mítica", "mythic", 1, 2),
+    ("m-legend", "Saca tu primera Legendaria", "legendary", 1, 5),
+    ("m-legends", "Saca todas las Legendarias", "legendary", None, 20),
     ("m-holo", "Saca tu primera carta holo", "holos", 1, 1),
     ("m-holo-10", "Saca 10 cartas holo", "holos", 10, 3),
     ("m-100p", "Abre 100 sobres", "opened", 100, 3),
     ("m-1000p", "Abre 1000 sobres", "opened", 1000, 10),
 ]
+
+# Minicolecciones: tener a la vez todas las cartas de un campo o de una categoría (cuentan también
+# las de los intercambios). El premio, en sobres, crece con el tamaño y se recoge una vez.
+# id, texto, ("campo" o "tipo", valor)
+SETS = [
+    ("c-matematicos", "Todos los matemáticos", ("tipo", "matematicos")),
+    ("c-teoremas", "Todos los teoremas", ("tipo", "teoremas")),
+    ("c-definiciones", "Todas las definiciones", ("tipo", "definiciones")),
+    ("c-conjeturas", "Todas las conjeturas", ("tipo", "conjeturas")),
+    ("c-problemas", "Los siete problemas del milenio", ("tipo", "problemas")),
+    ("c-maquinas", "Todas las máquinas que demuestran", ("tipo", "maquinas")),
+    ("c-paradojas", "Todas las paradojas", ("tipo", "paradojas")),
+    ("c-acertijos", "Todos los problemas y acertijos", ("tipo", "acertijos")),
+    ("c-software", "Todo el software", ("tipo", "software")),
+    ("c-instrumentos", "Todas las máquinas e instrumentos", ("tipo", "instrumentos")),
+    ("c-libros", "Todos los libros", ("tipo", "libros")),
+    ("c-articulos", "Todos los artículos y cartas", ("tipo", "articulos")),
+    ("c-divulgacion", "Toda la divulgación", ("tipo", "divulgacion")),
+    ("c-geo", "Toda la geometría", ("campo", "geo")),
+    ("c-ana", "Todo el análisis", ("campo", "ana")),
+    ("c-alg", "Toda el álgebra", ("campo", "alg")),
+    ("c-num", "Toda la teoría de números", ("campo", "num")),
+    ("c-top", "Toda la topología", ("campo", "top")),
+    ("c-com", "Toda la combinatoria", ("campo", "com")),
+    ("c-pro", "Toda la probabilidad", ("campo", "pro")),
+    ("c-log", "Toda la lógica y los conjuntos", ("campo", "log")),
+    ("c-din", "Todos los sistemas dinámicos", ("campo", "din")),
+    ("c-apl", "Toda la matemática aplicada", ("campo", "apl")),
+]
+
+
+def set_reward(size):
+    """Sobres por completar una minicolección de tantas cartas."""
+    return 2 if size <= 10 else 4 if size <= 40 else 6 if size <= 100 else 10 if size <= 250 else 15

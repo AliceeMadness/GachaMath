@@ -402,3 +402,26 @@ Buen orden de los naturales :: log :: Siglo XIX :: \varnothing\neq S\subseteq\ma
 Linealidad de la esperanza :: pro :: Siglo XVIII :: \mathbb E[X+Y]=\mathbb E[X]+\mathbb E[Y] :: Vale siempre, aunque las variables dependan una de otra.
 Regla empírica :: pro :: De Moivre, 1733 :: 68\,\%,\ 95\,\%,\ 99{,}7\,\% :: En una normal, lo que cae a una, dos y tres desviaciones típicas de la media.
 Problema del coleccionista de cupones :: pro :: De Moivre, 1708, y Laplace :: \mathbb E[T]=n\left(1+\tfrac12+\cdots+\tfrac1n\right) :: Cuántos cromos hay que comprar de media para acabar el álbum. Esta web es un buen experimento.
+= Ultrarare
+Teorema de Pólya del paseo aleatorio :: pro :: Pólya, 1921 :: p_1=p_2=1,\ p_3\approx0{,}34 :: Un borracho que pasea al azar por una cuadrícula siempre vuelve a casa. Un pájaro borracho en el espacio solo vuelve con una probabilidad del 34 %.
+Teorema de la sensibilidad :: com :: Huang, 2019 :: s(f)\ge\sqrt{\deg f} :: Una conjetura de casi treinta años sobre funciones booleanas, demostrada en un artículo de dos páginas.
+Teorema de Paris-Harrington :: log :: Paris y Harrington, 1977 ::  :: Una variante sencilla del teorema de Ramsey que es verdadera pero no se puede demostrar con la aritmética de Peano.
+Hidra de Kirby-Paris :: log :: Kirby y Paris, 1982 ::  :: Cortas una cabeza y le crecen muchas más. Aun así, cortes como cortes, Hércules siempre gana. Pero la aritmética de Peano no lo puede demostrar.
+Teorema de Marden :: geo :: Siebeck, 1864; Marden, 1945 ::  :: Las raíces de la derivada de un polinomio de grado tres son los focos de la elipse que toca el triángulo de sus raíces en los puntos medios de los lados.
+= Rare
+Teorema de los cinco colores :: com :: Heawood, 1890 :: \chi\le5 :: Que cinco colores bastan para cualquier mapa se demuestra en una página. Para cuatro hizo falta un ordenador.
+Proceso de Galton-Watson :: pro :: Galton y Watson, 1874 :: \mathbb E[Z_n]=\mu^n :: Cada persona tiene un número de hijos al azar. Si la media es uno o menos, el apellido acaba desapareciendo seguro.
+Urna de Pólya :: pro :: Eggenberger y Pólya, 1923 ::  :: Saca una bola y devuélvela con otra del mismo color. El que va ganando gana más, y la proporción final es completamente aleatoria.
+Ley del arcoseno :: pro :: Lévy, 1939 :: \tfrac2\pi\arcsin\sqrt x :: En un juego justo de cara o cruz, lo más probable es que uno de los dos vaya ganando casi todo el tiempo.
+Teorema de De Finetti :: pro :: De Finetti, 1931 ::  :: Si el orden de unas observaciones da igual, se comportan como tiradas de una moneda cuyo sesgo no conocemos.
+Teorema de Routh :: geo :: Routh, 1896 :: \tfrac{[XYZ]}{[ABC]}=\tfrac17 :: Si cada ceviana corta su lado a un tercio, las tres encierran un triángulo con exactamente un séptimo del área.
+Teorema de Van Aubel :: geo :: Van Aubel, 1878 ::  :: Pon un cuadrado sobre cada lado de un cuadrilátero cualquiera. Los segmentos que unen centros opuestos miden lo mismo y son perpendiculares.
+Teorema de Miquel :: geo :: Miquel, 1838 ::  :: Elige un punto en cada lado de un triángulo. Las tres circunferencias por un vértice y los dos puntos vecinos pasan por un mismo punto.
+Teorema japonés :: geo :: Tablilla sangaku, hacia 1800 ::  :: Triangula un polígono inscrito en una circunferencia. La suma de los radios de los círculos inscritos no depende de cómo lo triangules.
+Teorema de Erdős-Mordell :: geo :: Erdős, 1935; Mordell y Barrow, 1937 :: PA+PB+PC\ge2(PD+PE+PF) :: Desde un punto de dentro de un triángulo, las distancias a los vértices suman al menos el doble que las distancias a los lados.
+Teorema de Steiner-Lehmus :: geo :: Lehmus y Steiner, 1840 ::  :: Si dos bisectrices de un triángulo miden lo mismo, el triángulo es isósceles. Fácil de decir y sorprendentemente difícil de demostrar.
+Recta de Simson :: geo :: Wallace, 1797 ::  :: Desde un punto de la circunferencia circunscrita, los pies de las perpendiculares a los tres lados quedan alineados.
+Teorema de Pitot :: geo :: Pitot, 1725 :: AB+CD=BC+DA :: Si un cuadrilátero tiene una circunferencia inscrita, las sumas de sus lados opuestos son iguales.
+Teorema de los tres círculos de Monge :: geo :: Monge, siglo XVIII ::  :: Con tres círculos de tamaños distintos, los tres puntos donde se cortan sus pares de tangentes exteriores están en una recta.
+Teorema de Schoenflies :: top :: Schoenflies, 1906 ::  :: Una curva cerrada sin cortes en el plano encierra algo que es como un disco. En el espacio falla: ahí está la esfera cornuda de Alexander.
+Problema de Dido :: geo :: Virgilio, siglo I a. C. ::  :: La reina Dido podía quedarse con la tierra que abarcara una piel de buey. La cortó en tiras y cerró un semicírculo contra la costa.

@@ -17,7 +17,7 @@ from entorno import ROOT, Entorno
 sys.path.insert(0, str(ROOT / "tools"))
 import construir
 import reglas
-from cartas import BY_ID, BY_RARITY, CARDS, RARITIES
+from cartas import BASE, BY_ID, BY_RARITY, CARDS, RARITIES, ULTRA
 
 ENV = Entorno()
 COMMON, LEGEND = BY_RARITY["common"], BY_RARITY["legendary"]
@@ -262,7 +262,7 @@ class Reglas(unittest.TestCase):
             from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public'""")
         self.assertEqual({r[0] for r in rows if r[1]}, {"gm_player", "gm_leaderboard"})
         self.assertEqual({r[0] for r in rows if r[2]}, {"gm_me", "gm_player", "gm_leaderboard", "gm_names", "gm_open", "gm_quests",
-                                                        "gm_claim", "gm_daily", "gm_trade", "gm_answer", "gm_trades"})
+                                                        "gm_claim", "gm_daily", "gm_upgrade", "gm_trade", "gm_answer", "gm_trades"})
         self.assertTrue(all(r[3] and r[4] == ['search_path=""'] for r in rows))
         self.assertFalse(any(a or b for a, b in ENV.sql("""select has_function_privilege('anon', p.oid, 'execute'),
             has_function_privilege('authenticated', p.oid, 'execute') from pg_proc p where pronamespace = 'juego'::regnamespace""")))
@@ -359,6 +359,63 @@ class Reglas(unittest.TestCase):
             self.assertEqual(out["pity"], reglas.PITY_PACKS + 1 if lucky else reglas.PITY_PACKS - 3)
         self.assertEqual({BY_ID[r[0]]["rarity"] for r in ENV.sql(
             "select (juego.sortea(0, 'legendary')).carta from generate_series(1, 20)")}, {"legendary"})
+
+    def test_mejora_a_holo(self):
+        card, cost = COMMON[0], reglas.UPGRADE_COST
+        self.grant(self.ana, card, cost)
+        self.assertEqual(self.status(self.ana, "gm_upgrade", p_id=card), 409)  # hacen falta cost repetidas además de la tuya
+        before = self.ok(self.ana, "gm_me")["score"]
+        self.grant(self.ana, card)
+        self.assertEqual(self.ok(self.ana, "gm_upgrade", p_id=card), {"id": card, "n": 1, "h": 1})
+        self.assertEqual(self.have(self.ana)[card], (1, 1))
+        self.assertGreater(self.ok(self.ana, "gm_me")["score"], before)
+        self.assertEqual(self.status(self.ana, "gm_upgrade", p_id=card), 409)
+        for bad in (COMMON[1], "no-existe", None):
+            self.assertIn(self.status(self.ana, "gm_upgrade", p_id=bad), (404, 409))
+        self.assertEqual(self.status(None, "gm_upgrade", p_id=card), 401)
+
+    def test_ultralegendaria(self):
+        ultra = BY_RARITY[ULTRA][0]
+        self.assertEqual(ENV.sql("select count(*) from generate_series(1, 20000) g cross join lateral juego.sortea(g * 0) s "
+                                 "join juego.cartas c on c.id = s.carta where c.rareza = %s", ULTRA)[0][0], 0)
+        self.assertFalse(self.ok(self.ana, "gm_me")["ultra"])
+        ENV.sql("insert into juego.owned select %s, id, 1, 0, 1 from juego.cartas where rareza <> %s", self.ana, ULTRA)
+        ENV.sql("delete from juego.owned where jugador = %s and carta = %s", self.ana, BASE[-1]["id"])
+        self.assertFalse(self.ok(self.ana, "gm_me")["ultra"])
+        self.grant(self.ana, BASE[-1]["id"])
+        self.assertTrue(self.ok(self.ana, "gm_me")["ultra"])
+        # Con la probabilidad al máximo, la última carta del sobre es la Ultralegendaria.
+        reglas.ULTRA_ODDS, odds = 1.0, reglas.ULTRA_ODDS
+        try:
+            ENV.sql(construir.sql())
+            self.assertEqual(self.ok(self.ana, "gm_open")["cards"][-1]["id"], ultra)
+            self.assertEqual(self.ok(self.blas, "gm_open")["cards"][-1]["id"] == ultra, False)
+        finally:
+            reglas.ULTRA_ODDS = odds
+            ENV.sql(construir.sql())
+        self.veterans()
+        self.grant(self.blas, COMMON[1])
+        self.assertEqual(self.status(self.ana, "gm_trade", p_to="blas", p_give=item(ultra), p_want=item(COMMON[1])), 400)
+
+    def test_minicolecciones(self):
+        sets = {q[0]: q for q in construir.sets()}
+        qid, _, size, reward, (kind, value) = sets["c-problemas"]
+        cards = [c["id"] for c in BASE if c["type"] == value]
+        self.assertEqual(len(cards), size)
+        for c in cards[:-1]:
+            self.grant(self.blas, c)  # las de otro jugador no cuentan
+            self.grant(self.ana, c)
+        quest = next(q for q in self.ok(self.ana, "gm_quests")["quests"] if q["id"] == qid)
+        self.assertEqual((quest["n"], quest["goal"], quest["done"]), (size - 1, size, False))
+        self.assertEqual(self.status(self.ana, "gm_claim", p_id=qid), 409)
+        self.grant(self.ana, cards[-1], h=1, n=0)  # vale también la holo
+        before = self.packs()["packs"]
+        self.assertEqual(self.ok(self.ana, "gm_claim", p_id=qid), {"reward": reward})
+        self.assertEqual(self.packs()["packs"], before + reward)
+        self.assertEqual(self.status(self.ana, "gm_claim", p_id=qid), 409)
+        self.assertEqual(self.status(self.blas, "gm_claim", p_id=qid), 409)
+        for qid, _, size, _, (kind, value) in sets.values():
+            self.assertEqual(size, sum(1 for c in BASE if c["type" if kind == "tipo" else "field"] == value))
 
     def test_una_legendary_recibida_no_da_premio(self):
         self.grant(self.ana, LEGEND[0])

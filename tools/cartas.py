@@ -9,13 +9,16 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 
 # De menor a mayor. "odds" es la probabilidad de cada carta normal del sobre.
 RARITIES = [
-    {"id": "common", "name": "Common", "points": 10, "odds": 0.60},
-    {"id": "rare", "name": "Rare", "points": 30, "odds": 0.25},
-    {"id": "ultrarare", "name": "Ultrarare", "points": 100, "odds": 0.10},
-    {"id": "epic", "name": "Epic", "points": 300, "odds": 0.038},
-    {"id": "mythic", "name": "Mythic", "points": 1000, "odds": 0.010},
-    {"id": "legendary", "name": "Legendary", "points": 5000, "odds": 0.002},
+    {"id": "common", "name": "Común", "points": 10, "odds": 0.60},
+    {"id": "rare", "name": "Rara", "points": 30, "odds": 0.25},
+    {"id": "ultrarare", "name": "Ultrarara", "points": 100, "odds": 0.10},
+    {"id": "epic", "name": "Épica", "points": 300, "odds": 0.038},
+    {"id": "mythic", "name": "Mítica", "points": 1000, "odds": 0.010},
+    {"id": "legendary", "name": "Legendaria", "points": 5000, "odds": 0.002},
+    # No sale en el sorteo normal: solo a quien tiene todas las demás (reglas.ULTRA_ODDS).
+    {"id": "ultralegendary", "name": "Ultralegendaria", "points": 25000, "odds": 0},
 ]
+ULTRA = "ultralegendary"
 RARITY_RANK = {r["id"]: i for i, r in enumerate(RARITIES)}
 POINTS = {r["id"]: r["points"] for r in RARITIES}
 
@@ -27,7 +30,9 @@ FIELDS = {
 TYPES = {
     "problemas": "Problema del milenio", "matematicos": "Matemáticos",
     "teoremas": "Teoremas", "definiciones": "Definiciones", "conjeturas": "Conjeturas",
-    "maquinas": "Máquinas que demuestran",
+    "maquinas": "Máquinas que demuestran", "paradojas": "Paradojas", "acertijos": "Problemas y acertijos",
+    "software": "Software", "instrumentos": "Máquinas e instrumentos", "libros": "Libros",
+    "articulos": "Artículos y cartas", "divulgacion": "Divulgación", "unica": "Carta única",
 }
 GREEK = {"π": "pi", "φ": "phi", "γ": "gamma", "σ": "sigma", "χ": "chi", "℘": "p"}
 
@@ -61,7 +66,8 @@ def load():
                     raise ValueError(f"{kind}.txt:{n}: rareza desconocida {rarity!r}")
                 continue
             parts = line.split(" :: ")
-            if len(parts) != 5 or parts[1] not in FIELDS or rarity is None:
+            # La carta única no es de ningún campo: es de todos.
+            if len(parts) != 5 or rarity is None or (parts[1] not in FIELDS and not (kind == "unica" and parts[1] == "*")):
                 raise ValueError(f"{kind}.txt:{n}: línea mal formada: {line[:60]}")
             name, field, meta, extra, text = (p.strip() for p in parts)
             card = {"id": slug(name), "name": name, "type": kind, "field": field,
@@ -89,6 +95,8 @@ def load():
 CARDS = load()
 BY_ID = {c["id"]: c for c in CARDS}
 BY_RARITY = {r["id"]: [c["id"] for c in CARDS if c["rarity"] == r["id"]] for r in RARITIES}
+# La colección «completa» son todas menos la Ultralegendaria, que se desbloquea al completarla.
+BASE = [c for c in CARDS if c["rarity"] != ULTRA]
 
 
 def load_own_texts():

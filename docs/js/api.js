@@ -143,6 +143,7 @@ const ROUTES = {
   open: () => rpc("open"),
   claim: (b) => rpc("claim", { p_id: b.id }),
   daily: () => rpc("daily"),
+  upgrade: (b) => rpc("upgrade", { p_id: b.id }),
   trade: (b) => rpc("trade", { p_to: b.to, p_give: b.give, p_want: b.want }),
   "trade/answer": (b) => rpc("answer", { p_id: b.id, p_accept: b.accept }),
   register, login, logout, password: changePassword,

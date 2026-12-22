@@ -23,7 +23,7 @@ FONDO = {  # por campo: centro iluminado y borde
     "ana": ("#1f5a7d", "#081b33"), "geo": ("#35408f", "#0e1136"), "alg": ("#5d3490", "#190b36"),
     "num": ("#8a3346", "#2a0a1b"), "top": ("#1c6a66", "#05232c"), "com": ("#375487", "#0d1830"),
     "pro": ("#7a3478", "#210a2b"), "log": ("#47566f", "#10172a"), "din": ("#17506a", "#04121f"),
-    "apl": ("#2a5fa8", "#081a3c"),
+    "apl": ("#2a5fa8", "#081a3c"), "*": ("#6b3f9e", "#140826"),
 }
 SS = 2  # se dibuja al doble y se reduce
 

@@ -1,0 +1,61 @@
+# Formato: nombre :: campo :: origen :: fórmula LaTeX (vacía: sin fórmula y con la imagen alta) :: descripción
+= Epic
+Problemas de Hilbert :: log :: Hilbert, París, 1900 ::  :: Veintitrés problemas que Hilbert propuso en el Congreso Internacional de Matemáticos de 1900. Marcaron el rumbo del siglo XX, y algunos siguen abiertos.
+= Ultrarare
+Décimo problema de Hilbert :: log :: Matiyasevich, 1970 :: P(x_1,\dots,x_n)=0\ \text{¿tiene solución entera?} :: No existe ningún algoritmo que decida si una ecuación polinómica con coeficientes enteros tiene soluciones enteras.
+Problema de la aguja de Kakeya :: geo :: Kakeya, 1917 :: |K|=0 :: Una aguja puede darse la vuelta completa dentro de una región de área tan pequeña como se quiera. En 2025, Wang y Zahl probaron la conjetura asociada en tres dimensiones.
+Problema de Plateau :: ana :: Plateau, 1873 :: \operatorname{div}\frac{\nabla u}{\sqrt{1+|\nabla u|^2}}=0 :: Todo alambre cerrado delimita una pompa de jabón de área mínima. Lo resolvieron Douglas y Radó hacia 1930.
+Problema de Waring :: num :: Waring, 1770 :: n=x_1^k+\cdots+x_{g(k)}^k :: Todo natural es suma de un número fijo de potencias k-ésimas: 4 cuadrados, 9 cubos, 19 cuartas potencias. Hilbert lo probó en 1909.
+Problema del número de besos :: geo :: Newton y Gregory, 1694 :: \tau_3=12,\ \tau_8=240,\ \tau_{24}=196\,560 :: Cuántas esferas iguales pueden tocar a la vez a otra. Newton dijo 12 en el espacio; se probó en 1953.
+Problema de los puntos :: pro :: Pascal y Fermat, 1654 ::  :: Cómo repartir el dinero de una partida interrumpida antes de acabar. Al resolverlo, Pascal y Fermat inventaron la probabilidad.
+= Rare
+Problema de Apolonio :: geo :: Apolonio, s. III a. C. ::  :: Trazar las circunferencias tangentes a tres circunferencias dadas. En general hay ocho soluciones.
+Tercer problema de Hilbert :: geo :: Dehn, 1900 :: \delta(\text{cubo})\ne\delta(\text{tetraedro}) :: Un cubo y un tetraedro regular del mismo volumen no se pueden cortar en trozos y recolocar uno en el otro.
+Problema de los números congruentes :: num :: Al-Karayi, s. X :: n=\tfrac12ab,\quad a^2+b^2=c^2 :: ¿Qué enteros son el área de un triángulo rectángulo de lados racionales? El 6 sí; el 1, el 2 y el 3, no.
+Problema de las distancias distintas de Erdős :: com :: Erdős, 1946 :: \gtrsim\frac{n}{\log n} :: Cuántas distancias distintas determinan n puntos del plano como mínimo. Guth y Katz lo resolvieron casi del todo en 2010.
+Problema de los 36 oficiales :: com :: Euler, 1782 ::  :: Formar a 36 oficiales de 6 rangos y 6 regimientos en un cuadrado sin repetir rango ni regimiento en ninguna fila o columna. Es imposible.
+Problema de Thomson :: geo :: Thomson, 1904 :: \min\sum_{i<j}\frac1{|x_i-x_j|} :: Cómo se colocan n electrones en una esfera para que la energía de repulsión sea mínima.
+Problema de los 100 prisioneros :: pro :: Gál y Miltersen, 2003 :: 1-\sum_{k=51}^{100}\tfrac1k\approx0{,}31 :: Cada preso abre 50 de 100 cajas buscando su número. Siguiendo los ciclos, se salvan todos casi una vez de cada tres.
+Problema de las colegialas de Kirkman :: com :: Kirkman, 1850 ::  :: Quince colegialas pasean en filas de tres siete días. ¿Cómo hacerlo para que dos de ellas nunca vayan juntas dos veces?
+Problema de los bloques apilados :: ana :: Siglo XIX :: \sum_{k=1}^{n}\frac1{2k}\to\infty :: Apilando bloques iguales en el borde de una mesa, el de arriba puede sobresalir tanto como se quiera.
+Problema de Malfatti :: geo :: Malfatti, 1803 ::  :: Tallar tres columnas circulares de un bloque triangular con la mayor área posible. Las tres circunferencias tangentes de Malfatti no son la solución.
+Punto de Fermat :: geo :: Fermat y Torricelli, s. XVII :: \min\ (|PA|+|PB|+|PC|) :: El punto que minimiza la suma de distancias a los vértices de un triángulo. Desde él, los lados se ven a 120°.
+Problema del cartero chino :: com :: Kwan Mei-Ko, 1962 ::  :: El recorrido más corto que pasa por todas las calles de una ciudad y vuelve al principio.
+Problema de las tres casas :: com :: Dudeney, 1913 :: K_{3,3} :: Unir tres casas con el agua, el gas y la luz sin que se crucen las tuberías. En el plano es imposible.
+Problema de Alhacén :: geo :: Alhacén, hacia 1021 ::  :: En qué punto de un espejo esférico se refleja la luz que va de un punto a otro. Lleva a una ecuación de cuarto grado.
+Problema de la doble burbuja :: geo :: Hutchings, Morgan, Ritoré y Ros, 2002 ::  :: La forma más económica de encerrar dos volúmenes dados es la doble pompa de jabón de siempre.
+Cubo del príncipe Rupert :: geo :: Príncipe Rupert, s. XVII :: \ell=\tfrac{3\sqrt2}{4}\approx1{,}06 :: Por un agujero hecho en un cubo puede pasar otro cubo algo más grande que él.
+Hormiga en la goma elástica :: ana :: Siglo XX :: \sum\frac1n=\infty :: Una hormiga camina por una goma que se estira mucho más deprisa que ella. Aun así, llega al final.
+Puzle del 15 :: alg :: Década de 1870 :: \operatorname{sgn}(\sigma) :: Quince fichas deslizantes en un marco de 4 por 4. La mitad de las posiciones no se pueden resolver.
+Problema de las doce monedas :: log :: Hacia 1945 :: 3^3=27\ge24 :: Entre doce monedas hay una falsa, más ligera o más pesada. Con tres pesadas en una balanza se encuentra y se sabe cuál es.
+Problema de los ojos azules :: log :: Siglo XX ::  :: En una isla nadie sabe el color de sus ojos. Una frase que todos ya sabían desencadena que los cien de ojos azules se vayan el día cien.
+Problema de la secretaria :: pro :: Gardner, 1960 :: \tfrac1e\approx0{,}37 :: Para elegir al mejor candidato sin poder volver atrás, se deja pasar al 37 % y luego se elige al primero que sea mejor que todos ellos.
+Nim :: com :: Bouton, 1901 :: a_1\oplus a_2\oplus\cdots\oplus a_k=0 :: Se quitan fichas de montones y pierde quien no puede mover. Gana quien deja la suma en binario sin llevar igual a cero.
+Hex :: com :: Hein, 1942, y Nash, 1948 ::  :: Dos jugadores unen lados opuestos de un rombo de hexágonos. Nunca hay empate, y el primero siempre puede ganar.
+Problema de la mochila :: apl :: Dantzig, 1957 :: \max\sum v_ix_i,\ \sum p_ix_i\le W :: Qué objetos meter en una mochila para llevar el mayor valor sin pasarse del peso. Es NP-completo.
+= Common
+Problema de Tammes :: geo :: Tammes, 1930 ::  :: Cómo colocar n puntos en una esfera para que la menor distancia entre dos de ellos sea lo más grande posible.
+Problema de Znám :: num :: Znám, 1972 ::  :: Conjuntos de números en los que cada uno divide al producto de los demás más uno. El menor tiene cinco números.
+Problema de los cuatro cuatros :: num :: 1881 :: 7=\frac{44}{4}-4 :: Escribir cada número usando exactamente cuatro cuatros y operaciones.
+Problema de Lucas :: com :: Lucas, 1891 ::  :: De cuántas formas se sientan n parejas en una mesa redonda alternando hombres y mujeres sin que nadie esté junto a su pareja.
+Problema de la cabra que pasta :: geo :: 1748 :: r\approx1{,}1587\,R :: Qué longitud debe tener la cuerda de una cabra atada al borde de un prado circular para que pueda pastar justo la mitad.
+Problema de Langford :: com :: Langford, 1958 :: 2\,3\,1\,2\,1\,3 :: Ordenar dos unos, dos doses, dos treses... para que entre los dos k haya exactamente k cifras.
+Problema de Langley :: geo :: Langley, 1922 :: x=30^\circ :: En un triángulo isósceles con ángulos de 80° en la base se trazan dos rectas a 60° y 50°. El ángulo que forman mide 30°, pero hace falta un trazo auxiliar ingenioso.
+Problema de las cerillas de Banach :: pro :: Steinhaus, 1952 :: P(k)=\binom{2N-k}{N}2^{k-2N} :: Un fumador lleva dos cajas de cerillas y saca de una al azar. Cuando una se vacía, ¿cuántas quedan en la otra?
+Siete barajadas :: pro :: Bayer y Diaconis, 1992 :: n=52\ \Rightarrow\ 7 :: Hacen falta unas siete mezclas americanas para que una baraja de 52 cartas quede bien mezclada.
+Barajado perfecto :: com :: Siglo XVIII :: 2^8\equiv1\pmod{51} :: Cortar la baraja en dos mitades e intercalarlas una a una. Con ocho mezclas así vuelve al orden de partida.
+Problema del lobo, la cabra y la col :: log :: Alcuino de York, s. VIII ::  :: Un granjero cruza un río con una barca en la que solo cabe una cosa más. No puede dejar solos al lobo con la cabra ni a la cabra con la col.
+Problema de los misioneros y caníbales :: log :: Siglo XIX ::  :: Tres misioneros y tres caníbales cruzan un río sin que en ninguna orilla haya más caníbales que misioneros.
+Problema del puente y la linterna :: com :: 1981 :: 1+2+5+10\to17 :: Cuatro personas cruzan un puente de noche con una sola linterna. Lo consiguen en 17 minutos.
+Problema de las jarras de agua :: num :: Tartaglia, s. XVI :: ax+by=\gcd(a,b) :: Medir cuatro litros con una jarra de tres y otra de cinco. Se puede medir el máximo común divisor de las dos.
+Problema de los sombreros :: log :: Siglo XX ::  :: Varias personas en fila ven los sombreros de las de delante y deben adivinar el color del suyo. Con paridad aciertan casi todas.
+Problema de los piratas :: apl :: Omohundro, 1998 ::  :: Cinco piratas ordenados reparten cien monedas y votan cada propuesta. El primero se queda casi todo el oro.
+Problema de los tres prisioneros :: pro :: Gardner, 1959 :: P=\tfrac13 :: Indultarán a uno de tres presos. Saber que otro será ejecutado no cambia tu probabilidad, pero sí la del tercero.
+Granos de trigo en el tablero :: num :: Leyenda india :: \sum_{k=0}^{63}2^k=2^{64}-1 :: Un grano en la primera casilla, dos en la segunda, cuatro en la tercera... Al final serían unos 18 trillones de granos.
+Cuerda alrededor de la Tierra :: geo :: Whiston, 1702 :: \Delta r=\frac{1}{2\pi}\approx16\ \text{cm} :: Si a una cuerda que rodea el ecuador se le añade un metro, se separa del suelo unos 16 cm en todo su recorrido.
+Cuadrado mágico de Durero :: num :: Durero, 1514 :: 16+3+2+13=34 :: Aparece en el grabado Melancolía I. Sus filas, columnas y diagonales suman 34, y en la última fila está la fecha.
+Cuadrado mágico de la Sagrada Familia :: num :: Subirachs, 1987 :: 1+14+14+4=33 :: En la fachada de la Pasión de la Sagrada Familia. Repite dos números para que todo sume 33.
+Tangram :: geo :: China, hacia 1800 ::  :: Siete piezas de un cuadrado con las que se forman miles de figuras.
+Problema de la mosca y los trenes :: ana :: Von Neumann, s. XX :: t=\frac{d}{v_1+v_2} :: Una mosca vuela de un tren a otro hasta que chocan. Se puede sumar una serie infinita o pensar en el tiempo.
+= Rare
+Problema de Josefo :: com :: Flavio Josefo, siglo I :: J(2^m+\ell)=2\ell+1 :: En un círculo se elimina a una persona de cada dos hasta que queda una. Hay una fórmula para saber dónde ponerse.

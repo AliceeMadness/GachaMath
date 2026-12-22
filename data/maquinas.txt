@@ -3,3 +3,22 @@
 Claude :: apl :: Anthropic, 2023 ::  :: El modelo de inteligencia artificial de Anthropic. Con su ayuda se encontró en 2026 una demostración de la hipótesis de Riemann, comprobada paso a paso en Lean.
 ChatGPT :: apl :: OpenAI, 2022 ::  :: El asistente de inteligencia artificial de OpenAI. Escribe eligiendo cada vez la palabra siguiente según su probabilidad. En 2025, un modelo experimental suyo sacó nivel de oro en la Olimpiada Internacional de Matemáticas.
 Lean :: log :: Leonardo de Moura, 2013 ::  :: Un lenguaje en el que el ordenador comprueba cada paso de una demostración. Su biblioteca Mathlib reúne cientos de miles de teoremas, y en 2026 certificó la prueba de la hipótesis de Riemann.
+Gemini :: apl :: Google DeepMind, 2023 ::  :: El modelo de inteligencia artificial de Google. En 2025, su versión Deep Think sacó nivel de oro en la Olimpiada Internacional de Matemáticas resolviendo cinco de los seis problemas.
+= Epic
+AlphaProof :: log :: Google DeepMind, 2024 ::  :: Aprende a demostrar en Lean jugando contra sí mismo. En 2024 resolvió tres problemas de la Olimpiada Internacional y, junto a AlphaGeometry, llegó al nivel de plata.
+Rocq :: log :: Coquand y Huet, 1989 ::  :: Asistente de demostración que hasta 2025 se llamó Coq. Con él se comprobaron por completo el teorema de los cuatro colores y el de Feit-Thompson.
+Mathlib :: log :: Comunidad de Lean, 2017 ::  :: La biblioteca de matemáticas de Lean, escrita entre cientos de personas: de la aritmética a la geometría algebraica, todo comprobado por ordenador.
+= Ultrarare
+AlphaGeometry :: geo :: Google DeepMind, 2024 ::  :: Un modelo de lenguaje propone trazos auxiliares y un motor lógico deduce. Resuelve problemas de geometría de olimpiada casi como un medallista de oro.
+Isabelle :: log :: Paulson, 1986 ::  :: Asistente de demostración en el que se verificó, línea a línea, el núcleo del sistema operativo seL4.
+HOL Light :: log :: Harrison, 1996 ::  :: Un asistente con un núcleo de unos pocos cientos de líneas. Con él y con Isabelle se terminó en 2014 la prueba formal de la conjetura de Kepler.
+Logic Theorist :: log :: Newell, Simon y Shaw, 1956 ::  :: El primer programa de inteligencia artificial. Demostró 38 de los 52 primeros teoremas de los Principia Mathematica.
+= Rare
+Agda :: log :: Norell, 2007 ::  :: Un lenguaje de programación con tipos dependientes en el que escribir un programa es lo mismo que demostrar un teorema.
+Mizar :: log :: Trybulec, 1973 ::  :: Uno de los primeros sistemas de matemáticas formalizadas. Sus pruebas se parecen mucho a las que escribe una persona.
+Metamath :: log :: Megill, 1993 ::  :: Un lenguaje mínimo de demostraciones: un verificador de unos cientos de líneas comprueba decenas de miles de teoremas.
+ACL2 :: log :: Kaufmann y Moore, 1990 ::  :: Demostrador automático usado en la industria para verificar que los microprocesadores calculan bien.
+Vampire :: log :: Voronkov, 1994 ::  :: Demostrador automático de lógica de primer orden que ha ganado muchas ediciones del campeonato mundial de demostradores.
+Z3 :: log :: Microsoft Research, 2008 ::  :: Un resolutor que decide si una fórmula con números, vectores y funciones tiene solución. Se usa para buscar fallos en programas.
+EQP :: alg :: McCune, 1996 ::  :: El demostrador automático que resolvió la conjetura de Robbins: probó que ciertas ecuaciones bastan para definir un álgebra de Boole.
+Automath :: log :: De Bruijn, 1967 ::  :: El primer lenguaje para que un ordenador comprobara demostraciones. En él se tradujo entero un libro de análisis de Landau.

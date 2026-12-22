@@ -1,0 +1,30 @@
+# Formato: nombre :: campo :: origen :: fórmula LaTeX (vacía: sin fórmula y con la imagen alta) :: descripción
+= Mythic
+Mecanismo de Anticitera :: geo :: Grecia, s. II a. C. ::  :: Un mecanismo de engranajes de bronce, hallado en un naufragio, que predecía eclipses y posiciones de los astros. Es el primer ordenador analógico conocido.
+= Epic
+Máquina analítica :: log :: Babbage y Lovelace, 1837 ::  :: Un ordenador mecánico de uso general que Babbage diseñó y nunca terminó. Ada Lovelace escribió para ella el primer programa.
+Bombe :: log :: Turing y Welchman, 1940 ::  :: Máquina electromecánica con la que en Bletchley Park se descifraban los mensajes de la Enigma alemana.
+ENIAC :: apl :: Mauchly y Eckert, 1945 ::  :: El primer ordenador electrónico de propósito general: unas 18 000 válvulas y casi 30 toneladas. Lo programaban seis mujeres.
+= Ultrarare
+Hueso de Ishango :: num :: Congo, hace unos 20 000 años ::  :: Un hueso con muescas agrupadas que quizá sea uno de los primeros registros numéricos de la humanidad.
+Ábaco :: num :: Mesopotamia, hace más de 4000 años ::  :: Cuentas que se deslizan por varillas para sumar, restar, multiplicar y dividir. Aún se usa en Asia.
+Máquina diferencial :: ana :: Babbage, 1822 :: \Delta^n p(x)=\text{cte} :: Calculaba tablas de polinomios sumando diferencias. En 1991 se construyó una siguiendo sus planos, y funcionó.
+Regla de cálculo :: ana :: Oughtred, 1622 :: \log(ab)=\log a+\log b :: Dos escalas logarítmicas que se deslizan: sumar longitudes es multiplicar números. Viajó en las misiones Apolo.
+Pascalina :: num :: Pascal, 1642 ::  :: Calculadora mecánica que Pascal construyó a los 19 años para ayudar a su padre con los impuestos. Sumaba y restaba con ruedas dentadas.
+Colossus :: log :: Flowers, 1943 ::  :: El primer ordenador electrónico programable. Descifraba en Bletchley Park los mensajes del alto mando alemán.
+Máquina Enigma :: com :: Scherbius, 1918 :: \approx1{,}6\cdot10^{20}\ \text{claves} :: Máquina de cifrado alemana. Los matemáticos polacos y después Turing encontraron cómo romperla.
+Z3 de Zuse :: log :: Zuse, 1941 ::  :: El primer ordenador programable y totalmente automático que funcionó. Trabajaba en binario con relés telefónicos.
+= Rare
+Quipu :: num :: Imperio inca, s. XV ::  :: Cuerdas con nudos con las que los incas llevaban las cuentas en base diez.
+Astrolabio :: geo :: Grecia, s. II a. C. ::  :: Instrumento que proyecta la esfera celeste en un plano. Daba la hora y la altura de los astros.
+Huesos de Napier :: num :: Napier, 1617 ::  :: Varillas con las tablas de multiplicar que convierten una multiplicación en sumas.
+Calculadora de Leibniz :: num :: Leibniz, 1694 ::  :: La primera calculadora que multiplicaba y dividía, gracias a su cilindro escalonado.
+Aritmómetro :: num :: Thomas de Colmar, 1820 ::  :: La primera calculadora mecánica fabricada en serie. Se vendió durante casi un siglo.
+Analizador diferencial :: ana :: Vannevar Bush, 1931 :: \int f(x)\,dx :: Ordenador analógico de ejes y ruedas que resolvía ecuaciones diferenciales integrando mecánicamente.
+Deep Blue :: com :: IBM, 1997 ::  :: El ordenador de ajedrez que ganó a Kaspárov, campeón del mundo, en un encuentro a seis partidas.
+Planímetro :: ana :: Amsler, 1854 :: A=\oint x\,dy :: Al recorrer el borde de una figura con su punta, mide su área. Es el teorema de Green hecho instrumento.
+= Common
+Compás :: geo :: Antigüedad ::  :: Con él y una regla sin marcas se hacen todas las construcciones de Euclides.
+Calculadora HP-35 :: apl :: Hewlett-Packard, 1972 ::  :: La primera calculadora científica de bolsillo. Dejó obsoletas las reglas de cálculo.
+Calculadora gráfica :: ana :: Casio, 1985 ::  :: Calculadora de bolsillo que dibuja funciones. La primera fue la Casio fx-7000G.
+Bastones de Genaille-Lucas :: num :: Genaille y Lucas, 1891 ::  :: Varillas con triángulos que permiten leer el resultado de una multiplicación sin hacer ninguna suma.

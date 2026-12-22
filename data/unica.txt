@@ -1,0 +1,3 @@
+# Formato: nombre :: * (todos los campos) :: origen :: fórmula LaTeX (vacía: imagen alta) :: descripción
+= Ultralegendary
+Matemáticas :: * :: Desde siempre ::  :: Todas las cartas a la vez. Solo puede salirle a quien ya tiene todas las demás, y no se puede intercambiar.
