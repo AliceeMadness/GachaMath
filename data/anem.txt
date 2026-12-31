@@ -1,0 +1,130 @@
+# Formato: nombre :: campo (anem) :: origen :: grupos, separados por comas :: descripción
+# Grupos: jda-2026, jda-2025, comite-liga, comite-enem, socias, equipos, enem
+
+= Mythic
+ANEM :: anem :: Asociación Nacional de Estudiantes de Matemáticas ::  :: La asociación de estudiantes de matemáticas de toda España. Organiza cada año el ENEM y la Liga Matemática.
+ENEM :: anem :: Encuentro Nacional de Estudiantes de Matemáticas ::  :: El congreso de la ANEM: una semana cada verano que reúne a cientos de estudiantes de matemáticas de todo el país.
+Marina Benito Gascueña :: anem :: Presidencia de la ANEM, 2026-27 :: jda-2026,jda-2025,comite-enem :: Presidencia en la Junta Directiva 2026-27; vocalía de Redes Sociales en la Junta Directiva 2025-26; logística en el Comité del ENEM 2027. Universitat de València.
+Laura Lorenzo Martín :: anem :: Vicepresidencia de la ANEM, 2026-27 :: jda-2026,jda-2025 :: Vicepresidencia en la Junta Directiva 2026-27; vocalía de Gestión de Socias en la Junta Directiva 2025-26. Universidad de Extremadura.
+Iván Castro Sánchez :: anem :: Secretaría de la ANEM, 2026-27 :: jda-2026,comite-liga :: Secretaría en la Junta Directiva 2026-27; secretaría en el Comité de la Liga. Universidade de Santiago de Compostela.
+Raquel Izquierdo Pato :: anem :: Tesorería de la ANEM, 2026-27 :: jda-2026,jda-2025,comite-liga :: Tesorería en la Junta Directiva 2026-27; vocalía de Gestión de Miembros en la Junta Directiva 2025-26; redes sociales en el Comité de la Liga. Universidad Autónoma de Madrid.
+Javier Polo Noche :: anem :: Presidencia de la ANEM, 2025-26 :: jda-2025 :: Presidencia en la Junta Directiva 2025-26. Universidade de Santiago de Compostela.
+José Molina Gil :: anem :: Vicepresidencia de la ANEM, 2025-26 :: jda-2025 :: Vicepresidencia en la Junta Directiva 2025-26. Universidad de Málaga.
+Santiago Puyol Miano :: anem :: Secretaría de la ANEM, 2025-26 :: jda-2025 :: Secretaría en la Junta Directiva 2025-26. Universidad de Zaragoza.
+Andrea Díaz Nava :: anem :: Tesorería de la ANEM, 2025-26 :: jda-2025 :: Tesorería en la Junta Directiva 2025-26. Universidad Rey Juan Carlos.
+
+= Epic
+Liga Matemática, III Edición :: anem :: 2025-2026, 21 equipos ::  :: La tercera edición de la Liga Matemática de la ANEM: 21 equipos en tres grupos, Riemann, Lovelace y Euclides.
+Liga Matemática, IV Edición :: anem :: 2026-2027, 27 equipos ::  :: La edición que se está jugando: 27 equipos en tres grupos, Sarga, Taupi y Belinda. La fase final será en Barcelona.
+Darío Fuenmayor Catalani :: anem :: Vocalía de Actividades, 2026-27 :: jda-2026 :: Vocalía de Actividades en la Junta Directiva 2026-27. Universidad de Sevilla.
+Jorge Rico Esteban :: anem :: Vocalía de Comunicación y Cooperación :: jda-2026,jda-2025,comite-enem :: Vocalía de Comunicación y Cooperación en la Junta Directiva 2026-27; vocalía de Comunicación y Cooperación en la Junta Directiva 2025-26; vicepresidencia y tesorería en el Comité del ENEM 2027. Universitat Politècnica de València.
+Juan Francisco Trinidad Navarro :: anem :: Vocalía de Gestión de Miembros, 2026-27 :: jda-2026 :: Vocalía de Gestión de Miembros en la Junta Directiva 2026-27. Universidad de Extremadura.
+Noel Torella Romero :: anem :: Vocalía de Gestión de Socias, 2026-27 :: jda-2026 :: Vocalía de Gestión de Socias en la Junta Directiva 2026-27. Universitat d'Alacant.
+Pelayo Herrero Antolín :: anem :: Vocalía de Igualdad y Diversidad :: jda-2026,jda-2025 :: Vocalía de Igualdad y Diversidad en la Junta Directiva 2026-27; vocalía de Igualdad y Diversidad en la Junta Directiva 2025-26. Universidad de Oviedo.
+Lucas Senande López :: anem :: Vocalía de Política Universitaria, 2026-27 :: jda-2026 :: Vocalía de Política Universitaria en la Junta Directiva 2026-27. Universidad Carlos III de Madrid.
+Aniceto Campos Aragonés :: anem :: Vocalía de Redes Sociales, 2026-27 :: jda-2026 :: Vocalía de Redes Sociales en la Junta Directiva 2026-27. Universidad de Castilla-La Mancha.
+Alejandro Pousa Alonso :: anem :: Vocalía de TIC :: jda-2026,jda-2025,comite-liga :: Vocalía de TIC en la Junta Directiva 2026-27; vocalía de TIC en la Junta Directiva 2025-26; desarrollo web en el Comité de la Liga. Universidade de Santiago de Compostela.
+Adrián Montoya Pavón :: anem :: Portavocía de la Liga Matemática :: jda-2026,jda-2025,comite-liga :: Portavocía de la Liga Matemática en la Junta Directiva 2026-27; portavocía de la Liga Matemática en la Junta Directiva 2025-26; portavocía en el Comité de la Liga. Universidad de Castilla-La Mancha.
+Álvaro Monteagudo Vicente :: anem :: Portavocía del ENEM, 2026-27 :: jda-2026,comite-enem :: Portavocía del ENEM en la Junta Directiva 2026-27; presidencia en el Comité del ENEM 2027. Universitat Politècnica de València.
+Lucía Qin Perera Graña :: anem :: Comité de la Liga Matemática :: comite-liga :: Igualdad y Convivencia en el Comité de la Liga. Universidad de Oviedo.
+Diego González Lozano :: anem :: Comité de la Liga Matemática :: comite-liga :: Creación y Organización de Problemas en el Comité de la Liga. Universidad Autónoma de Madrid.
+Juan Pérez Guerra :: anem :: Comité de la Liga Matemática :: comite-liga :: Creación y Organización de Problemas en el Comité de la Liga. Universidad Politécnica de Madrid.
+Inácio Suárez Camiña :: anem :: Comité de la Liga Matemática :: comite-liga :: Creación y Organización de Problemas en el Comité de la Liga. Universidade de Santiago de Compostela.
+Marc Girona :: anem :: Comité del ENEM València 2027 :: comite-enem :: Vicepresidencia y secretaría en el Comité del ENEM 2027. Universitat de València.
+Xavi González :: anem :: Comité del ENEM València 2027 :: comite-enem :: Gestión web en el Comité del ENEM 2027. Universitat Politècnica de València.
+Elena Lin Moreno :: anem :: Comité del ENEM València 2027 :: comite-enem :: Actividades en el Comité del ENEM 2027. Universitat Politècnica de València.
+Vicent Antón :: anem :: Comité del ENEM València 2027 :: comite-enem :: Logística en el Comité del ENEM 2027. Universitat Politècnica de València.
+Alicia Canuto :: anem :: Comité del ENEM València 2027 :: comite-enem :: Redes sociales en el Comité del ENEM 2027. Universitat de València.
+Laia Girona :: anem :: Comité del ENEM València 2027 :: comite-enem :: Actividades en el Comité del ENEM 2027. Universitat de València.
+Diana Gukasova :: anem :: Comité del ENEM València 2027 :: comite-enem :: Redes sociales en el Comité del ENEM 2027. Universitat Politècnica de València.
+María González García :: anem :: Vocalía de Actividades, 2025-26 :: jda-2025 :: Vocalía de Actividades en la Junta Directiva 2025-26. Universidad de La Rioja y Universidad de Granada.
+Adrián Toledo Martínez :: anem :: Vocalía de Política Universitaria, 2025-26 :: jda-2025 :: Vocalía de Política Universitaria en la Junta Directiva 2025-26. Universitat Politècnica de València.
+Ibai Otero Gómez :: anem :: Portavocía del ENEM, 2025-26 :: jda-2025 :: Portavocía del ENEM en la Junta Directiva 2025-26. Universidade de Santiago de Compostela.
+
+= UltraRare
+ENEM Granada 2000 :: anem :: I ENEM :: enem :: El I Encuentro Nacional de Estudiantes de Matemáticas se celebró en la Universidad de Granada. Fue el primero: aquí empezó la historia de los encuentros.
+ENEM Sevilla 2001 :: anem :: II ENEM :: enem :: El II Encuentro Nacional de Estudiantes de Matemáticas se celebró en la Universidad de Sevilla.
+ENEM Oviedo 2002 :: anem :: III ENEM :: enem :: El III Encuentro Nacional de Estudiantes de Matemáticas se celebró en la Universidad de Oviedo.
+ENEM Santiago de Compostela 2003 :: anem :: IV ENEM :: enem :: El IV Encuentro Nacional de Estudiantes de Matemáticas se celebró en la Universidade de Santiago de Compostela.
+ENEM Alicante 2004 :: anem :: V ENEM :: enem :: El V Encuentro Nacional de Estudiantes de Matemáticas se celebró en la Universitat d'Alacant.
+ENEM Cádiz 2005 :: anem :: VI ENEM :: enem :: El VI Encuentro Nacional de Estudiantes de Matemáticas se celebró en la Universidad de Cádiz.
+ENEM Salamanca 2006 :: anem :: VII ENEM :: enem :: El VII Encuentro Nacional de Estudiantes de Matemáticas se celebró en la Universidad de Salamanca.
+ENEM Granada 2007 :: anem :: VIII ENEM :: enem :: El VIII Encuentro Nacional de Estudiantes de Matemáticas se celebró en la Universidad de Granada.
+ENEM València 2008 :: anem :: IX ENEM :: enem :: El IX Encuentro Nacional de Estudiantes de Matemáticas se celebró en la Universitat de València.
+ENEM Madrid 2009 :: anem :: X ENEM :: enem :: El X Encuentro Nacional de Estudiantes de Matemáticas se celebró en la Universidad Autónoma de Madrid y la Universidad Complutense de Madrid.
+ENEM Extremadura 2010 :: anem :: XI ENEM :: enem :: El XI Encuentro Nacional de Estudiantes de Matemáticas se celebró en la Universidad de Extremadura.
+ENEM La Laguna 2011 :: anem :: XII ENEM :: enem :: El XII Encuentro Nacional de Estudiantes de Matemáticas se celebró en la Universidad de La Laguna.
+ENEM Murcia 2012 :: anem :: XIII ENEM :: enem :: El XIII Encuentro Nacional de Estudiantes de Matemáticas se celebró en la Universidad de Murcia.
+ENEM Illes Balears 2013 :: anem :: XIV ENEM :: enem :: El XIV Encuentro Nacional de Estudiantes de Matemáticas se celebró en la Universitat de les Illes Balears.
+ENEM Málaga 2014 :: anem :: XV ENEM :: enem :: El XV Encuentro Nacional de Estudiantes de Matemáticas se celebró en la Universidad de Málaga.
+ENEM Salamanca 2015 :: anem :: XVI ENEM :: enem :: El XVI Encuentro Nacional de Estudiantes de Matemáticas se celebró en la Universidad de Salamanca.
+ENEM Barcelona 2016 :: anem :: XVII ENEM :: enem :: El XVII Encuentro Nacional de Estudiantes de Matemáticas se celebró en la Universitat Autònoma de Barcelona, la Universitat de Barcelona y la Universitat Politècnica de Catalunya.
+ENEM Sevilla 2017 :: anem :: XVIII ENEM :: enem :: El XVIII Encuentro Nacional de Estudiantes de Matemáticas se celebró en la Universidad de Sevilla.
+ENEM València 2018 :: anem :: XIX ENEM :: enem :: El XIX Encuentro Nacional de Estudiantes de Matemáticas se celebró en la Universitat de València.
+ENEM Granada 2019 :: anem :: XX ENEM :: enem :: El XX Encuentro Nacional de Estudiantes de Matemáticas se celebró en la Universidad de Granada.
+ENEM Valladolid 2020 :: anem :: XXI ENEM :: enem :: El XXI Encuentro Nacional de Estudiantes de Matemáticas se celebró en la Universidad de Valladolid. Por la pandemia se celebró en línea.
+ENEM Murcia 2021 :: anem :: XXII ENEM :: enem :: El XXII Encuentro Nacional de Estudiantes de Matemáticas se celebró en la Universidad de Murcia. Por la pandemia se celebró en línea.
+ENEM València 2022 :: anem :: XXIII ENEM :: enem :: El XXIII Encuentro Nacional de Estudiantes de Matemáticas se celebró en la Universitat de València.
+ENEM Extremadura 2023 :: anem :: XXIV ENEM :: enem :: El XXIV Encuentro Nacional de Estudiantes de Matemáticas se celebró en la Universidad de Extremadura.
+ENEM Madrid 2024 :: anem :: XXV ENEM :: enem :: El XXV Encuentro Nacional de Estudiantes de Matemáticas se celebró en la Universidad Complutense de Madrid, la Universidad Carlos III de Madrid, la Universidad Politécnica de Madrid y la Universidad Rey Juan Carlos.
+ENEM Granada 2025 :: anem :: XXVI ENEM :: enem :: El XXVI Encuentro Nacional de Estudiantes de Matemáticas se celebró en la Universidad de Granada.
+ENEM Santiago de Compostela 2026 :: anem :: XXVII ENEM :: enem :: El XXVII Encuentro Nacional de Estudiantes de Matemáticas se celebró en la Universidade de Santiago de Compostela.
+ENEM València 2027 :: anem :: XXVIII ENEM :: enem :: El XXVIII Encuentro Nacional de Estudiantes de Matemáticas se celebrará en la Universitat Politècnica de València y la Universitat de València.
+GalUAB :: anem :: Liga Matemática, IV Edición, grupo Sarga :: equipos :: Equipo del grupo Sarga en la IV Edición de la Liga Matemática. Su nombre recuerda a Évariste Galois, que con veinte años encontró cuándo una ecuación se puede resolver con radicales.
+URracas del Ebro :: anem :: Liga Matemática, IV Edición, grupo Sarga :: equipos :: Equipo del grupo Sarga en la IV Edición de la Liga Matemática. Unas urracas a orillas del Ebro, el río más caudaloso de España.
+GaUB :: anem :: Liga Matemática, IV Edición, grupo Sarga :: equipos :: Equipo del grupo Sarga en la IV Edición de la Liga Matemática. Su nombre recuerda a Carl Friedrich Gauss, el príncipe de las matemáticas.
+Manzanitas :: anem :: Liga Matemática, IV Edición, grupo Sarga :: equipos :: Equipo del grupo Sarga en la IV Edición de la Liga Matemática. Una manzana como la que, según la leyenda, hizo pensar a Newton en la gravedad.
+Funtor de Breogán :: anem :: Liga Matemática, IV Edición, grupo Sarga :: equipos :: Equipo del grupo Sarga en la IV Edición de la Liga Matemática. Un funtor, la flecha entre categorías, y Breogán, el rey legendario al que el himno gallego llama padre de Galicia.
+RamanULLan :: anem :: Liga Matemática, IV Edición, grupo Sarga :: equipos :: Equipo del grupo Sarga en la IV Edición de la Liga Matemática. Su nombre recuerda a Srinivasa Ramanujan, que veía identidades asombrosas casi sin demostrarlas.
+Fibonachos :: anem :: Liga Matemática, IV Edición, grupo Sarga :: equipos :: Equipo del grupo Sarga en la IV Edición de la Liga Matemática. Fibonacci y unos nachos: cada número de la sucesión es la suma de los dos anteriores.
+Los atmosféricos :: anem :: Liga Matemática, IV Edición, grupo Sarga :: equipos :: Equipo del grupo Sarga en la IV Edición de la Liga Matemática. La atmósfera, donde Lorenz descubrió el caos y el efecto mariposa.
+Los Manchemáticos :: anem :: Liga Matemática, IV Edición, grupo Sarga :: equipos :: Equipo del grupo Sarga en la IV Edición de la Liga Matemática. Matemáticos de La Mancha, tierra de molinos de viento.
+Dragón de Heighway :: anem :: Liga Matemática, IV Edición, grupo Taupi :: equipos :: Equipo del grupo Taupi en la IV Edición de la Liga Matemática. La curva del dragón de Heighway: se dobla una tira de papel por la mitad una y otra vez y se abre en ángulo recto.
+Factoriales :: anem :: Liga Matemática, IV Edición, grupo Taupi :: equipos :: Equipo del grupo Taupi en la IV Edición de la Liga Matemática. El factorial de n multiplica todos los números del 1 al n, y crece más deprisa que cualquier potencia.
+Epsiloneta :: anem :: Liga Matemática, IV Edición, grupo Taupi :: equipos :: Equipo del grupo Taupi en la IV Edición de la Liga Matemática. Épsilon, la letra con que empieza cualquier límite: para todo ε > 0 existe un δ > 0…
+POBLEMA FC :: anem :: Liga Matemática, IV Edición, grupo Taupi :: equipos :: Equipo del grupo Taupi en la IV Edición de la Liga Matemática. Un club de fútbol para un problema, con la R que se perdió por el camino.
+PappUS :: anem :: Liga Matemática, IV Edición, grupo Taupi :: equipos :: Equipo del grupo Taupi en la IV Edición de la Liga Matemática. Su nombre recuerda a Papo de Alejandría y su teorema de los nueve puntos y las nueve rectas.
+UdGenius :: anem :: Liga Matemática, IV Edición, grupo Taupi :: equipos :: Equipo del grupo Taupi en la IV Edición de la Liga Matemática. Un equipo de genios, ni más ni menos.
+Eje Real :: anem :: Liga Matemática, IV Edición, grupo Taupi :: equipos :: Equipo del grupo Taupi en la IV Edición de la Liga Matemática. La recta de los números reales, sin huecos de un extremo al otro.
+LUGRANGE :: anem :: Liga Matemática, IV Edición, grupo Taupi :: equipos :: Equipo del grupo Taupi en la IV Edición de la Liga Matemática. Su nombre recuerda a Joseph-Louis Lagrange y sus multiplicadores para optimizar con restricciones.
+Topólogos Anónimos :: anem :: Liga Matemática, IV Edición, grupo Taupi :: equipos :: Equipo del grupo Taupi en la IV Edición de la Liga Matemática. Para quienes ya no distinguen una taza de un dónut.
+DerUVada :: anem :: Liga Matemática, IV Edición, grupo Belinda :: equipos :: Equipo del grupo Belinda en la IV Edición de la Liga Matemática. La derivada, la pendiente de una curva en cada punto.
+Creo Que Da (CQD) :: anem :: Liga Matemática, IV Edición, grupo Belinda :: equipos :: Equipo del grupo Belinda en la IV Edición de la Liga Matemática. C. Q. D., «como queríamos demostrar», la forma clásica de cerrar una demostración.
+El Margen de Fermat :: anem :: Liga Matemática, IV Edición, grupo Belinda :: equipos :: Equipo del grupo Belinda en la IV Edición de la Liga Matemática. El margen donde Fermat dijo tener una demostración maravillosa que no cabía. Tardó 358 años en aparecer.
+Ni sí ninot :: anem :: Liga Matemática, IV Edición, grupo Belinda :: equipos :: Equipo del grupo Belinda en la IV Edición de la Liga Matemática. Ni sí ni no, como una proposición indecidible, y un ninot, las figuras de las fallas.
+Equipo Sigma Algebra :: anem :: Liga Matemática, IV Edición, grupo Belinda :: equipos :: Equipo del grupo Belinda en la IV Edición de la Liga Matemática. La σ-álgebra, la colección de conjuntos que se pueden medir.
+Dragones de Cantoblanco :: anem :: Liga Matemática, IV Edición, grupo Belinda :: equipos :: Equipo del grupo Belinda en la IV Edición de la Liga Matemática. Unos dragones que llegan desde Cantoblanco echando fuego.
+Función Z de Camarón :: anem :: Liga Matemática, IV Edición, grupo Belinda :: equipos :: Equipo del grupo Belinda en la IV Edición de la Liga Matemática. La función zeta de Riemann, la del problema del millón de dólares, con un guiño a Camarón.
+Eulerianos :: anem :: Liga Matemática, IV Edición, grupo Belinda :: equipos :: Equipo del grupo Belinda en la IV Edición de la Liga Matemática. Por Leonhard Euler y los caminos que recorren cada arista de un grafo una sola vez.
+Los incompletos de Gödel :: anem :: Liga Matemática, IV Edición, grupo Belinda :: equipos :: Equipo del grupo Belinda en la IV Edición de la Liga Matemática. Por los teoremas de incompletitud de Gödel: hay verdades que ningún sistema de axiomas puede demostrar.
+
+= Rare
+Universitat d'Alacant :: anem :: Socia de la ANEM, Alicante :: socias :: Socia de la ANEM. Ha organizado el ENEM en 2004.
+Universidad de Almería :: anem :: Socia de la ANEM, Almería :: socias :: Socia de la ANEM.
+Universitat Autònoma de Barcelona :: anem :: Socia de la ANEM, Barcelona :: socias :: Socia de la ANEM. Ha organizado el ENEM en 2016.
+Universidad Autónoma de Madrid :: anem :: Socia de la ANEM, Madrid :: socias :: Socia de la ANEM. Ha organizado el ENEM en 2009.
+Universidad de Cádiz :: anem :: Socia de la ANEM, Cádiz :: socias :: Socia de la ANEM. Ha organizado el ENEM en 2005.
+Universidad de Cantabria :: anem :: Socia de la ANEM, Santander :: socias :: Socia de la ANEM.
+Universidad Carlos III de Madrid :: anem :: Socia de la ANEM, Madrid :: socias :: Socia de la ANEM. Ha organizado el ENEM en 2024.
+Universidad de Castilla-La Mancha :: anem :: Socia de la ANEM, Castilla-La Mancha :: socias :: Socia de la ANEM.
+Universidad Complutense de Madrid :: anem :: Socia de la ANEM, Madrid :: socias :: Socia de la ANEM. Ha organizado el ENEM en 2009 y 2024.
+Universidad de Extremadura :: anem :: Socia de la ANEM, Extremadura :: socias :: Socia de la ANEM. Ha organizado el ENEM en 2010 y 2023.
+Universidad de Granada :: anem :: Socia de la ANEM, Granada :: socias :: Socia de la ANEM. Ha organizado el ENEM en 2000, 2007, 2019 y 2025.
+Universitat Jaume I :: anem :: Socia de la ANEM, Castelló de la Plana :: socias :: Socia de la ANEM.
+Universidad de La Laguna :: anem :: Socia de la ANEM, Tenerife :: socias :: Socia de la ANEM. Ha organizado el ENEM en 2011.
+Universidad de La Rioja :: anem :: Socia de la ANEM, Logroño :: socias :: Socia de la ANEM.
+Universidad de Málaga :: anem :: Socia de la ANEM, Málaga :: socias :: Socia de la ANEM. Ha organizado el ENEM en 2014.
+Universidad Nebrija :: anem :: Socia de la ANEM, Madrid :: socias :: Socia de la ANEM.
+Universidad de Oviedo :: anem :: Socia de la ANEM, Asturias :: socias :: Socia de la ANEM. Ha organizado el ENEM en 2002.
+Universidad Politécnica de Madrid :: anem :: Socia de la ANEM, Madrid :: socias :: Socia de la ANEM. Ha organizado el ENEM en 2024.
+Universitat Politècnica de València :: anem :: Socia de la ANEM, València :: socias :: Socia de la ANEM. Organizará el ENEM de 2027.
+Universidad Pública de Navarra :: anem :: Socia de la ANEM, Pamplona :: socias :: Socia de la ANEM.
+Universidad Rey Juan Carlos :: anem :: Socia de la ANEM, Madrid :: socias :: Socia de la ANEM. Ha organizado el ENEM en 2024.
+Universidad de Salamanca :: anem :: Socia de la ANEM, Salamanca :: socias :: Socia de la ANEM. Ha organizado el ENEM en 2006 y 2015.
+Universidade de Santiago de Compostela :: anem :: Socia de la ANEM, Santiago de Compostela :: socias :: Socia de la ANEM. Ha organizado el ENEM en 2003 y 2026.
+Universidad de Sevilla :: anem :: Socia de la ANEM, Sevilla :: socias :: Socia de la ANEM. Ha organizado el ENEM en 2001 y 2017.
+Universitat de València :: anem :: Socia de la ANEM, València :: socias :: Socia de la ANEM. Ha organizado el ENEM en 2008, 2018 y 2022, y organizará el de 2027.
+Universidad de Zaragoza :: anem :: Socia de la ANEM, Zaragoza :: socias :: Socia de la ANEM.
+Universidad CEU San Pablo :: anem :: Socia de la ANEM, Madrid :: socias :: Socia de la ANEM.
+CUNEF Universidad :: anem :: Socia de la ANEM, Madrid :: socias :: Socia de la ANEM.
+Universidad de Córdoba :: anem :: Socia de la ANEM, Córdoba :: socias :: Socia de la ANEM.

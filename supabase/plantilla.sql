@@ -18,6 +18,7 @@ create table if not exists juego.cartas(
 -- Categoría y campo, para las minicolecciones.
 alter table juego.cartas add column if not exists tipo text not null default '';
 alter table juego.cartas add column if not exists campo text not null default '';
+alter table juego.cartas add column if not exists grupos text[] not null default '{}';
 create table if not exists juego.misiones(
   id text primary key, orden int not null, texto text not null, clave text not null,
   meta int not null, premio int not null, diaria boolean not null);
@@ -97,9 +98,10 @@ insert into juego.rarezas(id, orden, puntos, prob) values
 on conflict (id) do update set orden = excluded.orden, puntos = excluded.puntos, prob = excluded.prob;
 
 update juego.cartas set activa = false;
-insert into juego.cartas(id, rareza, tipo, campo) values
+insert into juego.cartas(id, rareza, tipo, campo, grupos) values
 {{CARTAS}}
-on conflict (id) do update set rareza = excluded.rareza, tipo = excluded.tipo, campo = excluded.campo, activa = true;
+on conflict (id) do update set rareza = excluded.rareza, tipo = excluded.tipo, campo = excluded.campo,
+  grupos = excluded.grupos, activa = true;
 
 -- Cartas que han cambiado de nombre: quien las tenía las conserva.
 update juego.owned x set carta = r.ahora from (values
@@ -282,6 +284,10 @@ language sql stable set search_path = '' as $$
           when m.clave like 'tipo:%' or m.clave like 'campo:%' then
             (select count(*) from juego.owned o join juego.cartas c on c.id = o.carta and c.activa
              where o.jugador = p.id and split_part(m.clave, ':', 2) = case when m.clave like 'tipo:%' then c.tipo else c.campo end)
+          -- Grupos de la ANEM: una carta puede estar en varios.
+          when m.clave like 'grupo:%' then
+            (select count(*) from juego.owned o join juego.cartas c on c.id = o.carta and c.activa
+             where o.jugador = p.id and split_part(m.clave, ':', 2) = any(c.grupos))
           else juego.hoy(p.id, p_ahora, m.clave) end end::int as va,
       exists(select 1 from juego.recogidas r where r.jugador = p.id and r.mision = m.id
              and r.dia = case when m.diaria then p_ahora / 86400 else 0 end) as ya

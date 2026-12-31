@@ -25,14 +25,20 @@ POINTS = {r["id"]: r["points"] for r in RARITIES}
 FIELDS = {
     "geo": "Geometría", "ana": "Análisis", "alg": "Álgebra", "num": "Teoría de números",
     "top": "Topología", "com": "Combinatoria", "pro": "Probabilidad", "log": "Lógica y conjuntos",
-    "din": "Sistemas dinámicos", "apl": "Matemática aplicada",
+    "din": "Sistemas dinámicos", "apl": "Matemática aplicada", "anem": "ANEM",
 }
 TYPES = {
     "problemas": "Problema del milenio", "matematicos": "Matemáticos",
     "teoremas": "Teoremas", "definiciones": "Definiciones", "conjeturas": "Conjeturas",
     "maquinas": "Máquinas que demuestran", "paradojas": "Paradojas", "acertijos": "Problemas y acertijos",
     "software": "Software", "instrumentos": "Máquinas e instrumentos", "libros": "Libros",
-    "articulos": "Artículos y cartas", "divulgacion": "Divulgación", "unica": "Carta única",
+    "articulos": "Artículos y cartas", "divulgacion": "Divulgación", "anem": "ANEM", "unica": "Carta única",
+}
+# Las cartas de la ANEM van en grupos (una persona puede estar en varios): cada uno es una minicolección.
+GROUPS = {
+    "jda-2026": "Junta Directiva 2026-27", "jda-2025": "Junta Directiva 2025-26",
+    "comite-liga": "Comité de la Liga", "comite-enem": "Comité del ENEM València 2027",
+    "socias": "Universidades socias", "equipos": "Equipos de la IV Liga", "enem": "Ediciones del ENEM",
 }
 GREEK = {"π": "pi", "φ": "phi", "γ": "gamma", "σ": "sigma", "χ": "chi", "℘": "p"}
 
@@ -72,7 +78,13 @@ def load():
             name, field, meta, extra, text = (p.strip() for p in parts)
             card = {"id": slug(name), "name": name, "type": kind, "field": field,
                     "rarity": rarity, "meta": meta, "text": text}
-            if kind == "matematicos":
+            if kind == "anem":  # la cuarta columna son los grupos; la imagen es alta
+                card["groups"] = [g for g in extra.split(",") if g]
+                if any(g not in GROUPS for g in card["groups"]):
+                    raise ValueError(f"{kind}.txt:{n}: grupo desconocido en {extra!r}")
+                if card["id"] in logos:
+                    card["credit"] = logos[card["id"]]
+            elif kind == "matematicos":
                 card["wiki"] = extra
                 if card["id"] in credits:
                     card["credit"] = credits[card["id"]]
@@ -100,11 +112,12 @@ BASE = [c for c in CARDS if c["rarity"] != ULTRA]
 
 
 def load_own_texts():
-    """data/explicaciones_propias.txt: bloques "= id" seguidos de párrafos."""
-    out, file = {}, DATA / "explicaciones_propias.txt"
-    for block in re.split(r"^= ", file.read_text("utf8") if file.exists() else "", flags=re.M)[1:]:
-        card, _, text = block.partition("\n")
-        out[card.strip()] = "\n".join(line for line in text.splitlines() if line.strip())
+    """data/explicaciones_propias.txt y _anem.txt: bloques "= id" seguidos de párrafos."""
+    out = {}
+    for file in (DATA / "explicaciones_propias.txt", DATA / "explicaciones_anem.txt"):
+        for block in re.split(r"^= ", file.read_text("utf8") if file.exists() else "", flags=re.M)[1:]:
+            card, _, text = block.partition("\n")
+            out[card.strip()] = "\n".join(line for line in text.splitlines() if line.strip() and not line.startswith("#"))
     return out
 
 

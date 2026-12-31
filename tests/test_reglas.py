@@ -505,7 +505,26 @@ class Reglas(unittest.TestCase):
         self.assertEqual(self.status(self.ana, "gm_claim", p_id=qid), 409)
         self.assertEqual(self.status(self.blas, "gm_claim", p_id=qid), 409)
         for qid, _, size, _, (kind, value) in sets.values():
-            self.assertEqual(size, sum(1 for c in BASE if c["type" if kind == "tipo" else "field"] == value))
+            if kind == "grupo":
+                self.assertEqual(size, sum(1 for c in BASE if value in c.get("groups", ())))
+            else:
+                self.assertEqual(size, sum(1 for c in BASE if c["type" if kind == "tipo" else "field"] == value))
+
+    def test_grupos_de_la_anem(self):
+        sets = {q[0]: q for q in construir.sets()}
+        qid, _, size, reward, _ = sets["c-g-comite-liga"]
+        cards = [c["id"] for c in BASE if "comite-liga" in c.get("groups", ())]
+        self.assertEqual((len(cards), size), (8, 8))
+        # Una persona de la Junta y del Comité cuenta para las dos minicolecciones.
+        both = next(c for c in cards if "jda-2026" in next(x for x in BASE if x["id"] == c)["groups"])
+        for c in cards[:-1]:
+            self.grant(self.ana, c)
+        quests = {q["id"]: q for q in self.ok(self.ana, "gm_quests")["quests"]}
+        self.assertEqual((quests[qid]["n"], quests[qid]["done"]), (size - 1, False))
+        self.assertGreaterEqual(quests["c-g-jda-2026"]["n"], 1 if both in cards[:-1] else 0)
+        self.assertEqual(quests["c-anem"]["n"], size - 1)
+        self.grant(self.ana, cards[-1])
+        self.assertEqual(self.ok(self.ana, "gm_claim", p_id=qid), {"reward": reward})
 
     def test_una_legendary_recibida_no_da_premio(self):
         self.grant(self.ana, LEGEND[0])

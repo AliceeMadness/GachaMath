@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import reglas
-from cartas import BASE, BY_RARITY, CARDS, DETAILS, FIELDS, RARITIES, RENAMED, TYPES, ULTRA
+from cartas import BASE, BY_RARITY, CARDS, DETAILS, FIELDS, GROUPS, RARITIES, RENAMED, TYPES, ULTRA
 
 
 def write(path, text):
@@ -32,7 +32,10 @@ def sets():
     """Minicolecciones con cartas: id, texto, tamaño, premio, (campo o tipo, valor)."""
     out = []
     for qid, text, (kind, value) in reglas.SETS:
-        size = sum(1 for c in BASE if c["type" if kind == "tipo" else "field"] == value)
+        if kind == "grupo":
+            size = sum(1 for c in BASE if value in c.get("groups", ()))
+        else:
+            size = sum(1 for c in BASE if c["type" if kind == "tipo" else "field"] == value)
         if size:
             out.append((qid, text, size, reglas.set_reward(size), (kind, value)))
     return out
@@ -44,7 +47,8 @@ def sql():
         "TRADE_MIN_AGE": reglas.TRADE_MIN_HOURS * 3600,
         "EMAIL_DOMAIN_RE": re.escape(reglas.EMAIL_DOMAIN),
         "RAREZAS": ",\n".join(f"  ({quote(r['id'])}, {i}, {r['points']}, {r['odds']})" for i, r in enumerate(RARITIES)),
-        "CARTAS": ",\n".join(f"  ({quote(c['id'])}, {quote(c['rarity'])}, {quote(c['type'])}, {quote(c['field'])})" for c in CARDS),
+        "CARTAS": ",\n".join(f"  ({quote(c['id'])}, {quote(c['rarity'])}, {quote(c['type'])}, {quote(c['field'])}, "
+                              f"array[{', '.join(quote(g) for g in c.get('groups', []))}]::text[])" for c in CARDS),
         "ULTRA_ODDS": repr(reglas.ULTRA_ODDS),
         "RENOMBRADAS": ",\n".join(f"  ({quote(a)}, {quote(b)})" for a, b in RENAMED.items()),
     }
@@ -67,7 +71,7 @@ def main():
         raise SystemExit("Cartas sin explicación: " + ", ".join(missing))
     write(ROOT / "docs/data/cartas.json", dump({
         "cards": [{k: v for k, v in c.items() if k != "wiki"} for c in CARDS],
-        "rarities": RARITIES, "fields": FIELDS, "types": TYPES, "renamed": RENAMED,
+        "rarities": RARITIES, "fields": FIELDS, "types": TYPES, "groups": GROUPS, "renamed": RENAMED,
         "rules": {"size": reglas.PACK_SIZE, "every": reglas.PACK_SECONDS, "everyWeekend": reglas.PACK_SECONDS_WEEKEND,
                   "streakMax": reglas.STREAK_MAX, "max": reglas.PACK_MAX, "holo": reglas.HOLO_ODDS,
                   "holoMult": reglas.HOLO_MULT, "tradeMax": reglas.TRADE_MAX_CARDS, "tradeHours": reglas.TRADE_MIN_HOURS,

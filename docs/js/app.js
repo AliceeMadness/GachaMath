@@ -56,7 +56,7 @@ async function busy(button, action) {
 // ------------------------------------------------------------------ cartas
 
 // Nombres cortos de los campos para la cabecera de la carta.
-const SHORT = { geo: "Geometría", ana: "Análisis", alg: "Álgebra", num: "Números", top: "Topología", com: "Combinatoria", pro: "Probabilidad", log: "Lógica", din: "Dinámica", apl: "Aplicada" };
+const SHORT = { geo: "Geometría", ana: "Análisis", alg: "Álgebra", num: "Números", top: "Topología", com: "Combinatoria", pro: "Probabilidad", log: "Lógica", din: "Dinámica", apl: "Aplicada", anem: "ANEM" };
 
 function cardHtml(card, { holo = false, count = 0, missing = false, tag = "button" } = {}) {
   const rarity = cat.rarities.find((r) => r.id === card.rarity).name;
@@ -171,6 +171,7 @@ function openDetail(id, holo) {
         <dt>Rareza</dt><dd class="r-${card.rarity}"><span class="sw"></span>${rarity.name}</dd>
         <dt>Categoría</dt><dd>${cat.types[card.type]}</dd>
         <dt>Campo</dt><dd>${cat.fields[card.field] ?? "Todos"}</dd>
+        ${card.groups?.length ? `<dt>En</dt><dd>${card.groups.map((g) => esc(cat.groups[g])).join(", ")}</dd>` : ""}
         <dt>Origen</dt><dd>${esc(card.meta)}</dd>
         <dt>Puntos</dt><dd>${fmt(rarity.points)} la primera copia</dd>
         ${other ? `<dt>Copias de ${esc(other.name)}</dt><dd>${copies(other.owned.get(id))}</dd>` : ""}
@@ -178,7 +179,9 @@ function openDetail(id, holo) {
       </dl>
       ${canUpgrade ? `<p class="upgrade"><button class="btn main small" id="upgrade">Mejorar a holo</button>
         <span class="mute">Cambia ${cost} de tus ${mine.n - 1} copias normales repetidas por una holo.</span></p>` : ""}
-      ${card.credit ? `<p class="credit">Imagen: ${esc(card.credit.autor)}, <a href="${esc(card.credit.fuente)}" target="_blank" rel="noopener">${esc(card.credit.licencia)}, Wikimedia Commons</a>.${card.type === "matematicos" ? " Recortada." : ""}</p>` : ""}
+      ${card.credit ? `<p class="credit">${card.credit.sitio
+        ? `Logotipo: ${esc(card.credit.autor)}, de <a href="${esc(card.credit.fuente)}" target="_blank" rel="noopener">${esc(card.credit.sitio)}</a>.`
+        : `Imagen: ${esc(card.credit.autor)}, <a href="${esc(card.credit.fuente)}" target="_blank" rel="noopener">${esc(card.credit.licencia)}, Wikimedia Commons</a>.${card.type === "matematicos" ? " Recortada." : ""}`}</p>` : ""}
     </div>
     <div class="story"><h3>${card.type === "matematicos" ? "Su historia" : "En detalle"}</h3><div class="text"><p class="mute">Cargando la explicación…</p></div>
       <button class="btn" data-close>Cerrar</button></div></div>`;
@@ -621,7 +624,8 @@ function filterBar(status) {
     ${status ? `<select name="status" aria-label="Estado">${status.map(([v, t]) => `<option value="${v}">${t}</option>`).join("")}</select>` : ""}
     <select name="rarity" aria-label="Rareza">${options([...cat.rarities].reverse().map((r) => [r.id, r.name]), "Todas las rarezas")}</select>
     <select name="type" aria-label="Categoría">${options(Object.entries(cat.types), "Todas las categorías")}</select>
-    <select name="field" aria-label="Campo">${options(Object.entries(cat.fields), "Todos los campos")}</select></form>
+    <select name="field" aria-label="Campo">${options(Object.entries(cat.fields), "Todos los campos")}</select>
+    <select name="group" aria-label="Grupo de la ANEM" hidden>${options(Object.entries(cat.groups), "Toda la ANEM")}</select></form>
     <p class="mute num" id="found" role="status"></p><br><div class="grid"></div>`;
 }
 
@@ -635,7 +639,11 @@ function wireGrid(have) {
   const form = $(".filters"), grid = $(".grid");
   const draw = () => {
     const f = Object.fromEntries(new FormData(form)), q = fold(f.q.trim());
+    // Los grupos (Junta, comités, equipos...) solo existen dentro de la categoría ANEM.
+    form.group.hidden = f.type !== "anem";
+    const group = f.type === "anem" && f.group;
     const list = cat.cards.filter((c) => (!f.rarity || c.rarity === f.rarity) && (!f.type || c.type === f.type) && (!f.field || c.field === f.field)
+      && (!group || c.groups?.includes(group))
       && (!q || fold(`${c.name} ${c.meta}`).includes(q)) && (!have || STATUS[f.status](have.get(c.id))));
     $("#found").textContent = plural(list.length, "carta", "cartas");
     grid.innerHTML = list.length ? list.map((c) => {
@@ -661,7 +669,7 @@ function collectionPage(_, query) {
       <span class="mute">${plural(holos, "holo nueva", "holos nuevas")} en ${plural(ups.length, "carta", "cartas")}, a cambio de ${fmt(holos * cost)} copias repetidas.</span></p>` : ""}
     ${filterBar([["all", "Todas"], ["have", "Las que tengo"], ["miss", "Las que me faltan"], ["dup", "Repetidas"], ["holo", "Holo"], ["up", "Se pueden mejorar a holo"]])}</section>`, "Colección");
   const form = $(".filters");
-  for (const k of ["type", "field", "status", "rarity"]) if (query?.get(k) && form[k]) form[k].value = query.get(k);
+  for (const k of ["type", "field", "group", "status", "rarity"]) if (query?.get(k) && form[k]) form[k].value = query.get(k);
   wireGrid(owned);
   $("#upgrade-all")?.addEventListener("click", (e) => busy(e.currentTarget, async () => {
     if (!confirm(`Se cambiarán ${fmt(holos * cost)} copias repetidas por ${plural(holos, "holo", "holos")}. De cada carta te quedas al menos con una normal. ¿Seguimos?`)) return;
@@ -729,7 +737,10 @@ async function questsPage() {
   const data = await api("quests");
   const h = Math.floor(data.reset / 3600), m = Math.floor((data.reset % 3600) / 60);
   // Las minicolecciones llevan a la colección filtrada en las cartas que faltan.
-  const filter = (q) => { const k = q.id.slice(2); return `#/coleccion?${k in cat.fields ? "field" : "type"}=${k}&status=miss`; };
+  const filter = (q) => {
+    if (q.id.startsWith("c-g-")) return `#/coleccion?type=anem&group=${q.id.slice(4)}&status=miss`;
+    const k = q.id.slice(2); return `#/coleccion?${k in cat.fields ? "field" : "type"}=${k}&status=miss`;
+  };
   const item = (q) => `<div class="quest ${q.claimed ? "claimed" : ""}"><span>${q.text}${q.id.startsWith("c-") && !q.done ? ` <a class="small" href="${filter(q)}">Ver las que faltan</a>` : ""}</span>
     <div class="progress" role="img" aria-label="${q.n} de ${q.goal}"><i style="width:${(100 * q.n) / q.goal}%"></i></div>
     <span class="num">${fmt(q.n)} de ${fmt(q.goal)}</span>

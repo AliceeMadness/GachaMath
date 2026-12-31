@@ -15,7 +15,7 @@ from escenas import D
 import motor
 
 OUT = Path(__file__).resolve().parent.parent.parent / "docs" / "img" / "dibujos"
-MODULOS = ["analisis", "analisis2", "geometria", "geometria2", "algebra", "numeros", "topologia", "discreta", "azar", "aplicada", "personas", "acertijos", "ideas", "obras"]
+MODULOS = ["analisis", "analisis2", "geometria", "geometria2", "algebra", "numeros", "topologia", "discreta", "azar", "aplicada", "personas", "acertijos", "ideas", "obras", "anem"]
 BY_ID = {c["id"]: c for c in CARDS}
 ORIGEN = {}
 for _m in MODULOS:

@@ -2,6 +2,25 @@
 // así vuelve a salir el punto rojo a quien ya había leído las anteriores.
 export const NOTES = [
   {
+    id: "2026-12-31a",
+    date: "31 de diciembre de 2026",
+    title: "120 cartas de la ANEM",
+    sections: [
+      ["Cartas nuevas", [
+        "<b>Nueva categoría: ANEM.</b> 120 cartas de la Asociación Nacional de Estudiantes de Matemáticas: ya hay 2386 cartas.",
+        "<b>Las Juntas Directivas Ampliadas</b> de 2026-27 y de 2025-26. Presidencia, vicepresidencia, secretaría y tesorería son Míticas; el resto de la Junta, Épicas.",
+        "<b>El Comité de la Liga Matemática y el Comité Organizador del ENEM València 2027</b>, todas Épicas.",
+        "<b>Las 29 universidades socias</b>, con su escudo o su logotipo, como Raras.",
+        "<b>Los 27 equipos de la IV Liga Matemática</b>, en sus grupos Sarga, Taupi y Belinda, y <b>los 28 ENEM</b>, de Granada 2000 a València 2027, como Ultrararas.",
+        "Y cuatro cartas más: la ANEM y el ENEM, Míticas, y la III y la IV Edición de la Liga Matemática, Épicas.",
+      ]],
+      ["Minicolecciones", [
+        "<b>Ocho minicolecciones nuevas</b> en Misiones: toda la ANEM, cada una de las dos Juntas, cada comité, las universidades socias, los equipos de la IV Liga y todos los ENEM. Quien está en varios grupos cuenta para todos ellos.",
+        "En Colección, al elegir la categoría ANEM aparece un filtro nuevo para ver solo un grupo.",
+      ]],
+    ],
+  },
+  {
     id: "2026-12-22c",
     date: "22 de diciembre de 2026",
     title: "520 cartas nuevas, el Mercado, el chat, mejoras a holo, minicolecciones y la Ultralegendaria",

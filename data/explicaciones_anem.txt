@@ -1,0 +1,544 @@
+# Explicaciones de las cartas de la ANEM. "= id" abre una carta; cada línea es un párrafo.
+
+= anem
+La Asociación Nacional de Estudiantes de Matemáticas reúne a las delegaciones de estudiantes de 29 universidades españolas. Sus socias no son personas sueltas, sino las delegaciones de estudiantes o los órganos de representación de las facultades.
+Cada año organiza el Encuentro Nacional de Estudiantes de Matemáticas, el ENEM, que se celebra desde el año 2000, y la Liga Matemática, una competición entre equipos de universidades. La dirige una Junta Directiva Ampliada que se renueva cada año en la Asamblea General, la AGANEM.
+
+= enem
+«El ENEM es el Encuentro Nacional de Estudiantes de Matemáticas, y se entiende como el Congreso de la ANEM.» Así lo define la propia asociación.
+El primero se celebró en la Universidad de Granada en el año 2000, y desde entonces hay uno cada verano en una ciudad distinta: 28 contando el de València 2027. Durante el encuentro se celebra también la Asamblea General de la ANEM, donde se renueva la Junta Directiva.
+
+= liga-matematica-iii-edicion
+La III Edición de la Liga Matemática se anunció el 15 de septiembre de 2025 y se inauguró en línea el 11 de octubre. Los equipos, de al menos seis estudiantes de grado o máster de una misma universidad, se repartieron en tres grupos de siete: Riemann, Lovelace y Euclides.
+Durante la fase regular se jugaron más de 60 partidos, casi todos a distancia. La fase final se celebró en abril de 2026 en CUNEF Universidad, en Madrid.
+
+= liga-matematica-iv-edicion
+La IV Edición de la Liga Matemática empezó el 5 de octubre de 2026 con 27 equipos de toda España, repartidas en tres grupos de nueve: Sarga, Taupi y Belinda.
+La Asamblea General celebrada durante el XXVII ENEM aprobó por unanimidad que la fase final sea en Barcelona, durante la segunda quincena de abril de 2027, organizada por estudiantes de la Universitat Autònoma de Barcelona.
+
+= marina-benito-gascuena
+Forma parte de la Junta Directiva Ampliada de la ANEM 2026-27, renovada en la Asamblea General de Santiago de Compostela del 22 de julio de 2026, con el cargo de presidencia.
+También forma parte de la Junta Directiva Ampliada de la ANEM 2025-26, renovada en la Asamblea General de Granada del 25 de julio de 2025: vocalía de Redes Sociales.
+También forma parte del Comité Organizador del XXVIII ENEM, que se celebrará en València del 26 al 31 de julio de 2027, en la Universitat Politècnica de València y en el campus de Burjassot de la Universitat de València: logística.
+Estudia en la Universitat de València. Estudia el grado en Matemáticas.
+
+= laura-lorenzo-martin
+Forma parte de la Junta Directiva Ampliada de la ANEM 2026-27, renovada en la Asamblea General de Santiago de Compostela del 22 de julio de 2026, con el cargo de vicepresidencia.
+También forma parte de la Junta Directiva Ampliada de la ANEM 2025-26, renovada en la Asamblea General de Granada del 25 de julio de 2025: vocalía de Gestión de Socias.
+Estudia en la Universidad de Extremadura.
+
+= ivan-castro-sanchez
+Forma parte de la Junta Directiva Ampliada de la ANEM 2026-27, renovada en la Asamblea General de Santiago de Compostela del 22 de julio de 2026, con el cargo de secretaría.
+También forma parte del Comité de la Liga Matemática, el organismo que organiza el funcionamiento de la competición: secretaría.
+Estudia en la Universidade de Santiago de Compostela.
+
+= raquel-izquierdo-pato
+Forma parte de la Junta Directiva Ampliada de la ANEM 2026-27, renovada en la Asamblea General de Santiago de Compostela del 22 de julio de 2026, con el cargo de tesorería.
+También forma parte de la Junta Directiva Ampliada de la ANEM 2025-26, renovada en la Asamblea General de Granada del 25 de julio de 2025: vocalía de Gestión de Miembros.
+También forma parte del Comité de la Liga Matemática, el organismo que organiza el funcionamiento de la competición: redes Sociales.
+Estudia en la Universidad Autónoma de Madrid.
+
+= dario-fuenmayor-catalani
+Forma parte de la Junta Directiva Ampliada de la ANEM 2026-27, renovada en la Asamblea General de Santiago de Compostela del 22 de julio de 2026, con el cargo de vocalía de Actividades.
+Estudia en la Universidad de Sevilla.
+
+= jorge-rico-esteban
+Forma parte de la Junta Directiva Ampliada de la ANEM 2026-27, renovada en la Asamblea General de Santiago de Compostela del 22 de julio de 2026, con el cargo de vocalía de Comunicación y Cooperación.
+También forma parte de la Junta Directiva Ampliada de la ANEM 2025-26, renovada en la Asamblea General de Granada del 25 de julio de 2025: vocalía de Comunicación y Cooperación.
+También forma parte del Comité Organizador del XXVIII ENEM, que se celebrará en València del 26 al 31 de julio de 2027, en la Universitat Politècnica de València y en el campus de Burjassot de la Universitat de València: vicepresidencia y tesorería.
+Estudia en la Universitat Politècnica de València. Estudia el doble grado en Matemáticas e Ingeniería Civil.
+
+= juan-francisco-trinidad-navarro
+Forma parte de la Junta Directiva Ampliada de la ANEM 2026-27, renovada en la Asamblea General de Santiago de Compostela del 22 de julio de 2026, con el cargo de vocalía de Gestión de Miembros.
+Estudia en la Universidad de Extremadura.
+
+= noel-torella-romero
+Forma parte de la Junta Directiva Ampliada de la ANEM 2026-27, renovada en la Asamblea General de Santiago de Compostela del 22 de julio de 2026, con el cargo de vocalía de Gestión de Socias.
+Estudia en la Universitat d'Alacant.
+
+= pelayo-herrero-antolin
+Forma parte de la Junta Directiva Ampliada de la ANEM 2026-27, renovada en la Asamblea General de Santiago de Compostela del 22 de julio de 2026, con el cargo de vocalía de Igualdad y Diversidad.
+También forma parte de la Junta Directiva Ampliada de la ANEM 2025-26, renovada en la Asamblea General de Granada del 25 de julio de 2025: vocalía de Igualdad y Diversidad, desde que quedó vacante durante el curso.
+Estudia en la Universidad de Oviedo.
+
+= lucas-senande-lopez
+Forma parte de la Junta Directiva Ampliada de la ANEM 2026-27, renovada en la Asamblea General de Santiago de Compostela del 22 de julio de 2026, con el cargo de vocalía de Política Universitaria.
+Estudia en la Universidad Carlos III de Madrid.
+
+= aniceto-campos-aragones
+Forma parte de la Junta Directiva Ampliada de la ANEM 2026-27, renovada en la Asamblea General de Santiago de Compostela del 22 de julio de 2026, con el cargo de vocalía de Redes Sociales.
+Estudia en la Universidad de Castilla-La Mancha.
+
+= alejandro-pousa-alonso
+Forma parte de la Junta Directiva Ampliada de la ANEM 2026-27, renovada en la Asamblea General de Santiago de Compostela del 22 de julio de 2026, con el cargo de vocalía de TIC.
+También forma parte de la Junta Directiva Ampliada de la ANEM 2025-26, renovada en la Asamblea General de Granada del 25 de julio de 2025: vocalía de TIC, desde que quedó vacante durante el curso.
+También forma parte del Comité de la Liga Matemática, el organismo que organiza el funcionamiento de la competición: desarrollo web.
+Estudia en la Universidade de Santiago de Compostela.
+
+= adrian-montoya-pavon
+Forma parte de la Junta Directiva Ampliada de la ANEM 2026-27, renovada en la Asamblea General de Santiago de Compostela del 22 de julio de 2026, con el cargo de portavocía de la Liga Matemática.
+También forma parte de la Junta Directiva Ampliada de la ANEM 2025-26, renovada en la Asamblea General de Granada del 25 de julio de 2025: portavocía de la Liga Matemática.
+También forma parte del Comité de la Liga Matemática, el organismo que organiza el funcionamiento de la competición: portavocía.
+Estudia en la Universidad de Castilla-La Mancha.
+
+= alvaro-monteagudo-vicente
+Forma parte de la Junta Directiva Ampliada de la ANEM 2026-27, renovada en la Asamblea General de Santiago de Compostela del 22 de julio de 2026, con el cargo de portavocía del ENEM.
+También forma parte del Comité Organizador del XXVIII ENEM, que se celebrará en València del 26 al 31 de julio de 2027, en la Universitat Politècnica de València y en el campus de Burjassot de la Universitat de València: presidencia del ENEM.
+Estudia en la Universitat Politècnica de València. Estudia el doble grado en Matemáticas y Administración y Dirección de Empresas.
+
+= lucia-qin-perera-grana
+Forma parte del Comité de la Liga Matemática, el organismo que organiza el funcionamiento de la competición, con el cargo de igualdad y convivencia.
+Estudia en la Universidad de Oviedo.
+
+= diego-gonzalez-lozano
+Forma parte del Comité de la Liga Matemática, el organismo que organiza el funcionamiento de la competición, con el cargo de creación y organización de problemas.
+Estudia en la Universidad Autónoma de Madrid.
+
+= juan-perez-guerra
+Forma parte del Comité de la Liga Matemática, el organismo que organiza el funcionamiento de la competición, con el cargo de creación y organización de problemas.
+Estudia en la Universidad Politécnica de Madrid.
+
+= inacio-suarez-camina
+Forma parte del Comité de la Liga Matemática, el organismo que organiza el funcionamiento de la competición, con el cargo de creación y organización de problemas.
+Estudia en la Universidade de Santiago de Compostela.
+
+= marc-girona
+Forma parte del Comité Organizador del XXVIII ENEM, que se celebrará en València del 26 al 31 de julio de 2027, en la Universitat Politècnica de València y en el campus de Burjassot de la Universitat de València, con el cargo de vicepresidencia y secretaría.
+Estudia en la Universitat de València. Estudia el doble grado en Matemáticas y Física.
+
+= xavi-gonzalez
+Forma parte del Comité Organizador del XXVIII ENEM, que se celebrará en València del 26 al 31 de julio de 2027, en la Universitat Politècnica de València y en el campus de Burjassot de la Universitat de València, con el cargo de gestión web.
+Estudia en la Universitat Politècnica de València. Estudia el doble grado en Matemáticas e Ingeniería de Telecomunicaciones.
+
+= elena-lin-moreno
+Forma parte del Comité Organizador del XXVIII ENEM, que se celebrará en València del 26 al 31 de julio de 2027, en la Universitat Politècnica de València y en el campus de Burjassot de la Universitat de València, con el cargo de actividades.
+Estudia en la Universitat Politècnica de València. Estudia el doble grado en Matemáticas e Ingeniería Civil.
+
+= vicent-anton
+Forma parte del Comité Organizador del XXVIII ENEM, que se celebrará en València del 26 al 31 de julio de 2027, en la Universitat Politècnica de València y en el campus de Burjassot de la Universitat de València, con el cargo de logística.
+Estudia en la Universitat Politècnica de València. Estudia el doble grado en Matemáticas y Administración y Dirección de Empresas.
+
+= alicia-canuto
+Forma parte del Comité Organizador del XXVIII ENEM, que se celebrará en València del 26 al 31 de julio de 2027, en la Universitat Politècnica de València y en el campus de Burjassot de la Universitat de València, con el cargo de redes sociales.
+Estudia en la Universitat de València. Estudia el grado en Matemáticas.
+
+= laia-girona
+Forma parte del Comité Organizador del XXVIII ENEM, que se celebrará en València del 26 al 31 de julio de 2027, en la Universitat Politècnica de València y en el campus de Burjassot de la Universitat de València, con el cargo de actividades.
+Estudia en la Universitat de València. Estudia el grado en Matemáticas.
+
+= diana-gukasova
+Forma parte del Comité Organizador del XXVIII ENEM, que se celebrará en València del 26 al 31 de julio de 2027, en la Universitat Politècnica de València y en el campus de Burjassot de la Universitat de València, con el cargo de redes sociales.
+Estudia en la Universitat Politècnica de València. Estudia el doble grado en Matemáticas e Ingeniería Geomática y Topografía.
+
+= javier-polo-noche
+Forma parte de la Junta Directiva Ampliada de la ANEM 2025-26, renovada en la Asamblea General de Granada del 25 de julio de 2025, con el cargo de presidencia.
+Estudia en la Universidade de Santiago de Compostela.
+
+= jose-molina-gil
+Forma parte de la Junta Directiva Ampliada de la ANEM 2025-26, renovada en la Asamblea General de Granada del 25 de julio de 2025, con el cargo de vicepresidencia.
+Estudia en la Universidad de Málaga.
+
+= santiago-puyol-miano
+Forma parte de la Junta Directiva Ampliada de la ANEM 2025-26, renovada en la Asamblea General de Granada del 25 de julio de 2025, con el cargo de secretaría.
+Estudia en la Universidad de Zaragoza.
+
+= andrea-diaz-nava
+Forma parte de la Junta Directiva Ampliada de la ANEM 2025-26, renovada en la Asamblea General de Granada del 25 de julio de 2025, con el cargo de tesorería.
+Estudia en la Universidad Rey Juan Carlos.
+
+= maria-gonzalez-garcia
+Forma parte de la Junta Directiva Ampliada de la ANEM 2025-26, renovada en la Asamblea General de Granada del 25 de julio de 2025, con el cargo de vocalía de Actividades.
+Estudia en la Universidad de La Rioja y en la Universidad de Granada.
+
+= adrian-toledo-martinez
+Forma parte de la Junta Directiva Ampliada de la ANEM 2025-26, renovada en la Asamblea General de Granada del 25 de julio de 2025, con el cargo de vocalía de Política Universitaria.
+Estudia en la Universitat Politècnica de València.
+
+= ibai-otero-gomez
+Forma parte de la Junta Directiva Ampliada de la ANEM 2025-26, renovada en la Asamblea General de Granada del 25 de julio de 2025, con el cargo de portavocía del ENEM.
+Estudia en la Universidade de Santiago de Compostela.
+
+= enem-granada-2000
+El I ENEM se celebró en 2000 en la Universidad de Granada.
+Fue el primero: aquí empezó la historia de los encuentros.
+El ENEM es el congreso de la ANEM: durante una semana reúne a estudiantes de matemáticas de todo el país con charlas, talleres y actividades, y en él se celebra la Asamblea General de la asociación.
+
+= enem-sevilla-2001
+El II ENEM se celebró en 2001 en la Universidad de Sevilla.
+El ENEM es el congreso de la ANEM: durante una semana reúne a estudiantes de matemáticas de todo el país con charlas, talleres y actividades, y en él se celebra la Asamblea General de la asociación.
+
+= enem-oviedo-2002
+El III ENEM se celebró en 2002 en la Universidad de Oviedo.
+El ENEM es el congreso de la ANEM: durante una semana reúne a estudiantes de matemáticas de todo el país con charlas, talleres y actividades, y en él se celebra la Asamblea General de la asociación.
+
+= enem-santiago-de-compostela-2003
+El IV ENEM se celebró en 2003 en la Universidade de Santiago de Compostela.
+El ENEM es el congreso de la ANEM: durante una semana reúne a estudiantes de matemáticas de todo el país con charlas, talleres y actividades, y en él se celebra la Asamblea General de la asociación.
+
+= enem-alicante-2004
+El V ENEM se celebró en 2004 en la Universitat d'Alacant.
+El ENEM es el congreso de la ANEM: durante una semana reúne a estudiantes de matemáticas de todo el país con charlas, talleres y actividades, y en él se celebra la Asamblea General de la asociación.
+
+= enem-cadiz-2005
+El VI ENEM se celebró en 2005 en la Universidad de Cádiz.
+El ENEM es el congreso de la ANEM: durante una semana reúne a estudiantes de matemáticas de todo el país con charlas, talleres y actividades, y en él se celebra la Asamblea General de la asociación.
+
+= enem-salamanca-2006
+El VII ENEM se celebró en 2006 en la Universidad de Salamanca.
+El ENEM es el congreso de la ANEM: durante una semana reúne a estudiantes de matemáticas de todo el país con charlas, talleres y actividades, y en él se celebra la Asamblea General de la asociación.
+
+= enem-granada-2007
+El VIII ENEM se celebró en 2007 en la Universidad de Granada.
+El ENEM es el congreso de la ANEM: durante una semana reúne a estudiantes de matemáticas de todo el país con charlas, talleres y actividades, y en él se celebra la Asamblea General de la asociación.
+
+= enem-valencia-2008
+El IX ENEM se celebró en 2008 en la Universitat de València.
+El ENEM es el congreso de la ANEM: durante una semana reúne a estudiantes de matemáticas de todo el país con charlas, talleres y actividades, y en él se celebra la Asamblea General de la asociación.
+
+= enem-madrid-2009
+El X ENEM se celebró en 2009 en la Universidad Autónoma de Madrid y la Universidad Complutense de Madrid.
+El ENEM es el congreso de la ANEM: durante una semana reúne a estudiantes de matemáticas de todo el país con charlas, talleres y actividades, y en él se celebra la Asamblea General de la asociación.
+
+= enem-extremadura-2010
+El XI ENEM se celebró en 2010 en la Universidad de Extremadura.
+El ENEM es el congreso de la ANEM: durante una semana reúne a estudiantes de matemáticas de todo el país con charlas, talleres y actividades, y en él se celebra la Asamblea General de la asociación.
+
+= enem-la-laguna-2011
+El XII ENEM se celebró en 2011 en la Universidad de La Laguna.
+El ENEM es el congreso de la ANEM: durante una semana reúne a estudiantes de matemáticas de todo el país con charlas, talleres y actividades, y en él se celebra la Asamblea General de la asociación.
+
+= enem-murcia-2012
+El XIII ENEM se celebró en 2012 en la Universidad de Murcia.
+El ENEM es el congreso de la ANEM: durante una semana reúne a estudiantes de matemáticas de todo el país con charlas, talleres y actividades, y en él se celebra la Asamblea General de la asociación.
+
+= enem-illes-balears-2013
+El XIV ENEM se celebró en 2013 en la Universitat de les Illes Balears.
+El ENEM es el congreso de la ANEM: durante una semana reúne a estudiantes de matemáticas de todo el país con charlas, talleres y actividades, y en él se celebra la Asamblea General de la asociación.
+
+= enem-malaga-2014
+El XV ENEM se celebró en 2014 en la Universidad de Málaga.
+El ENEM es el congreso de la ANEM: durante una semana reúne a estudiantes de matemáticas de todo el país con charlas, talleres y actividades, y en él se celebra la Asamblea General de la asociación.
+
+= enem-salamanca-2015
+El XVI ENEM se celebró en 2015 en la Universidad de Salamanca.
+En su Asamblea General, el 31 de julio de 2015, se renovó la Junta Directiva de la ANEM.
+El ENEM es el congreso de la ANEM: durante una semana reúne a estudiantes de matemáticas de todo el país con charlas, talleres y actividades, y en él se celebra la Asamblea General de la asociación.
+
+= enem-barcelona-2016
+El XVII ENEM se celebró en 2016 en la Universitat Autònoma de Barcelona, la Universitat de Barcelona y la Universitat Politècnica de Catalunya.
+El ENEM es el congreso de la ANEM: durante una semana reúne a estudiantes de matemáticas de todo el país con charlas, talleres y actividades, y en él se celebra la Asamblea General de la asociación.
+
+= enem-sevilla-2017
+El XVIII ENEM se celebró en 2017 en la Universidad de Sevilla.
+El ENEM es el congreso de la ANEM: durante una semana reúne a estudiantes de matemáticas de todo el país con charlas, talleres y actividades, y en él se celebra la Asamblea General de la asociación.
+
+= enem-valencia-2018
+El XIX ENEM se celebró en 2018 en la Universitat de València.
+En su Asamblea General, el 25 de julio de 2018, se renovó la Junta Directiva de la ANEM.
+El ENEM es el congreso de la ANEM: durante una semana reúne a estudiantes de matemáticas de todo el país con charlas, talleres y actividades, y en él se celebra la Asamblea General de la asociación.
+
+= enem-granada-2019
+El XX ENEM se celebró en 2019 en la Universidad de Granada.
+El ENEM es el congreso de la ANEM: durante una semana reúne a estudiantes de matemáticas de todo el país con charlas, talleres y actividades, y en él se celebra la Asamblea General de la asociación.
+
+= enem-valladolid-2020
+El XXI ENEM se celebró en 2020 en la Universidad de Valladolid.
+Por la pandemia se celebró en línea.
+El ENEM es el congreso de la ANEM: durante una semana reúne a estudiantes de matemáticas de todo el país con charlas, talleres y actividades, y en él se celebra la Asamblea General de la asociación.
+
+= enem-murcia-2021
+El XXII ENEM se celebró en 2021 en la Universidad de Murcia.
+Por la pandemia se celebró en línea.
+El ENEM es el congreso de la ANEM: durante una semana reúne a estudiantes de matemáticas de todo el país con charlas, talleres y actividades, y en él se celebra la Asamblea General de la asociación.
+
+= enem-valencia-2022
+El XXIII ENEM se celebró en 2022 en la Universitat de València.
+En su Asamblea General, el 29 de julio de 2022, se renovó la Junta Directiva de la ANEM.
+El ENEM es el congreso de la ANEM: durante una semana reúne a estudiantes de matemáticas de todo el país con charlas, talleres y actividades, y en él se celebra la Asamblea General de la asociación.
+
+= enem-extremadura-2023
+El XXIV ENEM se celebró en 2023 en la Universidad de Extremadura.
+Se celebró en Badajoz. En su Asamblea General, el 28 de julio de 2023, se renovó la Junta Directiva de la ANEM.
+El ENEM es el congreso de la ANEM: durante una semana reúne a estudiantes de matemáticas de todo el país con charlas, talleres y actividades, y en él se celebra la Asamblea General de la asociación.
+
+= enem-madrid-2024
+El XXV ENEM se celebró en 2024 en la Universidad Complutense de Madrid, la Universidad Carlos III de Madrid, la Universidad Politécnica de Madrid y la Universidad Rey Juan Carlos.
+Lo organizaron cuatro universidades a la vez. En su Asamblea General, el 25 de julio de 2024, se renovó la Junta Directiva de la ANEM.
+El ENEM es el congreso de la ANEM: durante una semana reúne a estudiantes de matemáticas de todo el país con charlas, talleres y actividades, y en él se celebra la Asamblea General de la asociación.
+
+= enem-granada-2025
+El XXVI ENEM se celebró en 2025 en la Universidad de Granada.
+Volvió a Granada 25 años después del primero. En su Asamblea General, el 25 de julio de 2025, se renovó la Junta Directiva de la ANEM.
+El ENEM es el congreso de la ANEM: durante una semana reúne a estudiantes de matemáticas de todo el país con charlas, talleres y actividades, y en él se celebra la Asamblea General de la asociación.
+
+= enem-santiago-de-compostela-2026
+El XXVII ENEM se celebró en 2026 en la Universidade de Santiago de Compostela.
+En su Asamblea General, el 22 de julio de 2026, se renovó la Junta Directiva de la ANEM y se eligió Barcelona como sede de la fase final de la IV Liga Matemática.
+El ENEM es el congreso de la ANEM: durante una semana reúne a estudiantes de matemáticas de todo el país con charlas, talleres y actividades, y en él se celebra la Asamblea General de la asociación.
+
+= enem-valencia-2027
+El XXVIII ENEM se celebrará en 2027 en la Universitat Politècnica de València y la Universitat de València.
+Se celebrará del 26 al 31 de julio de 2027 en dos sedes: la Universitat Politècnica de València y el campus de Burjassot de la Universitat de València.
+El ENEM es el congreso de la ANEM: durante una semana reúne a estudiantes de matemáticas de todo el país con charlas, talleres y actividades, y en él se celebra la Asamblea General de la asociación.
+
+= universitat-d-alacant
+La delegación de estudiantes de matemáticas de la Universitat d'Alacant es socia de la ANEM.
+Ha organizado el ENEM en 2004.
+Alicante acogió las Asambleas Generales de marzo de 2017 y de octubre de 2021.
+De aquí es una de las cartas de la ANEM: Noel Torella Romero.
+
+= universidad-de-almeria
+La delegación de estudiantes de matemáticas de la Universidad de Almería es socia de la ANEM.
+Almería acogió la Asamblea General de febrero de 2018.
+
+= universitat-autonoma-de-barcelona
+La delegación de estudiantes de matemáticas de la Universitat Autònoma de Barcelona es socia de la ANEM.
+Ha organizado el ENEM en 2016.
+
+= universidad-autonoma-de-madrid
+La delegación de estudiantes de matemáticas de la Universidad Autónoma de Madrid es socia de la ANEM.
+Ha organizado el ENEM en 2009.
+De aquí son varias cartas de la ANEM: Raquel Izquierdo Pato y Diego González Lozano.
+
+= universidad-de-cadiz
+La delegación de estudiantes de matemáticas de la Universidad de Cádiz es socia de la ANEM.
+Ha organizado el ENEM en 2005.
+
+= universidad-de-cantabria
+La delegación de estudiantes de matemáticas de la Universidad de Cantabria es socia de la ANEM.
+
+= universidad-carlos-iii-de-madrid
+La delegación de estudiantes de matemáticas de la Universidad Carlos III de Madrid es socia de la ANEM.
+Ha organizado el ENEM en 2024.
+De aquí es una de las cartas de la ANEM: Lucas Senande López.
+
+= universidad-de-castilla-la-mancha
+La delegación de estudiantes de matemáticas de la Universidad de Castilla-La Mancha es socia de la ANEM.
+De aquí son varias cartas de la ANEM: Aniceto Campos Aragonés y Adrián Montoya Pavón.
+
+= universidad-complutense-de-madrid
+La delegación de estudiantes de matemáticas de la Universidad Complutense de Madrid es socia de la ANEM.
+Ha organizado el ENEM en 2009 y 2024.
+
+= universidad-de-extremadura
+La delegación de estudiantes de matemáticas de la Universidad de Extremadura es socia de la ANEM.
+Ha organizado el ENEM en 2010 y 2023.
+De aquí son varias cartas de la ANEM: Laura Lorenzo Martín y Juan Francisco Trinidad Navarro.
+
+= universidad-de-granada
+La delegación de estudiantes de matemáticas de la Universidad de Granada es socia de la ANEM.
+Ha organizado el ENEM en 2000, 2007, 2019 y 2025.
+Granada acogió la Asamblea General de marzo de 2023.
+De aquí es una de las cartas de la ANEM: María González García.
+
+= universitat-jaume-i
+La delegación de estudiantes de matemáticas de la Universitat Jaume I es socia de la ANEM.
+
+= universidad-de-la-laguna
+La delegación de estudiantes de matemáticas de la Universidad de La Laguna es socia de la ANEM.
+Ha organizado el ENEM en 2011.
+
+= universidad-de-la-rioja
+La delegación de estudiantes de matemáticas de la Universidad de La Rioja es socia de la ANEM.
+De aquí es una de las cartas de la ANEM: María González García.
+
+= universidad-de-malaga
+La delegación de estudiantes de matemáticas de la Universidad de Málaga es socia de la ANEM.
+Ha organizado el ENEM en 2014.
+Málaga acogió la Asamblea General de febrero de 2019.
+De aquí es una de las cartas de la ANEM: José Molina Gil.
+
+= universidad-nebrija
+La delegación de estudiantes de matemáticas de la Universidad Nebrija es socia de la ANEM.
+
+= universidad-de-oviedo
+La delegación de estudiantes de matemáticas de la Universidad de Oviedo es socia de la ANEM.
+Ha organizado el ENEM en 2002.
+Oviedo acogió las Asambleas Generales de marzo de 2016 y de febrero de 2026.
+De aquí son varias cartas de la ANEM: Pelayo Herrero Antolín y Lucía Qin Perera Graña.
+
+= universidad-politecnica-de-madrid
+La delegación de estudiantes de matemáticas de la Universidad Politécnica de Madrid es socia de la ANEM.
+Ha organizado el ENEM en 2024.
+De aquí es una de las cartas de la ANEM: Juan Pérez Guerra.
+
+= universitat-politecnica-de-valencia
+La delegación de estudiantes de matemáticas de la Universitat Politècnica de València es socia de la ANEM.
+Organizará el ENEM de 2027.
+De aquí son varias cartas de la ANEM: Jorge Rico Esteban, Álvaro Monteagudo Vicente, Xavi González, Elena Lin Moreno, Vicent Antón, Diana Gukasova y Adrián Toledo Martínez.
+
+= universidad-publica-de-navarra
+La delegación de estudiantes de matemáticas de la Universidad Pública de Navarra es socia de la ANEM.
+
+= universidad-rey-juan-carlos
+La delegación de estudiantes de matemáticas de la Universidad Rey Juan Carlos es socia de la ANEM.
+Ha organizado el ENEM en 2024.
+De aquí es una de las cartas de la ANEM: Andrea Díaz Nava.
+
+= universidad-de-salamanca
+La delegación de estudiantes de matemáticas de la Universidad de Salamanca es socia de la ANEM.
+Ha organizado el ENEM en 2006 y 2015.
+
+= universidade-de-santiago-de-compostela
+La delegación de estudiantes de matemáticas de la Universidade de Santiago de Compostela es socia de la ANEM.
+Ha organizado el ENEM en 2003 y 2026.
+De aquí son varias cartas de la ANEM: Iván Castro Sánchez, Alejandro Pousa Alonso, Inácio Suárez Camiña, Javier Polo Noche y Ibai Otero Gómez.
+
+= universidad-de-sevilla
+La delegación de estudiantes de matemáticas de la Universidad de Sevilla es socia de la ANEM.
+Ha organizado el ENEM en 2001 y 2017.
+Sevilla acogió la Asamblea General de marzo de 2022.
+De aquí es una de las cartas de la ANEM: Darío Fuenmayor Catalani.
+
+= universitat-de-valencia
+La delegación de estudiantes de matemáticas de la Universitat de València es socia de la ANEM.
+Ha organizado el ENEM en 2008, 2018 y 2022, y organizará el de 2027.
+De aquí son varias cartas de la ANEM: Marina Benito Gascueña, Marc Girona, Alicia Canuto y Laia Girona.
+
+= universidad-de-zaragoza
+La delegación de estudiantes de matemáticas de la Universidad de Zaragoza es socia de la ANEM.
+De aquí es una de las cartas de la ANEM: Santiago Puyol Miano.
+
+= universidad-ceu-san-pablo
+La delegación de estudiantes de matemáticas de la Universidad CEU San Pablo es socia de la ANEM.
+
+= cunef-universidad
+La delegación de estudiantes de matemáticas de CUNEF Universidad es socia de la ANEM.
+
+= universidad-de-cordoba
+La delegación de estudiantes de matemáticas de la Universidad de Córdoba es socia de la ANEM.
+
+= galuab
+GalUAB juega en el grupo Sarga de la IV Edición de la Liga Matemática de la ANEM, la de 2026-2027, con 27 equipos de toda España.
+Su nombre recuerda a Évariste Galois, que con veinte años encontró cuándo una ecuación se puede resolver con radicales.
+Cada equipo lo forman al menos seis estudiantes de grado o máster de una misma universidad, y una de ellas es la persona delegada del equipo.
+
+= urracas-del-ebro
+URracas del Ebro juega en el grupo Sarga de la IV Edición de la Liga Matemática de la ANEM, la de 2026-2027, con 27 equipos de toda España.
+Unas urracas a orillas del Ebro, el río más caudaloso de España.
+Cada equipo lo forman al menos seis estudiantes de grado o máster de una misma universidad, y una de ellas es la persona delegada del equipo.
+
+= gaub
+GaUB juega en el grupo Sarga de la IV Edición de la Liga Matemática de la ANEM, la de 2026-2027, con 27 equipos de toda España.
+Su nombre recuerda a Carl Friedrich Gauss, el príncipe de las matemáticas.
+Cada equipo lo forman al menos seis estudiantes de grado o máster de una misma universidad, y una de ellas es la persona delegada del equipo.
+
+= manzanitas
+Manzanitas juega en el grupo Sarga de la IV Edición de la Liga Matemática de la ANEM, la de 2026-2027, con 27 equipos de toda España.
+Una manzana como la que, según la leyenda, hizo pensar a Newton en la gravedad.
+Cada equipo lo forman al menos seis estudiantes de grado o máster de una misma universidad, y una de ellas es la persona delegada del equipo.
+
+= funtor-de-breogan
+Funtor de Breogán juega en el grupo Sarga de la IV Edición de la Liga Matemática de la ANEM, la de 2026-2027, con 27 equipos de toda España.
+Un funtor, la flecha entre categorías, y Breogán, el rey legendario al que el himno gallego llama padre de Galicia.
+Cada equipo lo forman al menos seis estudiantes de grado o máster de una misma universidad, y una de ellas es la persona delegada del equipo.
+
+= ramanullan
+RamanULLan juega en el grupo Sarga de la IV Edición de la Liga Matemática de la ANEM, la de 2026-2027, con 27 equipos de toda España.
+Su nombre recuerda a Srinivasa Ramanujan, que veía identidades asombrosas casi sin demostrarlas.
+Cada equipo lo forman al menos seis estudiantes de grado o máster de una misma universidad, y una de ellas es la persona delegada del equipo.
+
+= fibonachos
+Fibonachos juega en el grupo Sarga de la IV Edición de la Liga Matemática de la ANEM, la de 2026-2027, con 27 equipos de toda España.
+Fibonacci y unos nachos: cada número de la sucesión es la suma de los dos anteriores.
+Cada equipo lo forman al menos seis estudiantes de grado o máster de una misma universidad, y una de ellas es la persona delegada del equipo.
+
+= los-atmosfericos
+Los atmosféricos juega en el grupo Sarga de la IV Edición de la Liga Matemática de la ANEM, la de 2026-2027, con 27 equipos de toda España.
+La atmósfera, donde Lorenz descubrió el caos y el efecto mariposa.
+Cada equipo lo forman al menos seis estudiantes de grado o máster de una misma universidad, y una de ellas es la persona delegada del equipo.
+
+= los-manchematicos
+Los Manchemáticos juega en el grupo Sarga de la IV Edición de la Liga Matemática de la ANEM, la de 2026-2027, con 27 equipos de toda España.
+Matemáticos de La Mancha, tierra de molinos de viento.
+Cada equipo lo forman al menos seis estudiantes de grado o máster de una misma universidad, y una de ellas es la persona delegada del equipo.
+
+= dragon-de-heighway
+Dragón de Heighway juega en el grupo Taupi de la IV Edición de la Liga Matemática de la ANEM, la de 2026-2027, con 27 equipos de toda España.
+La curva del dragón de Heighway: se dobla una tira de papel por la mitad una y otra vez y se abre en ángulo recto.
+Cada equipo lo forman al menos seis estudiantes de grado o máster de una misma universidad, y una de ellas es la persona delegada del equipo.
+
+= factoriales
+Factoriales juega en el grupo Taupi de la IV Edición de la Liga Matemática de la ANEM, la de 2026-2027, con 27 equipos de toda España.
+El factorial de n multiplica todos los números del 1 al n, y crece más deprisa que cualquier potencia.
+Cada equipo lo forman al menos seis estudiantes de grado o máster de una misma universidad, y una de ellas es la persona delegada del equipo.
+
+= epsiloneta
+Epsiloneta juega en el grupo Taupi de la IV Edición de la Liga Matemática de la ANEM, la de 2026-2027, con 27 equipos de toda España.
+Épsilon, la letra con que empieza cualquier límite: para todo ε > 0 existe un δ > 0…
+Cada equipo lo forman al menos seis estudiantes de grado o máster de una misma universidad, y una de ellas es la persona delegada del equipo.
+
+= poblema-fc
+POBLEMA FC juega en el grupo Taupi de la IV Edición de la Liga Matemática de la ANEM, la de 2026-2027, con 27 equipos de toda España.
+Un club de fútbol para un problema, con la R que se perdió por el camino.
+Cada equipo lo forman al menos seis estudiantes de grado o máster de una misma universidad, y una de ellas es la persona delegada del equipo.
+
+= pappus
+PappUS juega en el grupo Taupi de la IV Edición de la Liga Matemática de la ANEM, la de 2026-2027, con 27 equipos de toda España.
+Su nombre recuerda a Papo de Alejandría y su teorema de los nueve puntos y las nueve rectas.
+Cada equipo lo forman al menos seis estudiantes de grado o máster de una misma universidad, y una de ellas es la persona delegada del equipo.
+
+= udgenius
+UdGenius juega en el grupo Taupi de la IV Edición de la Liga Matemática de la ANEM, la de 2026-2027, con 27 equipos de toda España.
+Un equipo de genios, ni más ni menos.
+Cada equipo lo forman al menos seis estudiantes de grado o máster de una misma universidad, y una de ellas es la persona delegada del equipo.
+
+= eje-real
+Eje Real juega en el grupo Taupi de la IV Edición de la Liga Matemática de la ANEM, la de 2026-2027, con 27 equipos de toda España.
+La recta de los números reales, sin huecos de un extremo al otro.
+Cada equipo lo forman al menos seis estudiantes de grado o máster de una misma universidad, y una de ellas es la persona delegada del equipo.
+
+= lugrange
+LUGRANGE juega en el grupo Taupi de la IV Edición de la Liga Matemática de la ANEM, la de 2026-2027, con 27 equipos de toda España.
+Su nombre recuerda a Joseph-Louis Lagrange y sus multiplicadores para optimizar con restricciones.
+Cada equipo lo forman al menos seis estudiantes de grado o máster de una misma universidad, y una de ellas es la persona delegada del equipo.
+
+= topologos-anonimos
+Topólogos Anónimos juega en el grupo Taupi de la IV Edición de la Liga Matemática de la ANEM, la de 2026-2027, con 27 equipos de toda España.
+Para quienes ya no distinguen una taza de un dónut.
+Cada equipo lo forman al menos seis estudiantes de grado o máster de una misma universidad, y una de ellas es la persona delegada del equipo.
+
+= deruvada
+DerUVada juega en el grupo Belinda de la IV Edición de la Liga Matemática de la ANEM, la de 2026-2027, con 27 equipos de toda España.
+La derivada, la pendiente de una curva en cada punto.
+Cada equipo lo forman al menos seis estudiantes de grado o máster de una misma universidad, y una de ellas es la persona delegada del equipo.
+
+= creo-que-da-cqd
+Creo Que Da (CQD) juega en el grupo Belinda de la IV Edición de la Liga Matemática de la ANEM, la de 2026-2027, con 27 equipos de toda España.
+C. Q. D., «como queríamos demostrar», la forma clásica de cerrar una demostración.
+Cada equipo lo forman al menos seis estudiantes de grado o máster de una misma universidad, y una de ellas es la persona delegada del equipo.
+
+= el-margen-de-fermat
+El Margen de Fermat juega en el grupo Belinda de la IV Edición de la Liga Matemática de la ANEM, la de 2026-2027, con 27 equipos de toda España.
+El margen donde Fermat dijo tener una demostración maravillosa que no cabía. Tardó 358 años en aparecer.
+Cada equipo lo forman al menos seis estudiantes de grado o máster de una misma universidad, y una de ellas es la persona delegada del equipo.
+
+= ni-si-ninot
+Ni sí ninot juega en el grupo Belinda de la IV Edición de la Liga Matemática de la ANEM, la de 2026-2027, con 27 equipos de toda España.
+Ni sí ni no, como una proposición indecidible, y un ninot, las figuras de las fallas.
+Cada equipo lo forman al menos seis estudiantes de grado o máster de una misma universidad, y una de ellas es la persona delegada del equipo.
+
+= equipo-sigma-algebra
+Sigma Algebra juega en el grupo Belinda de la IV Edición de la Liga Matemática de la ANEM, la de 2026-2027, con 27 equipos de toda España.
+La σ-álgebra, la colección de conjuntos que se pueden medir.
+Cada equipo lo forman al menos seis estudiantes de grado o máster de una misma universidad, y una de ellas es la persona delegada del equipo.
+
+= dragones-de-cantoblanco
+Dragones de Cantoblanco juega en el grupo Belinda de la IV Edición de la Liga Matemática de la ANEM, la de 2026-2027, con 27 equipos de toda España.
+Unos dragones que llegan desde Cantoblanco echando fuego.
+Cada equipo lo forman al menos seis estudiantes de grado o máster de una misma universidad, y una de ellas es la persona delegada del equipo.
+
+= funcion-z-de-camaron
+Función Z de Camarón juega en el grupo Belinda de la IV Edición de la Liga Matemática de la ANEM, la de 2026-2027, con 27 equipos de toda España.
+La función zeta de Riemann, la del problema del millón de dólares, con un guiño a Camarón.
+Cada equipo lo forman al menos seis estudiantes de grado o máster de una misma universidad, y una de ellas es la persona delegada del equipo.
+
+= eulerianos
+Eulerianos juega en el grupo Belinda de la IV Edición de la Liga Matemática de la ANEM, la de 2026-2027, con 27 equipos de toda España.
+Por Leonhard Euler y los caminos que recorren cada arista de un grafo una sola vez.
+Cada equipo lo forman al menos seis estudiantes de grado o máster de una misma universidad, y una de ellas es la persona delegada del equipo.
+
+= los-incompletos-de-godel
+Los incompletos de Gödel juega en el grupo Belinda de la IV Edición de la Liga Matemática de la ANEM, la de 2026-2027, con 27 equipos de toda España.
+Por los teoremas de incompletitud de Gödel: hay verdades que ningún sistema de axiomas puede demostrar.
+Cada equipo lo forman al menos seis estudiantes de grado o máster de una misma universidad, y una de ellas es la persona delegada del equipo.
