@@ -59,6 +59,7 @@ def foto(c):
     r = 1.0 - .075 * max(0, len(grupos) - 1)
     a = np.asarray(Image.open(FOTOS / f"{c['id']}.png").convert("RGBA")).astype(float) / 255
     img(a, (-r, r, -r, r), z=4)
+    circ(0, 0, r * .99, 2, f=0, w=2.5, z=4.5)  # borde claro: no todas las fotos traen el marco de la ANEM
     for k, g in enumerate(grupos):
         circ(0, 0, r + .05 + .075 * k, ANILLO[g], f=0, w=5, z=3)
 
