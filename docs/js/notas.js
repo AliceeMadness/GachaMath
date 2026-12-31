@@ -8,7 +8,7 @@ export const NOTES = [
     sections: [
       ["Cartas nuevas", [
         "<b>Nueva categoría: ANEM.</b> 120 cartas de la Asociación Nacional de Estudiantes de Matemáticas: ya hay 2386 cartas.",
-        "<b>Las Juntas Directivas Ampliadas</b> de 2026-27 y de 2025-26. Presidencia, vicepresidencia, secretaría y tesorería son Míticas; el resto de la Junta, Épicas.",
+        "<b>Las Juntas Directivas Ampliadas</b> de 2026-27 y de 2025-26. Presidencia, vicepresidencia, secretaría y tesorería son Míticas; el resto de la Junta, Épicas. Cada carta lleva la foto oficial de la ANEM.",
         "<b>El Comité de la Liga Matemática y el Comité Organizador del ENEM València 2027</b>, todas Épicas.",
         "<b>Las 29 universidades socias</b>, con su escudo o su logotipo, como Raras.",
         "<b>Los 27 equipos de la IV Liga Matemática</b>, en sus grupos Sarga, Taupi y Belinda, y <b>los 28 ENEM</b>, de Granada 2000 a València 2027, como Ultrararas.",

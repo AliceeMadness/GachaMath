@@ -180,7 +180,7 @@ function openDetail(id, holo) {
       ${canUpgrade ? `<p class="upgrade"><button class="btn main small" id="upgrade">Mejorar a holo</button>
         <span class="mute">Cambia ${cost} de tus ${mine.n - 1} copias normales repetidas por una holo.</span></p>` : ""}
       ${card.credit ? `<p class="credit">${card.credit.sitio
-        ? `Logotipo: ${esc(card.credit.autor)}, de <a href="${esc(card.credit.fuente)}" target="_blank" rel="noopener">${esc(card.credit.sitio)}</a>.`
+        ? `${esc(card.credit.que || "Logotipo")}: ${esc(card.credit.autor)}, de <a href="${esc(card.credit.fuente)}" target="_blank" rel="noopener">${esc(card.credit.sitio)}</a>.`
         : `Imagen: ${esc(card.credit.autor)}, <a href="${esc(card.credit.fuente)}" target="_blank" rel="noopener">${esc(card.credit.licencia)}, Wikimedia Commons</a>.${card.type === "matematicos" ? " Recortada." : ""}`}</p>` : ""}
     </div>
     <div class="story"><h3>${card.type === "matematicos" ? "Su historia" : "En detalle"}</h3><div class="text"><p class="mute">Cargando la explicación…</p></div>

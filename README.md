@@ -37,7 +37,7 @@ Supabase exige un correo, así que cada cuenta usa uno interno, `usuario@gachama
 - Cualquier carta puede salir en versión holo, 1 de cada 20 veces. Vale 10 veces más.
 - Con 6 copias normales de una carta, 5 se cambian por una holo.
 - Las minicolecciones (todas las cartas de una categoría, de un campo o de un grupo de la ANEM) dan sobres una vez, según su tamaño.
-- Las cartas de la ANEM están en `data/anem.txt`: la cuarta columna son sus grupos (`jda-2026`, `comite-liga`...), que se definen en `GROUPS` de `tools/cartas.py`. Sus explicaciones están en `data/explicaciones_anem.txt` y los logotipos en `data/logos/`.
+- Las cartas de la ANEM están en `data/anem.txt`: la cuarta columna son sus grupos (`jda-2026`, `comite-liga`...), que se definen en `GROUPS` de `tools/cartas.py`. Sus explicaciones están en `data/explicaciones_anem.txt` los logotipos en `data/logos/` y las fotos de las Juntas, ya recortadas en círculo, en `data/fotos/<id>.png`.
 - La Ultralegendaria, «Matemáticas», solo puede salir a quien tiene todas las demás cartas: en la quinta carta de 1 de cada 500 sobres. Vale 25.000 puntos y no se puede intercambiar.
 - Para intercambiar, los dos jugadores necesitan 12 horas de antigüedad y 30 sobres abiertos; un lado no puede valer más de 20 veces lo que el otro, y hay un máximo de 5 intercambios al día. Así no compensa crear cuentas falsas para pasarse cartas.
 - Los logros cuentan las cartas que salen en tus sobres, no las que recibes.

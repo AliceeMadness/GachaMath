@@ -13,6 +13,7 @@ from discreta import logo
 
 ANEM = [c for c in CARDS if c["type"] == "anem"]
 LOGOS = Path(__file__).resolve().parent.parent.parent / "data" / "logos"
+FOTOS = LOGOS.parent / "fotos"  # fotos oficiales de la Junta, ya recortadas en círculo
 ROMANOS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI",
            "XVII", "XVIII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV", "XXV", "XXVI", "XXVII", "XXVIII"]
 # Color del anillo de cada grupo de personas.
@@ -50,6 +51,16 @@ def placa(nombre, cy=.05, ancho=2.1, alto=1.5):
 def iniciales(nombre):
     w = nombre.split()
     return (w[0][0] + (w[-2] if len(w) >= 3 else w[-1])[0]).upper()
+
+
+def foto(c):
+    """La foto oficial, con un anillo por cada grupo alrededor."""
+    grupos = [g for g in c["groups"] if g in ANILLO]
+    r = 1.0 - .075 * max(0, len(grupos) - 1)
+    a = np.asarray(Image.open(FOTOS / f"{c['id']}.png").convert("RGBA")).astype(float) / 255
+    img(a, (-r, r, -r, r), z=4)
+    for k, g in enumerate(grupos):
+        circ(0, 0, r + .05 + .075 * k, ANILLO[g], f=0, w=5, z=3)
 
 
 def medallon(c):
@@ -239,6 +250,8 @@ def pinta(c):
             medalla(numero, anio, anio in (2020, 2021))
         elif "equipos" in g:
             equipo(c)
+        elif (FOTOS / f"{c['id']}.png").exists():
+            foto(c)
         else:
             medallon(c)
     return f
