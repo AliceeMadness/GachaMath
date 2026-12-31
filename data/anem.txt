@@ -24,12 +24,13 @@ Pelayo Herrero Antolín :: anem :: Vocalía de Igualdad y Diversidad :: jda-2026
 Lucas Senande López :: anem :: Vocalía de Política Universitaria, 2026-27 :: jda-2026 :: Vocalía de Política Universitaria en la Junta Directiva 2026-27. Universidad Carlos III de Madrid.
 Aniceto Campos Aragonés :: anem :: Vocalía de Redes Sociales, 2026-27 :: jda-2026 :: Vocalía de Redes Sociales en la Junta Directiva 2026-27. Universidad de Castilla-La Mancha.
 Alejandro Pousa Alonso :: anem :: Vocalía de TIC :: jda-2026,jda-2025,comite-liga :: Vocalía de TIC en la Junta Directiva 2026-27; vocalía de TIC en la Junta Directiva 2025-26; desarrollo web en el Comité de la Liga. Universidade de Santiago de Compostela.
-Adrián Montoya Pavón :: anem :: Portavocía de la Liga Matemática :: jda-2026,jda-2025,comite-liga :: Portavocía de la Liga Matemática en la Junta Directiva 2026-27; portavocía de la Liga Matemática en la Junta Directiva 2025-26; portavocía en el Comité de la Liga. Universidad de Castilla-La Mancha.
+Adrián Montoya Pavón :: anem :: Portavocía de la Liga Matemática :: jda-2026,jda-2025 :: Portavocía de la Liga Matemática en la Junta Directiva 2026-27; portavocía de la Liga Matemática en la Junta Directiva 2025-26. Universidad de Castilla-La Mancha.
 Álvaro Monteagudo Vicente :: anem :: Portavocía del ENEM, 2026-27 :: jda-2026,comite-enem :: Portavocía del ENEM en la Junta Directiva 2026-27; presidencia en el Comité del ENEM 2027. Universitat Politècnica de València.
 Lucía Qin Perera Graña :: anem :: Comité de la Liga Matemática :: comite-liga :: Igualdad y Convivencia en el Comité de la Liga. Universidad de Oviedo.
-Diego González Lozano :: anem :: Comité de la Liga Matemática :: comite-liga :: Creación y Organización de Problemas en el Comité de la Liga. Universidad Autónoma de Madrid.
+Diego González Lozano :: anem :: Portavocía del Comité de la Liga :: comite-liga :: Portavocía en el Comité de la Liga. Universidad Autónoma de Madrid.
 Juan Pérez Guerra :: anem :: Comité de la Liga Matemática :: comite-liga :: Creación y Organización de Problemas en el Comité de la Liga. Universidad Politécnica de Madrid.
 Inácio Suárez Camiña :: anem :: Comité de la Liga Matemática :: comite-liga :: Creación y Organización de Problemas en el Comité de la Liga. Universidade de Santiago de Compostela.
+Francisco Guevara Ortiz :: anem :: Comité de la Liga Matemática :: comite-liga :: Creación y Organización de Problemas en el Comité de la Liga. Universidad de Granada.
 Marc Girona :: anem :: Comité del ENEM València 2027 :: comite-enem :: Vicepresidencia y secretaría en el Comité del ENEM 2027. Universitat de València.
 Xavi González :: anem :: Comité del ENEM València 2027 :: comite-enem :: Gestión web en el Comité del ENEM 2027. Universitat Politècnica de València.
 Elena Lin Moreno :: anem :: Comité del ENEM València 2027 :: comite-enem :: Actividades en el Comité del ENEM 2027. Universitat Politècnica de València.

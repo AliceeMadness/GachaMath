@@ -49,6 +49,20 @@ RENAMED = {
 }
 
 
+def year(card):
+    """Año de la carta para los minijuegos: el primero que dice su origen. None si es aproximado."""
+    if "enem" in card.get("groups", ()):
+        return int(card["name"].rsplit(" ", 1)[1])
+    if card["type"] == "anem" and card.get("groups"):  # las personas: su año es el del cargo, no sirve
+        return None
+    m = card["meta"]
+    if re.search(r"hacia|siglo|\bs\. |años|antes de|^desde", m, re.I):
+        return None
+    x = re.search(r"\b(\d{3,4})\b(\s*a\.\s*C\.)?", m)
+    y = x and int(x[1]) * (-1 if x[2] else 1)
+    return y if y and -3000 <= y <= 2030 else None
+
+
 def slug(name):
     name = "".join(GREEK.get(ch, ch) for ch in name).replace("ł", "l")
     name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
@@ -94,6 +108,8 @@ def load():
                 if card["id"] in logos:
                     card["credit"] = logos[card["id"]]
             cards.append(card)
+    for card in cards:
+        card["year"] = year(card)
     if len({c["id"] for c in cards}) != len(cards):
         ids = [c["id"] for c in cards]
         raise ValueError(f"cartas repetidas: {sorted({i for i in ids if ids.count(i) > 1})}")

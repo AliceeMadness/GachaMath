@@ -19,6 +19,9 @@ create table if not exists juego.cartas(
 alter table juego.cartas add column if not exists tipo text not null default '';
 alter table juego.cartas add column if not exists campo text not null default '';
 alter table juego.cartas add column if not exists grupos text[] not null default '{}';
+-- Nombre y año, para los minijuegos (el año es null si no hay uno claro).
+alter table juego.cartas add column if not exists nombre text not null default '';
+alter table juego.cartas add column if not exists anio int;
 create table if not exists juego.misiones(
   id text primary key, orden int not null, texto text not null, clave text not null,
   meta int not null, premio int not null, diaria boolean not null);
@@ -76,6 +79,13 @@ create table if not exists juego.chat(
   jugador uuid not null references juego.jugadores(id) on delete cascade,
   texto text not null, creado bigint not null);
 create index if not exists chat_jugador on juego.chat(jugador, id desc);
+-- Minijuegos: la ronda en curso de cada jugador en cada juego, con la respuesta. El navegador no la ve.
+create table if not exists juego.partidas(
+  jugador uuid not null references juego.jugadores(id) on delete cascade, juego text not null,
+  datos jsonb not null, empezada bigint not null, primary key (jugador, juego));
+-- Fotos del puzle: un nombre de archivo al azar para cada carta. Se rellena con supabase/secreto.sql,
+-- que no se sube al repositorio: así el nombre del archivo no dice de quién es la cara.
+create table if not exists juego.puzles(token text primary key, carta text not null);
 
 -- Segunda barrera: aunque alguien diera permisos por error, sin políticas no se lee nada.
 alter table juego.rarezas enable row level security;
@@ -90,6 +100,8 @@ alter table juego.progreso enable row level security;
 alter table juego.recogidas enable row level security;
 alter table juego.pedidos enable row level security;
 alter table juego.chat enable row level security;
+alter table juego.partidas enable row level security;
+alter table juego.puzles enable row level security;
 
 -- ---------------------------------------------------------------- catálogo
 
@@ -98,10 +110,10 @@ insert into juego.rarezas(id, orden, puntos, prob) values
 on conflict (id) do update set orden = excluded.orden, puntos = excluded.puntos, prob = excluded.prob;
 
 update juego.cartas set activa = false;
-insert into juego.cartas(id, rareza, tipo, campo, grupos) values
+insert into juego.cartas(id, rareza, tipo, campo, grupos, nombre, anio) values
 {{CARTAS}}
 on conflict (id) do update set rareza = excluded.rareza, tipo = excluded.tipo, campo = excluded.campo,
-  grupos = excluded.grupos, activa = true;
+  grupos = excluded.grupos, nombre = excluded.nombre, anio = excluded.anio, activa = true;
 
 -- Cartas que han cambiado de nombre: quien las tenía las conserva.
 update juego.owned x set carta = r.ahora from (values
@@ -733,6 +745,221 @@ insert into juego.jugadores(id, nombre, creado, packs, tick)
   from auth.users u where u.email ~ '^[a-z0-9_]{3,{{NAME_MAX}}}@{{EMAIL_DOMAIN_RE}}$'
   on conflict do nothing;
 
+-- ---------------------------------------------------------------- minijuegos
+--
+-- El servidor elige cada pregunta, guarda la respuesta y mide el tiempo: el navegador solo
+-- manda lo que ha hecho el jugador. Cambiar el código o las peticiones no da puntos ni sobres.
+-- Cada premio se gana como mucho una vez al día.
+
+-- Da el premio de un minijuego si hoy no se ha dado todavía. Devuelve los sobres dados.
+create or replace function juego.premia(p_jugador uuid, p_clave text, p_premio int, p_ahora bigint) returns int
+language plpgsql set search_path = '' as $$
+declare v_packs int; v_tick bigint;
+begin
+  if juego.hoy(p_jugador, p_ahora, p_clave) > 0 then return 0; end if;
+  perform juego.suma(p_jugador, p_ahora, p_clave);
+  select a.packs, a.tick into v_packs, v_tick
+    from juego.jugadores j, juego.acumula(j.packs, j.tick, p_ahora) a where j.id = p_jugador;
+  update juego.jugadores set packs = v_packs + p_premio, tick = v_tick where id = p_jugador;
+  return p_premio;
+end $$;
+
+-- Mejor marca de un juego (se guarda con el día 0) y la actualiza si p_n es mayor.
+create or replace function juego.marca(p_jugador uuid, p_clave text, p_n int default 0) returns int
+language sql set search_path = '' as $$
+  insert into juego.progreso as g values (p_jugador, 0, p_clave, greatest(p_n, 0))
+  on conflict (jugador, dia, clave) do update set n = greatest(g.n, excluded.n) returning n
+$$;
+
+-- Una carta al azar con año, separada {{GAME_GAP}} años o más de los de p_anios.
+create or replace function juego.carta_con_anio(p_anios int[]) returns juego.cartas language sql volatile set search_path = '' as $$
+  select c.* from juego.cartas c where c.activa and c.anio is not null and c.rareza <> 'ultralegendary'
+    and not exists (select 1 from unnest(p_anios) a where abs(a - c.anio) < {{GAME_GAP}})
+  order by juego.azar() limit 1
+$$;
+
+create or replace function juego.partida(p_jugador uuid, p_juego text) returns juego.partidas
+language sql set search_path = '' as $$
+  select * from juego.partidas where jugador = p_jugador and juego = p_juego for update
+$$;
+
+create or replace function juego.guarda_partida(p_jugador uuid, p_juego text, p_datos jsonb, p_ahora bigint) returns void
+language sql set search_path = '' as $$
+  insert into juego.partidas values (p_jugador, p_juego, p_datos, p_ahora)
+  on conflict (jugador, juego) do update set datos = excluded.datos, empezada = excluded.empezada
+$$;
+
+-- Cronología: ordenar {{CHRONO_CARDS}} cartas de la más antigua a la más moderna en {{CHRONO_SECONDS}} s.
+-- Una ronda nueva sigue la racha solo si la anterior se acertó; si se deja a medias, la racha vuelve a 0.
+create or replace function public.gm_chrono_round() returns jsonb language plpgsql security definer set search_path = '' as $$
+declare v juego.jugadores := juego.yo(true); v_ahora bigint := juego.ahora(); v_p juego.partidas := juego.partida(v.id, 'crono');
+  v_racha int := 0; v_ids text[] := '{}'; v_anios int[] := '{}'; v_c juego.cartas;
+begin
+  if (v_p.datos->>'espera')::boolean then v_racha := (v_p.datos->>'racha')::int; end if;
+  for i in 1..{{CHRONO_CARDS}} loop
+    v_c := juego.carta_con_anio(v_anios);
+    v_ids := v_ids || v_c.id;
+    v_anios := v_anios || v_c.anio;
+  end loop;
+  perform juego.guarda_partida(v.id, 'crono', jsonb_build_object('cartas', v_ids, 'racha', v_racha), v_ahora);
+  return jsonb_build_object('cards', to_jsonb(v_ids), 'streak', v_racha, 'seconds', {{CHRONO_SECONDS}});
+end $$;
+
+-- p_order: la lista de cartas de la ronda, de la más antigua a la más moderna.
+create or replace function public.gm_chrono_answer(p_order jsonb) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare v juego.jugadores := juego.yo(true); v_ahora bigint := juego.ahora(); v_p juego.partidas := juego.partida(v.id, 'crono');
+  v_orden text[]; v_bien text[]; v_anios jsonb; v_tarde boolean; v_ok boolean; v_racha int; v_premio int := 0;
+begin
+  if v_p.jugador is null or (v_p.datos->>'espera')::boolean then perform juego.fallo(409, 'Empieza una ronda primero.'); end if;
+  select array_agg(c.id order by c.anio), jsonb_object_agg(c.id, c.anio) into v_bien, v_anios
+    from juego.cartas c where c.id in (select jsonb_array_elements_text(v_p.datos->'cartas'));
+  if jsonb_typeof(p_order) is distinct from 'array' or jsonb_array_length(p_order) > 10
+     or exists (select 1 from jsonb_array_elements(p_order) e where jsonb_typeof(e) <> 'string') then
+    perform juego.fallo(400, 'Ordena todas las cartas de la ronda.');
+  end if;
+  v_orden := array(select e from jsonb_array_elements_text(p_order) with ordinality t(e, k) order by k);
+  if cardinality(v_orden) <> cardinality(v_bien) or not (v_orden @> v_bien) then
+    perform juego.fallo(400, 'Ordena todas las cartas de la ronda.');
+  end if;
+  v_tarde := v_ahora - v_p.empezada > {{CHRONO_SECONDS}} + 2;
+  v_ok := not v_tarde and v_orden = v_bien;
+  v_racha := (v_p.datos->>'racha')::int + v_ok::int;
+  if v_ok and v_racha = {{CHRONO_GOAL}} then v_premio := juego.premia(v.id, 'premio:crono', {{CHRONO_REWARD}}, v_ahora); end if;
+  if v_ok then
+    perform juego.guarda_partida(v.id, 'crono', jsonb_build_object('racha', v_racha, 'espera', true), v_ahora);
+  else
+    delete from juego.partidas where jugador = v.id and juego = 'crono';
+  end if;
+  return jsonb_build_object('ok', v_ok, 'late', v_tarde, 'order', to_jsonb(v_bien), 'years', v_anios, 'streak', v_racha,
+    'best', juego.marca(v.id, 'marca:crono', v_racha), 'reward', v_premio);
+end $$;
+
+-- Más alto o más bajo: ¿la carta nueva es más antigua o más moderna que la que ya se ve?
+create or replace function public.gm_hilo_round() returns jsonb language plpgsql security definer set search_path = '' as $$
+declare v juego.jugadores := juego.yo(true); v_ahora bigint := juego.ahora(); v_p juego.partidas := juego.partida(v.id, 'hilo');
+  v_racha int := 0; v_a juego.cartas; v_b juego.cartas;
+begin
+  if (v_p.datos->>'espera')::boolean then
+    v_racha := (v_p.datos->>'racha')::int;
+    select * into v_a from juego.cartas where id = v_p.datos->>'a';
+  end if;
+  if v_a.id is null or v_a.anio is null then v_a := juego.carta_con_anio('{}'); v_racha := 0; end if;
+  v_b := juego.carta_con_anio(array[v_a.anio]);
+  perform juego.guarda_partida(v.id, 'hilo', jsonb_build_object('a', v_a.id, 'b', v_b.id, 'racha', v_racha), v_ahora);
+  return jsonb_build_object('a', v_a.id, 'year', v_a.anio, 'b', v_b.id, 'streak', v_racha, 'seconds', {{HILO_SECONDS}});
+end $$;
+
+create or replace function public.gm_hilo_answer(p_newer boolean) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare v juego.jugadores := juego.yo(true); v_ahora bigint := juego.ahora(); v_p juego.partidas := juego.partida(v.id, 'hilo');
+  v_a juego.cartas; v_b juego.cartas; v_tarde boolean; v_ok boolean; v_racha int; v_premio int := 0;
+begin
+  if v_p.jugador is null or (v_p.datos->>'espera')::boolean then perform juego.fallo(409, 'Empieza una ronda primero.'); end if;
+  if p_newer is null then perform juego.fallo(400, 'Elige si es más antigua o más moderna.'); end if;
+  select * into v_a from juego.cartas where id = v_p.datos->>'a';
+  select * into v_b from juego.cartas where id = v_p.datos->>'b';
+  v_tarde := v_ahora - v_p.empezada > {{HILO_SECONDS}} + 2;
+  v_ok := not v_tarde and (v_b.anio > v_a.anio) = p_newer;
+  v_racha := (v_p.datos->>'racha')::int + v_ok::int;
+  if v_ok and v_racha = {{HILO_GOAL}} then v_premio := juego.premia(v.id, 'premio:hilo', {{HILO_REWARD}}, v_ahora); end if;
+  if v_ok then
+    perform juego.guarda_partida(v.id, 'hilo', jsonb_build_object('a', v_b.id, 'racha', v_racha, 'espera', true), v_ahora);
+  else
+    delete from juego.partidas where jugador = v.id and juego = 'hilo';
+  end if;
+  return jsonb_build_object('ok', v_ok, 'late', v_tarde, 'year', v_b.anio, 'streak', v_racha,
+    'best', juego.marca(v.id, 'marca:hilo', v_racha), 'reward', v_premio);
+end $$;
+
+-- Puzle: una foto en {{PUZZLE_SIDE}} x {{PUZZLE_SIDE}} piezas desordenadas. La foto tiene un nombre de archivo al
+-- azar (juego.puzles); de quién es solo se sabe al final. El servidor repite los cambios de piezas
+-- para comprobar que el puzle queda montado.
+create or replace function public.gm_puzzle_start() returns jsonb language plpgsql security definer set search_path = '' as $$
+declare v juego.jugadores := juego.yo(true); v_ahora bigint := juego.ahora(); v_t text; v_perm int[];
+  v_n int := {{PUZZLE_SIDE}} * {{PUZZLE_SIDE}};
+begin
+  select z.token into v_t from juego.puzles z join juego.cartas c on c.id = z.carta and c.activa order by juego.azar() limit 1;
+  if v_t is null then perform juego.fallo(503, 'Los puzles todavía no están preparados.'); end if;
+  loop
+    select array_agg(i order by juego.azar()) into v_perm from generate_series(0, v_n - 1) i;
+    -- Que no salga casi montado: como mucho una de cada seis piezas en su sitio.
+    exit when (select count(*) from generate_subscripts(v_perm, 1) k where v_perm[k] = k - 1) <= v_n / 6;
+  end loop;
+  perform juego.guarda_partida(v.id, 'puzle', jsonb_build_object('token', v_t, 'piezas', v_perm, 'fase', 'puzle'), v_ahora);
+  return jsonb_build_object('image', v_t, 'pieces', to_jsonb(v_perm), 'side', {{PUZZLE_SIDE}});
+end $$;
+
+-- p_swaps: lista de pares [i, j] de posiciones que se han intercambiado, en orden.
+create or replace function public.gm_puzzle_solve(p_swaps jsonb) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare v juego.jugadores := juego.yo(true); v_ahora bigint := juego.ahora(); v_p juego.partidas := juego.partida(v.id, 'puzle');
+  v_n int := {{PUZZLE_SIDE}} * {{PUZZLE_SIDE}}; v_perm int[]; v_e jsonb; v_i int; v_j int; v_x int; v_premio int; v_c juego.cartas; v_opciones jsonb;
+begin
+  if v_p.jugador is null or v_p.datos->>'fase' <> 'puzle' then perform juego.fallo(409, 'Empieza un puzle primero.'); end if;
+  if jsonb_typeof(p_swaps) is distinct from 'array' or jsonb_array_length(p_swaps) > {{PUZZLE_MAX_SWAPS}} then
+    perform juego.fallo(400, 'Movimientos no válidos.');
+  end if;
+  v_perm := array(select x::int from jsonb_array_elements_text(v_p.datos->'piezas') with ordinality t(x, k) order by k);
+  for v_e in select e from jsonb_array_elements(p_swaps) e loop
+    if jsonb_typeof(v_e) <> 'array' or jsonb_array_length(v_e) <> 2 or jsonb_typeof(v_e->0) <> 'number' or jsonb_typeof(v_e->1) <> 'number'
+       or (v_e->>0) !~ '^\d{1,3}$' or (v_e->>1) !~ '^\d{1,3}$' then
+      perform juego.fallo(400, 'Movimientos no válidos.');
+    end if;
+    v_i := (v_e->>0)::int + 1; v_j := (v_e->>1)::int + 1;
+    if v_i > v_n or v_j > v_n then perform juego.fallo(400, 'Movimientos no válidos.'); end if;
+    v_x := v_perm[v_i]; v_perm[v_i] := v_perm[v_j]; v_perm[v_j] := v_x;
+  end loop;
+  if exists (select 1 from generate_subscripts(v_perm, 1) k where v_perm[k] <> k - 1) then
+    perform juego.fallo(409, 'El puzle todavía no está montado.');
+  end if;
+  if v_ahora - v_p.empezada < {{PUZZLE_MIN_SECONDS}} then perform juego.fallo(409, 'Demasiado rápido para ser de verdad.'); end if;
+  -- Tres nombres para elegir: el bueno y dos más del mismo tipo (matemáticos o gente de la ANEM), barajados.
+  select c.* into v_c from juego.puzles z join juego.cartas c on c.id = z.carta where z.token = v_p.datos->>'token';
+  select jsonb_agg(t.id order by juego.azar()) into v_opciones from (
+    select v_c.id
+    union all
+    (select x.id from (select distinct c.id from juego.puzles z join juego.cartas c on c.id = z.carta and c.activa
+       where c.id <> v_c.id and c.tipo = v_c.tipo) x order by juego.azar() limit 2)) t(id);
+  perform juego.guarda_partida(v.id, 'puzle', v_p.datos || jsonb_build_object('fase', 'nombre', 'opciones', v_opciones), v_ahora);
+  v_premio := juego.premia(v.id, 'premio:puzle', {{PUZZLE_REWARD}}, v_ahora);
+  return jsonb_build_object('reward', v_premio, 'seconds', v_ahora - v_p.empezada, 'options', v_opciones,
+    'guessSeconds', {{PUZZLE_GUESS_SECONDS}});
+end $$;
+
+-- Un solo intento, en {{PUZZLE_GUESS_SECONDS}} s desde que se monta: p_pick es una de las tres cartas.
+-- Sin elegir (null), el jugador se rinde.
+drop function if exists public.gm_puzzle_guess(text);
+create function public.gm_puzzle_guess(p_pick text) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare v juego.jugadores := juego.yo(true); v_ahora bigint := juego.ahora(); v_p juego.partidas := juego.partida(v.id, 'puzle');
+  v_c juego.cartas; v_ok boolean; v_premio int := 0;
+begin
+  if v_p.jugador is null or v_p.datos->>'fase' <> 'nombre' then perform juego.fallo(409, 'Monta el puzle primero.'); end if;
+  if p_pick is not null and not (v_p.datos->'opciones') ? p_pick then perform juego.fallo(400, 'Elige uno de los tres nombres.'); end if;
+  select c.* into v_c from juego.puzles z join juego.cartas c on c.id = z.carta where z.token = v_p.datos->>'token';
+  v_ok := v_ahora - v_p.empezada <= {{PUZZLE_GUESS_SECONDS}} + 2 and p_pick is not distinct from v_c.id;
+  delete from juego.partidas where jugador = v.id and juego = 'puzle';
+  if v_ok then v_premio := juego.premia(v.id, 'premio:nombre', {{PUZZLE_NAME_REWARD}}, v_ahora); end if;
+  return jsonb_build_object('ok', v_ok, 'id', v_c.id, 'name', v_c.nombre, 'reward', v_premio);
+end $$;
+
+-- Ya no se escribe el nombre: se elige entre tres.
+drop function if exists juego.acierta(text, text);
+drop function if exists juego.distancia(text, text);
+drop function if exists juego.palabras(text);
+
+-- Lo que se ve al entrar en Juegos: récords y premios de hoy.
+create or replace function public.gm_games() returns jsonb language plpgsql security definer set search_path = '' as $$
+declare v juego.jugadores := juego.yo(); v_ahora bigint := juego.ahora();
+  best text := 'select coalesce((select n from juego.progreso where jugador = $1 and dia = 0 and clave = $2), 0)';
+  v_c int; v_h int;
+begin
+  execute best into v_c using v.id, 'marca:crono';
+  execute best into v_h using v.id, 'marca:hilo';
+  return jsonb_build_object(
+    'chrono', jsonb_build_object('best', v_c, 'won', juego.hoy(v.id, v_ahora, 'premio:crono') > 0),
+    'hilo', jsonb_build_object('best', v_h, 'won', juego.hoy(v.id, v_ahora, 'premio:hilo') > 0),
+    'puzzle', jsonb_build_object('won', juego.hoy(v.id, v_ahora, 'premio:puzle') > 0, 'named', juego.hoy(v.id, v_ahora, 'premio:nombre') > 0,
+                                 'ready', exists (select 1 from juego.puzles)));
+end $$;
+
 -- Por si han cambiado los puntos o las cartas.
 do $$ begin perform juego.recalcula(id) from juego.jugadores; end $$;
 
@@ -743,13 +970,15 @@ revoke all on all functions in schema juego from public, anon, authenticated;
 revoke all on function public.gm_me(), public.gm_player(text), public.gm_leaderboard(int, text), public.gm_names(text), public.gm_open(),
   public.gm_quests(), public.gm_claim(text), public.gm_daily(), public.gm_upgrade(text), public.gm_upgrade_all(), public.gm_market(), public.gm_request(text, boolean), public.gm_unrequest(bigint),
   public.gm_trade(text, jsonb, jsonb, text), public.gm_chat(bigint), public.gm_say(text),
-  public.gm_answer(bigint, boolean), public.gm_trades() from public, anon, authenticated;
+  public.gm_answer(bigint, boolean), public.gm_trades(), public.gm_games(), public.gm_chrono_round(), public.gm_chrono_answer(jsonb), public.gm_hilo_round(), public.gm_hilo_answer(boolean),
+  public.gm_puzzle_start(), public.gm_puzzle_solve(jsonb), public.gm_puzzle_guess(text) from public, anon, authenticated;
 grant execute on function public.gm_player(text), public.gm_leaderboard(int, text) to anon, authenticated;
 grant execute on function public.gm_names(text) to authenticated;
 grant execute on function public.gm_me(), public.gm_open(), public.gm_quests(), public.gm_claim(text), public.gm_daily(), public.gm_upgrade(text),
   public.gm_upgrade_all(), public.gm_market(), public.gm_request(text, boolean), public.gm_unrequest(bigint),
   public.gm_trade(text, jsonb, jsonb, text), public.gm_chat(bigint), public.gm_say(text),
-  public.gm_answer(bigint, boolean), public.gm_trades() to authenticated;
+  public.gm_answer(bigint, boolean), public.gm_trades(), public.gm_games(), public.gm_chrono_round(), public.gm_chrono_answer(jsonb), public.gm_hilo_round(), public.gm_hilo_answer(boolean),
+  public.gm_puzzle_start(), public.gm_puzzle_solve(jsonb), public.gm_puzzle_guess(text) to authenticated;
 
 notify pgrst, 'reload schema';
 

@@ -152,6 +152,14 @@ const ROUTES = {
   chat: (q) => rpc("chat", { p_after: q.after || 0 }),
   say: (b) => rpc("say", { p_text: b.text }),
   "trade/answer": (b) => rpc("answer", { p_id: b.id, p_accept: b.accept }),
+  games: () => rpc("games"),
+  "chrono/round": () => rpc("chrono_round"),
+  "chrono/answer": (b) => rpc("chrono_answer", { p_order: b.order }),
+  "hilo/round": () => rpc("hilo_round"),
+  "hilo/answer": (b) => rpc("hilo_answer", { p_newer: b.newer }),
+  "puzzle/start": () => rpc("puzzle_start"),
+  "puzzle/solve": (b) => rpc("puzzle_solve", { p_swaps: b.swaps }),
+  "puzzle/guess": (b) => rpc("puzzle_guess", { p_pick: b.pick ?? null }),
   register, login, logout, password: changePassword,
 };
 

@@ -48,7 +48,8 @@ def sql():
         "EMAIL_DOMAIN_RE": re.escape(reglas.EMAIL_DOMAIN),
         "RAREZAS": ",\n".join(f"  ({quote(r['id'])}, {i}, {r['points']}, {r['odds']})" for i, r in enumerate(RARITIES)),
         "CARTAS": ",\n".join(f"  ({quote(c['id'])}, {quote(c['rarity'])}, {quote(c['type'])}, {quote(c['field'])}, "
-                              f"array[{', '.join(quote(g) for g in c.get('groups', []))}]::text[])" for c in CARDS),
+                              f"array[{', '.join(quote(g) for g in c.get('groups', []))}]::text[], {quote(c['name'])}, "
+                              f"{'null' if c.get('year') is None else c['year']})" for c in CARDS),
         "ULTRA_ODDS": repr(reglas.ULTRA_ODDS),
         "RENOMBRADAS": ",\n".join(f"  ({quote(a)}, {quote(b)})" for a, b in RENAMED.items()),
     }
@@ -70,7 +71,7 @@ def main():
     if missing:
         raise SystemExit("Cartas sin explicación: " + ", ".join(missing))
     write(ROOT / "docs/data/cartas.json", dump({
-        "cards": [{k: v for k, v in c.items() if k != "wiki"} for c in CARDS],
+        "cards": [{k: v for k, v in c.items() if k not in ("wiki", "year")} for c in CARDS],
         "rarities": RARITIES, "fields": FIELDS, "types": TYPES, "groups": GROUPS, "renamed": RENAMED,
         "rules": {"size": reglas.PACK_SIZE, "every": reglas.PACK_SECONDS, "everyWeekend": reglas.PACK_SECONDS_WEEKEND,
                   "streakMax": reglas.STREAK_MAX, "max": reglas.PACK_MAX, "holo": reglas.HOLO_ODDS,
@@ -80,7 +81,11 @@ def main():
                   "tradeDaily": reglas.TRADE_MAX_DAILY, "pity": reglas.PITY_PACKS,
                   "pityLegendary": reglas.PITY_LEGENDARY, "upgrade": reglas.UPGRADE_COST,
                   "ultra": reglas.ULTRA_ODDS, "marketMax": reglas.MARKET_MAX,
-                  "noteMax": reglas.NOTE_MAX, "chatMax": reglas.CHAT_MAX, "chatList": reglas.CHAT_LIST},
+                  "noteMax": reglas.NOTE_MAX, "chatMax": reglas.CHAT_MAX, "chatList": reglas.CHAT_LIST,
+                  "games": {"chronoCards": reglas.CHRONO_CARDS, "chronoSeconds": reglas.CHRONO_SECONDS, "chronoGoal": reglas.CHRONO_GOAL,
+                            "chronoReward": reglas.CHRONO_REWARD, "hiloSeconds": reglas.HILO_SECONDS, "hiloGoal": reglas.HILO_GOAL,
+                            "hiloReward": reglas.HILO_REWARD, "puzzleSide": reglas.PUZZLE_SIDE, "puzzleReward": reglas.PUZZLE_REWARD,
+                            "puzzleNameReward": reglas.PUZZLE_NAME_REWARD}},
     }))
     for card in CARDS:
         write(ROOT / f"docs/data/explicaciones/{card['id']}.json", dump(DETAILS[card["id"]]))

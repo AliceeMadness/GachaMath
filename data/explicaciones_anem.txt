@@ -78,7 +78,6 @@ Estudia en la Universidade de Santiago de Compostela.
 = adrian-montoya-pavon
 Forma parte de la Junta Directiva Ampliada de la ANEM 2026-27, renovada en la Asamblea General de Santiago de Compostela del 22 de julio de 2026, con el cargo de portavocía de la Liga Matemática.
 También forma parte de la Junta Directiva Ampliada de la ANEM 2025-26, renovada en la Asamblea General de Granada del 25 de julio de 2025: portavocía de la Liga Matemática.
-También forma parte del Comité de la Liga Matemática, el organismo que organiza el funcionamiento de la competición: portavocía.
 Estudia en la Universidad de Castilla-La Mancha.
 
 = alvaro-monteagudo-vicente
@@ -91,12 +90,18 @@ Forma parte del Comité de la Liga Matemática, el organismo que organiza el fun
 Estudia en la Universidad de Oviedo.
 
 = diego-gonzalez-lozano
-Forma parte del Comité de la Liga Matemática, el organismo que organiza el funcionamiento de la competición, con el cargo de creación y organización de problemas.
+Forma parte del Comité de la Liga Matemática, el organismo que organiza el funcionamiento de la competición, con el cargo de portavocía.
+Ya estaba en el Comité el año anterior, en la comisión de problemas.
 Estudia en la Universidad Autónoma de Madrid.
 
 = juan-perez-guerra
 Forma parte del Comité de la Liga Matemática, el organismo que organiza el funcionamiento de la competición, con el cargo de creación y organización de problemas.
 Estudia en la Universidad Politécnica de Madrid.
+
+= francisco-guevara-ortiz
+Forma parte del Comité de la Liga Matemática, el organismo que organiza el funcionamiento de la competición, con el cargo de creación y organización de problemas.
+Se acaba de incorporar al Comité, en la comisión de problemas.
+Estudia el grado en Matemáticas en la Universidad de Granada.
 
 = inacio-suarez-camina
 Forma parte del Comité de la Liga Matemática, el organismo que organiza el funcionamiento de la competición, con el cargo de creación y organización de problemas.
@@ -340,7 +345,7 @@ De aquí son varias cartas de la ANEM: Laura Lorenzo Martín y Juan Francisco Tr
 La delegación de estudiantes de matemáticas de la Universidad de Granada es socia de la ANEM.
 Ha organizado el ENEM en 2000, 2007, 2019 y 2025.
 Granada acogió la Asamblea General de marzo de 2023.
-De aquí es una de las cartas de la ANEM: María González García.
+De aquí son varias cartas de la ANEM: María González García y Francisco Guevara Ortiz.
 
 = universitat-jaume-i
 La delegación de estudiantes de matemáticas de la Universitat Jaume I es socia de la ANEM.

@@ -6,3 +6,6 @@ __pycache__/
 .env
 .env.*
 !.env.example
+# Qué foto es cada puzle: no se publica (tools/puzles.py)
+data/secreto/
+supabase/secreto.sql

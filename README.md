@@ -21,6 +21,7 @@ El navegador no puede leer ni escribir ninguna tabla. Solo puede llamar a unas p
 ## Puesta en marcha
 
 1. **Base de datos.** En Supabase, abre **SQL Editor**, pega `supabase/instalar.sql` entero y pulsa **Run**. Se puede repetir sin perder colecciones.
+   Después, pega y ejecuta `supabase/secreto.sql` (ver «Puzles» más abajo): sin él, el Puzle sale como «llega pronto».
 2. **Registro.** En **Authentication > Sign In / Providers**, activa **Allow new users to sign up**, desactiva **Confirm email** y guarda. Deja el proveedor **Email** activado, con 8 caracteres de contraseña como mínimo.
 3. **Clave pública.** En **Settings > API Keys**, copia la clave `sb_publishable_...` en `docs/js/config.js`. Es pública por diseño. La clave secreta (`sb_secret_...`) no se usa y no debe aparecer nunca en este repositorio.
 4. **Pages.** En GitHub, **Settings > Pages**: «Deploy from a branch», rama `main`, carpeta `/docs`.
@@ -45,6 +46,9 @@ Supabase exige un correo, así que cada cuenta usa uno interno, `usuario@gachama
 - Al proponer un intercambio se puede añadir un mensaje de hasta 300 letras.
 - Hay un chat global para los jugadores con sesión: un mensaje cada 3 segundos como mucho, 300 al día, y los mensajes se borran a los 7 días. Para borrar un mensaje a mano: `delete from juego.chat where id = …;` en el SQL Editor de Supabase.
 
+- En Juegos hay tres minijuegos. **Cronología**: ordenar 4 cartas por año en 40 segundos. **Más alto o más bajo**: decir si una carta es más antigua o más moderna que la anterior, en 12 segundos. En los dos, 10 aciertos seguidos dan 2 sobres. **Puzle**: montar en 6×6 piezas la foto de un matemático o de alguien de la ANEM da 1 sobre, y acertar quién es entre tres nombres, en 20 segundos, otro. Cada premio se gana una vez al día.
+- El servidor elige las cartas y las piezas, guarda las respuestas y mide el tiempo; del Puzle repite los movimientos para ver que está montado, y no acepta uno hecho en menos de 30 segundos.
+
 Los tiempos, los límites y las misiones están en `tools/reglas.py`. Las probabilidades y los puntos, en `tools/cartas.py`.
 
 ## Cambiar cartas o reglas
@@ -58,6 +62,10 @@ El nombre identifica a la carta en las colecciones. Si cambias el de una carta p
 La explicación larga de cada carta sale de la Wikipedia en español: `python tools/descargar_explicaciones.py` baja las que falten. Para escribir una tú, añádela a `data/explicaciones_propias.txt`, que tiene prioridad. Para bajar los retratos de matemáticos nuevos: `pip install pillow` y `python tools/descargar_retratos.py`.
 
 Las cartas sin retrato llevan una ilustración propia, dibujada con Python en `tools/dibujos/`, una función por carta. Para crear las que falten: `pip install numpy scipy matplotlib networkx pillow mpmath` y `python tools/dibujos/generar.py`. Para rehacer una: `python tools/dibujos/generar.py id-de-la-carta`.
+
+### Puzles
+
+Las fotos de los puzles están en `docs/img/puzle/` con nombres al azar, para que no se sepa de quién es cada una. La lista que dice quién es cada foto está en `data/secreto/puzles.json` y en `supabase/secreto.sql`, que no se suben a GitHub. Para rehacerlas (por ejemplo, al añadir retratos o fotos): `pip install pillow`, `python tools/puzles.py`, y vuelve a ejecutar `supabase/secreto.sql` en Supabase. Guarda una copia de `data/secreto/puzles.json`: sin ella, la próxima vez los nombres serán otros.
 
 ## Probar en tu ordenador
 

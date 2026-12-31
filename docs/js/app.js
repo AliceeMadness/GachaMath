@@ -210,7 +210,7 @@ const euclid = '<svg aria-hidden="true"><use href="#euclides"/></svg>';
 
 function drawHeader() {
   const links = [["/", "Inicio"], ...(me ? [["/coleccion", "Colección"]] : []), ["/cartas", "Cartas"], ["/clasificacion", "Clasificación"],
-    ...(me ? [["/intercambios", "Intercambios", me.incoming], ["/mercado", "Mercado"], ["/chat", "Chat", chatUnread()], ["/misiones", "Misiones", me.claimable]] : []), ["/notas", "Notas", unread()]];
+    ...(me ? [["/intercambios", "Intercambios", me.incoming], ["/mercado", "Mercado"], ["/chat", "Chat", chatUnread()], ["/juegos", "Juegos"], ["/misiones", "Misiones", me.claimable]] : []), ["/notas", "Notas", unread()]];
   const path = where().pathname, here = (href) => (href === "/" ? path === "/" : path.startsWith(href));
   $("#top").innerHTML = `<div class="bar">
     <a class="logo" href="#/">${euclid}GachaMath</a>
@@ -1091,6 +1091,217 @@ async function chatPage() {
   };
 }
 
+// ------------------------------------------------------------------ juegos
+
+// El servidor elige cada pregunta, guarda la respuesta y mide el tiempo. Aquí solo se enseña
+// la ronda y se manda lo que ha hecho el jugador: tocar este código no da puntos ni sobres.
+const games = () => cat.rules.games;
+const year = (y) => (y < 0 ? `${fmt(-y)} a. C.` : String(y));
+// Carta sin su línea de origen, que es donde suele estar el año.
+const blindCard = (c) => cardHtml(c, { tag: "div" }).replace(/<span class="meta">[\s\S]*?<\/span>/, "");
+let gameTimer;
+
+// Cuenta atrás (o hacia arriba si no hay límite) en el marcador de la ronda.
+function countdown(el, seconds, onEnd) {
+  clearInterval(gameTimer);
+  const start = Date.now(), mine = visit;
+  const tick = () => {
+    if (mine !== visit || !el.isConnected) return clearInterval(gameTimer);
+    const gone = (Date.now() - start) / 1000;
+    if (!seconds) { el.textContent = `${Math.floor(gone / 60)}:${String(Math.floor(gone % 60)).padStart(2, "0")}`; return; }
+    const left = Math.max(0, seconds - gone);
+    el.style.setProperty("--left", left / seconds);
+    el.textContent = `${Math.ceil(left)} s`;
+    if (!left) { clearInterval(gameTimer); onEnd?.(); }
+  };
+  tick();
+  gameTimer = setInterval(tick, 200);
+}
+const stopClock = () => { clearInterval(gameTimer); const t = $("#timer"); if (t) t.textContent = ""; };
+
+async function prize(n) {
+  if (!n) return "";
+  await refreshMe();
+  toast(`Has ganado ${plural(n, "sobre", "sobres")}.`);
+  return ` Has ganado <b>${plural(n, "sobre", "sobres")}</b>.`;
+}
+
+const backToGames = () => go("/juegos");
+
+async function gamesPage() {
+  const s = await api("games");
+  return () => {
+    const g = games();
+    const today = (won, text) => (won ? '<span class="won">Premio de hoy conseguido</span>' : `<span class="mute">${text}</span>`);
+    show(`<section><h1>Juegos</h1>
+      <p class="lead">Cada premio se gana una vez al día. Luego puedes seguir jugando para batir tu récord.</p>
+      <div class="game-list">
+        <article class="game"><h2>Cronología</h2>
+          <p>Ordena ${g.chronoCards} cartas de la más antigua a la más moderna en ${g.chronoSeconds} segundos. Acierta ${g.chronoGoal} rondas seguidas y ganas ${plural(g.chronoReward, "sobre", "sobres")}.</p>
+          <p class="num">Tu récord: ${plural(s.chrono.best, "ronda", "rondas")} seguidas</p>
+          <p>${today(s.chrono.won, `Premio de hoy: ${plural(g.chronoReward, "sobre", "sobres")}`)}</p>
+          <button class="btn main" data-game="chrono">Jugar a Cronología</button></article>
+        <article class="game"><h2>Más alto o más bajo</h2>
+          <p>¿La carta nueva es más antigua o más moderna que la anterior? Tienes ${g.hiloSeconds} segundos. Encadena ${g.hiloGoal} aciertos y ganas ${plural(g.hiloReward, "sobre", "sobres")}.</p>
+          <p class="num">Tu récord: ${plural(s.hilo.best, "acierto", "aciertos")} seguidos</p>
+          <p>${today(s.hilo.won, `Premio de hoy: ${plural(g.hiloReward, "sobre", "sobres")}`)}</p>
+          <button class="btn main" data-game="hilo">Jugar a Más alto o más bajo</button></article>
+        <article class="game"><h2>Puzle</h2>
+          <p>Monta la foto de una persona de la colección, en ${g.puzzleSide * g.puzzleSide} piezas: matemáticos y gente de la ANEM. Ganas ${plural(g.puzzleReward, "sobre", "sobres")} al montarlo y otro si aciertas quién es entre tres nombres.</p>
+          <p>${today(s.puzzle.won, `Premio de hoy por montarlo: ${plural(g.puzzleReward, "sobre", "sobres")}`)}</p>
+          <p>${today(s.puzzle.named, `Premio de hoy por adivinarlo: ${plural(g.puzzleNameReward, "sobre", "sobres")}`)}</p>
+          <button class="btn main" data-game="puzzle" ${s.puzzle.ready ? "" : "disabled"}>${s.puzzle.ready ? "Jugar al Puzle" : "El puzle llega pronto"}</button></article>
+      </div></section>`, "Juegos");
+    const play = { chrono: playChrono, hilo: playHilo, puzzle: playPuzzle };
+    $$("[data-game]").forEach((b) => (b.onclick = () => busy(b, play[b.dataset.game])));
+  };
+}
+
+function playHead(title, lead) {
+  return `<div class="playhead"><h1>${title}</h1><span class="timer num" id="timer"></span></div><p class="lead" id="lead">${lead}</p>`;
+}
+
+async function playChrono() {
+  const r = await api("chrono/round"), g = games();
+  const cards = r.cards.map((id) => byId.get(id));
+  let picked = [], done = false;
+  show(`<section class="play">${playHead("Cronología", `Toca las cartas de la más antigua a la más moderna. Racha: <b class="num">${r.streak}</b> de ${g.chronoGoal}.`)}
+    <div class="order-row" id="row">${cards.map((c) => `<button type="button" class="pick" data-id="${c.id}">${blindCard(c)}<span class="order num"></span></button>`).join("")}</div>
+    <p class="actions" id="actions"><button class="btn main" id="check" disabled>Comprobar</button><button class="btn" id="leave">Volver a Juegos</button></p>
+    <div id="result" aria-live="polite"></div></section>`, "Cronología");
+  activate(main);
+  const draw = () => {
+    $$(".pick").forEach((b) => {
+      const i = picked.indexOf(b.dataset.id);
+      b.querySelector(".order").textContent = i < 0 ? "" : i + 1;
+      b.classList.toggle("on", i >= 0);
+    });
+    $("#check").disabled = picked.length !== cards.length;
+  };
+  $$(".pick").forEach((b) => (b.onclick = () => {
+    if (done) return;
+    const id = b.dataset.id;
+    picked = picked.includes(id) ? picked.filter((x) => x !== id) : [...picked, id];
+    draw();
+  }));
+  $("#leave").onclick = () => { stopClock(); backToGames(); };
+  const send = () => busy($("#check"), async () => {
+    if (done) return;
+    done = true;
+    stopClock();
+    const order = [...picked, ...r.cards.filter((id) => !picked.includes(id))];
+    const a = await api("chrono/answer", { order });
+    const won = await prize(a.reward);
+    const head = a.ok ? `Correcto. Llevas <b class="num">${plural(a.streak, "ronda seguida", "rondas seguidas")}</b>.`
+      : `${a.late ? "Se acabó el tiempo." : "No era ese orden."} ${a.streak ? `Tu racha se queda en <b class="num">${plural(a.streak, "ronda", "rondas")}</b>. ` : ""}Tu récord: ${plural(a.best, "ronda", "rondas")}.`;
+    $("#lead").innerHTML = head + won;
+    $("#row").innerHTML = a.order.map((id, i) => {
+      const c = byId.get(id), right = order[i] === id;
+      return `<div class="pick done ${right ? "right" : "wrong"}">${blindCard(c)}<p class="year num">${year(a.years[id])}</p><p class="mute small">${esc(c.meta)}</p></div>`;
+    }).join("");
+    $("#actions").innerHTML = `<button class="btn main" id="next">${a.ok ? "Siguiente ronda" : "Jugar otra vez"}</button><button class="btn" id="leave">Volver a Juegos</button>`;
+    $("#next").onclick = (e) => busy(e.currentTarget, playChrono);
+    $("#leave").onclick = backToGames;
+    activate(main);
+  });
+  $("#check").onclick = send;
+  countdown($("#timer"), r.seconds, send);
+}
+
+async function playHilo() {
+  const r = await api("hilo/round"), g = games();
+  const a = byId.get(r.a), b = byId.get(r.b);
+  show(`<section class="play">${playHead("Más alto o más bajo", `¿«${esc(b.name)}» es más antigua o más moderna que «${esc(a.name)}»? Racha: <b class="num">${r.streak}</b> de ${g.hiloGoal}.`)}
+    <div class="duel"><div>${blindCard(a)}<p class="year num">${year(r.year)}</p></div><span class="vs" aria-hidden="true">?</span>
+      <div>${blindCard(b)}<p class="year num" id="yb">¿Año?</p></div></div>
+    <p class="actions" id="actions"><button class="btn main" data-newer="0">Más antigua</button><button class="btn main" data-newer="1">Más moderna</button><button class="btn" id="leave">Volver a Juegos</button></p></section>`, "Más alto o más bajo");
+  activate(main);
+  let done = false;
+  const send = (newer) => busy(null, async () => {
+    if (done) return;
+    done = true;
+    stopClock();
+    $$("[data-newer]").forEach((x) => (x.disabled = true));
+    const res = await api("hilo/answer", { newer });
+    const won = await prize(res.reward);
+    $("#yb").textContent = year(res.year);
+    const which = `«${esc(b.name)}» es de ${year(res.year)}`;
+    $("#lead").innerHTML = (res.ok ? `Correcto: ${which}. Llevas <b class="num">${plural(res.streak, "acierto seguido", "aciertos seguidos")}</b>.`
+      : `${res.late ? "Se acabó el tiempo" : "No"}: ${which}. ${res.streak ? `Tu racha se queda en <b class="num">${plural(res.streak, "acierto", "aciertos")}</b>. ` : ""}Tu récord: ${plural(res.best, "acierto", "aciertos")}.`) + won;
+    $("#actions").innerHTML = `<button class="btn main" id="next">${res.ok ? "Siguiente" : "Jugar otra vez"}</button><button class="btn" id="leave">Volver a Juegos</button>`;
+    $("#next").onclick = (e) => busy(e.currentTarget, playHilo);
+    $("#leave").onclick = backToGames;
+  });
+  $$("[data-newer]").forEach((x) => (x.onclick = () => send(x.dataset.newer === "1")));
+  $("#leave").onclick = () => { stopClock(); backToGames(); };
+  countdown($("#timer"), r.seconds, () => send(false));
+}
+
+async function playPuzzle() {
+  const r = await api("puzzle/start"), n = r.side, img = `img/puzle/${r.image}.webp`;
+  const pieces = r.pieces.slice(), swaps = [];
+  let sel = null, solved = false;
+  show(`<section class="play">${playHead("Puzle", "Toca dos piezas para cambiarlas de sitio. Cuando esté montado, elige quién es entre tres nombres.")}
+    <div class="puzzle" id="board" style="--n:${n}">${pieces.map((_, i) => `<button type="button" class="piece" aria-label="Pieza ${i + 1}"></button>`).join("")}</div>
+    <div id="guess"></div>
+    <p class="actions" id="actions"><button class="btn" id="leave">Volver a Juegos</button></p></section>`, "Puzle");
+  const tiles = $$(".piece");
+  const draw = () => tiles.forEach((el, i) => {
+    const p = pieces[i];
+    el.style.backgroundImage = `url(${img})`;
+    el.style.backgroundPosition = `${((p % n) / (n - 1)) * 100}% ${(Math.floor(p / n) / (n - 1)) * 100}%`;
+    el.classList.toggle("sel", sel === i);
+  });
+  const check = () => busy(null, async () => {
+    const s = await api("puzzle/solve", { swaps });
+    solved = true;
+    stopClock();
+    const won = await prize(s.reward);
+    $("#board").classList.add("whole");
+    const built = `Montado en ${plural(s.seconds, "segundo", "segundos")}.${won}`;
+    $("#lead").innerHTML = `${built} ¿Quién es? Tienes un intento y ${s.guessSeconds} segundos.`;
+    $("#guess").innerHTML = `<div class="choices" role="group" aria-label="¿Quién es?">${s.options.map((id) =>
+      `<button type="button" class="btn choice" data-pick="${esc(id)}">${esc(byId.get(id)?.name ?? id)}</button>`).join("")}</div>`;
+    let sent = false;
+    const guess = (pick) => busy(null, async () => {
+      if (sent) return;
+      sent = true;
+      stopClock();
+      $$("[data-pick]").forEach((b) => (b.disabled = true));
+      const res = await api("puzzle/guess", { pick });
+      const won2 = await prize(res.reward);
+      const card = byId.get(res.id);
+      $("#lead").innerHTML = `${built} ${res.ok ? `Correcto: es ${esc(res.name)}.` : `${pick ? "No. " : "Se acabó el tiempo. "}Era ${esc(res.name)}.`}${won2}`;
+      $$("[data-pick]").forEach((b) => b.classList.add(b.dataset.pick === res.id ? "right" : b.dataset.pick === pick ? "wrong" : "off"));
+      if (card) $("#guess").insertAdjacentHTML("beforeend", `<div class="reveal">${cardHtml(card)}</div>`);
+      $("#actions").innerHTML = `<button class="btn main" id="next">Otro puzle</button><button class="btn" id="leave">Volver a Juegos</button>`;
+      $("#next").onclick = (e) => busy(e.currentTarget, playPuzzle);
+      $("#leave").onclick = backToGames;
+      activate(main);
+    });
+    $$("[data-pick]").forEach((b) => (b.onclick = () => guess(b.dataset.pick)));
+    $("[data-pick]").focus();
+    countdown($("#timer"), s.guessSeconds, () => guess(null));
+  }).then(() => { if (!solved) $("#actions").insertAdjacentHTML("afterbegin", '<button class="btn main" id="retry">Comprobar</button>'); });
+  tiles.forEach((el, i) => (el.onclick = () => {
+    if (solved) return;
+    if (sel === null) { sel = i; return draw(); }
+    if (sel !== i && swaps.length < 600) {
+      [pieces[sel], pieces[i]] = [pieces[i], pieces[sel]];
+      swaps.push([sel, i]);
+    }
+    sel = null;
+    draw();
+    if (pieces.every((p, k) => p === k)) check();
+  }));
+  $("#actions").addEventListener("click", (e) => {
+    if (e.target.id === "retry") { e.target.remove(); check(); }
+  });
+  $("#leave").onclick = () => { stopClock(); backToGames(); };
+  draw();
+  countdown($("#timer"), 0);
+}
+
 // ------------------------------------------------------------------ rutas
 
 // Una página asíncrona devuelve la función que la pinta; así una respuesta
@@ -1098,7 +1309,7 @@ async function chatPage() {
 const ROUTES = [
   [/^\/$/, home], [/^\/entrar$/, loginPage], [/^\/cartas$/, cardsPage], [/^\/clasificacion$/, leaderboardPage],
   [/^\/jugador\/([^/]+)$/, playerPage], [/^\/coleccion$/, collectionPage, true], [/^\/cuenta$/, account, true],
-  [/^\/misiones$/, questsPage, true], [/^\/notas$/, notesPage], [/^\/intercambios$/, tradesPage, true], [/^\/mercado$/, marketPage, true], [/^\/chat$/, chatPage, true], [/^\/intercambios\/([^/]+)$/, newTradePage, true],
+  [/^\/misiones$/, questsPage, true], [/^\/notas$/, notesPage], [/^\/intercambios$/, tradesPage, true], [/^\/mercado$/, marketPage, true], [/^\/chat$/, chatPage, true], [/^\/juegos$/, gamesPage, true], [/^\/intercambios\/([^/]+)$/, newTradePage, true],
 ];
 let visit = 0;
 

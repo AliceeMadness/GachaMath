@@ -41,7 +41,7 @@ PRIZE = {q[0]: q[-1] for q in reglas.DAILY + reglas.MILESTONES}
 
 class Reglas(unittest.TestCase):
     def setUp(self):
-        ENV.sql("delete from auth.users")
+        ENV.sql("delete from auth.users"), ENV.sql("delete from juego.puzles")
         self.ana, self.blas = ENV.signup("Ana"), ENV.signup("blas")
 
     def ok(self, uid, fn, **args):
@@ -242,7 +242,7 @@ class Reglas(unittest.TestCase):
 
     def test_nadie_toca_las_tablas(self):
         tables = [r[0] for r in ENV.sql("select tablename from pg_tables where schemaname = 'juego'")]
-        self.assertEqual(len(tables), 12)
+        self.assertEqual(len(tables), 14)
         with ENV.connect() as db:
             for role in ("anon", "authenticated"):
                 db.execute(f"set role {role}")
@@ -297,10 +297,155 @@ class Reglas(unittest.TestCase):
         self.assertEqual({r[0] for r in rows if r[1]}, {"gm_player", "gm_leaderboard"})
         self.assertEqual({r[0] for r in rows if r[2]}, {"gm_me", "gm_player", "gm_leaderboard", "gm_names", "gm_open", "gm_quests",
                                                         "gm_claim", "gm_daily", "gm_upgrade", "gm_upgrade_all", "gm_market", "gm_request",
-                                                        "gm_unrequest", "gm_trade", "gm_answer", "gm_trades", "gm_chat", "gm_say"})
+                                                        "gm_unrequest", "gm_trade", "gm_answer", "gm_trades", "gm_chat", "gm_say",
+                                                        "gm_games", "gm_chrono_round", "gm_chrono_answer", "gm_hilo_round",
+                                                        "gm_hilo_answer", "gm_puzzle_start", "gm_puzzle_solve", "gm_puzzle_guess"})
         self.assertTrue(all(r[3] and r[4] == ['search_path=""'] for r in rows))
         self.assertFalse(any(a or b for a, b in ENV.sql("""select has_function_privilege('anon', p.oid, 'execute'),
             has_function_privilege('authenticated', p.oid, 'execute') from pg_proc p where pronamespace = 'juego'::regnamespace""")))
+
+    # ---------------------------------------------------------------- minijuegos
+
+    def year_of(self, card):
+        return ENV.sql("select anio from juego.cartas where id = %s", card)[0][0]
+
+    def late(self, game, seconds, uid=None):
+        ENV.sql("update juego.partidas set empezada = empezada - %s where jugador = %s and juego = %s", seconds, uid or self.ana, game)
+
+    def chrono(self, right=True):
+        r = self.ok(self.ana, "gm_chrono_round")
+        order = sorted(r["cards"], key=self.year_of)
+        return self.ok(self.ana, "gm_chrono_answer", p_order=order if right else order[::-1])
+
+    def test_cronologia(self):
+        r = self.ok(self.ana, "gm_chrono_round")
+        self.assertEqual(len(set(r["cards"])), reglas.CHRONO_CARDS)
+        years = sorted(self.year_of(c) for c in r["cards"])
+        self.assertTrue(all(b - a >= reglas.GAME_GAP for a, b in zip(years, years[1:])))
+        for bad in (None, [], r["cards"][:3], r["cards"][:3] + ["no-existe"], r["cards"] + r["cards"][:1]):
+            self.assertEqual(self.status(self.ana, "gm_chrono_answer", p_order=bad), 400, bad)
+        self.assertEqual(self.status(self.blas, "gm_chrono_answer", p_order=r["cards"]), 409)
+        start = self.packs()["packs"]
+        for i in range(1, reglas.CHRONO_GOAL + 1):
+            a = self.chrono()
+            self.assertEqual((a["ok"], a["streak"]), (True, i))
+            # Una vez respondida no se puede volver a responder la misma ronda.
+            self.assertEqual(self.status(self.ana, "gm_chrono_answer", p_order=a["order"]), 409)
+        self.assertEqual((a["reward"], self.packs()["packs"]), (reglas.CHRONO_REWARD, start + reglas.CHRONO_REWARD))
+        a = self.chrono(right=False)
+        self.assertEqual((a["ok"], a["streak"], a["best"]), (False, reglas.CHRONO_GOAL, reglas.CHRONO_GOAL))
+        # La racha vuelve a empezar y el premio no se repite el mismo día.
+        for i in range(reglas.CHRONO_GOAL):
+            a = self.chrono()
+        self.assertEqual((a["streak"], a["reward"]), (reglas.CHRONO_GOAL, 0))
+        g = self.ok(self.ana, "gm_games")["chrono"]
+        self.assertEqual((g["best"], g["won"]), (reglas.CHRONO_GOAL, True))
+
+    def test_cronologia_fuera_de_tiempo_o_abandonada(self):
+        self.chrono(), self.chrono()
+        r = self.ok(self.ana, "gm_chrono_round")
+        self.late("crono", reglas.CHRONO_SECONDS + 5)
+        a = self.ok(self.ana, "gm_chrono_answer", p_order=sorted(r["cards"], key=self.year_of))
+        self.assertEqual((a["ok"], a["late"], a["streak"]), (False, True, 2))
+        self.assertEqual(self.ok(self.ana, "gm_chrono_round")["streak"], 0)
+        self.chrono()
+        # Pedir otra ronda sin responder la que hay es rendirse: la racha se pierde.
+        self.ok(self.ana, "gm_chrono_round")
+        self.assertEqual(self.ok(self.ana, "gm_chrono_round")["streak"], 0)
+
+    def hilo(self, right=True):
+        r = self.ok(self.ana, "gm_hilo_round")
+        self.assertEqual(r["year"], self.year_of(r["a"]))
+        newer = self.year_of(r["b"]) > r["year"]
+        return r, self.ok(self.ana, "gm_hilo_answer", p_newer=newer if right else not newer)
+
+    def test_mas_alto_o_mas_bajo(self):
+        self.assertEqual(self.status(self.ana, "gm_hilo_answer", p_newer=True), 409)
+        start, prev = self.packs()["packs"], None
+        for i in range(1, reglas.HILO_GOAL + 1):
+            r, a = self.hilo()
+            self.assertEqual((a["ok"], a["streak"], a["year"]), (True, i, self.year_of(r["b"])))
+            self.assertTrue(abs(a["year"] - r["year"]) >= reglas.GAME_GAP)
+            if prev:
+                self.assertEqual(r["a"], prev)  # la carta nueva pasa a ser la de referencia
+            prev = r["b"]
+        self.assertEqual((a["reward"], self.packs()["packs"]), (reglas.HILO_REWARD, start + reglas.HILO_REWARD))
+        self.assertEqual(self.status(self.ana, "gm_hilo_answer", p_newer=True), 409)
+        self.ok(self.ana, "gm_hilo_round")
+        self.assertEqual(self.status(self.ana, "gm_hilo_answer", p_newer=None), 400)
+        self.late("hilo", reglas.HILO_SECONDS + 5)
+        a = self.ok(self.ana, "gm_hilo_answer", p_newer=True)
+        self.assertEqual((a["ok"], a["late"], a["best"]), (False, True, reglas.HILO_GOAL))
+        r, a = self.hilo(right=False)
+        self.assertEqual((r["streak"], a["ok"], a["streak"]), (0, False, 0))
+        for i in range(reglas.HILO_GOAL):
+            r, a = self.hilo()
+        self.assertEqual((a["streak"], a["reward"]), (reglas.HILO_GOAL, 0))
+
+    gauss = next(c["id"] for c in CARDS if c["name"] == "Carl Friedrich Gauss")
+
+    def puzzle(self):
+        others = [c["id"] for c in CARDS if c["type"] == "matematicos" and c["id"] != self.gauss][:2]
+        anem = next(c["id"] for c in CARDS if c["type"] == "anem")
+        for token, card in (("abc123", self.gauss), ("t1", others[0]), ("t2", others[1]), ("t3", anem)):
+            ENV.sql("insert into juego.puzles values (%s, %s) on conflict do nothing", token, card)
+        r = self.ok(self.ana, "gm_puzzle_start")
+        while r["image"] != "abc123":  # la que se va a adivinar es la de Gauss
+            r = self.ok(self.ana, "gm_puzzle_start")
+        self.assertEqual((r["side"], sorted(r["pieces"])), (reglas.PUZZLE_SIDE, list(range(reglas.PUZZLE_SIDE ** 2))))
+        p, swaps = list(r["pieces"]), []
+        for i in range(len(p)):
+            while p[i] != i:
+                j = p[i]
+                p[i], p[j] = p[j], p[i]
+                swaps.append([i, j])
+        return r, swaps
+
+    def test_puzle(self):
+        self.assertEqual(self.status(self.ana, "gm_puzzle_start"), 503)
+        r, swaps = self.puzzle()
+        self.assertEqual(self.status(self.ana, "gm_puzzle_guess", p_pick=self.gauss), 409)
+        for bad in (None, {}, [[0]], [[0, 99]], [["0", 1]], [[-1, 1]], [[0.5, 1]], [[0, 1]] * (reglas.PUZZLE_MAX_SWAPS + 1)):
+            self.assertEqual(self.status(self.ana, "gm_puzzle_solve", p_swaps=bad), 400, bad)
+        self.assertEqual(self.status(self.ana, "gm_puzzle_solve", p_swaps=swaps[:-1]), 409)
+        self.assertEqual(self.status(self.ana, "gm_puzzle_solve", p_swaps=swaps), 409)  # demasiado rápido
+        self.late("puzle", reglas.PUZZLE_MIN_SECONDS)
+        start = self.packs()["packs"]
+        s = self.ok(self.ana, "gm_puzzle_solve", p_swaps=swaps)
+        self.assertEqual(s["reward"], reglas.PUZZLE_REWARD)
+        # Tres opciones distintas, la buena entre ellas, y las otras dos también matemáticos con puzle.
+        self.assertEqual((len(set(s["options"])), self.gauss in s["options"]), (3, True))
+        self.assertTrue(all(BY_ID[o]["type"] == "matematicos" for o in s["options"]))
+        self.assertEqual(self.status(self.ana, "gm_puzzle_solve", p_swaps=swaps), 409)
+        self.assertEqual(self.status(self.ana, "gm_puzzle_guess", p_pick="leonhard-euler-no-ofrecida"), 400)
+        g = self.ok(self.ana, "gm_puzzle_guess", p_pick=self.gauss)
+        self.assertEqual((g["ok"], g["name"], g["reward"]), (True, "Carl Friedrich Gauss", reglas.PUZZLE_NAME_REWARD))
+        self.assertEqual(self.packs()["packs"], start + reglas.PUZZLE_REWARD + reglas.PUZZLE_NAME_REWARD)
+        self.assertEqual(self.status(self.ana, "gm_puzzle_guess", p_pick=self.gauss), 409)
+        # Otra vez el mismo día: se puede jugar, pero ya no hay sobres.
+        r, swaps = self.puzzle()
+        self.late("puzle", reglas.PUZZLE_MIN_SECONDS)
+        self.assertEqual(self.ok(self.ana, "gm_puzzle_solve", p_swaps=swaps)["reward"], 0)
+        self.assertEqual(self.ok(self.ana, "gm_puzzle_guess", p_pick=self.gauss)["reward"], 0)
+        self.assertEqual(self.ok(self.ana, "gm_games")["puzzle"], {"won": True, "named": True, "ready": True})
+
+    def test_puzle_nombre_fuera_de_tiempo_o_equivocado(self):
+        r, swaps = self.puzzle()
+        self.late("puzle", reglas.PUZZLE_MIN_SECONDS)
+        self.ok(self.ana, "gm_puzzle_solve", p_swaps=swaps)
+        self.late("puzle", reglas.PUZZLE_GUESS_SECONDS + 5)
+        g = self.ok(self.ana, "gm_puzzle_guess", p_pick=self.gauss)
+        self.assertEqual((g["ok"], g["reward"]), (False, 0))
+        r, swaps = self.puzzle()
+        self.late("puzle", reglas.PUZZLE_MIN_SECONDS)
+        wrong = next(o for o in self.ok(self.ana, "gm_puzzle_solve", p_swaps=swaps)["options"] if o != self.gauss)
+        self.assertEqual(self.ok(self.ana, "gm_puzzle_guess", p_pick=wrong)["ok"], False)
+        # Rendirse (sin elegir) también cierra la partida.
+        r, swaps = self.puzzle()
+        self.late("puzle", reglas.PUZZLE_MIN_SECONDS)
+        self.ok(self.ana, "gm_puzzle_solve", p_swaps=swaps)
+        self.assertEqual((self.ok(self.ana, "gm_puzzle_guess", p_pick=None)["ok"]), False)
+        self.assertEqual(self.status(self.ana, "gm_puzzle_guess", p_pick=None), 409)
 
     def test_sin_sesion(self):
         for fn, args in (("gm_open", {}), ("gm_me", {}), ("gm_claim", {"p_id": "d-open"}), ("gm_trades", {})):
