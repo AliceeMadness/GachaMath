@@ -514,6 +514,10 @@ textarea { background: var(--deep); border: 1px solid var(--line); border-radius
   padding: 4px; border-radius: 12px; background: var(--deep); box-shadow: var(--sunk); }
 .piece { aspect-ratio: 1; border: 0; padding: 0; border-radius: 3px; background-size: calc(var(--n) * 100%) calc(var(--n) * 100%); touch-action: manipulation; }
 .piece.sel { outline: 3px solid var(--yellow); outline-offset: -3px; filter: brightness(1.2); }
+.play .left { margin: -.5rem 0 .75rem; color: var(--yellow); font-weight: 600; }
+.piece.hint { position: relative; z-index: 1; animation: hint 1.1s ease-in-out infinite alternate; }
+@keyframes hint { from { box-shadow: 0 0 0 2px var(--yellow); filter: brightness(1.1); } to { box-shadow: 0 0 0 4px var(--yellow), 0 0 18px 6px rgb(245 185 46 / .75); filter: brightness(1.45); } }
+@media (prefers-reduced-motion: reduce) { .piece.hint { animation: none; box-shadow: 0 0 0 4px var(--yellow), 0 0 18px 6px rgb(245 185 46 / .75); } }
 .puzzle.whole { gap: 0; }
 .puzzle.whole .piece { border-radius: 0; }
 .choices { display: grid; gap: .6rem; margin-top: 1.25rem; width: min(100%, 32rem); }

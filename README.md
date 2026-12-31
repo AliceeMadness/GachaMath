@@ -46,7 +46,7 @@ Supabase exige un correo, así que cada cuenta usa uno interno, `usuario@gachama
 - Al proponer un intercambio se puede añadir un mensaje de hasta 300 letras.
 - Hay un chat global para los jugadores con sesión: un mensaje cada 3 segundos como mucho, 300 al día, y los mensajes se borran a los 7 días. Para borrar un mensaje a mano: `delete from juego.chat where id = …;` en el SQL Editor de Supabase.
 
-- En Juegos hay tres minijuegos. **Cronología**: ordenar 4 cartas por año en 40 segundos. **Más alto o más bajo**: decir si una carta es más antigua o más moderna que la anterior, en 12 segundos. En los dos, 10 aciertos seguidos dan 2 sobres. **Puzle**: montar en 6×6 piezas la foto de un matemático o de alguien de la ANEM da 1 sobre, y acertar quién es entre tres nombres, en 20 segundos, otro. Cada premio se gana una vez al día.
+- En Juegos hay tres minijuegos. **Cronología**: ordenar 4 cartas por año en 40 segundos; 2 rondas seguidas dan 2 sobres. **Más alto o más bajo**: decir si una carta es más antigua o más moderna que la anterior, en 12 segundos; 5 aciertos seguidos dan 2 sobres. **Puzle**: montar en 6×6 piezas la foto de un matemático o de alguien de la ANEM da 1 sobre, y acertar quién es entre tres nombres, en 20 segundos, otro. Cada premio se gana una vez al día.
 - El servidor elige las cartas y las piezas, guarda las respuestas y mide el tiempo; del Puzle repite los movimientos para ver que está montado, y no acepta uno hecho en menos de 30 segundos.
 
 Los tiempos, los límites y las misiones están en `tools/reglas.py`. Las probabilidades y los puntos, en `tools/cartas.py`.

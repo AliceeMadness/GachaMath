@@ -3271,7 +3271,7 @@ begin
   v_tarde := v_ahora - v_p.empezada > 40 + 2;
   v_ok := not v_tarde and v_orden = v_bien;
   v_racha := (v_p.datos->>'racha')::int + v_ok::int;
-  if v_ok and v_racha = 10 then v_premio := juego.premia(v.id, 'premio:crono', 2, v_ahora); end if;
+  if v_ok and v_racha = 2 then v_premio := juego.premia(v.id, 'premio:crono', 2, v_ahora); end if;
   if v_ok then
     perform juego.guarda_partida(v.id, 'crono', jsonb_build_object('racha', v_racha, 'espera', true), v_ahora);
   else
@@ -3307,7 +3307,7 @@ begin
   v_tarde := v_ahora - v_p.empezada > 12 + 2;
   v_ok := not v_tarde and (v_b.anio > v_a.anio) = p_newer;
   v_racha := (v_p.datos->>'racha')::int + v_ok::int;
-  if v_ok and v_racha = 10 then v_premio := juego.premia(v.id, 'premio:hilo', 2, v_ahora); end if;
+  if v_ok and v_racha = 5 then v_premio := juego.premia(v.id, 'premio:hilo', 2, v_ahora); end if;
   if v_ok then
     perform juego.guarda_partida(v.id, 'hilo', jsonb_build_object('a', v_b.id, 'racha', v_racha, 'espera', true), v_ahora);
   else

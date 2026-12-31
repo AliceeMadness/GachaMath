@@ -2,23 +2,16 @@
 // así vuelve a salir el punto rojo a quien ya había leído las anteriores.
 export const NOTES = [
   {
-    id: "2026-12-31b",
+    id: "2026-12-31c",
     date: "31 de diciembre de 2026",
-    title: "Juegos: Cronología, Más alto o más bajo y Puzle",
+    title: "Juegos y 123 cartas de la ANEM",
     sections: [
       ["Juegos", [
         "<b>Nueva página: Juegos.</b> Tres minijuegos para ganar sobres. Cada premio se gana una vez al día; después puedes seguir jugando para batir tu récord.",
-        "<b>Cronología.</b> Ordena 4 cartas de la más antigua a la más moderna en 40 segundos. Con 10 rondas seguidas ganas 2 sobres.",
-        "<b>Más alto o más bajo.</b> ¿La carta nueva es más antigua o más moderna que la anterior? Tienes 12 segundos. Con 10 aciertos seguidos ganas 2 sobres.",
+        "<b>Cronología.</b> Ordena 4 cartas de la más antigua a la más moderna en 40 segundos. Con 2 rondas seguidas ganas 2 sobres.",
+        "<b>Más alto o más bajo.</b> ¿La carta nueva es más antigua o más moderna que la anterior? Tienes 12 segundos. Con 5 aciertos seguidos ganas 2 sobres.",
         "<b>Puzle.</b> Monta en 36 piezas la foto de un matemático o de alguien de la ANEM y ganas 1 sobre. Al acabar te damos tres nombres: si eliges el bueno en 20 segundos, otro más.",
       ]],
-    ],
-  },
-  {
-    id: "2026-12-31a",
-    date: "31 de diciembre de 2026",
-    title: "123 cartas de la ANEM",
-    sections: [
       ["Cartas nuevas", [
         "<b>Nueva categoría: ANEM.</b> 123 cartas de la Asociación Nacional de Estudiantes de Matemáticas: ya hay 2389 cartas.",
         "<b>Las Juntas Directivas Ampliadas</b> de 2026-27 y de 2025-26. Presidencia, vicepresidencia, secretaría y tesorería son Míticas; el resto de la Junta, Épicas. Cada carta lleva la foto oficial de la ANEM.",

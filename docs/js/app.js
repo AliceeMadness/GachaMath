@@ -1240,8 +1240,9 @@ async function playHilo() {
 async function playPuzzle() {
   const r = await api("puzzle/start"), n = r.side, img = `img/puzle/${r.image}.webp`;
   const pieces = r.pieces.slice(), swaps = [];
-  let sel = null, solved = false;
+  let sel = null, solved = false, hintTimer, hintMine = visit;
   show(`<section class="play">${playHead("Puzle", "Toca dos piezas para cambiarlas de sitio. Cuando esté montado, elige quién es entre tres nombres.")}
+    <p class="left num" id="left" aria-live="polite"></p>
     <div class="puzzle" id="board" style="--n:${n}">${pieces.map((_, i) => `<button type="button" class="piece" aria-label="Pieza ${i + 1}"></button>`).join("")}</div>
     <div id="guess"></div>
     <p class="actions" id="actions"><button class="btn" id="leave">Volver a Juegos</button></p></section>`, "Puzle");
@@ -1252,13 +1253,25 @@ async function playPuzzle() {
     el.style.backgroundPosition = `${((p % n) / (n - 1)) * 100}% ${(Math.floor(p / n) / (n - 1)) * 100}%`;
     el.classList.toggle("sel", sel === i);
   });
+  // Cuántas piezas faltan. Si quedan 2 durante 20 segundos, se iluminan para que no te atasques.
+  const wrong = () => pieces.reduce((m, p, k) => (p === k ? m : [...m, k]), []);
+  const count = () => {
+    const w = wrong(), left = $("#left");
+    if (left) left.textContent = w.length ? `${plural(w.length, "pieza mal puesta", "piezas mal puestas")}` : "";
+    if (w.length !== 2) { clearTimeout(hintTimer); hintTimer = null; tiles.forEach((el) => el.classList.remove("hint")); return; }
+    if (hintTimer) return;
+    hintTimer = setTimeout(() => {
+      if (hintMine !== visit || solved) return;
+      wrong().forEach((k) => tiles[k].classList.add("hint"));
+    }, 20000);
+  };
   const check = () => busy(null, async () => {
     const s = await api("puzzle/solve", { swaps });
     solved = true;
     stopClock();
     const won = await prize(s.reward);
     $("#board").classList.add("whole");
-    const built = `Montado en ${plural(s.seconds, "segundo", "segundos")}.${won}`;
+    const built = `Montado en ${plural(s.seconds, "segundo", "segundos")}.${won || " El sobre por montarlo ya lo ganaste hoy."}`;
     $("#lead").innerHTML = `${built} ¿Quién es? Tienes un intento y ${s.guessSeconds} segundos.`;
     $("#guess").innerHTML = `<div class="choices" role="group" aria-label="¿Quién es?">${s.options.map((id) =>
       `<button type="button" class="btn choice" data-pick="${esc(id)}">${esc(byId.get(id)?.name ?? id)}</button>`).join("")}</div>`;
@@ -1271,7 +1284,7 @@ async function playPuzzle() {
       const res = await api("puzzle/guess", { pick });
       const won2 = await prize(res.reward);
       const card = byId.get(res.id);
-      $("#lead").innerHTML = `${built} ${res.ok ? `Correcto: es ${esc(res.name)}.` : `${pick ? "No. " : "Se acabó el tiempo. "}Era ${esc(res.name)}.`}${won2}`;
+      $("#lead").innerHTML = `${built} ${res.ok ? `Correcto: es ${esc(res.name)}.` : `${pick ? "No. " : "Se acabó el tiempo. "}Era ${esc(res.name)}.`}${res.ok && !res.reward ? " El sobre por adivinarlo ya lo ganaste hoy." : won2}`;
       $$("[data-pick]").forEach((b) => b.classList.add(b.dataset.pick === res.id ? "right" : b.dataset.pick === pick ? "wrong" : "off"));
       if (card) $("#guess").insertAdjacentHTML("beforeend", `<div class="reveal">${cardHtml(card)}</div>`);
       $("#actions").innerHTML = `<button class="btn main" id="next">Otro puzle</button><button class="btn" id="leave">Volver a Juegos</button>`;
@@ -1292,6 +1305,7 @@ async function playPuzzle() {
     }
     sel = null;
     draw();
+    count();
     if (pieces.every((p, k) => p === k)) check();
   }));
   $("#actions").addEventListener("click", (e) => {
@@ -1299,6 +1313,7 @@ async function playPuzzle() {
   });
   $("#leave").onclick = () => { stopClock(); backToGames(); };
   draw();
+  count();
   countdown($("#timer"), 0);
 }
 

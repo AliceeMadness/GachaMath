@@ -50,10 +50,10 @@ CHAT_KEEP_DAYS = 7  # los más antiguos se borran
 GAME_GAP = 3            # años que separan, como poco, dos cartas de la misma pregunta
 CHRONO_CARDS = 4        # cartas que hay que ordenar en cada ronda de Cronología
 CHRONO_SECONDS = 40     # tiempo por ronda
-CHRONO_GOAL = 10        # rondas seguidas para el premio
+CHRONO_GOAL = 2         # rondas seguidas para el premio
 CHRONO_REWARD = 2
 HILO_SECONDS = 12       # tiempo por respuesta en Más alto o más bajo
-HILO_GOAL = 10
+HILO_GOAL = 5
 HILO_REWARD = 2
 PUZZLE_SIDE = 6         # 6 x 6 = 36 piezas
 PUZZLE_MIN_SECONDS = 30 # un puzle resuelto antes no cuenta
