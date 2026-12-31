@@ -4,10 +4,10 @@ export const NOTES = [
   {
     id: "2026-12-31a",
     date: "31 de diciembre de 2026",
-    title: "120 cartas de la ANEM",
+    title: "122 cartas de la ANEM",
     sections: [
       ["Cartas nuevas", [
-        "<b>Nueva categoría: ANEM.</b> 120 cartas de la Asociación Nacional de Estudiantes de Matemáticas: ya hay 2386 cartas.",
+        "<b>Nueva categoría: ANEM.</b> 122 cartas de la Asociación Nacional de Estudiantes de Matemáticas: ya hay 2388 cartas.",
         "<b>Las Juntas Directivas Ampliadas</b> de 2026-27 y de 2025-26. Presidencia, vicepresidencia, secretaría y tesorería son Míticas; el resto de la Junta, Épicas. Cada carta lleva la foto oficial de la ANEM.",
         "<b>El Comité de la Liga Matemática y el Comité Organizador del ENEM València 2027</b>, todas Épicas.",
         "<b>Las 29 universidades socias</b>, con su escudo o su logotipo, como Raras.",
