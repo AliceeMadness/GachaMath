@@ -31,6 +31,8 @@ TRADE_MIN_HOURS = 12
 TRADE_MIN_OPENED = 30
 TRADE_MAX_RATIO = 20
 TRADE_MAX_DAILY = 5
+TRADE_PAIR_DAYS = 3  # con la misma persona, un intercambio cada tantos días
+TRADE_PAIR_GAP = TRADE_PAIR_DAYS * 86400
 
 # Mercado
 MARKET_MAX = 5  # peticiones abiertas por jugador
@@ -51,6 +53,7 @@ GAME_GAP = 3            # años que separan, como poco, dos cartas de la misma p
 CHRONO_CARDS = 4        # cartas que hay que ordenar en cada ronda de Cronología
 CHRONO_SECONDS = 40     # tiempo por ronda
 CHRONO_GOAL = 2         # rondas seguidas para el premio
+CHRONO_RARITIES = "'ultrarare', 'epic', 'mythic', 'legendary'"  # en Cronología, solo cartas de más que Rara
 CHRONO_REWARD = 2
 HILO_SECONDS = 12       # tiempo por respuesta en Más alto o más bajo
 HILO_GOAL = 5

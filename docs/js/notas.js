@@ -7,10 +7,13 @@ export const NOTES = [
     title: "Juegos y 123 cartas de la ANEM",
     sections: [
       ["Juegos", [
-        "<b>Nueva página: Juegos.</b> Tres minijuegos para ganar sobres. Cada premio se gana una vez al día; después puedes seguir jugando para batir tu récord.",
-        "<b>Cronología.</b> Ordena 4 cartas de la más antigua a la más moderna en 40 segundos. Con 2 rondas seguidas ganas 2 sobres.",
+        "<b>Nueva página: Juegos.</b> Tres minijuegos para ganar sobres. No tienen límite: cada vez que consigues la racha o montas un puzle, ganas sus sobres.",
+        "<b>Cronología.</b> Ordena 4 cartas, de Ultrarara para arriba, de la más antigua a la más moderna en 40 segundos; en las personas cuenta el año en que nacieron. Con 2 rondas seguidas ganas 2 sobres.",
         "<b>Más alto o más bajo.</b> ¿La carta nueva es más antigua o más moderna que la anterior? Tienes 12 segundos. Con 5 aciertos seguidos ganas 2 sobres.",
         "<b>Puzle.</b> Monta en 36 piezas la foto de un matemático o de alguien de la ANEM y ganas 1 sobre. Al acabar te damos tres nombres: si eliges el bueno en 20 segundos, otro más.",
+      ]],
+      ["Intercambios", [
+        "Con la misma persona solo se puede hacer un intercambio cada 3 días.",
       ]],
       ["Cartas nuevas", [
         "<b>Nueva categoría: ANEM.</b> 123 cartas de la Asociación Nacional de Estudiantes de Matemáticas: ya hay 2389 cartas.",

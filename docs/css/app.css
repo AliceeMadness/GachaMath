@@ -506,6 +506,7 @@ textarea { background: var(--deep); border: 1px solid var(--line); border-radius
 .pick.done.right .year { color: var(--yellow); }
 .pick.done.wrong .year { color: #ff8f7a; }
 .pick.done .small { font-size: .85rem; }
+.pick.done .yours { margin-top: .25rem; color: #ff8f7a; font-weight: 600; }
 .duel { display: grid; grid-template-columns: 190px 3rem 190px; justify-content: start; gap: 1.25rem; align-items: center; }
 .duel .vs { text-align: center; }
 .duel .year { margin-top: .5rem; text-align: center; font: 700 1.5rem var(--serif); }

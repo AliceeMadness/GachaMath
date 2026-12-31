@@ -1132,24 +1132,19 @@ async function gamesPage() {
   const s = await api("games");
   return () => {
     const g = games();
-    const today = (won, text) => (won ? '<span class="won">Premio de hoy conseguido</span>' : `<span class="mute">${text}</span>`);
     show(`<section><h1>Juegos</h1>
-      <p class="lead">Cada premio se gana una vez al día. Luego puedes seguir jugando para batir tu récord.</p>
+      <p class="lead">Los juegos no tienen límite: cada vez que consigues la racha o montas un puzle, ganas sus sobres.</p>
       <div class="game-list">
         <article class="game"><h2>Cronología</h2>
-          <p>Ordena ${g.chronoCards} cartas de la más antigua a la más moderna en ${g.chronoSeconds} segundos. Acierta ${g.chronoGoal} rondas seguidas y ganas ${plural(g.chronoReward, "sobre", "sobres")}.</p>
+          <p>Ordena ${g.chronoCards} cartas de la más antigua a la más moderna en ${g.chronoSeconds} segundos. Cada ${g.chronoGoal} rondas seguidas ganas ${plural(g.chronoReward, "sobre", "sobres")}.</p>
           <p class="num">Tu récord: ${plural(s.chrono.best, "ronda", "rondas")} seguidas</p>
-          <p>${today(s.chrono.won, `Premio de hoy: ${plural(g.chronoReward, "sobre", "sobres")}`)}</p>
           <button class="btn main" data-game="chrono">Jugar a Cronología</button></article>
         <article class="game"><h2>Más alto o más bajo</h2>
-          <p>¿La carta nueva es más antigua o más moderna que la anterior? Tienes ${g.hiloSeconds} segundos. Encadena ${g.hiloGoal} aciertos y ganas ${plural(g.hiloReward, "sobre", "sobres")}.</p>
+          <p>¿La carta nueva es más antigua o más moderna que la anterior? Tienes ${g.hiloSeconds} segundos. Cada ${g.hiloGoal} aciertos seguidos ganas ${plural(g.hiloReward, "sobre", "sobres")}.</p>
           <p class="num">Tu récord: ${plural(s.hilo.best, "acierto", "aciertos")} seguidos</p>
-          <p>${today(s.hilo.won, `Premio de hoy: ${plural(g.hiloReward, "sobre", "sobres")}`)}</p>
           <button class="btn main" data-game="hilo">Jugar a Más alto o más bajo</button></article>
         <article class="game"><h2>Puzle</h2>
           <p>Monta la foto de una persona de la colección, en ${g.puzzleSide * g.puzzleSide} piezas: matemáticos y gente de la ANEM. Ganas ${plural(g.puzzleReward, "sobre", "sobres")} al montarlo y otro si aciertas quién es entre tres nombres.</p>
-          <p>${today(s.puzzle.won, `Premio de hoy por montarlo: ${plural(g.puzzleReward, "sobre", "sobres")}`)}</p>
-          <p>${today(s.puzzle.named, `Premio de hoy por adivinarlo: ${plural(g.puzzleNameReward, "sobre", "sobres")}`)}</p>
           <button class="btn main" data-game="puzzle" ${s.puzzle.ready ? "" : "disabled"}>${s.puzzle.ready ? "Jugar al Puzle" : "El puzle llega pronto"}</button></article>
       </div></section>`, "Juegos");
     const play = { chrono: playChrono, hilo: playHilo, puzzle: playPuzzle };
@@ -1165,7 +1160,7 @@ async function playChrono() {
   const r = await api("chrono/round"), g = games();
   const cards = r.cards.map((id) => byId.get(id));
   let picked = [], done = false;
-  show(`<section class="play">${playHead("Cronología", `Toca las cartas de la más antigua a la más moderna. Racha: <b class="num">${r.streak}</b> de ${g.chronoGoal}.`)}
+  show(`<section class="play">${playHead("Cronología", `Toca las cartas de la más antigua a la más moderna. En las personas cuenta el año en que nacieron. Racha: <b class="num">${r.streak}</b> de ${g.chronoGoal}.`)}
     <div class="order-row" id="row">${cards.map((c) => `<button type="button" class="pick" data-id="${c.id}">${blindCard(c)}<span class="order num"></span></button>`).join("")}</div>
     <p class="actions" id="actions"><button class="btn main" id="check" disabled>Comprobar</button><button class="btn" id="leave">Volver a Juegos</button></p>
     <div id="result" aria-live="polite"></div></section>`, "Cronología");
@@ -1193,11 +1188,12 @@ async function playChrono() {
     const a = await api("chrono/answer", { order });
     const won = await prize(a.reward);
     const head = a.ok ? `Correcto. Llevas <b class="num">${plural(a.streak, "ronda seguida", "rondas seguidas")}</b>.`
-      : `${a.late ? "Se acabó el tiempo." : "No era ese orden."} ${a.streak ? `Tu racha se queda en <b class="num">${plural(a.streak, "ronda", "rondas")}</b>. ` : ""}Tu récord: ${plural(a.best, "ronda", "rondas")}.`;
+      : `${a.late ? "Se acabó el tiempo." : "No era ese orden."} Aquí tienes el orden bueno. ${a.streak ? `Tu racha se queda en <b class="num">${plural(a.streak, "ronda", "rondas")}</b>. ` : ""}Tu récord: ${plural(a.best, "ronda", "rondas")}.`;
     $("#lead").innerHTML = head + won;
     $("#row").innerHTML = a.order.map((id, i) => {
       const c = byId.get(id), right = order[i] === id;
-      return `<div class="pick done ${right ? "right" : "wrong"}">${blindCard(c)}<p class="year num">${year(a.years[id])}</p><p class="mute small">${esc(c.meta)}</p></div>`;
+      const mine = right ? "" : `<p class="small yours">La pusiste en el ${order.indexOf(id) + 1}.º lugar</p>`;
+      return `<div class="pick done ${right ? "right" : "wrong"}"><span class="order num">${i + 1}</span>${blindCard(c)}<p class="year num">${year(a.years[id])}</p><p class="mute small">${esc(c.meta)}</p>${mine}</div>`;
     }).join("");
     $("#actions").innerHTML = `<button class="btn main" id="next">${a.ok ? "Siguiente ronda" : "Jugar otra vez"}</button><button class="btn" id="leave">Volver a Juegos</button>`;
     $("#next").onclick = (e) => busy(e.currentTarget, playChrono);
@@ -1271,7 +1267,7 @@ async function playPuzzle() {
     stopClock();
     const won = await prize(s.reward);
     $("#board").classList.add("whole");
-    const built = `Montado en ${plural(s.seconds, "segundo", "segundos")}.${won || " El sobre por montarlo ya lo ganaste hoy."}`;
+    const built = `Montado en ${plural(s.seconds, "segundo", "segundos")}.${won}`;
     $("#lead").innerHTML = `${built} ¿Quién es? Tienes un intento y ${s.guessSeconds} segundos.`;
     $("#guess").innerHTML = `<div class="choices" role="group" aria-label="¿Quién es?">${s.options.map((id) =>
       `<button type="button" class="btn choice" data-pick="${esc(id)}">${esc(byId.get(id)?.name ?? id)}</button>`).join("")}</div>`;
@@ -1284,7 +1280,7 @@ async function playPuzzle() {
       const res = await api("puzzle/guess", { pick });
       const won2 = await prize(res.reward);
       const card = byId.get(res.id);
-      $("#lead").innerHTML = `${built} ${res.ok ? `Correcto: es ${esc(res.name)}.` : `${pick ? "No. " : "Se acabó el tiempo. "}Era ${esc(res.name)}.`}${res.ok && !res.reward ? " El sobre por adivinarlo ya lo ganaste hoy." : won2}`;
+      $("#lead").innerHTML = `${built} ${res.ok ? `Correcto: es ${esc(res.name)}.` : `${pick ? "No. " : "Se acabó el tiempo. "}Era ${esc(res.name)}.`}${won2}`;
       $$("[data-pick]").forEach((b) => b.classList.add(b.dataset.pick === res.id ? "right" : b.dataset.pick === pick ? "wrong" : "off"));
       if (card) $("#guess").insertAdjacentHTML("beforeend", `<div class="reveal">${cardHtml(card)}</div>`);
       $("#actions").innerHTML = `<button class="btn main" id="next">Otro puzle</button><button class="btn" id="leave">Volver a Juegos</button>`;

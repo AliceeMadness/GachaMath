@@ -224,6 +224,26 @@ class Reglas(unittest.TestCase):
         self.assertEqual(self.status(self.blas, "gm_trade", p_to="ana", p_give=item(x, x), p_want=item(y, y, holo=True)), 409)
         self.assertEqual(self.ok(self.ana, "gm_me")["score"], 10 * reglas.HOLO_MULT)
 
+    def test_un_intercambio_cada_tres_dias_con_la_misma_persona(self):
+        self.veterans()
+        carla = ENV.signup("Carla")
+        self.veterans()
+        x, y, z = COMMON[0], COMMON[1], COMMON[2]
+        self.grant(self.ana, x, 3), self.grant(self.blas, y, 3), self.grant(carla, z, 3)
+        pending = self.ok(self.ana, "gm_trade", p_to="blas", p_give=item(x), p_want=item(y))["id"]
+        first = self.ok(self.ana, "gm_trade", p_to="blas", p_give=item(x), p_want=item(y))["id"]
+        self.ok(self.blas, "gm_answer", p_id=first, p_accept=True)
+        # Ni se puede proponer otro ni aceptar uno que ya estaba enviado, en ninguna dirección.
+        self.assertEqual(self.status(self.blas, "gm_trade", p_to="ana", p_give=item(y), p_want=item(x)), 409)
+        self.assertEqual(self.status(self.blas, "gm_answer", p_id=pending, p_accept=True), 409)
+        # Con otra persona sí.
+        self.ok(carla, "gm_answer", p_id=self.ok(self.ana, "gm_trade", p_to="carla", p_give=item(x), p_want=item(z))["id"], p_accept=True)
+        ENV.sql("update juego.trades set cerrado = cerrado - %s where status = 'accepted'", reglas.TRADE_PAIR_GAP - 3600)
+        status, data = ENV.call(self.ana, "gm_trade", {"p_to": "blas", "p_give": item(x), "p_want": item(y)})
+        self.assertEqual((status, "1 horas" in data["message"]), (409, True))
+        ENV.sql("update juego.trades set cerrado = cerrado - 3601 where status = 'accepted'")
+        self.assertEqual(self.ok(self.blas, "gm_answer", p_id=pending, p_accept=True), {"status": "accepted"})
+
     def test_reinstalar_conserva_las_colecciones(self):
         self.ok(self.ana, "gm_open")
         before = self.have(self.ana)
@@ -320,6 +340,7 @@ class Reglas(unittest.TestCase):
     def test_cronologia(self):
         r = self.ok(self.ana, "gm_chrono_round")
         self.assertEqual(len(set(r["cards"])), reglas.CHRONO_CARDS)
+        self.assertTrue(all(BY_ID[c]["rarity"] in ("ultrarare", "epic", "mythic", "legendary") for c in r["cards"]))
         years = sorted(self.year_of(c) for c in r["cards"])
         self.assertTrue(all(b - a >= reglas.GAME_GAP for a, b in zip(years, years[1:])))
         for bad in (None, [], r["cards"][:3], r["cards"][:3] + ["no-existe"], r["cards"] + r["cards"][:1]):
@@ -334,12 +355,13 @@ class Reglas(unittest.TestCase):
         self.assertEqual((a["reward"], self.packs()["packs"]), (reglas.CHRONO_REWARD, start + reglas.CHRONO_REWARD))
         a = self.chrono(right=False)
         self.assertEqual((a["ok"], a["streak"], a["best"]), (False, reglas.CHRONO_GOAL, reglas.CHRONO_GOAL))
-        # La racha vuelve a empezar y el premio no se repite el mismo día.
-        for i in range(reglas.CHRONO_GOAL):
+        # Sin límite: la racha vuelve a empezar y cada racha completa paga otra vez,
+        # también al seguir (el doble de rondas, otro premio), pero no a medias.
+        for i in range(2 * reglas.CHRONO_GOAL):
             a = self.chrono()
-        self.assertEqual((a["streak"], a["reward"]), (reglas.CHRONO_GOAL, 0))
-        g = self.ok(self.ana, "gm_games")["chrono"]
-        self.assertEqual((g["best"], g["won"]), (reglas.CHRONO_GOAL, True))
+            self.assertEqual(a["reward"], reglas.CHRONO_REWARD if a["streak"] % reglas.CHRONO_GOAL == 0 else 0)
+        self.assertEqual(self.packs()["packs"], start + 3 * reglas.CHRONO_REWARD)
+        self.assertEqual(self.ok(self.ana, "gm_games")["chrono"]["best"], 2 * reglas.CHRONO_GOAL)
 
     def test_cronologia_fuera_de_tiempo_o_abandonada(self):
         self.chrono(), self.chrono()
@@ -380,7 +402,7 @@ class Reglas(unittest.TestCase):
         self.assertEqual((r["streak"], a["ok"], a["streak"]), (0, False, 0))
         for i in range(reglas.HILO_GOAL):
             r, a = self.hilo()
-        self.assertEqual((a["streak"], a["reward"]), (reglas.HILO_GOAL, 0))
+        self.assertEqual((a["streak"], a["reward"]), (reglas.HILO_GOAL, reglas.HILO_REWARD))
 
     gauss = next(c["id"] for c in CARDS if c["name"] == "Carl Friedrich Gauss")
 
@@ -422,12 +444,12 @@ class Reglas(unittest.TestCase):
         self.assertEqual((g["ok"], g["name"], g["reward"]), (True, "Carl Friedrich Gauss", reglas.PUZZLE_NAME_REWARD))
         self.assertEqual(self.packs()["packs"], start + reglas.PUZZLE_REWARD + reglas.PUZZLE_NAME_REWARD)
         self.assertEqual(self.status(self.ana, "gm_puzzle_guess", p_pick=self.gauss), 409)
-        # Otra vez el mismo día: se puede jugar, pero ya no hay sobres.
+        # El puzle no tiene límite: otro el mismo día da otra vez sus sobres.
         r, swaps = self.puzzle()
         self.late("puzle", reglas.PUZZLE_MIN_SECONDS)
-        self.assertEqual(self.ok(self.ana, "gm_puzzle_solve", p_swaps=swaps)["reward"], 0)
-        self.assertEqual(self.ok(self.ana, "gm_puzzle_guess", p_pick=self.gauss)["reward"], 0)
-        self.assertEqual(self.ok(self.ana, "gm_games")["puzzle"], {"won": True, "named": True, "ready": True})
+        self.assertEqual(self.ok(self.ana, "gm_puzzle_solve", p_swaps=swaps)["reward"], reglas.PUZZLE_REWARD)
+        self.assertEqual(self.ok(self.ana, "gm_puzzle_guess", p_pick=self.gauss)["reward"], reglas.PUZZLE_NAME_REWARD)
+        self.assertEqual(self.packs()["packs"], start + 2 * (reglas.PUZZLE_REWARD + reglas.PUZZLE_NAME_REWARD))
 
     def test_puzle_nombre_fuera_de_tiempo_o_equivocado(self):
         r, swaps = self.puzzle()
@@ -490,7 +512,12 @@ class Reglas(unittest.TestCase):
                 lambda: self.status(self.ana, "gm_open"), lambda: self.status(self.blas, "gm_open"),
                 lambda: self.status(self.ana, "gm_trade", p_to="blas", p_give=item(x), p_want=item(y)),
                 lambda: self.status(self.blas, "gm_trade", p_to="ana", p_give=item(y), p_want=item(x))]
-        self.assertEqual(at_once(6, lambda i: jobs[i]()), [200] * 6)
+        out = at_once(6, lambda i: (i, jobs[i]()))
+        got = dict(out)
+        # Nadie se queda esperando: todo termina, y solo uno de los dos cambios cruzados se hace
+        # (con la misma persona, uno cada pocos días).
+        self.assertEqual((got[2], got[3], sorted([got[0], got[1]])), (200, 200, [200, 409]))
+        self.assertTrue(set(got.values()) <= {200, 409})
 
     def test_granjas_de_cuentas(self):
         self.grant(self.ana, COMMON[0], 9), self.grant(self.blas, COMMON[1], 9), self.grant(self.ana, LEGEND[0])
@@ -505,6 +532,7 @@ class Reglas(unittest.TestCase):
             self.assertEqual(status, expected)
             if status == 200:
                 self.ok(self.blas, "gm_answer", p_id=out["id"], p_accept=True)
+                ENV.sql("update juego.trades set cerrado = cerrado - %s", reglas.TRADE_PAIR_GAP)  # aquí cuenta el límite del día
 
     def test_antiguedad_para_intercambiar(self):
         self.grant(self.ana, COMMON[0]), self.grant(self.blas, COMMON[1])

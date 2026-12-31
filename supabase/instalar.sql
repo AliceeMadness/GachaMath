@@ -3052,8 +3052,15 @@ $$;
 -- Frenan las granjas de cuentas: crear muchas, abrir sus sobres y pasar lo bueno a una sola.
 create or replace function juego.revisa_cambio(p_a uuid, p_b uuid, p_da jsonb, p_pide jsonb, p_ahora bigint) returns void
 language plpgsql stable set search_path = '' as $$
-declare v_da bigint := juego.valor(p_da); v_pide bigint := juego.valor(p_pide); v juego.jugadores;
+declare v_da bigint := juego.valor(p_da); v_pide bigint := juego.valor(p_pide); v juego.jugadores; v_ultimo bigint;
 begin
+  -- Con la misma persona, un intercambio cada 3 días.
+  select max(t.cerrado) into v_ultimo from juego.trades t
+    where t.status = 'accepted' and ((t.src, t.dst) = (p_a, p_b) or (t.src, t.dst) = (p_b, p_a));
+  if v_ultimo > p_ahora - 259200 then
+    perform juego.fallo(409, 'Con la misma persona solo se puede intercambiar una vez cada 3 días. Podréis volver a hacerlo dentro de '
+      || ceil((v_ultimo + 259200 - p_ahora) / 3600.0)::int || ' horas.');
+  end if;
   if greatest(v_da, v_pide) > least(v_da, v_pide) * 20 then
     perform juego.fallo(400, 'El cambio está muy descompensado: un lado no puede valer más de 20 veces lo que el otro.');
   end if;
@@ -3198,18 +3205,19 @@ insert into juego.jugadores(id, nombre, creado, packs, tick)
 -- manda lo que ha hecho el jugador. Cambiar el código o las peticiones no da puntos ni sobres.
 -- Cada premio se gana como mucho una vez al día.
 
--- Da el premio de un minijuego si hoy no se ha dado todavía. Devuelve los sobres dados.
-create or replace function juego.premia(p_jugador uuid, p_clave text, p_premio int, p_ahora bigint) returns int
+-- Da los sobres de un minijuego y apunta cuántas veces se han ganado hoy. Devuelve los sobres dados.
+create or replace function juego.da_premio(p_jugador uuid, p_clave text, p_premio int, p_ahora bigint) returns int
 language plpgsql set search_path = '' as $$
 declare v_packs int; v_tick bigint;
 begin
-  if juego.hoy(p_jugador, p_ahora, p_clave) > 0 then return 0; end if;
   perform juego.suma(p_jugador, p_ahora, p_clave);
   select a.packs, a.tick into v_packs, v_tick
     from juego.jugadores j, juego.acumula(j.packs, j.tick, p_ahora) a where j.id = p_jugador;
   update juego.jugadores set packs = v_packs + p_premio, tick = v_tick where id = p_jugador;
   return p_premio;
 end $$;
+
+drop function if exists juego.premia(uuid, text, int, bigint);
 
 -- Mejor marca de un juego (se guarda con el día 0) y la actualiza si p_n es mayor.
 create or replace function juego.marca(p_jugador uuid, p_clave text, p_n int default 0) returns int
@@ -3219,8 +3227,12 @@ language sql set search_path = '' as $$
 $$;
 
 -- Una carta al azar con año, separada 3 años o más de los de p_anios.
-create or replace function juego.carta_con_anio(p_anios int[]) returns juego.cartas language sql volatile set search_path = '' as $$
+-- p_rarezas: solo de esas rarezas (null, de cualquiera).
+drop function if exists juego.carta_con_anio(int[]);
+create or replace function juego.carta_con_anio(p_anios int[], p_rarezas text[] default null) returns juego.cartas
+language sql volatile set search_path = '' as $$
   select c.* from juego.cartas c where c.activa and c.anio is not null and c.rareza <> 'ultralegendary'
+    and (p_rarezas is null or c.rareza = any (p_rarezas))
     and not exists (select 1 from unnest(p_anios) a where abs(a - c.anio) < 3)
   order by juego.azar() limit 1
 $$;
@@ -3244,7 +3256,7 @@ declare v juego.jugadores := juego.yo(true); v_ahora bigint := juego.ahora(); v_
 begin
   if (v_p.datos->>'espera')::boolean then v_racha := (v_p.datos->>'racha')::int; end if;
   for i in 1..4 loop
-    v_c := juego.carta_con_anio(v_anios);
+    v_c := juego.carta_con_anio(v_anios, array['ultrarare', 'epic', 'mythic', 'legendary']);
     v_ids := v_ids || v_c.id;
     v_anios := v_anios || v_c.anio;
   end loop;
@@ -3271,7 +3283,8 @@ begin
   v_tarde := v_ahora - v_p.empezada > 40 + 2;
   v_ok := not v_tarde and v_orden = v_bien;
   v_racha := (v_p.datos->>'racha')::int + v_ok::int;
-  if v_ok and v_racha = 2 then v_premio := juego.premia(v.id, 'premio:crono', 2, v_ahora); end if;
+  -- Sin límite: cada 2 rondas seguidas, sus sobres.
+  if v_ok and v_racha % 2 = 0 then v_premio := juego.da_premio(v.id, 'premio:crono', 2, v_ahora); end if;
   if v_ok then
     perform juego.guarda_partida(v.id, 'crono', jsonb_build_object('racha', v_racha, 'espera', true), v_ahora);
   else
@@ -3307,7 +3320,7 @@ begin
   v_tarde := v_ahora - v_p.empezada > 12 + 2;
   v_ok := not v_tarde and (v_b.anio > v_a.anio) = p_newer;
   v_racha := (v_p.datos->>'racha')::int + v_ok::int;
-  if v_ok and v_racha = 5 then v_premio := juego.premia(v.id, 'premio:hilo', 2, v_ahora); end if;
+  if v_ok and v_racha % 5 = 0 then v_premio := juego.da_premio(v.id, 'premio:hilo', 2, v_ahora); end if;
   if v_ok then
     perform juego.guarda_partida(v.id, 'hilo', jsonb_build_object('a', v_b.id, 'racha', v_racha, 'espera', true), v_ahora);
   else
@@ -3366,7 +3379,7 @@ begin
     (select x.id from (select distinct c.id from juego.puzles z join juego.cartas c on c.id = z.carta and c.activa
        where c.id <> v_c.id and c.tipo = v_c.tipo) x order by juego.azar() limit 2)) t(id);
   perform juego.guarda_partida(v.id, 'puzle', v_p.datos || jsonb_build_object('fase', 'nombre', 'opciones', v_opciones), v_ahora);
-  v_premio := juego.premia(v.id, 'premio:puzle', 1, v_ahora);
+  v_premio := juego.da_premio(v.id, 'premio:puzle', 1, v_ahora);  -- el puzle, sin límite
   return jsonb_build_object('reward', v_premio, 'seconds', v_ahora - v_p.empezada, 'options', v_opciones,
     'guessSeconds', 20);
 end $$;
@@ -3383,7 +3396,7 @@ begin
   select c.* into v_c from juego.puzles z join juego.cartas c on c.id = z.carta where z.token = v_p.datos->>'token';
   v_ok := v_ahora - v_p.empezada <= 20 + 2 and p_pick is not distinct from v_c.id;
   delete from juego.partidas where jugador = v.id and juego = 'puzle';
-  if v_ok then v_premio := juego.premia(v.id, 'premio:nombre', 1, v_ahora); end if;
+  if v_ok then v_premio := juego.da_premio(v.id, 'premio:nombre', 1, v_ahora); end if;
   return jsonb_build_object('ok', v_ok, 'id', v_c.id, 'name', v_c.nombre, 'reward', v_premio);
 end $$;
 
