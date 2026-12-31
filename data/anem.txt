@@ -12,6 +12,9 @@ Javier Polo Noche :: anem :: Presidencia de la ANEM, 2025-26 :: jda-2025 :: Pres
 José Molina Gil :: anem :: Vicepresidencia de la ANEM, 2025-26 :: jda-2025 :: Vicepresidencia en la Junta Directiva 2025-26. Universidad de Málaga.
 Santiago Puyol Miano :: anem :: Secretaría de la ANEM, 2025-26 :: jda-2025 :: Secretaría en la Junta Directiva 2025-26. Universidad de Zaragoza.
 Andrea Díaz Nava :: anem :: Tesorería de la ANEM, 2025-26 :: jda-2025 :: Tesorería en la Junta Directiva 2025-26. Universidad Rey Juan Carlos.
+Marina Díaz Fernández :: anem :: Presidencia de la ANEM, 2023-24 y 2024-25 ::  :: Presidencia en las Juntas Directivas 2023-24 y 2024-25. Universidad de Extremadura.
+Laura María Pons Isidro :: anem :: Vicepresidencia de la ANEM, 2023-24 y 2024-25 ::  :: Vicepresidencia en las Juntas Directivas 2023-24 y 2024-25. Universitat de València.
+Marina Polo Rodríguez :: anem :: Secretaría de la ANEM, 2023-24 y 2024-25 ::  :: Secretaría en las Juntas Directivas 2023-24 y 2024-25. KU Leuven.
 
 = Epic
 Liga Matemática, III Edición :: anem :: 2025-2026, 21 equipos ::  :: La tercera edición de la Liga Matemática de la ANEM: 21 equipos en tres grupos, Riemann, Lovelace y Euclides.

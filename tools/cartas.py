@@ -53,8 +53,8 @@ def year(card):
     """Año de la carta para los minijuegos: el primero que dice su origen. None si es aproximado."""
     if "enem" in card.get("groups", ()):
         return int(card["name"].rsplit(" ", 1)[1])
-    if card["type"] == "anem" and card.get("groups"):  # las personas: su año es el del cargo, no sirve
-        return None
+    if card["type"] == "anem" and (card.get("groups") or re.search(r"de la ANEM, \d{4}-", card["meta"])):
+        return None  # las personas: su año es el del cargo, no sirve
     m = card["meta"]
     if re.search(r"hacia|siglo|\bs\. |años|antes de|^desde", m, re.I):
         return None
